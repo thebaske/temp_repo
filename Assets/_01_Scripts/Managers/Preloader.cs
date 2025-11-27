@@ -1,0 +1,49 @@
+using System;
+using UnityEngine;
+
+namespace _01_Scripts.Managers
+{
+    public class Preloader : MonoBehaviour
+    {
+        public bool useLogging;
+        
+        private void Awake()
+        {
+            // TTPCore.Setup();
+            
+            // Default settings we want
+            Application.targetFrameRate = 60;
+            Debug.unityLogger.logEnabled = useLogging;
+
+            // Put save file in cache for access
+            ES3.CacheFile();
+            
+            //TinySauce.SubscribeOnInitFinishedEvent(OnInitFinished);
+        }
+
+        private void Start()
+        { 
+            SceneLoaderManager.Instance.LoadScene(SceneLoaderManager.SceneID.Game);
+        }
+
+        private void OnInitFinished(bool success, bool consents)
+        {
+            Debug.Log($"Voodoo SDK Initialization Complete - Success: {success}, Consents: {consents}");
+            
+            if (success)
+            {
+                // SDK initialized successfully
+                // Add any additional initialization logic here if needed
+                SceneLoaderManager.Instance.LoadScene(SceneLoaderManager.SceneID.Game);
+
+            }
+            else
+            {
+                SceneLoaderManager.Instance.LoadScene(SceneLoaderManager.SceneID.Game);
+
+                Debug.LogWarning("TinySauce SDK failed to initialize");
+            }
+        }
+
+    }
+}
