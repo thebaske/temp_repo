@@ -33,7 +33,7 @@ namespace MoreMountains.Tools
 		/// <returns></returns>
 		protected virtual IEnumerator InitializeInputModule()
 		{
-			EventSystem eventSystem = Object.FindAnyObjectByType<EventSystem>();
+			EventSystem eventSystem = GameObject.FindObjectOfType<EventSystem>();
 
 			if (eventSystem == null)
 			{

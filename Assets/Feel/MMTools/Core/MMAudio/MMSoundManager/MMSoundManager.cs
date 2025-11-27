@@ -30,7 +30,7 @@ namespace MoreMountains.Tools
 	/// - MMSfxEvents
 	/// - MMSoundManagerEvents : mute track, control track, save, load, reset, stop persistent sounds 
 	/// </summary>
-	[AddComponentMenu("More Mountains/Tools/Audio/MM Sound Manager")]
+	[AddComponentMenu("More Mountains/Tools/Audio/MMSoundManager")]
 	public class MMSoundManager : MMPersistentSingleton<MMSoundManager>, 
 		MMEventListener<MMSoundManagerTrackEvent>, 
 		MMEventListener<MMSoundManagerEvent>,
@@ -72,7 +72,6 @@ namespace MoreMountains.Tools
 		protected Dictionary<AudioSource, Coroutine> _fadeInSoundCoroutines;
 		protected Dictionary<AudioSource, Coroutine> _fadeOutSoundCoroutines;
 		protected Dictionary<MMSoundManagerTracks, Coroutine> _fadeTrackCoroutines;
-		protected Dictionary<MMSoundManagerTracks, bool> _pausedTracks = new Dictionary<MMSoundManagerTracks, bool>();
 
 		#region Initialization
 
@@ -137,8 +136,7 @@ namespace MoreMountains.Tools
 				options.DopplerLevel, options.Spread, options.RolloffMode, options.MinDistance, options.MaxDistance, 
 				options.DoNotAutoRecycleIfNotDonePlaying, options.PlaybackTime, options.PlaybackDuration, options.AttachToTransform,
 				options.UseSpreadCurve, options.SpreadCurve, options.UseCustomRolloffCurve, options.CustomRolloffCurve,
-				options.UseSpatialBlendCurve, options.SpatialBlendCurve, options.UseReverbZoneMixCurve, options.ReverbZoneMixCurve, 
-				options.AudioResourceToPlay, options.InitialDelay
+				options.UseSpatialBlendCurve, options.SpatialBlendCurve, options.UseReverbZoneMixCurve, options.ReverbZoneMixCurve
 			);
 		}
 
@@ -186,12 +184,11 @@ namespace MoreMountains.Tools
 			float dopplerLevel = 1f, int spread = 0, AudioRolloffMode rolloffMode = AudioRolloffMode.Logarithmic, float minDistance = 1f, float maxDistance = 500f,
 			bool doNotAutoRecycleIfNotDonePlaying = false, float playbackTime = 0f, float playbackDuration = 0f, Transform attachToTransform = null,
 			bool useSpreadCurve = false, AnimationCurve spreadCurve = null, bool useCustomRolloffCurve = false, AnimationCurve customRolloffCurve = null,
-			bool useSpatialBlendCurve = false, AnimationCurve spatialBlendCurve = null, bool useReverbZoneMixCurve = false, AnimationCurve reverbZoneMixCurve = null, 
-			AudioResource audioResourceToPlay = null, float initialDelay = 0f
+			bool useSpatialBlendCurve = false, AnimationCurve spatialBlendCurve = null, bool useReverbZoneMixCurve = false, AnimationCurve reverbZoneMixCurve = null
 		)
 		{
 			if (this == null) { return null; }
-			if (!audioClip && !audioResourceToPlay) { return null; }
+			if (!audioClip) { return null; }
             
 			// audio source setup ---------------------------------------------------------------------------------
             
@@ -207,8 +204,7 @@ namespace MoreMountains.Tools
 				{
 					recycleAudioSource = audioSource;
 					// we destroy the host after the clip has played (if it is not tagged for reusability.
-					float duration = (audioClip != null) ? audioClip.length / Mathf.Abs(pitch) : 1f;
-					StartCoroutine(_pool.AutoDisableAudioSource(duration, audioSource, audioClip, doNotAutoRecycleIfNotDonePlaying, playbackTime, playbackDuration));
+					StartCoroutine(_pool.AutoDisableAudioSource(audioClip.length / Mathf.Abs(pitch), audioSource, audioClip, doNotAutoRecycleIfNotDonePlaying, playbackTime, playbackDuration));
 				}
 			}
 
@@ -223,14 +219,7 @@ namespace MoreMountains.Tools
 			// audio source settings ---------------------------------------------------------------------------------
             
 			audioSource.transform.position = location;
-			if (audioResourceToPlay == null)
-			{
-				audioSource.clip = audioClip;
-			}
-			else
-			{
-				audioSource.resource = audioResourceToPlay;
-			}
+			audioSource.clip = audioClip;
 			audioSource.pitch = pitch;
 			audioSource.spatialBlend = spatialBlend;
 			audioSource.panStereo = panStereo;
@@ -245,10 +234,7 @@ namespace MoreMountains.Tools
 			audioSource.rolloffMode = rolloffMode;
 			audioSource.minDistance = minDistance;
 			audioSource.maxDistance = maxDistance;
-			if (audioSource.clip != null)
-			{
-				audioSource.time = playbackTime;
-			} 
+			audioSource.time = playbackTime; 
 			
 			// curves
 			if (useSpreadCurve) { audioSource.SetCustomCurve(AudioSourceCurveType.Spread, spreadCurve); }
@@ -298,14 +284,7 @@ namespace MoreMountains.Tools
 			audioSource.volume = volume;  
             
 			// we start playing the sound
-			if (initialDelay > 0f)
-			{
-				audioSource.PlayDelayed(initialDelay);	
-			}
-			else
-			{
-				audioSource.Play();	
-			}
+			audioSource.Play();
             
 			// we destroy the host after the clip has played if it was a one time AS.
 			if (!loop && !recycleAudioSource)
@@ -415,21 +394,6 @@ namespace MoreMountains.Tools
 		#endregion
         
 		#region TrackControls
-
-		/// <summary>
-		/// Returns true if the specified track is currently paused, false otherwise
-		/// </summary>
-		/// <param name="track"></param>
-		/// <returns></returns>
-		public virtual bool IsPaused(MMSoundManagerTracks track)
-		{
-			if (_pausedTracks.TryGetValue(track, out bool muted))
-			{
-				return muted;
-			}
-
-			return false;
-		}
         
 		/// <summary>
 		/// Mutes an entire track
@@ -515,7 +479,6 @@ namespace MoreMountains.Tools
 		/// <param name="track"></param>
 		public virtual void PauseTrack(MMSoundManagerTracks track)
 		{
-			_pausedTracks[track] = true;
 			foreach (MMSoundManagerSound sound in _sounds)
 			{
 				if (sound.Track == track)
@@ -531,7 +494,6 @@ namespace MoreMountains.Tools
 		/// <param name="track"></param>
 		public virtual void PlayTrack(MMSoundManagerTracks track)
 		{
-			_pausedTracks[track] = false;
 			foreach (MMSoundManagerSound sound in _sounds)
 			{
 				if (sound.Track == track)
@@ -1010,7 +972,7 @@ namespace MoreMountains.Tools
 		{
 			foreach (MMSoundManagerSound sound in _sounds)
 			{
-				if ((sound.Source != null) && (sound.Source.clip == clip))
+				if (sound.Source.clip == clip)
 				{
 					return sound.Source;
 				}
@@ -1296,19 +1258,16 @@ namespace MoreMountains.Tools
 		/// </summary>
 		protected virtual void OnEnable()
 		{
-			if (_enabled)
-			{
-				MMSfxEvent.Register(OnMMSfxEvent);
-				MMSoundManagerSoundPlayEvent.Register(OnMMSoundManagerSoundPlayEvent);
-				this.MMEventStartListening<MMSoundManagerEvent>();
-				this.MMEventStartListening<MMSoundManagerTrackEvent>();
-				this.MMEventStartListening<MMSoundManagerSoundControlEvent>();
-				this.MMEventStartListening<MMSoundManagerTrackFadeEvent>();
-				this.MMEventStartListening<MMSoundManagerSoundFadeEvent>();
-				this.MMEventStartListening<MMSoundManagerAllSoundsControlEvent>();
-	            
-				SceneManager.sceneLoaded += OnSceneLoaded;
-			}
+			MMSfxEvent.Register(OnMMSfxEvent);
+			MMSoundManagerSoundPlayEvent.Register(OnMMSoundManagerSoundPlayEvent);
+			this.MMEventStartListening<MMSoundManagerEvent>();
+			this.MMEventStartListening<MMSoundManagerTrackEvent>();
+			this.MMEventStartListening<MMSoundManagerSoundControlEvent>();
+			this.MMEventStartListening<MMSoundManagerTrackFadeEvent>();
+			this.MMEventStartListening<MMSoundManagerSoundFadeEvent>();
+			this.MMEventStartListening<MMSoundManagerAllSoundsControlEvent>();
+            
+			SceneManager.sceneLoaded += OnSceneLoaded;
 		}
 
 		/// <summary>

@@ -1,4 +1,4 @@
-﻿﻿using UnityEngine;
+﻿using UnityEngine;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -10,7 +10,7 @@ namespace MoreMountains.Tools
 	/// Add this component to a UI rectangle and it'll act as a detection zone for a joystick.
 	/// Note that this component extends the MMTouchJoystick class so you don't need to add another joystick to it. It's both the detection zone and the stick itself.
 	/// </summary>
-	[AddComponentMenu("More Mountains/Tools/Controls/MM Touch Repositionable Joystick")]
+	[AddComponentMenu("More Mountains/Tools/Controls/MMTouchRepositionableJoystick")]
 	public class MMTouchRepositionableJoystick : MMTouchJoystick, IPointerDownHandler
 	{
 		[MMInspectorGroup("Repositionable Joystick", true, 22)]
@@ -63,7 +63,17 @@ namespace MoreMountains.Tools
 		{
 			base.OnPointerDown(data);
 			
-			_newPosition = ConvertToWorld(data.position);
+			// if we're in "screen space - camera" render mode
+			if (ParentCanvasRenderMode == RenderMode.ScreenSpaceCamera)
+			{
+				_newPosition = TargetCamera.ScreenToWorldPoint(data.position);
+			}
+			// otherwise
+			else
+			{
+				_newPosition = data.position;
+			}
+			_newPosition.z = this.transform.position.z;
 			
 			if (!WithinBounds())
 			{

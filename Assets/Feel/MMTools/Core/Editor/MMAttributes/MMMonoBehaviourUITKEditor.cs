@@ -42,8 +42,6 @@ namespace MoreMountains.Tools
 		private bool _targetMonoBehaviourIsNotNull;
 		protected bool _shouldDrawBase = true;
 		protected string _targetTypeName;
-		private string[] _mmHiddenPropertiesToHide;
-		private bool _hasMMHiddenProperties = false;
 
 		public override bool RequiresConstantRepaint()
 		{
@@ -57,6 +55,9 @@ namespace MoreMountains.Tools
 			}
 		}
 		
+		private string[] _mmHiddenPropertiesToHide;
+		private bool _hasMMHiddenProperties = false;
+
 		protected virtual void Initialization()
 		{
 			if (DrawerInitialized && PropertiesList != null)
@@ -76,7 +77,7 @@ namespace MoreMountains.Tools
 			}
 			
 			_requiresConstantRepaint = serializedObject.targetObject.GetType().GetCustomAttribute<MMRequiresConstantRepaintAttribute>() != null;
-			_requiresConstantRepaintOnlyWhenPlaying = serializedObject.targetObject.GetType().GetCustomAttribute<MMRequiresConstantRepaintOnlyWhenPlayingAttribute>() != null; 
+			_requiresConstantRepaintOnlyWhenPlaying = serializedObject.targetObject.GetType().GetCustomAttribute<MMRequiresConstantRepaintOnlyWhenPlayingAttribute>() != null;
 			
 			List<FieldInfo> fieldInfoList;
 			MMInspectorGroupAttribute previousGroupAttribute = default;

@@ -16,7 +16,7 @@ namespace MoreMountains.Tools
 		public enum LoadingStatus
 		{
 			LoadStarted, BeforeEntryFade, EntryFade, AfterEntryFade, UnloadOriginScene, LoadDestinationScene,
-			LoadProgressComplete, InterpolatedLoadProgressComplete, BeforeSceneActivation, ExitFade, DestinationSceneActivation, UnloadSceneLoader, LoadTransitionComplete, AfterSceneActivation
+			LoadProgressComplete, InterpolatedLoadProgressComplete, BeforeExitFade, ExitFade, DestinationSceneActivation, UnloadSceneLoader, LoadTransitionComplete
 		}
 
 		public struct LoadingSceneEvent
@@ -137,7 +137,7 @@ namespace MoreMountains.Tools
 
 			// we fade from black
 			MMFadeOutEvent.Trigger(StartFadeDuration, _tween);
-			yield return MMCoroutine.WaitFor(StartFadeDuration);
+			yield return new WaitForSeconds(StartFadeDuration);
             
 			// we start loading the scene
 			_asyncOperation = SceneManager.LoadSceneAsync(_sceneToLoad,LoadSceneMode.Single );
@@ -154,7 +154,7 @@ namespace MoreMountains.Tools
 
 			// we wait for the bar to be visually filled to continue
 			#if MM_UI
-			while (!Mathf.Approximately(_progressBarImage.fillAmount, _fillTarget))
+			while (_progressBarImage.fillAmount != _fillTarget)
 			{
 				yield return null;
 			}
@@ -162,11 +162,11 @@ namespace MoreMountains.Tools
 
 			// the load is now complete, we replace the bar with the complete animation
 			LoadingComplete();
-			yield return MMCoroutine.WaitFor(LoadCompleteDelay);
+			yield return new WaitForSeconds(LoadCompleteDelay);
 
 			// we fade to black
 			MMFadeInEvent.Trigger(ExitFadeDuration, _tween);
-			yield return MMCoroutine.WaitFor(ExitFadeDuration);
+			yield return new WaitForSeconds(ExitFadeDuration);
 
 			// we switch to the new scene
 			_asyncOperation.allowSceneActivation = true;

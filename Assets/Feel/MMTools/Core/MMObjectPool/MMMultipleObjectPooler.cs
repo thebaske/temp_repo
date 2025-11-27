@@ -27,7 +27,7 @@ namespace MoreMountains.Tools
 	/// <summary>
 	/// This class allows you to have a pool of various objects to pool from.
 	/// </summary>
-	[AddComponentMenu("More Mountains/Tools/Object Pool/MM Multiple Object Pooler")]
+	[AddComponentMenu("More Mountains/Tools/Object Pool/MMMultipleObjectPooler")]
 	public class MMMultipleObjectPooler : MMObjectPooler
 	{
 		/// the list of objects to pool
@@ -234,22 +234,7 @@ namespace MoreMountains.Tools
 			MMMultipleObjectPoolerObject searchedObject = GetPoolObject(Pool[_currentIndex].GameObjectToPool);
 
 			if (_currentIndex >= _objectPool.PooledGameObjects.Count) { return null; }
-
-			int searchIterations = 0;
-			while (!searchedObject.Enabled)
-			{
-				_currentIndex++;
-				searchIterations++;
-				if (_currentIndex >= Pool.Count)
-				{
-					ResetCurrentIndex ();
-				}
-				if (searchIterations > Pool.Count)
-				{
-					return null;
-				}
-				searchedObject = GetPoolObject(Pool[_currentIndex].GameObjectToPool);
-			}
+			if (!searchedObject.Enabled) { _currentIndex++; return null; }
 
 			// if the object is already active, we need to find another one
 			if (_objectPool.PooledGameObjects[_currentIndex].gameObject.activeInHierarchy)
@@ -300,23 +285,7 @@ namespace MoreMountains.Tools
 			MMMultipleObjectPoolerObject searchedObject = GetPoolObject(Pool[_currentIndex].GameObjectToPool);
 
 			if (_currentIndex >= _objectPool.PooledGameObjects.Count) { return null; }
-			
-			int searchIterations = 0;
-			while (!searchedObject.Enabled)
-			{
-				_currentIndex++;
-				searchIterations++;
-				if (_currentIndex >= Pool.Count)
-				{
-					ResetCurrentIndex ();
-				}
-				if (searchIterations > Pool.Count)
-				{
-					_currentCount = 0;
-					return null;
-				}
-				searchedObject = GetPoolObject(Pool[_currentIndex].GameObjectToPool);
-			}
+			if (!searchedObject.Enabled) { _currentIndex++; _currentCount = 0; return null; }
 
 
 			// if the object is already active, we need to find another one
@@ -444,22 +413,6 @@ namespace MoreMountains.Tools
 			// we pick one of the objects in the original pool at random
 			int randomIndex = UnityEngine.Random.Range(0, Pool.Count);
 			
-			int searchIterations = 0;
-			while (!PoolObjectEnabled(Pool[randomIndex].GameObjectToPool))
-			{
-				randomIndex++;
-				searchIterations++;
-				if (randomIndex >= Pool.Count)
-				{
-					randomIndex = 0;
-				}
-				if (searchIterations > Pool.Count)
-				{
-					_currentCount = 0;
-					return null;
-				}
-			}
-			
 			int overflowCounter=0;
 
 			// if we can't pool the same object twice, we'll loop for a while to try and get another one
@@ -566,8 +519,7 @@ namespace MoreMountains.Tools
 
 				if (GetPoolObject(FindObject(searchedName,_objectPool.PooledGameObjects)).PoolCanExpand)
 				{
-					GameObject addObject = GetPoolObject(Pool[_currentIndex].GameObjectToPool).GameObjectToPool;
-					return AddOneObjectToThePool(addObject);
+					return AddOneObjectToThePool(searchedObject);
 				}
 			}
 

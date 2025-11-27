@@ -7,7 +7,7 @@ namespace MoreMountains.Tools
 	/// <summary>
 	/// Array helpers
 	/// </summary>
-	public class MMArray 
+	public class MMArray : MonoBehaviour
 	{
 		/// <summary>
 		/// Rounds an int to the closest int in an array (array has to be sorted)

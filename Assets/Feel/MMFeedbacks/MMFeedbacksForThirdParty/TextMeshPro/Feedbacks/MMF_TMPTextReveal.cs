@@ -2,10 +2,9 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using UnityEngine;
 using UnityEngine.Events;
-#if MM_UGUI2
+#if (MM_TEXTMESHPRO || MM_UGUI2)
 using MoreMountains.Tools;
 using TMPro;
 #endif
@@ -18,7 +17,7 @@ namespace MoreMountains.Feedbacks
 	/// </summary>
 	[AddComponentMenu("")]
 	[FeedbackHelp("This feedback will let you reveal words, lines, or characters in a target TMP, one at a time")]
-	#if MM_UGUI2
+	#if (MM_TEXTMESHPRO || MM_UGUI2)
 	[FeedbackPath("TextMesh Pro/TMP Text Reveal")]
 	#endif
 	[MovedFrom(false, null, "MoreMountains.Feedbacks.TextMeshPro")]
@@ -30,14 +29,14 @@ namespace MoreMountains.Feedbacks
 		public override Color FeedbackColor { get { return MMFeedbacksInspectorColors.TMPColor; } }
 		public override string RequiresSetupText { get { return "This feedback requires that a TargetTMPText be set to be able to work properly. You can set one below."; } }
 		#endif
-		#if UNITY_EDITOR && MM_UGUI2
+		#if UNITY_EDITOR && (MM_TEXTMESHPRO || MM_UGUI2)
 		public override bool EvaluateRequiresSetup() { return (TargetTMPText == null); }
 		public override string RequiredTargetText { get { return TargetTMPText != null ? TargetTMPText.name : "";  } }
 		#endif
 
 		protected string _originalText;
 		
-		#if MM_UGUI2
+		#if (MM_TEXTMESHPRO || MM_UGUI2)
 		public override bool HasAutomatedTargetAcquisition => true;
 		protected override void AutomateTargetAcquisition() => TargetTMPText = FindAutomatedTarget<TMP_Text>();
 
@@ -114,31 +113,6 @@ namespace MoreMountains.Feedbacks
 				if (DurationMode == DurationModes.TotalDuration)
 				{
 					RevealDuration = value;
-					
-					if (TargetTMPText != null)
-					{
-						if (ReplaceText)
-						{
-							_originalText = TargetTMPText.text;
-							TargetTMPText.text = NewText;
-						}
-						switch (RevealMode)
-						{
-							case RevealModes.Character:
-								IntervalBetweenReveals = value / RichTextLength(TargetTMPText.text);
-								break;
-							case RevealModes.Lines:
-								IntervalBetweenReveals = value / TargetTMPText.textInfo.lineCount;
-								break;
-							case RevealModes.Words:
-								IntervalBetweenReveals = value / TargetTMPText.textInfo.wordCount;
-								break;
-						}
-						if (ReplaceText)
-						{
-							TargetTMPText.text = _originalText;
-						}
-					}
 				}
 				else
 				{
@@ -177,7 +151,7 @@ namespace MoreMountains.Feedbacks
 		/// whether to define duration by the time interval between two unit reveals, or by the total duration the reveal should take
 		public enum DurationModes { Interval, TotalDuration }
 
-		#if MM_UGUI2
+		#if (MM_TEXTMESHPRO || MM_UGUI2)
 		[MMFInspectorGroup("Target", true, 12, true)]
 		/// the target TMP_Text component we want to change the text on
 		[Tooltip("the target TMP_Text component we want to change the text on")]
@@ -189,9 +163,6 @@ namespace MoreMountains.Feedbacks
 		/// whether or not to replace the current TMP target's text on play
 		[Tooltip("whether or not to replace the current TMP target's text on play")]
 		public bool ReplaceText = false;
-		/// if this is true, the maxVisible Characters/Lines/Words will be set to 0 on initialization
-		[Tooltip("if this is true, the maxVisible Characters/Lines/Words will be set to 0 on initialization")]
-		public bool HideTextOnInitialization = false;
 		/// the new text to replace the old one with
 		[Tooltip("the new text to replace the old one with")]
 		[TextArea]
@@ -228,45 +199,7 @@ namespace MoreMountains.Feedbacks
 		protected int _totalWords;
 		protected string _initialText;
 		protected int _indexLastTime = -1;
-
-		/// <summary>
-		/// Sets the maximum amount of visible characters/words/lines to 0 if needed 
-		/// </summary>
-		/// <param name="owner"></param>
-		protected override void CustomInitialization(MMF_Player owner)
-		{
-			base.CustomInitialization(owner);
-			if (!Active || !FeedbackTypeAuthorized)
-			{
-				return;
-			}
-
-			#if MM_UGUI2
-            
-			if (TargetTMPText == null)
-			{
-				return;
-			}
-			
-			if (HideTextOnInitialization)
-			{
-				switch (RevealMode)
-				{
-					case RevealModes.Character:
-						TargetTMPText.maxVisibleCharacters = 0;
-						break;
-					case RevealModes.Lines:
-						TargetTMPText.maxVisibleLines = 0;
-						break;
-					case RevealModes.Words:
-						TargetTMPText.maxVisibleWords = 0;
-						break;
-				}
-			}
-			
-			#endif
-		}
-
+        
 		/// <summary>
 		/// On play we change the text of our target TMPText
 		/// </summary>
@@ -279,16 +212,11 @@ namespace MoreMountains.Feedbacks
 				return;
 			}
 
-			#if MM_UGUI2
+			#if (MM_TEXTMESHPRO || MM_UGUI2)
             
 			if (TargetTMPText == null)
 			{
 				return;
-			}
-
-			if (DurationMode == DurationModes.TotalDuration)
-			{
-				FeedbackDuration = RevealDuration;
 			}
 
 			_initialText = TargetTMPText.text;
@@ -322,7 +250,7 @@ namespace MoreMountains.Feedbacks
 			#endif
 		}
 
-		#if MM_UGUI2
+		#if (MM_TEXTMESHPRO || MM_UGUI2)
 
 		/// <summary>
 		/// Reveals characters one at a time
@@ -333,38 +261,45 @@ namespace MoreMountains.Feedbacks
 			float startTime = FeedbackTime;
 			_totalCharacters = _richTextLength;
 			int visibleCharacters = 0;
-
+			float lastCharAt = 0f;
+	            
 			IsPlaying = true;
-			TargetTMPText.maxVisibleCharacters = 0;
-
-			while ((visibleCharacters < _totalCharacters) && !Owner.SkippingToTheEnd)
+			while ((visibleCharacters <= _totalCharacters) && !Owner.SkippingToTheEnd)
 			{
-				float currentTime = FeedbackTime;
-				float elapsed = currentTime - startTime;
+				float time = FeedbackTime;
 
-				int expectedVisibleCharacters = 0;
+				if (time - lastCharAt < IntervalBetweenReveals)
+				{
+					yield return null;
+				}
+		            
+				TargetTMPText.maxVisibleCharacters = visibleCharacters;
+				InvokeRevealEvents();
+				visibleCharacters++;                
+				lastCharAt = time;
 
+				// we adjust our delay
+	                
+				float delay = 0f;
+	                
 				if (DurationMode == DurationModes.Interval)
 				{
-					expectedVisibleCharacters = Mathf.FloorToInt(elapsed / IntervalBetweenReveals);
+					_delay = Mathf.Max(IntervalBetweenReveals, FeedbackDeltaTime);
+					delay = _delay - FeedbackDeltaTime;
 				}
-				else 
+				else
 				{
-					expectedVisibleCharacters = Mathf.FloorToInt((_totalCharacters * elapsed) / RevealDuration);
+					int remainingCharacters = _totalCharacters - visibleCharacters;
+					float elapsedTime = time - startTime;
+					if (remainingCharacters != 0)
+					{
+						_delay = (RevealDuration - elapsedTime) / remainingCharacters;   
+					}
+					delay = _delay - FeedbackDeltaTime;
 				}
-
-				expectedVisibleCharacters = Mathf.Clamp(expectedVisibleCharacters, 0, _totalCharacters);
-
-				if (expectedVisibleCharacters > visibleCharacters)
-				{
-					visibleCharacters = expectedVisibleCharacters;
-					TargetTMPText.maxVisibleCharacters = visibleCharacters;
-					InvokeRevealEvents();
-				}
-
-				yield return null;
+	                
+				yield return WaitFor(delay);
 			}
-
 			TargetTMPText.maxVisibleCharacters = _richTextLength;
 			IsPlaying = false;
 		}
@@ -485,30 +420,24 @@ namespace MoreMountains.Feedbacks
 			bool insideTag = false;
 
 			richText = richText.Replace("<br>", "-");
-			var tagName = new StringBuilder();
+		        
 			foreach (char character in richText)
 			{
 				if (character == '<')
 				{
 					insideTag = true;
-					tagName.Clear();
 					continue;
 				}
 				else if (character == '>')
 				{
-					if(tagName.ToString().StartsWith("sprite")) richTextLength++;
 					insideTag = false;
 				}
 				else if (!insideTag)
 				{
 					richTextLength++;
 				}
-				else
-				{
-					tagName.Append(character);
-				}
 			}
-
+	 
 			return richTextLength;
 		}
 
@@ -552,7 +481,7 @@ namespace MoreMountains.Feedbacks
 			{
 				return;
 			}
-			#if MM_UGUI2
+			#if (MM_TEXTMESHPRO || MM_UGUI2)
 			TargetTMPText.text = _initialText;
 			#endif
 		}

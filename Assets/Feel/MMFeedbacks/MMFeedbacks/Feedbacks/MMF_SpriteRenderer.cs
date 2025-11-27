@@ -152,14 +152,8 @@ namespace MoreMountains.Feedbacks
 			{
 				return;
 			}
-			
-			if (BoundSpriteRenderer == null)
-			{
-				Debug.LogWarning("[Sprite Renderer Feedback] The sprite renderer feedback on "+Owner.name+" doesn't have a BoundSpriteRenderer, it won't work. You need to specify one in its inspector.");
-				return;
-			}
             
-			if (InitialColorMode == InitialColorModes.InitialColorOnPlay)
+			if ((BoundSpriteRenderer != null) && (InitialColorMode == InitialColorModes.InitialColorOnPlay))
 			{
 				_initialColor = BoundSpriteRenderer.color;
 				_initialFlipX = BoundSpriteRenderer.flipX;
@@ -173,7 +167,7 @@ namespace MoreMountains.Feedbacks
 				case Modes.Instant:
 					if (ModifyColor)
 					{
-						BoundSpriteRenderer.color = NormalPlayDirection ? InstantColor : _initialColor;
+						BoundSpriteRenderer.color = InstantColor;
 					}
 					Flip();
 					break;

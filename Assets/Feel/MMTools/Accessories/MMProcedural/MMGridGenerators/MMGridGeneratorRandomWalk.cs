@@ -18,8 +18,7 @@ namespace MoreMountains.Tools
 		/// <param name="seed"></param>
 		/// <param name="fillPercentage"></param>
 		/// <returns></returns>
-		public static int[,] Generate(int width, int height, int seed,  int fillPercentage, Vector2Int startingPoint, int maxIterations, 
-			bool boundsTop = false, bool boundsBottom = false, bool boundsLeft = false, bool boundsRight = false)
+		public static int[,] Generate(int width, int height, int seed,  int fillPercentage, Vector2Int startingPoint, int maxIterations)
 		{
 			int[,] grid = PrepareGrid(ref width, ref height);
 			grid = MMGridGeneratorFull.Generate(width, height, true);
@@ -33,11 +32,6 @@ namespace MoreMountains.Tools
 			grid[currentX, currentY] = 0;
 			fillCounter++;
 			int iterationsCounter = 0;
-			
-			int minX = boundsLeft ? 2 : 1;
-			int maxX = boundsRight ? width - 1 : width;
-			int minY = boundsBottom ? 2 : 1;
-			int maxY = boundsTop ? height - 1 : height;
             
 			while ((fillCounter < requiredFillQuantity) && (iterationsCounter < maxIterations))
 			{ 
@@ -46,28 +40,28 @@ namespace MoreMountains.Tools
 				switch (direction)
 				{
 					case 0: 
-						if ((currentY + 1) < maxY) 
+						if ((currentY + 1) < height) 
 						{
 							currentY++;
 							grid = Carve(grid, currentX, currentY, ref fillCounter);
 						}
 						break;
 					case 1: 
-						if ((currentY - 1) > minY)
+						if ((currentY - 1) > 1)
 						{ 
 							currentY--;
 							grid = Carve(grid, currentX, currentY, ref fillCounter);
 						}
 						break;
 					case 2: 
-						if ((currentX - 1) > minX)
+						if ((currentX - 1) > 1)
 						{
 							currentX--;
 							grid = Carve(grid, currentX, currentY, ref fillCounter);
 						}
 						break;
 					case 3: 
-						if ((currentX + 1) < maxX)
+						if ((currentX + 1) < width)
 						{
 							currentX++;
 							grid = Carve(grid, currentX, currentY, ref fillCounter);

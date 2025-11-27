@@ -16,7 +16,7 @@ namespace MoreMountains.Tools
 	/// Make sure this intermediary layer only has one child
 	/// If movement feels glitchy make sure your rigidbody is on Interpolate
 	/// </summary>
-	[AddComponentMenu("More Mountains/Tools/Movement/MM Squash And Stretch")]
+	[AddComponentMenu("More Mountains/Tools/Movement/MMSquashAndStretch")]
 	public class MMSquashAndStretch : MonoBehaviour
 	{
 		public enum Timescales { Regular, Unscaled }
@@ -108,9 +108,7 @@ namespace MoreMountains.Tools
 		public virtual float TimescaleTime { get { return (Timescale == Timescales.Regular) ? Time.time : Time.unscaledTime; } }
 		public virtual float TimescaleDeltaTime { get { return (Timescale == Timescales.Regular) ? Time.deltaTime : Time.unscaledDeltaTime; } }
 
-		#if MM_PHYSICS2D
 		protected Rigidbody2D _rigidbody2D;
-		#endif
 		protected Rigidbody _rigidbody;
 		protected Transform _childTransform;
 		protected Transform _parentTransform;
@@ -146,9 +144,7 @@ namespace MoreMountains.Tools
 			_springScale = _initialScale;
 
 			_rigidbody = this.transform.parent.GetComponent<Rigidbody>();
-			#if MM_PHYSICS2D
 			_rigidbody2D = this.transform.parent.GetComponent<Rigidbody2D>();
-			#endif
 
 			_childTransform = this.transform.GetChild(0).transform;
 			_parentTransform = this.transform.parent.GetComponent<Transform>();
@@ -190,13 +186,11 @@ namespace MoreMountains.Tools
 			switch (Mode)
 			{
 				case Modes.Rigidbody:
-					Velocity = _rigidbody.linearVelocity;
+					Velocity = _rigidbody.velocity;
 					break;
 
 				case Modes.Rigidbody2D:
-					#if MM_PHYSICS2D
-					Velocity = _rigidbody2D.linearVelocity;
-					#endif
+					Velocity = _rigidbody2D.velocity;
 					break;
 
 				case Modes.Position:

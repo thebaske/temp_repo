@@ -18,11 +18,11 @@ namespace MoreMountains.Feedbacks
 		static public void Unregister(Delegate callback) { OnEvent -= callback; }
 
 		public delegate void Delegate(MMChannelData channelData, Vector3 spawnPosition, string value, Vector3 direction, float intensity,
-			bool forceLifetime = false, float lifetime = 1f, bool forceColor = false, Gradient animateColorGradient = null, bool useUnscaledTime = false, Transform attachmentTransform = null);
+			bool forceLifetime = false, float lifetime = 1f, bool forceColor = false, Gradient animateColorGradient = null, bool useUnscaledTime = false);
 		static public void Trigger(MMChannelData channelData, Vector3 spawnPosition, string value, Vector3 direction, float intensity,
-			bool forceLifetime = false, float lifetime = 1f, bool forceColor = false, Gradient animateColorGradient = null, bool useUnscaledTime = false, Transform attachmentTransform = null)
+			bool forceLifetime = false, float lifetime = 1f, bool forceColor = false, Gradient animateColorGradient = null, bool useUnscaledTime = false)
 		{
-			OnEvent?.Invoke(channelData, spawnPosition, value, direction, intensity, forceLifetime, lifetime, forceColor, animateColorGradient, useUnscaledTime, attachmentTransform);
+			OnEvent?.Invoke(channelData, spawnPosition, value, direction, intensity, forceLifetime, lifetime, forceColor, animateColorGradient, useUnscaledTime);
 		} 
 	}
 	#endregion
@@ -403,9 +403,8 @@ namespace MoreMountains.Feedbacks
 		/// <param name="lifetime"></param>
 		/// <param name="forceColor"></param>
 		/// <param name="animateColorGradient"></param>
-		public virtual void Spawn(string value, Vector3 position, Vector3 direction, float intensity = 1f,
-			bool forceLifetime = false, float lifetime = 1f, bool forceColor = false, Gradient animateColorGradient = null, 
-			Transform attachmentTransform = null)
+		protected virtual void Spawn(string value, Vector3 position, Vector3 direction, float intensity = 1f,
+			bool forceLifetime = false, float lifetime = 1f, bool forceColor = false, Gradient animateColorGradient = null)
 		{
 			if (!CanSpawn)
 			{
@@ -455,14 +454,11 @@ namespace MoreMountains.Feedbacks
 			// we activate the object
 			nextGameObject.gameObject.SetActive(true);
 			nextGameObject.gameObject.MMGetComponentNoAlloc<MMPoolableObject>().TriggerOnSpawnComplete();
-			
+
 			// we position the object
 			nextGameObject.transform.position = this.transform.position + _spawnOffset;
 
 			_floatingText = nextGameObject.MMGetComponentNoAlloc<MMFloatingText>();
-
-			_floatingText.FollowTarget.Target = attachmentTransform;
-			
 			_floatingText.SetUseUnscaledTime(UseUnscaledTime, true);
 			_floatingText.ResetPosition();
 			_floatingText.SetProperties(value, _lifetime, _direction, AnimateMovement, 
@@ -488,7 +484,7 @@ namespace MoreMountains.Feedbacks
 		/// <param name="forceColor"></param>
 		/// <param name="animateColorGradient"></param>
 		public virtual void OnMMFloatingTextSpawnEvent(MMChannelData channelData, Vector3 spawnPosition, string value, Vector3 direction, float intensity,
-			bool forceLifetime = false, float lifetime = 1f, bool forceColor = false, Gradient animateColorGradient = null, bool useUnscaledTime = false, Transform attachmentTransform = null)
+			bool forceLifetime = false, float lifetime = 1f, bool forceColor = false, Gradient animateColorGradient = null, bool useUnscaledTime = false)
 		{
 			if (!MMChannel.Match(channelData, ChannelMode, Channel, MMChannelDefinition))
 			{
@@ -496,7 +492,7 @@ namespace MoreMountains.Feedbacks
 			}
 
 			UseUnscaledTime = useUnscaledTime;
-			Spawn(value, spawnPosition, direction, intensity, forceLifetime, lifetime, forceColor, animateColorGradient, attachmentTransform);
+			Spawn(value, spawnPosition, direction, intensity, forceLifetime, lifetime, forceColor, animateColorGradient);
 		}
     
 		/// <summary>

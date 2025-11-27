@@ -219,8 +219,7 @@ namespace MoreMountains.Tools
 		{
 			currentTime = MMMaths.Remap(currentTime, initialTime, endTime, 0f, 1f);
 			currentTime = curve.Evaluate(currentTime);
-			float interpolatedValue = startValue + currentTime * (endValue - startValue);
-			return (long)interpolatedValue;
+			return startValue + (long)currentTime * (endValue - startValue);
 		}
 
 		public static Vector2 Tween(float currentTime, float initialTime, float endTime, Vector2 startValue, Vector2 endValue, AnimationCurve curve)

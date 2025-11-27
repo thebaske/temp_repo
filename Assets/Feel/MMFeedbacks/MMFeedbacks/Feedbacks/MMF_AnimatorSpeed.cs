@@ -74,7 +74,7 @@ namespace MoreMountains.Feedbacks
 
 			if (BoundAnimator == null)
 			{
-				Debug.LogWarning("[Animator Speed Feedback] The animator speed feedback on "+Owner.name+" doesn't have a BoundAnimator, it won't work. You need to specify one in its inspector.");
+				Debug.LogWarning("No animator was set for " + Owner.name);
 				return;
 			}
 
@@ -104,7 +104,7 @@ namespace MoreMountains.Feedbacks
 			{
 				IsPlaying = true;
 				BoundAnimator.speed = DetermineNewSpeed();
-				yield return WaitFor(Duration);
+				yield return MMCoroutine.WaitFor(Duration);
 				BoundAnimator.speed = _initialSpeed;	
 				IsPlaying = false;
 			}

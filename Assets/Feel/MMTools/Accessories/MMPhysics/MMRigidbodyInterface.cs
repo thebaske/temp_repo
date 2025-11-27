@@ -7,10 +7,9 @@ namespace MoreMountains.Tools
 	/// This class acts as an interface to allow the demo levels to work whether the environment (colliders, rigidbodies) are set as 2D or 3D.
 	/// If you already know for sure that you're going for a 2D or 3D game, I suggest you replace the use of this class with the appropriate classes.
 	/// </summary>
-	[AddComponentMenu("More Mountains/Tools/Rigidbody Interface/MM Rigidbody Interface")]
+	[AddComponentMenu("More Mountains/Tools/Rigidbody Interface/MMRigidbodyInterface")]
 	public class MMRigidbodyInterface : MonoBehaviour 
 	{	
-		#if MM_PHYSICS2D
 		/// <summary>
 		/// Returns the rigidbody's position
 		/// </summary>
@@ -64,13 +63,13 @@ namespace MoreMountains.Tools
 			{ 
 				if (_mode == "2D") 
 				{
-					return(_rigidbody2D.linearVelocity);
+					return(_rigidbody2D.velocity);
 				}
 				else 
 				{
 					if (_mode == "3D") 
 					{
-						return(_rigidbody.linearVelocity);
+						return(_rigidbody.velocity);
 					}
 					else
 					{
@@ -81,10 +80,10 @@ namespace MoreMountains.Tools
 			set 
 			{
 				if (_mode == "2D") {
-					_rigidbody2D.linearVelocity = value;
+					_rigidbody2D.velocity = value;
 				}
 				if (_mode == "3D") {
-					_rigidbody.linearVelocity = value;
+					_rigidbody.velocity = value;
 				}
 			}
 		}
@@ -119,7 +118,7 @@ namespace MoreMountains.Tools
 			{
 				if (_mode == "2D") 
 				{
-					return(_rigidbody2D.bodyType == RigidbodyType2D.Kinematic);
+					return(_rigidbody2D.isKinematic);
 				}
 				if (_mode == "3D")
 				{			
@@ -251,11 +250,11 @@ namespace MoreMountains.Tools
 		{
 			if (_mode == "2D") 
 			{
-				_rigidbody2D.bodyType = status ? RigidbodyType2D.Kinematic : RigidbodyType2D.Dynamic;
+				_rigidbody2D.isKinematic=status;
 			}
 			if (_mode == "3D")
 			{			
-				_rigidbody.isKinematic = status;
+				_rigidbody.isKinematic=status;
 			}
 		}
 
@@ -313,6 +312,5 @@ namespace MoreMountains.Tools
 				}
 			}
 		}
-		#endif
 	}
 }

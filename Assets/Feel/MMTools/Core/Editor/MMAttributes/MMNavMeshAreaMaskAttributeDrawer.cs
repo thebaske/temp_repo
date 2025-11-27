@@ -9,7 +9,7 @@ namespace MoreMountains.Tools
 	{
 		public override void OnGUI(Rect position, SerializedProperty serializedProperty, GUIContent label)
 		{
-			string[] navMeshAreaNames  = UnityEngine.AI.NavMesh.GetAreaNames();
+			string[] navMeshAreaNames  = GameObjectUtility.GetNavMeshAreaNames();
 			float positionWidth = position.width;
 			int maskValue = serializedProperty.intValue;
 			
