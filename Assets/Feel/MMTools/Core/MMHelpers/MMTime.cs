@@ -8,7 +8,7 @@ namespace MoreMountains.Tools
 	/// Time helpers
 	/// </summary>
 
-	public class MMTime  
+	public class MMTime : MonoBehaviour 
 	{
 		/// <summary>
 		/// Turns a float (expressed in seconds) into a string displaying hours, minutes, seconds and hundredths optionnally

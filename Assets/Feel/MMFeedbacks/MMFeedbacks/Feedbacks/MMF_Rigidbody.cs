@@ -77,12 +77,9 @@ namespace MoreMountains.Feedbacks
 			}
 			
 			ApplyForce(TargetRigidbody);
-			if (ExtraTargetRigidbodies != null)
+			foreach (Rigidbody rb in ExtraTargetRigidbodies)
 			{
-				foreach (Rigidbody rb in ExtraTargetRigidbodies)
-				{
-					ApplyForce(rb);
-				}	
+				ApplyForce(rb);
 			}
 		}
 
@@ -94,7 +91,7 @@ namespace MoreMountains.Feedbacks
 		{
 			if(ResetVelocityOnPlay)
 			{
-				rb.linearVelocity = Vector3.zero;
+				rb.velocity = Vector3.zero;
 			}
 
 			if (ForwardForce)

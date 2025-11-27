@@ -106,7 +106,7 @@ namespace MoreMountains.Feedbacks
 			switch (ColorMode)
 			{
 				case ColorModes.Instant:
-					TargetText.color = NormalPlayDirection ? InstantColor : _initialColor;
+					TargetText.color = InstantColor;
 					break;
 				case ColorModes.Gradient:
 					if (!AllowAdditivePlays && (_coroutine != null))

@@ -28,7 +28,7 @@ namespace MoreMountains.Tools
 			{
 				if (_instance == null)
 				{
-					_instance = FindAnyObjectByType<T>();
+					_instance = FindObjectOfType<T> ();
 					if (_instance == null)
 					{
 						GameObject obj = new GameObject ();
@@ -63,7 +63,7 @@ namespace MoreMountains.Tools
 
 			DontDestroyOnLoad (this.gameObject);
 			// we check for existing objects of the same type
-			T[] check = FindObjectsByType<T>(FindObjectsSortMode.None);
+			T[] check = FindObjectsOfType<T>();
 			foreach (T searched in check)
 			{
 				if (searched!=this)

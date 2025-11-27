@@ -26,7 +26,6 @@ namespace MoreMountains.Feedbacks
 		#if UNITY_EDITOR
 		public override Color FeedbackColor { get { return MMFeedbacksInspectorColors.GameObjectColor; } }
 		public override bool EvaluateRequiresSetup() { return (Target == null); }
-		public override string RequiredTargetText { get { return Target != null ? Target.TargetObject.name+" - "+Target.TargetPropertyName : "";  } }
 		public override string RequiresSetupText { get { return "This feedback requires that a Target be set to be able to work properly. You can set one below."; } }
 		#endif
 		public override bool HasRandomness => true;
@@ -66,7 +65,8 @@ namespace MoreMountains.Feedbacks
 		[MMFInspectorGroup("Level", true, 30)]
 		/// the curve to tween the intensity on
 		[Tooltip("the curve to tween the intensity on")]
-		public MMTweenType LevelCurve = new MMTweenType(new AnimationCurve(new Keyframe(0, 0), new Keyframe(0.3f, 1f), new Keyframe(1, 0)), "", "Mode", (int)Modes.OverTime, (int)Modes.ToDestination);
+		[MMFEnumCondition("Mode", (int)Modes.OverTime, (int)Modes.ToDestination)]
+		public MMTweenType LevelCurve = new MMTweenType(new AnimationCurve(new Keyframe(0, 0), new Keyframe(0.3f, 1f), new Keyframe(1, 0)));
 		/// the value to remap the intensity curve's 0 to
 		[Tooltip("the value to remap the intensity curve's 0 to")]
 		[MMFEnumCondition("Mode", (int)Modes.OverTime)]
@@ -94,12 +94,6 @@ namespace MoreMountains.Feedbacks
 		protected override void CustomInitialization(MMF_Player owner)
 		{
 			base.CustomInitialization(owner);
-			
-			if (Target == null)
-			{
-				Debug.LogWarning("[Property Feedback] The property feedback on "+Owner.name+" doesn't have a Target, it won't work. You need to specify one in its inspector.");
-				return;
-			}
 
 			Target.Initialization(Owner.gameObject);
 			GetInitialIntensity(); 
@@ -118,7 +112,7 @@ namespace MoreMountains.Feedbacks
 		/// </summary>
 		protected virtual void GetInitialIntensity()
 		{
-			_initialIntensity = Target.GetLevel();
+			_initialIntensity = Target.Level;
 		}
 
 		/// <summary>
@@ -128,7 +122,7 @@ namespace MoreMountains.Feedbacks
 		/// <param name="feedbacksIntensity"></param>
 		protected override void CustomPlayFeedback(Vector3 position, float feedbacksIntensity = 1.0f)
 		{
-			if (!Active || !FeedbackTypeAuthorized || (Target == null))
+			if (!Active || !FeedbackTypeAuthorized)
 			{
 				return;
 			}
@@ -145,8 +139,7 @@ namespace MoreMountains.Feedbacks
 			switch (Mode)
 			{
 				case Modes.Instant:
-					float newLevel = NormalPlayDirection ? InstantLevel : _initialIntensity;
-					Target.SetLevel(newLevel);
+					Target.SetLevel(InstantLevel);
 					break;
 				case Modes.OverTime:
 					if (!AllowAdditivePlays && (_coroutine != null))
@@ -171,7 +164,7 @@ namespace MoreMountains.Feedbacks
 		protected virtual IEnumerator ToDestinationSequence(float intensityMultiplier)
 		{
 			float journey = NormalPlayDirection ? 0f : FeedbackDuration;
-			float initialValue = Target.GetLevel();
+			float initialValue = Target.Level;
 			float destinationValue = ToDestinationLevel;
 
 			if (RelativeValues)
@@ -295,21 +288,6 @@ namespace MoreMountains.Feedbacks
 			}
 			
 			Target.SetLevel(_initialIntensity);
-		}
-		
-		/// <summary>
-		/// On Validate, we init our curves conditions if needed
-		/// </summary>
-		public override void OnValidate()
-		{
-			base.OnValidate();
-			if (string.IsNullOrEmpty(LevelCurve.EnumConditionPropertyName))
-			{
-				LevelCurve.EnumConditionPropertyName = "Mode";
-				LevelCurve.EnumConditions = new bool[32];
-				LevelCurve.EnumConditions[(int)Modes.OverTime] = true;
-				LevelCurve.EnumConditions[(int)Modes.ToDestination] = true;
-			}
 		}
 	}
 }

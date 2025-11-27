@@ -55,7 +55,8 @@ namespace MoreMountains.FeedbacksForThirdParty
 		public bool AnimateX = true;
 		/// the curve to use when interpolating towards the destination value
 		[Tooltip("the curve to use when interpolating towards the destination value")]
-		public MMTweenType CurveX = new MMTweenType(MMTween.MMTweenCurve.EaseInCubic, "", "Mode", (int)Modes.Interpolate, (int)Modes.ToDestination);
+		[MMFEnumCondition("Mode", (int)Modes.Interpolate, (int)Modes.ToDestination)]
+		public MMTweenType CurveX = new MMTweenType(MMTween.MMTweenCurve.EaseInCubic);
 		/// the value to which the curve's 0 should be remapped
 		[Tooltip("the value to which the curve's 0 should be remapped")]
 		[MMFEnumCondition("Mode", (int)Modes.Interpolate)]
@@ -75,7 +76,8 @@ namespace MoreMountains.FeedbacksForThirdParty
 		public bool AnimateY = true;
 		/// the curve to use when interpolating towards the destination value
 		[Tooltip("the curve to use when interpolating towards the destination value")]
-		public MMTweenType CurveY = new MMTweenType(MMTween.MMTweenCurve.EaseInCubic, "", "Mode", (int)Modes.Interpolate, (int)Modes.ToDestination);
+		[MMFEnumCondition("Mode", (int)Modes.Interpolate, (int)Modes.ToDestination)]
+		public MMTweenType CurveY = new MMTweenType(MMTween.MMTweenCurve.EaseInCubic);
 		/// the value to which the curve's 0 should be remapped
 		[Tooltip("the value to which the curve's 0 should be remapped")]
 		[MMFEnumCondition("Mode", (int)Modes.Interpolate)]
@@ -133,10 +135,6 @@ namespace MoreMountains.FeedbacksForThirdParty
 			{
 				case Modes.Instant:
 					Vector2 newInstantValue = RelativeValues ? InstantValue + _initialValue : InstantValue;
-					if (!NormalPlayDirection)
-					{
-						newInstantValue = _initialValue;
-					}
 					SetValue(newInstantValue);
 					break;
 				case Modes.Interpolate:
@@ -260,25 +258,6 @@ namespace MoreMountains.FeedbacksForThirdParty
 				return;
 			}
 			SetValue(_initialValue);
-		}
-		
-		/// <summary>
-		/// On Validate, we init our curves conditions if needed
-		/// </summary>
-		public override void OnValidate()
-		{
-			base.OnValidate();
-			if (string.IsNullOrEmpty(CurveX.EnumConditionPropertyName))
-			{
-				CurveX.EnumConditionPropertyName = "Mode";
-				CurveX.EnumConditions = new bool[32];
-				CurveX.EnumConditions[(int)Modes.Interpolate] = true;
-				CurveX.EnumConditions[(int)Modes.ToDestination] = true;
-				CurveY.EnumConditions = new bool[32];
-				CurveY.EnumConditionPropertyName = "Mode";
-				CurveY.EnumConditions[(int)Modes.Interpolate] = true;
-				CurveY.EnumConditions[(int)Modes.ToDestination] = true;
-			}
 		}
 	}
 }

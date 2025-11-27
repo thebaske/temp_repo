@@ -7,7 +7,7 @@ using System;
 namespace MoreMountains.Tools
 {
 	[Serializable]
-	[AddComponentMenu("More Mountains/Tools/Vision/MM Cone Of Vision 2D")]
+	[AddComponentMenu("More Mountains/Tools/Vision/MMConeOfVision2D")]
 	public class MMConeOfVision2D : MonoBehaviour
 	{
 		public struct RaycastData
@@ -64,8 +64,6 @@ namespace MoreMountains.Tools
 		public float EdgeThreshold = 0.5f;
 
 		public MeshFilter VisionMeshFilter;
-		
-		#if MM_PHYSICS2D
 
 		protected Mesh _visionMesh;
 		protected Collider2D[] _targetsWithinDistance;
@@ -90,18 +88,10 @@ namespace MoreMountains.Tools
 		{
 			_visionMesh = new Mesh();
 			Direction = Vector3.right;
-			EulerAngles = Vector3.zero;
 			if (ShouldDrawMesh)
 			{
 				VisionMeshFilter.mesh = _visionMesh;  
 			}
-			SetDirectionAndAngles(Direction, EulerAngles);
-		}
-
-		protected void OnValidate()
-		{
-			EulerAngles = Vector3.zero;
-			SetDirectionAndAngles(Direction, EulerAngles);
 		}
 
 		protected virtual void LateUpdate()
@@ -263,7 +253,5 @@ namespace MoreMountains.Tools
 
 			return _returnRaycastData;
 		}
-
-		#endif
 	}
 }

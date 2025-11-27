@@ -32,9 +32,9 @@ namespace MoreMountains.Feedbacks
 		public MMTimeScaleLerpModes TimeScaleLerpMode;
 		public MMTweenType TimeScaleLerpCurve;
 		public float TimeScaleLerpDuration;
-		public bool TimeScaleLerpOnUnfreeze;
-		public MMTweenType TimeScaleLerpCurveOnUnfreeze;
-		public float TimeScaleLerpDurationOnUnfreeze;
+		public bool TimeScaleLerpOnReset;
+		public MMTweenType TimeScaleLerpCurveOnReset;
+		public float TimeScaleLerpDurationOnReset;
 		public override string ToString() => $"REQUESTED ts={TimeScale} time={Duration} lerp={TimeScaleLerp} speed={LerpSpeed} keep={Infinite}";
 	}
 
@@ -47,23 +47,13 @@ namespace MoreMountains.Feedbacks
 
 		public delegate void Delegate(MMTimeScaleMethods timeScaleMethod, float timeScale, float duration, bool lerp, float lerpSpeed, bool infinite,
 			MMTimeScaleLerpModes timeScaleLerpMode = MMTimeScaleLerpModes.Speed, MMTweenType timeScaleLerpCurve = null, float timeScaleLerpDuration = 0.2f, 
-			bool timeScaleLerpOnUnfreeze = false, MMTweenType timeScaleLerpCurveOnUnfreeze = null, float timeScaleLerpDurationOnUnfreeze = 0.2f);
+			bool timeScaleLerpOnReset = false, MMTweenType timeScaleLerpCurveOnReset = null, float timeScaleLerpDurationOnReset = 0.2f);
 
 		static public void Trigger(MMTimeScaleMethods timeScaleMethod, float timeScale, float duration, bool lerp, float lerpSpeed, bool infinite,
 			MMTimeScaleLerpModes timeScaleLerpMode = MMTimeScaleLerpModes.Speed, MMTweenType timeScaleLerpCurve = null, float timeScaleLerpDuration = 0.2f, 
-			bool timeScaleLerpOnUnfreeze = false, MMTweenType timeScaleLerpCurveOnUnfreeze = null, float timeScaleLerpDurationOnUnfreeze = 0.2f)
+			bool timeScaleLerpOnReset = false, MMTweenType timeScaleLerpCurveOnReset = null, float timeScaleLerpDurationOnReset = 0.2f)
 		{
-			OnEvent?.Invoke(timeScaleMethod, timeScale, duration, lerp, lerpSpeed, infinite, timeScaleLerpMode, timeScaleLerpCurve, timeScaleLerpDuration, timeScaleLerpOnUnfreeze, timeScaleLerpCurveOnUnfreeze, timeScaleLerpDurationOnUnfreeze);
-		}
-		
-		static public void Unfreeze()
-		{
-			OnEvent?.Invoke(MMTimeScaleMethods.Unfreeze, 0f, 0f, false, 0f, false);
-		}
-		
-		static public void Reset()
-		{
-			OnEvent?.Invoke(MMTimeScaleMethods.Reset, 0f, 0f, false, 0f, false);
+			OnEvent?.Invoke(timeScaleMethod, timeScale, duration, lerp, lerpSpeed, infinite, timeScaleLerpMode, timeScaleLerpCurve, timeScaleLerpDuration, timeScaleLerpOnReset, timeScaleLerpCurveOnReset, timeScaleLerpDurationOnReset);
 		}
 	}
     
@@ -85,7 +75,7 @@ namespace MoreMountains.Feedbacks
 	/// <summary>
 	/// Put this component in your scene and it'll catch MMFreezeFrameEvents and MMTimeScaleEvents, allowing you to control the flow of time.
 	/// </summary>
-	[AddComponentMenu("More Mountains/Feedbacks/Shakers/Various/MM Time Manager")]
+	[AddComponentMenu("More Mountains/Feedbacks/Shakers/Various/MMTimeManager")]
 	public class MMTimeManager : MMSingleton<MMTimeManager>
 	{	
 		[Header("Default Values")]
@@ -126,7 +116,6 @@ namespace MoreMountains.Feedbacks
 		protected float _startedAt;
 		protected bool _lerpingBackToNormal = false;
 		protected float _timeScaleLastTime = float.NegativeInfinity;
-		protected float _initialTimeScale = 1f;
 		
 		/// <summary>
 		/// Statics initialization to support enter play modes
@@ -224,8 +213,7 @@ namespace MoreMountains.Feedbacks
 					float timeSinceStart = Time.unscaledTime - _startedAt;
 					float progress = MMMaths.Remap(timeSinceStart, 0f, _currentProperty.TimeScaleLerpDuration, 0f, 1f);
 					float delta = _currentProperty.TimeScaleLerpCurve.Evaluate(progress);
-					float newValue = MMMaths.Remap(delta, 0f, 1f, _initialTimeScale, TargetTimeScale);
-					ApplyTimeScale(newValue);
+					ApplyTimeScale(Mathf.Lerp(Time.timeScale, TargetTimeScale, delta));
 					if (timeSinceStart > _currentProperty.TimeScaleLerpDuration)
 					{
 						ApplyTimeScale(TargetTimeScale);
@@ -269,7 +257,7 @@ namespace MoreMountains.Feedbacks
 			{
 				Time.maximumDeltaTime = _initialMaximumDeltaTime * newValue;
 			}
-			
+
 			CurrentTimeScale = Time.timeScale;
 			_timeScaleLastTime = CurrentTimeScale;
 		}
@@ -293,7 +281,8 @@ namespace MoreMountains.Feedbacks
 			if (timeScaleProperties.TimeScaleLerp &&
 			    timeScaleProperties.TimeScaleLerpMode == MMTimeScaleLerpModes.Duration)
 			{
-				timeScaleProperties.Duration = timeScaleProperties.Duration + timeScaleProperties.TimeScaleLerpDuration;
+				timeScaleProperties.Duration = Mathf.Max(timeScaleProperties.Duration, timeScaleProperties.TimeScaleLerpDuration);
+				timeScaleProperties.Duration = Mathf.Max(timeScaleProperties.Duration, timeScaleProperties.TimeScaleLerpDurationOnReset);
 			}
 			_startedAt = Time.unscaledTime;
 			_timeScaleProperties.Push(timeScaleProperties);
@@ -302,7 +291,7 @@ namespace MoreMountains.Feedbacks
 		/// <summary>
 		/// Resets the time scale to the stored normal time scale
 		/// </summary>
-		public virtual void ResetTimeScale()
+		protected virtual void ResetTimeScale()
 		{
 			SetTimeScale(NormalTimeScale);
 		}
@@ -310,7 +299,7 @@ namespace MoreMountains.Feedbacks
 		/// <summary>
 		/// Resets the time scale to the last saved time scale.
 		/// </summary>
-		public virtual void Unfreeze()
+		protected virtual void Unfreeze()
 		{
 			if (_timeScaleProperties.Count > 0)
 			{
@@ -320,11 +309,11 @@ namespace MoreMountains.Feedbacks
 			
 			if (_timeScaleProperties.Count == 0)
 			{
-				if (_resetProperty.TimeScaleLerp && _resetProperty.TimeScaleLerpMode == MMTimeScaleLerpModes.Duration && _resetProperty.TimeScaleLerpOnUnfreeze)
+				if (_resetProperty.TimeScaleLerp && _resetProperty.TimeScaleLerpMode == MMTimeScaleLerpModes.Duration && _resetProperty.TimeScaleLerpOnReset)
 				{
 					_lerpingBackToNormal = true;
-					MMTimeScaleEvent.Trigger(MMTimeScaleMethods.For, NormalTimeScale, _resetProperty.TimeScaleLerpDurationOnUnfreeze, _resetProperty.TimeScaleLerp, 
-						_resetProperty.LerpSpeed, true, MMTimeScaleLerpModes.Duration, _resetProperty.TimeScaleLerpCurveOnUnfreeze, _resetProperty.TimeScaleLerpDurationOnUnfreeze);	
+					MMTimeScaleEvent.Trigger(MMTimeScaleMethods.For, NormalTimeScale, _resetProperty.TimeScaleLerpDuration, _resetProperty.TimeScaleLerp, 
+						_resetProperty.LerpSpeed, true, MMTimeScaleLerpModes.Duration, _resetProperty.TimeScaleLerpCurveOnReset, _resetProperty.TimeScaleLerpDurationOnReset);	
 				}
 				else
 				{
@@ -348,7 +337,7 @@ namespace MoreMountains.Feedbacks
 		/// <param name="timeScaleEvent">MMTimeScaleEvent event.</param>
 		public virtual void OnTimeScaleEvent(MMTimeScaleMethods timeScaleMethod, float timeScale, float duration, bool lerp, float lerpSpeed, bool infinite,
 			MMTimeScaleLerpModes timeScaleLerpMode = MMTimeScaleLerpModes.Speed, MMTweenType timeScaleLerpCurve = null, float timeScaleLerpDuration = 0.2f, 
-			bool timeScaleLerpOnUnfreeze = false, MMTweenType timeScaleLerpCurveOnUnfreeze = null, float timeScaleLerpDurationOnUnfreeze = 0.2f)
+			bool timeScaleLerpOnReset = false, MMTweenType timeScaleLerpCurveOnReset = null, float timeScaleLerpDurationOnReset = 0.2f)
 		{
 			TimeScaleProperties timeScaleProperty = new TimeScaleProperties();
 			timeScaleProperty.TimeScale = timeScale;
@@ -356,13 +345,12 @@ namespace MoreMountains.Feedbacks
 			timeScaleProperty.TimeScaleLerp = lerp;
 			timeScaleProperty.LerpSpeed = lerpSpeed;
 			timeScaleProperty.Infinite = infinite;
-			timeScaleProperty.TimeScaleLerpOnUnfreeze = timeScaleLerpOnUnfreeze;
-			timeScaleProperty.TimeScaleLerpCurveOnUnfreeze = timeScaleLerpCurveOnUnfreeze;
-			timeScaleProperty.TimeScaleLerpDurationOnUnfreeze = timeScaleLerpDurationOnUnfreeze;
+			timeScaleProperty.TimeScaleLerpOnReset = timeScaleLerpOnReset;
+			timeScaleProperty.TimeScaleLerpCurveOnReset = timeScaleLerpCurveOnReset;
+			timeScaleProperty.TimeScaleLerpDurationOnReset = timeScaleLerpDurationOnReset;
 			timeScaleProperty.TimeScaleLerpMode = timeScaleLerpMode;
 			timeScaleProperty.TimeScaleLerpCurve = timeScaleLerpCurve;
 			timeScaleProperty.TimeScaleLerpDuration = timeScaleLerpDuration;
-			_initialTimeScale = Time.timeScale;
 			
 			switch (timeScaleMethod)
 			{

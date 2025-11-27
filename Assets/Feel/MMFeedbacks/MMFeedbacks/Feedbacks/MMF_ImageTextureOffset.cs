@@ -96,12 +96,6 @@ namespace MoreMountains.Feedbacks
 		protected override void CustomInitialization(MMF_Player owner)
 		{
 			base.CustomInitialization(owner);
-			
-			if (TargetImage == null)
-			{
-				Debug.LogWarning("[Image Texture Offset Feedback] The image texture offset feedback on "+Owner.name+" doesn't have a TargetImage, it won't work. You need to specify an Image in its inspector.");
-				return;
-			}
 
 			_material = TargetImage.materialForRendering;
 
@@ -123,7 +117,7 @@ namespace MoreMountains.Feedbacks
 		/// <param name="feedbacksIntensity"></param>
 		protected override void CustomPlayFeedback(Vector3 position, float feedbacksIntensity = 1.0f)
 		{
-			if (!Active || !FeedbackTypeAuthorized || (TargetImage == null))
+			if (!Active || !FeedbackTypeAuthorized)
 			{
 				return;
 			}
@@ -133,14 +127,7 @@ namespace MoreMountains.Feedbacks
 			switch (Mode)
 			{
 				case Modes.Instant:
-					if (NormalPlayDirection)
-					{
-						ApplyValue(InstantOffset * intensityMultiplier);	
-					}
-					else
-					{
-						ApplyValue(_initialValue);
-					}
+					ApplyValue(InstantOffset * intensityMultiplier);
 					break;
 				case Modes.OverTime:
 					if (!AllowAdditivePlays && (_coroutine != null))

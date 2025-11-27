@@ -12,7 +12,7 @@ namespace MoreMountains.FeedbacksForThirdParty
 	/// <summary>
 	/// Add this to a Cinemachine brain and it'll be able to accept custom blend transitions (used with MMFeedbackCinemachineTransition)
 	/// </summary>
-	[AddComponentMenu("More Mountains/Feedbacks/Shakers/Cinemachine/MM Cinemachine Priority Brain Listener")]
+	[AddComponentMenu("More Mountains/Feedbacks/Shakers/Cinemachine/MMCinemachinePriorityBrainListener")]
 	#if MM_CINEMACHINE || MM_CINEMACHINE3
 	[RequireComponent(typeof(CinemachineBrain))]
 	#endif
@@ -90,8 +90,6 @@ namespace MoreMountains.FeedbacksForThirdParty
 		/// <returns></returns>
 		protected virtual IEnumerator ResetBlendDefinition(float delay)
 		{
-			yield return null;
-			yield return null;
 			for (float timer = 0; timer < delay; timer += GetDeltaTime())
 			{
 				yield return null;

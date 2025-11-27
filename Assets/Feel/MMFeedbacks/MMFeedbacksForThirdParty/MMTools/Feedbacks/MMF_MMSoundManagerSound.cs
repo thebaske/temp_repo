@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections;
-using UnityEngine;
+﻿using UnityEngine;
 using System.Threading.Tasks;
 using MoreMountains.Tools;
 using UnityEngine.Audio;
@@ -8,7 +6,6 @@ using UnityEngine.SceneManagement;
 using Object = UnityEngine.Object;
 using Random = UnityEngine.Random;
 using UnityEngine.Scripting.APIUpdating;
-using UnityEngine.Serialization;
 
 namespace MoreMountains.Feedbacks
 {    
@@ -61,23 +58,13 @@ namespace MoreMountains.Feedbacks
 		/// the duration of this feedback is the duration of the clip being played
 		public override float FeedbackDuration { get { return GetDuration(); } }
 		public override bool HasRandomness => true;
-		
-		public enum Sources { AudioClip, AudioResource }
-
+        
 		[MMFInspectorGroup("Sound", true, 14, true)]
-		/// whether this feedback should play an audio clip or an AudioResource
-		[Tooltip("whether this feedback should play an audio clip or an AudioResource")]
-		public Sources Source = Sources.AudioClip;
 		/// the sound clip to play
 		[Tooltip("the sound clip to play")]
-		[MMFEnumCondition("Source", (int)Sources.AudioClip)]
 		public AudioClip Sfx;
-		/// alternatively, instead of an audio clip you can specify an AudioResource, in which case the Sfx above will be ignored, and the AudioResource will be used
-		[Tooltip("alternatively, instead of an audio clip you can specify an AudioResource, in which case the Sfx above will be ignored, and the AudioResource will be used")]
-		[MMFEnumCondition("Source", (int)Sources.AudioResource)]
-		public AudioResource AudioResourceToPlay;
 
-		[MMFInspectorGroup("Random Sound", true, 39, true)]
+		[MMFInspectorGroup("Random Sound", true, 34, true)]
         
 		/// an array to pick a random sfx from
 		[Tooltip("an array to pick a random sfx from")]
@@ -149,37 +136,22 @@ namespace MoreMountains.Feedbacks
 		[Tooltip("if this is true, this sound will stop playing when stopping the feedback")]
 		public bool StopSoundOnFeedbackStop = false;
         
-		[MMFInspectorGroup("Fade In", true, 30)]
+		[MMFInspectorGroup("Fade", true, 30)]
 		/// whether or not to fade this sound in when playing it
 		[Tooltip("whether or not to fade this sound in when playing it")]
-		[FormerlySerializedAs("Fade")]
-		public bool FadeIn = false;
+		public bool Fade = false;
 		/// if fading, the volume at which to start the fade
 		[Tooltip("if fading, the volume at which to start the fade")]
-		[MMCondition("FadeIn", true)]
-		[FormerlySerializedAs("FadeInitialVolume")]
-		public float FadeInInitialVolume = 0f;
+		[MMCondition("Fade", true)]
+		public float FadeInitialVolume = 0f;
 		/// if fading, the duration of the fade, in seconds
 		[Tooltip("if fading, the duration of the fade, in seconds")]
-		[MMCondition("FadeIn", true)]
-		[FormerlySerializedAs("FadeDuration")]
-		public float FadeInDuration = 1f;
+		[MMCondition("Fade", true)]
+		public float FadeDuration = 1f;
 		/// if fading, the tween over which to fade the sound 
 		[Tooltip("if fading, the tween over which to fade the sound ")]
-		[FormerlySerializedAs("FadeTween")]
-		public MMTweenType FadeInTween = new MMTweenType(MMTween.MMTweenCurve.EaseInOutQuartic, "FadeIn");
-		
-		[MMFInspectorGroup("Fade Out", true, 30)]
-		/// whether or not to fade this sound in when stopping the feedback
-		[Tooltip("whether or not to fade this sound in when stopping the feedback")]
-		public bool FadeOutOnStop = false;
-		/// if fading out, the duration of the fade, in seconds
-		[Tooltip("if fading out, the duration of the fade, in seconds")]
-		[MMCondition("FadeOutOnStop", true)]
-		public float FadeOutDuration = 1f;
-		/// if fading out, the tween over which to fade the sound 
-		[Tooltip("if fading out, the tween over which to fade the sound ")]
-		public MMTweenType FadeOutTween = new MMTweenType(MMTween.MMTweenCurve.EaseInOutQuartic, "FadeOutOnStop");
+		[MMCondition("Fade", true)]
+		public MMTweenType FadeTween = new MMTweenType(MMTween.MMTweenCurve.EaseInOutQuartic);
         
 		[MMFInspectorGroup("Solo", true, 32)]
 		/// whether or not this sound should play in solo mode over its destination track. If yes, all other sounds on that track will be muted when this sound starts playing
@@ -314,7 +286,6 @@ namespace MoreMountains.Feedbacks
 		protected Vector3 _gizmoCenter;
 		protected MMShufflebag<int> _randomUniqueShuffleBag;
 		protected AudioClip _lastPlayedClip;
-		protected Coroutine _isPlayingCoroutine;
 		
 		protected override void CustomInitialization(MMF_Player owner)
 		{
@@ -322,11 +293,6 @@ namespace MoreMountains.Feedbacks
 			HandleSO();
 
 			_lastPlayedClip = null;
-
-			if (RandomSfx == null)
-			{
-				RandomSfx = Array.Empty<AudioClip>();
-			}
 			
 			if (RandomUnique)
 			{
@@ -375,9 +341,9 @@ namespace MoreMountains.Feedbacks
 				}
 			}
 			
-			if ((Sfx != null) || (AudioResourceToPlay != null))
+			if (Sfx != null)
 			{
-				PlaySound(Sfx, position, intensityMultiplier, AudioResourceToPlay);
+				PlaySound(Sfx, position, intensityMultiplier);
 				return;
 			}
 		}
@@ -393,42 +359,11 @@ namespace MoreMountains.Feedbacks
 			{
 				return;
 			}
-
-			if (FadeOutOnStop)
-			{
-				Owner.StartCoroutine(FadeOutCo());
-				return;
-			}
-			
-			StopSound();
-		}
-
-		protected virtual IEnumerator FadeOutCo()
-		{
-			if (_playedAudioSource == null)
-			{
-				yield break;
-			}
-			MMSoundManager.Instance.FadeSound(_playedAudioSource, FadeOutDuration, _playedAudioSource.volume, 0f, FadeOutTween);
-			yield return MMCoroutine.WaitFor(FadeOutDuration);
-			StopSound();
-		}
-
-		protected virtual void StopSound()
-		{
+            
 			if (StopSoundOnFeedbackStop && (_playedAudioSource != null))
 			{
 				_playedAudioSource.Stop();
-				if (RecycleAudioSource == null)
-				{
-					MMSoundManager.Instance.FreeSound(_playedAudioSource);	
-				}
-				if (_isPlayingCoroutine != null)
-				{
-					Owner.StopCoroutine(_isPlayingCoroutine);
-					_isPlayingCoroutine = null;
-				}
-				_playedAudioSource = null;
+				MMSoundManager.Instance.FreeSound(_playedAudioSource);
 			}
 		}
 
@@ -462,10 +397,10 @@ namespace MoreMountains.Feedbacks
 			Persistent = SoundDataSO.Persistent;
 			DoNotPlayIfClipAlreadyPlaying = SoundDataSO.DoNotPlayIfClipAlreadyPlaying;
 			StopSoundOnFeedbackStop = SoundDataSO.StopSoundOnFeedbackStop;
-			FadeIn = SoundDataSO.Fade;
-			FadeInInitialVolume = SoundDataSO.FadeInitialVolume;
-			FadeInDuration = SoundDataSO.FadeDuration;
-			FadeInTween = SoundDataSO.FadeTween;
+			Fade = SoundDataSO.Fade;
+			FadeInitialVolume = SoundDataSO.FadeInitialVolume;
+			FadeDuration = SoundDataSO.FadeDuration;
+			FadeTween = SoundDataSO.FadeTween;
 			SoloSingleTrack = SoundDataSO.SoloSingleTrack;
 			SoloAllTracks = SoundDataSO.SoloAllTracks;
 			AutoUnSoloOnEnd = SoundDataSO.AutoUnSoloOnEnd;
@@ -508,7 +443,7 @@ namespace MoreMountains.Feedbacks
 		/// <param name="sfx"></param>
 		/// <param name="position"></param>
 		/// <param name="intensity"></param>
-		protected virtual void PlaySound(AudioClip sfx, Vector3 position, float intensity, AudioResource audioResource = null)
+		protected virtual void PlaySound(AudioClip sfx, Vector3 position, float intensity)
 		{
 			if (DoNotPlayIfClipAlreadyPlaying) 
 			{
@@ -529,17 +464,16 @@ namespace MoreMountains.Feedbacks
 			RandomizeTimes();
 
 			int timeSamples = NormalPlayDirection ? 0 : sfx.samples - 1;
-
-			_options.AudioResourceToPlay = audioResource;
+            
 			_options.MmSoundManagerTrack = MmSoundManagerTrack;
 			_options.Location = position;
 			_options.Loop = Loop;
 			_options.Volume = volume;
 			_options.ID = ID;
-			_options.Fade = FadeIn;
-			_options.FadeInitialVolume = FadeInInitialVolume;
-			_options.FadeDuration = FadeInDuration;
-			_options.FadeTween = FadeInTween;
+			_options.Fade = Fade;
+			_options.FadeInitialVolume = FadeInitialVolume;
+			_options.FadeDuration = FadeDuration;
+			_options.FadeTween = FadeTween;
 			_options.Persistent = Persistent;
 			_options.RecycleAudioSource = RecycleAudioSource;
 			_options.AudioGroup = AudioGroup;
@@ -571,31 +505,11 @@ namespace MoreMountains.Feedbacks
 			_options.UseReverbZoneMixCurve = UseReverbZoneMixCurve;
 			_options.ReverbZoneMixCurve = ReverbZoneMixCurve;
 			_options.DoNotAutoRecycleIfNotDonePlaying = true;
-			
-			_playedAudioSource = MMSoundManagerSoundPlayEvent.Trigger(sfx, _options);
 
-			_isPlayingCoroutine = Owner.StartCoroutine(IsPlayingCoroutine());
+			_playedAudioSource = MMSoundManagerSoundPlayEvent.Trigger(sfx, _options);
 
 			_lastPlayTimestamp = FeedbackTime;
 			_lastPlayedClip = sfx;
-		}
-
-		/// <summary>
-		/// A coroutine used to determine if the sound is still playing or not
-		/// </summary>
-		/// <returns></returns>
-		protected virtual IEnumerator IsPlayingCoroutine()
-		{
-			if (_playedAudioSource != null)
-			{
-				while (_playedAudioSource.isPlaying)
-				{
-					IsPlaying = true;
-					yield return null;
-				}
-				IsPlaying = false;
-				yield break;
-			}
 		}
 
 		/// <summary>
@@ -662,7 +576,7 @@ namespace MoreMountains.Feedbacks
 		/// </summary>
 		public override void AutomaticShakerSetup()
 		{
-			MMSoundManager soundManager = (MMSoundManager)Object.FindAnyObjectByType(typeof(MMSoundManager));
+			MMSoundManager soundManager = (MMSoundManager)Object.FindObjectOfType(typeof(MMSoundManager));
 			if (soundManager == null)
 			{
 				GameObject soundManagerGo = new GameObject("MMSoundManager");
@@ -676,10 +590,10 @@ namespace MoreMountains.Feedbacks
 		/// <summary>
 		/// A test method that creates an audiosource, plays it, and destroys itself after play
 		/// </summary>
-		public virtual async void TestPlaySound()
+		protected virtual async void TestPlaySound()
 		{
 			AudioClip tmpAudioClip = null;
-			
+
 			if (Sfx != null)
 			{
 				tmpAudioClip = Sfx;
@@ -690,7 +604,7 @@ namespace MoreMountains.Feedbacks
 				tmpAudioClip = PickRandomClip();
 			}
 
-			if ((tmpAudioClip == null) && (AudioResourceToPlay == null))
+			if (tmpAudioClip == null)
 			{
 				Debug.LogError(Label + " on " + Owner.gameObject.name + " can't play in editor mode, you haven't set its Sfx.");
 				return;
@@ -702,23 +616,11 @@ namespace MoreMountains.Feedbacks
 			GameObject temporaryAudioHost = new GameObject("EditorTestAS_WillAutoDestroy");
 			SceneManager.MoveGameObjectToScene(temporaryAudioHost.gameObject, Owner.gameObject.scene);
 			temporaryAudioHost.transform.position = Owner.transform.position;
-			if (!Application.isPlaying)
-			{
-				temporaryAudioHost.AddComponent<MMForceDestroyInPlayMode>();
-			}
 			_editorAudioSource = temporaryAudioHost.AddComponent<AudioSource>() as AudioSource;
-			PlayAudioSource(_editorAudioSource, tmpAudioClip, volume, pitch, _randomPlaybackTime, _randomPlaybackDuration, AudioResourceToPlay);
+			PlayAudioSource(_editorAudioSource, tmpAudioClip, volume, pitch, _randomPlaybackTime, _randomPlaybackDuration);
 			_lastPlayTimestamp = FeedbackTime;
 			_lastPlayedClip = tmpAudioClip;
-			float length = 0f;
-			if (tmpAudioClip != null)
-			{
-				length = (_randomPlaybackDuration > 0) ? _randomPlaybackDuration : tmpAudioClip.length;
-			}
-			else
-			{
-				length = 10f;
-			}
+			float length = (_randomPlaybackDuration > 0) ? _randomPlaybackDuration : tmpAudioClip.length;
 			length *= 1000;
 			length = length / Mathf.Abs(pitch);
 			await Task.Delay((int)length);
@@ -743,18 +645,11 @@ namespace MoreMountains.Feedbacks
 		/// <param name="sfx"></param>
 		/// <param name="volume"></param>
 		/// <param name="pitch"></param>
-		protected virtual void PlayAudioSource(AudioSource audioSource, AudioClip sfx, float volume, float pitch, float time, float playbackDuration, AudioResource audioResourceToPlay)
+		protected virtual void PlayAudioSource(AudioSource audioSource, AudioClip sfx, float volume, float pitch, float time, float playbackDuration)
 		{
-			// we set that audio source clip to the one in parameters
-			if (audioResourceToPlay == null)
-			{
-				audioSource.clip = sfx;
-				audioSource.time = time;
-			}
-			else
-			{
-				audioSource.resource = audioResourceToPlay;
-			}
+			// we set that audio source clip to the one in paramaters
+			audioSource.clip = sfx;
+			audioSource.time = time;
 			// we set the audio source volume to the one in parameters
 			audioSource.volume = volume;
 			audioSource.pitch = pitch;
@@ -840,11 +735,6 @@ namespace MoreMountains.Feedbacks
 				{
 					_randomUniqueShuffleBag.Add(i,1);
 				}
-			}
-			
-			if (string.IsNullOrEmpty(FadeInTween.ConditionPropertyName))
-			{
-				FadeInTween.ConditionPropertyName = "Fade";
 			}
 		}
 

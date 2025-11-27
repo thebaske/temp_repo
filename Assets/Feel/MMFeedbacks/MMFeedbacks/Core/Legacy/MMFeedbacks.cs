@@ -36,7 +36,7 @@ namespace MoreMountains.Feedbacks
         
 		/// the possible initialization modes. If you use Script, you'll have to initialize manually by calling the Initialization method and passing it an owner
 		/// Otherwise, you can have this component initialize itself at Awake or Start, and in this case the owner will be the MMFeedbacks itself
-		public enum InitializationModes { Script, Awake, Start, OnEnable }
+		public enum InitializationModes { Script, Awake, Start }
 		/// the chosen initialization mode
 		[Tooltip("the chosen initialization modes. If you use Script, you'll have to initialize manually by calling the " +
 		         "Initialization method and passing it an owner. Otherwise, you can have this component initialize " +
@@ -86,7 +86,7 @@ namespace MoreMountains.Feedbacks
 		public bool DisplayFullDurationDetails = false;
 		/// the timescale at which the player itself will operate. This notably impacts sequencing and pauses duration evaluation.
 		[Tooltip("the timescale at which the player itself will operate. This notably impacts sequencing and pauses duration evaluation.")]
-		public TimescaleModes PlayerTimescaleMode = TimescaleModes.Scaled;
+		public TimescaleModes PlayerTimescaleMode = TimescaleModes.Unscaled;
 
 		/// if this is true, this feedback will only play if its distance to RangeCenter is lower or equal to RangeDistance
 		[Tooltip("if this is true, this feedback will only play if its distance to RangeCenter is lower or equal to RangeDistance")]
@@ -153,13 +153,12 @@ namespace MoreMountains.Feedbacks
 		public virtual float ElapsedTime => IsPlaying ? GetTime() - _lastStartAt : 0f;
 		/// the amount of times this MMFeedbacks has been played
 		public int TimesPlayed { get; protected set; }
-
 		/// whether or not the execution of this MMFeedbacks' sequence is being prevented and waiting for a Resume() call
-		public bool InScriptDrivenPause;
+		public bool InScriptDrivenPause { get; set; }
 		/// true if this MMFeedbacks contains at least one loop
 		public bool ContainsLoop { get; set; }
 		/// true if this feedback should change play direction next time it's played
-		public bool ShouldChangeDirectionOnNextPlay { get; set; }
+		public bool ShouldRevertOnNextPlay { get; set; }
 		/// true if this player is forcing unscaled mode
 		public bool ForcingUnscaledTimescaleMode { get { return (ForceTimescaleMode && ForcedTimescaleMode == TimescaleModes.Unscaled);  } }
 		/// The total duration (in seconds) of all the active feedbacks in this MMFeedbacks
@@ -299,10 +298,10 @@ namespace MoreMountains.Feedbacks
 		/// </summary>
 		/// <param name="position"></param>
 		/// <param name="feedbacksIntensity"></param>
-		/// <param name="forceChangeDirection"></param>
-		public virtual async System.Threading.Tasks.Task PlayFeedbacksTask(Vector3 position, float feedbacksIntensity = 1.0f, bool forceChangeDirection = false)
+		/// <param name="forceRevert"></param>
+		public virtual async System.Threading.Tasks.Task PlayFeedbacksTask(Vector3 position, float feedbacksIntensity = 1.0f, bool forceRevert = false)
 		{
-			PlayFeedbacks(position, feedbacksIntensity, forceChangeDirection);
+			PlayFeedbacks(position, feedbacksIntensity, forceRevert);
 			while (IsPlaying)
 			{
 				await System.Threading.Tasks.Task.Yield();
@@ -330,13 +329,13 @@ namespace MoreMountains.Feedbacks
 		/// <param name="position"></param>
 		/// <param name="feedbacksOwner"></param>
 		/// <param name="feedbacksIntensity"></param>
-		public virtual void PlayFeedbacks(Vector3 position, float feedbacksIntensity = 1.0f, bool forceChangeDirection = false)
+		public virtual void PlayFeedbacks(Vector3 position, float feedbacksIntensity = 1.0f, bool forceRevert = false)
 		{
-			PlayFeedbacksInternal(position, feedbacksIntensity, forceChangeDirection);
+			PlayFeedbacksInternal(position, feedbacksIntensity, forceRevert);
 		}
 
 		/// <summary>
-		/// Changes the player's direction (inverting it - top to bottom becomes bottom to top, top to bottom becomes bottom to top) then plays all feedbacks using the MMFeedbacks' position as reference, and no attenuation
+		/// Plays all feedbacks using the MMFeedbacks' position as reference, and no attenuation, and in reverse (from bottom to top)
 		/// </summary>
 		public virtual void PlayFeedbacksInReverse()
 		{
@@ -344,11 +343,11 @@ namespace MoreMountains.Feedbacks
 		}
 
 		/// <summary>
-		/// Changes the player's direction (inverting it - top to bottom becomes bottom to top, top to bottom becomes bottom to top) then plays all feedbacks
+		/// Plays all feedbacks using the MMFeedbacks' position as reference, and no attenuation, and in reverse (from bottom to top)
 		/// </summary>
-		public virtual void PlayFeedbacksInReverse(Vector3 position, float feedbacksIntensity = 1.0f, bool forceChangeDirection = false)
+		public virtual void PlayFeedbacksInReverse(Vector3 position, float feedbacksIntensity = 1.0f, bool forceRevert = false)
 		{
-			PlayFeedbacksInternal(position, feedbacksIntensity, forceChangeDirection);
+			PlayFeedbacksInternal(position, feedbacksIntensity, forceRevert);
 		}
 
 		/// <summary>
@@ -357,8 +356,8 @@ namespace MoreMountains.Feedbacks
 		public virtual void PlayFeedbacksOnlyIfReversed()
 		{
             
-			if ( (Direction == Directions.BottomToTop && !ShouldChangeDirectionOnNextPlay)
-			     || ((Direction == Directions.TopToBottom) && ShouldChangeDirectionOnNextPlay) )
+			if ( (Direction == Directions.BottomToTop && !ShouldRevertOnNextPlay)
+			     || ((Direction == Directions.TopToBottom) && ShouldRevertOnNextPlay) )
 			{
 				PlayFeedbacks();
 			}
@@ -367,13 +366,13 @@ namespace MoreMountains.Feedbacks
 		/// <summary>
 		/// Plays all feedbacks in the sequence, but only if this MMFeedbacks is playing in reverse order
 		/// </summary>
-		public virtual void PlayFeedbacksOnlyIfReversed(Vector3 position, float feedbacksIntensity = 1.0f, bool forceChangeDirection = false)
+		public virtual void PlayFeedbacksOnlyIfReversed(Vector3 position, float feedbacksIntensity = 1.0f, bool forceRevert = false)
 		{
             
-			if ( (Direction == Directions.BottomToTop && !ShouldChangeDirectionOnNextPlay)
-			     || ((Direction == Directions.TopToBottom) && ShouldChangeDirectionOnNextPlay) )
+			if ( (Direction == Directions.BottomToTop && !ShouldRevertOnNextPlay)
+			     || ((Direction == Directions.TopToBottom) && ShouldRevertOnNextPlay) )
 			{
-				PlayFeedbacks(position, feedbacksIntensity, forceChangeDirection);
+				PlayFeedbacks(position, feedbacksIntensity, forceRevert);
 			}
 		}
         
@@ -391,11 +390,11 @@ namespace MoreMountains.Feedbacks
 		/// <summary>
 		/// Plays all feedbacks in the sequence, but only if this MMFeedbacks is playing in normal order
 		/// </summary>
-		public virtual void PlayFeedbacksOnlyIfNormalDirection(Vector3 position, float feedbacksIntensity = 1.0f, bool forceChangeDirection = false)
+		public virtual void PlayFeedbacksOnlyIfNormalDirection(Vector3 position, float feedbacksIntensity = 1.0f, bool forceRevert = false)
 		{
 			if (Direction == Directions.TopToBottom)
 			{
-				PlayFeedbacks(position, feedbacksIntensity, forceChangeDirection);
+				PlayFeedbacks(position, feedbacksIntensity, forceRevert);
 			}
 		}
 
@@ -405,11 +404,11 @@ namespace MoreMountains.Feedbacks
 		/// </summary>
 		/// <param name="position">The position at which the MMFeedbacks should play</param>
 		/// <param name="feedbacksIntensity">The intensity of the feedback</param>
-		/// <param name="forceChangeDirection">Whether or not the MMFeedbacks should play in reverse or not</param>
+		/// <param name="forceRevert">Whether or not the MMFeedbacks should play in reverse or not</param>
 		/// <returns></returns>
-		public virtual IEnumerator PlayFeedbacksCoroutine(Vector3 position, float feedbacksIntensity = 1.0f, bool forceChangeDirection = false)
+		public virtual IEnumerator PlayFeedbacksCoroutine(Vector3 position, float feedbacksIntensity = 1.0f, bool forceRevert = false)
 		{
-			PlayFeedbacks(position, feedbacksIntensity, forceChangeDirection);
+			PlayFeedbacks(position, feedbacksIntensity, forceRevert);
 			while (IsPlaying)
 			{
 				yield return null;    
@@ -425,7 +424,7 @@ namespace MoreMountains.Feedbacks
 		/// </summary>
 		/// <param name="position"></param>
 		/// <param name="feedbacksIntensity"></param>
-		protected virtual void PlayFeedbacksInternal(Vector3 position, float feedbacksIntensity, bool forceChangeDirection = false)
+		protected virtual void PlayFeedbacksInternal(Vector3 position, float feedbacksIntensity, bool forceRevert = false)
 		{
 			if (!CanPlay)
 			{
@@ -462,13 +461,13 @@ namespace MoreMountains.Feedbacks
 				return;
 			}
             
-			if (ShouldChangeDirectionOnNextPlay)
+			if (ShouldRevertOnNextPlay)
 			{
-				ChangeDirection();
-				ShouldChangeDirectionOnNextPlay = false;
+				Revert();
+				ShouldRevertOnNextPlay = false;
 			}
 
-			if (forceChangeDirection)
+			if (forceRevert)
 			{
 				Direction = (Direction == Directions.BottomToTop) ? Directions.TopToBottom : Directions.BottomToTop;
 			}
@@ -484,15 +483,15 @@ namespace MoreMountains.Feedbacks
             
 			if (ComputedInitialDelay > 0f)
 			{
-				StartCoroutine(HandleInitialDelayCo(position, feedbacksIntensity, forceChangeDirection));
+				StartCoroutine(HandleInitialDelayCo(position, feedbacksIntensity, forceRevert));
 			}
 			else
 			{
-				PreparePlay(position, feedbacksIntensity, forceChangeDirection);
+				PreparePlay(position, feedbacksIntensity, forceRevert);
 			}
 		}
 
-		protected virtual void PreparePlay(Vector3 position, float feedbacksIntensity, bool forceChangeDirection = false)
+		protected virtual void PreparePlay(Vector3 position, float feedbacksIntensity, bool forceRevert = false)
 		{
 			Events.TriggerOnPlay(this);
 
@@ -501,7 +500,7 @@ namespace MoreMountains.Feedbacks
 			
 			if (!_pauseFound)
 			{
-				PlayAllFeedbacks(position, feedbacksIntensity, forceChangeDirection);
+				PlayAllFeedbacks(position, feedbacksIntensity, forceRevert);
 			}
 			else
 			{
@@ -529,7 +528,7 @@ namespace MoreMountains.Feedbacks
 			}
 		}
 
-		protected virtual void PlayAllFeedbacks(Vector3 position, float feedbacksIntensity, bool forceChangeDirection = false)
+		protected virtual void PlayAllFeedbacks(Vector3 position, float feedbacksIntensity, bool forceRevert = false)
 		{
 			// if no pause was found, we just play all feedbacks at once
 			for (int i = 0; i < Feedbacks.Count; i++)
@@ -541,11 +540,11 @@ namespace MoreMountains.Feedbacks
 			}
 		}
 
-		protected virtual IEnumerator HandleInitialDelayCo(Vector3 position, float feedbacksIntensity, bool forceChangeDirection = false)
+		protected virtual IEnumerator HandleInitialDelayCo(Vector3 position, float feedbacksIntensity, bool forceRevert = false)
 		{
 			IsPlaying = true;
 			yield return MMFeedbacksCoroutine.WaitFor(ComputedInitialDelay);
-			PreparePlay(position, feedbacksIntensity, forceChangeDirection);
+			PreparePlay(position, feedbacksIntensity, forceRevert);
 		}
         
 		protected virtual void Update()
@@ -558,7 +557,7 @@ namespace MoreMountains.Feedbacks
 				}
 				IsPlaying = false;
 				Events.TriggerOnComplete(this);
-				ApplyAutoChangeDirection();
+				ApplyAutoRevert();
 				this.enabled = false;
 				_shouldStop = false;
 			}
@@ -669,9 +668,9 @@ namespace MoreMountains.Feedbacks
 		/// <summary>
 		/// Changes the direction of this MMFeedbacks
 		/// </summary>
-		public virtual void ChangeDirection()
+		public virtual void Revert()
 		{
-			Events.TriggerOnChangeDirection(this);
+			Events.TriggerOnRevert(this);
 			Direction = (Direction == Directions.BottomToTop) ? Directions.TopToBottom : Directions.BottomToTop;
 		}
 
@@ -826,13 +825,13 @@ namespace MoreMountains.Feedbacks
 		}
 
 		/// <summary>
-		/// Readies the MMFeedbacks to change direction on the next play
+		/// Readies the MMFeedbacks to revert direction on the next play
 		/// </summary>
-		protected virtual void ApplyAutoChangeDirection()
+		protected virtual void ApplyAutoRevert()
 		{
 			if (AutoChangeDirectionOnEnd)
 			{
-				ShouldChangeDirectionOnNextPlay = true;
+				ShouldRevertOnNextPlay = true;
 			}
 		}
         

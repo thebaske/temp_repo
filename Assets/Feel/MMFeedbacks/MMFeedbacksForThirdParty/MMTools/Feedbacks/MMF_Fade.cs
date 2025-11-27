@@ -194,7 +194,7 @@ namespace MoreMountains.Feedbacks
 		/// </summary>
 		public override void AutomaticShakerSetup()
 		{
-			if (Object.FindAnyObjectByType<MMFader>() != null)
+			if (GameObject.FindObjectOfType<MMFader>() != null)
 			{
 				return;
 			}

@@ -88,10 +88,6 @@ namespace MoreMountains.Feedbacks
 
 		protected virtual void InitializeMaterials()
 		{
-			if (Materials == null)
-			{
-				Materials = new List<Material>();
-			}
 			if (TargetRenderer == null)
 			{
 				return;
@@ -130,7 +126,7 @@ namespace MoreMountains.Feedbacks
             
 			if (Materials.Count == 0)
 			{
-				Debug.LogWarning("[Material Feedback] The material feedback on "+Owner.name+" has an empty Materials array.");
+				Debug.LogError("[MMFeedbackMaterial on " + Owner.name + "] The Materials array is empty.");
 				return;
 			}
 
@@ -138,7 +134,7 @@ namespace MoreMountains.Feedbacks
 
 			if (Materials[newIndex] == null)
 			{
-				Debug.LogWarning("[Material Feedback] The material feedback on "+Owner.name+" is attempting to switch to a null material.");
+				Debug.LogError("[MMFeedbackMaterial on " + Owner.name + "] Attempting to switch to a null material.");
 				return;
 			}
 

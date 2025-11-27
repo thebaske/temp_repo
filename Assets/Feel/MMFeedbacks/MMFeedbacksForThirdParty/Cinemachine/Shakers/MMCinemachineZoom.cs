@@ -12,7 +12,7 @@ namespace MoreMountains.FeedbacksForThirdParty
 	/// <summary>
 	/// This class will allow you to trigger zooms on your cinemachine camera by sending MMCameraZoomEvents from any other class
 	/// </summary>
-	[AddComponentMenu("More Mountains/Feedbacks/Shakers/Cinemachine/MM Cinemachine Zoom")]
+	[AddComponentMenu("More Mountains/Feedbacks/Shakers/Cinemachine/MMCinemachineZoom")]
 	#if MM_CINEMACHINE
 	[RequireComponent(typeof(Cinemachine.CinemachineVirtualCamera))]
 	#elif MM_CINEMACHINE3
@@ -37,9 +37,6 @@ namespace MoreMountains.FeedbacksForThirdParty
 		         "right click anywhere in your project (usually in a Data folder) and go MoreMountains > MMChannel, then name it with some unique name")]
 		[MMFEnumCondition("ChannelMode", (int)MMChannelModes.MMChannel)]
 		public MMChannel MMChannelDefinition = null;
-		/// if this is true, triggering a new zoom event will interrupt any transition that may be in progress
-		[Tooltip("if this is true, triggering a new zoom event will interrupt any transition that may be in progress")]
-		public bool Interruptable = false;
 
 		[Header("Transition Speed")]
 		/// the animation curve to apply to the zoom transition
@@ -76,6 +73,7 @@ namespace MoreMountains.FeedbacksForThirdParty
 		#endif
 		protected float _initialFieldOfView;
 		protected MMCameraZoomModes _mode;
+		protected bool _zooming = false;
 		protected float _startFieldOfView;
 		protected float _transitionDuration;
 		protected float _duration;
@@ -98,8 +96,6 @@ namespace MoreMountains.FeedbacksForThirdParty
 			_virtualCamera = this.gameObject.GetComponent<CinemachineCamera>();
 			_initialFieldOfView = _virtualCamera.Lens.FieldOfView;
 			#endif
-			MMCameraZoomEvent.Register(OnCameraZoomEvent);
-			this.enabled = false;
 		}	
         
 		/// <summary>
@@ -107,6 +103,11 @@ namespace MoreMountains.FeedbacksForThirdParty
 		/// </summary>
 		protected virtual void Update()
 		{
+			if (!_zooming)
+			{
+				return;
+			}
+
 			_elapsedTime = GetTime() - _zoomStartedAt;
 			if (_elapsedTime <= _transitionDuration)
 			{
@@ -136,7 +137,7 @@ namespace MoreMountains.FeedbacksForThirdParty
 				}
 				else
 				{
-					this.enabled = false;
+					_zooming = false;
 				}   
 			}
 		}
@@ -150,12 +151,12 @@ namespace MoreMountains.FeedbacksForThirdParty
 		/// <param name="duration"></param>
 		public virtual void Zoom(MMCameraZoomModes mode, float newFieldOfView, float transitionDuration, float duration, bool useUnscaledTime, bool relative = false, MMTweenType tweenType = null)
 		{
-			if (this.enabled && !Interruptable)
+			if (_zooming)
 			{
 				return;
 			}
 
-			this.enabled = true;
+			_zooming = true;
 			_elapsedTime = 0f;
 			_mode = mode;
 
@@ -219,7 +220,7 @@ namespace MoreMountains.FeedbacksForThirdParty
 			}
 			if (stop)
 			{
-				this.enabled = false;
+				_zooming = false;
 				return;
 			}
 			if (restore)
@@ -235,9 +236,17 @@ namespace MoreMountains.FeedbacksForThirdParty
 		}
 
 		/// <summary>
+		/// Starts listening for MMCameraZoomEvents
+		/// </summary>
+		protected virtual void OnEnable()
+		{
+			MMCameraZoomEvent.Register(OnCameraZoomEvent);
+		}
+
+		/// <summary>
 		/// Stops listening for MMCameraZoomEvents
 		/// </summary>
-		protected virtual void OnDestroy()
+		protected virtual void OnDisable()
 		{
 			MMCameraZoomEvent.Unregister(OnCameraZoomEvent);
 		}

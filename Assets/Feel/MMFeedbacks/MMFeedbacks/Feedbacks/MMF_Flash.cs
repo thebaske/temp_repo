@@ -103,7 +103,7 @@ namespace MoreMountains.Feedbacks
 		/// </summary>
 		public override void AutomaticShakerSetup()
 		{
-			if (Object.FindAnyObjectByType<MMFlash>() != null)
+			if (GameObject.FindObjectOfType<MMFlash>() != null)
 			{
 				return;
 			}
