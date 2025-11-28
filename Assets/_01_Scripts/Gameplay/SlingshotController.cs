@@ -21,6 +21,7 @@ namespace _01_Scripts.Gameplay
         public float limitZ;
         public float dragSensitivity; // lower = slower movement
         public float launchPower = 20f;
+        public float yOffsetForLaunch;
 
         [Header("Camera")]
         public CinemachineVirtualCamera vcam;
@@ -163,13 +164,13 @@ namespace _01_Scripts.Gameplay
             // Direction to launch (XZ only)
             Vector3 dir = new Vector3(
                 _projectileStartPos.x - _projectileTrans.position.x,
-                0f,
+                yOffsetForLaunch,
                 _projectileStartPos.z - _projectileTrans.position.z
             );
 
             float stretchAmount = dir.magnitude;
             
-            projectile.LaunchProjectile(dir, stretchAmount * launchPower);
+            projectile.LaunchProjectile(dir.normalized * stretchAmount * launchPower);
 
             // Reset rubber visuals
             UpdateRubberVisuals(_projectileStartPos);

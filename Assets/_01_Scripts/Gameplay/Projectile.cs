@@ -1,13 +1,24 @@
 using System;
 using _01_Scripts.Managers;
+using Cinemachine;
+using DG.Tweening;
 using UnityEngine;
 
 namespace _01_Scripts.Gameplay
 {
     public class Projectile : MonoBehaviour
     {
-        [Header("Settings")]
-        public float moveSpeed = 10f;
+        [Header("References")] 
+        [SerializeField] private CinemachineVirtualCamera flyCam;
+
+        [Header("Settings")] 
+        [SerializeField] private float flyCamActivateDelayAfterLaunch;
+        
+        [Header("Fly Settings")]
+        public float turnStrength = 80f;
+        public float tiltAmount = 25f;
+        public float tiltSpeed = 5f;
+        public float steerSharpness = 2f;
         
         public bool IsAirborne { get; set; }
 
@@ -52,12 +63,40 @@ namespace _01_Scripts.Gameplay
 
         private void FixedUpdate()
         {
-            if (!IsAirborne && !_isDragging) return;
-            
+            if (!IsAirborne || !_isDragging) return;
+
             float screenX = _inputManager.ScreenPosition.x;
             float horizontal = (screenX / Screen.width) * 2f - 1f;
+            
+            // Rotate like a plane (turning)
+            float turnAmount = horizontal * turnStrength * Time.fixedDeltaTime;
+            transform.Rotate(0f, turnAmount, 0f, Space.World);
 
-            _rb.velocity = new Vector3(horizontal * moveSpeed, _rb.velocity.y, _rb.velocity.z);
+            // tilt (lean)
+            float targetTiltZ = -horizontal * tiltAmount;
+
+            Quaternion targetRotation = Quaternion.Euler(
+                transform.eulerAngles.x,
+                transform.eulerAngles.y,
+                targetTiltZ
+            );
+
+            transform.rotation = Quaternion.Lerp(
+                transform.rotation,
+                targetRotation,
+                tiltSpeed * Time.fixedDeltaTime
+            );
+            
+            float speed = _rb.velocity.magnitude;
+            
+            // steer velocity toward forward dir using current speed
+            Vector3 desiredVelocity = transform.forward * speed;
+
+            _rb.velocity = Vector3.Lerp(
+                _rb.velocity,
+                desiredVelocity,
+                steerSharpness * Time.fixedDeltaTime
+            );
         }
 
         public void SetToKinematic(bool state)
@@ -65,15 +104,19 @@ namespace _01_Scripts.Gameplay
             _rb.isKinematic = state;
         }
 
-        public void LaunchProjectile(Vector3 direction, float forceAmount)
+        public void LaunchProjectile(Vector3 force)
         {
+            if (IsAirborne) return;
+            
             IsAirborne = true;
             SetToKinematic(false);
             
-            _rb.velocity = Vector3.zero;
-            _rb.angularVelocity = Vector3.zero;
-            
-            _rb.AddForce(direction.normalized * forceAmount, ForceMode.Impulse);
+            _rb.AddForce(force, ForceMode.Impulse);
+
+            DOVirtual.DelayedCall(flyCamActivateDelayAfterLaunch, () =>
+            {
+                flyCam.gameObject.SetActive(true);
+            }, false);
         }
         
         public Rigidbody GetRigidbody() => _rb;
