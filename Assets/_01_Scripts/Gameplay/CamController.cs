@@ -1,18 +1,37 @@
-using System.Collections;
-using System.Collections.Generic;
+using System;
+using Cinemachine;
 using UnityEngine;
 
-public class CamController : MonoBehaviour
+namespace _01_Scripts.Gameplay
 {
-    // Start is called before the first frame update
-    void Start()
+    public class CamController : MonoBehaviour
     {
+        public CinemachineVirtualCamera launchCam;
+        public CinemachineVirtualCamera flyCam;
         
-    }
+        public CinemachineVirtualCamera CurrentCam { get; private set; }
+        
+        public static CamController Instance { get; private set; }
+        
+        private void Awake()
+        {
+            Instance = this;
 
-    // Update is called once per frame
-    void Update()
-    {
-        
+            CurrentCam = launchCam;
+        }
+
+        public void UseFlyCam()
+        {
+            CurrentCam.gameObject.SetActive(false);
+            flyCam.gameObject.SetActive(true);
+            CurrentCam = flyCam;
+        }
+
+        public void UseLaunchCam()
+        {
+            CurrentCam.gameObject.SetActive(false);
+            launchCam.gameObject.SetActive(true);
+            CurrentCam = launchCam;
+        }
     }
 }

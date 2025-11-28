@@ -1,7 +1,7 @@
 using System;
 using _01_Scripts.Managers;
-using Cinemachine;
 using DG.Tweening;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace _01_Scripts.Gameplay
@@ -9,10 +9,12 @@ namespace _01_Scripts.Gameplay
     public class Projectile : MonoBehaviour
     {
         [Header("References")] 
-        [SerializeField] private CinemachineVirtualCamera flyCam;
-
+        [SerializeField] private RagdollActivator ragdollActivator;
+        
         [Header("Settings")] 
         [SerializeField] private float flyCamActivateDelayAfterLaunch;
+        [SerializeField] private float velocityThresholdToActivateRagdoll;
+        [ShowInInspector, ReadOnly] private float _velocityDisplay; 
         
         [Header("Fly Settings")]
         public float turnStrength = 80f;
@@ -25,6 +27,7 @@ namespace _01_Scripts.Gameplay
         private InputManager _inputManager;
         private Rigidbody _rb;
         private bool _isDragging;
+        private bool _canCheckCrash;
 
         private void Awake()
         {
@@ -58,10 +61,23 @@ namespace _01_Scripts.Gameplay
         private void OnCollisionEnter(Collision collision)
         {
             Debug.LogWarning($"Collided with {collision.gameObject.name}");
+            _canCheckCrash = true;
             IsAirborne = false;
         }
 
         private void FixedUpdate()
+        {
+            _velocityDisplay = _rb.velocity.magnitude;
+
+            if (_canCheckCrash && _rb.velocity.magnitude < velocityThresholdToActivateRagdoll)
+            {
+                ragdollActivator.ActivateRagdoll();
+            }
+            
+            ControlFlying();
+        }
+
+        private void ControlFlying()
         {
             if (!IsAirborne || !_isDragging) return;
 
@@ -115,7 +131,7 @@ namespace _01_Scripts.Gameplay
 
             DOVirtual.DelayedCall(flyCamActivateDelayAfterLaunch, () =>
             {
-                flyCam.gameObject.SetActive(true);
+                CamController.Instance.UseFlyCam();
             }, false);
         }
         

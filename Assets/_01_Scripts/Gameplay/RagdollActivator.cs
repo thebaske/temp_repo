@@ -23,11 +23,11 @@ namespace _01_Scripts.Gameplay
         [Header("Camera follow")]
         public SlingshotController slingshot;   // drag object with Slingshot3D here
 
-        private Rigidbody[] ragdollBodies;
-        private Collider[] ragdollColliders;
+        private Rigidbody[] _ragdollBodies;
+        private Collider[] _ragdollColliders;
 
-        private bool activated = false;
-        private Vector3 lastProjectileVelocity;
+        private bool _activated = false;
+        private Vector3 _lastProjectileVelocity;
 
         void Start()
         {
@@ -37,36 +37,25 @@ namespace _01_Scripts.Gameplay
             if (projectileCollider == null)
                 projectileCollider = GetComponent<Collider>();
 
-            ragdollBodies = characterRoot.GetComponentsInChildren<Rigidbody>();
-            ragdollColliders = characterRoot.GetComponentsInChildren<Collider>();
+            _ragdollBodies = characterRoot.GetComponentsInChildren<Rigidbody>();
+            _ragdollColliders = characterRoot.GetComponentsInChildren<Collider>();
 
             SetRagdollState(false);
         }
 
         void FixedUpdate()
         {
-            if (!activated && projectileRb != null && !projectileRb.isKinematic)
+            if (!_activated && projectileRb != null && !projectileRb.isKinematic)
             {
-                lastProjectileVelocity = projectileRb.velocity;
+                _lastProjectileVelocity = projectileRb.velocity;
             }
         }
-
-        private void OnCollisionEnter(Collision collision)
+        
+        public void ActivateRagdoll()
         {
-            //ActivateRagdoll(collision.GetContact(0).point);
-        }
+            if (_activated) return;
 
-        private void OnTriggerEnter(Collider other)
-        {
-            ActivateRagdoll(transform.position);
-        }
-
-        private void ActivateRagdoll(Vector3 hitPoint)
-        {
-            if (activated) return;
-            activated = true;
-
-            Vector3 inheritedVelocity = lastProjectileVelocity * inheritVelocityMultiplier;
+            Vector3 inheritedVelocity = _lastProjectileVelocity * inheritVelocityMultiplier;
 
             // stop projectile
             if (projectileRb != null)
@@ -83,19 +72,19 @@ namespace _01_Scripts.Gameplay
             characterRoot.SetParent(null);
 
             // lift slightly
-            Vector3 liftedPos = hitPoint;
+            Vector3 liftedPos = transform.position;
             liftedPos.y += liftUpDistance;
             characterRoot.position = liftedPos;
 
             // enable ragdoll
-            foreach (var rb in ragdollBodies)
+            foreach (var rb in _ragdollBodies)
             {
                 rb.isKinematic = false;
                 rb.useGravity = true;
                 rb.velocity = inheritedVelocity;
             }
 
-            foreach (var col in ragdollColliders)
+            foreach (var col in _ragdollColliders)
                 col.enabled = true;
 
             Debug.Log("Ragdoll activated, velocity: " + inheritedVelocity);
@@ -107,17 +96,19 @@ namespace _01_Scripts.Gameplay
                 Transform target = ragdollCameraTarget != null ? ragdollCameraTarget : characterRoot;
                 slingshot.ChangeFollowSource(target);
             }
+            
+            _activated = true;
         }
 
         private void SetRagdollState(bool enable)
         {
-            foreach (var rb in ragdollBodies)
+            foreach (var rb in _ragdollBodies)
             {
                 rb.isKinematic = !enable;
                 rb.useGravity = enable;
             }
 
-            foreach (var col in ragdollColliders)
+            foreach (var col in _ragdollColliders)
                 col.enabled = enable;
         }
     }
