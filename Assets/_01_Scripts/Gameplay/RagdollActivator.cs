@@ -14,9 +14,6 @@ namespace _01_Scripts.Gameplay
         public Rigidbody projectileRb;
         public Collider projectileCollider;
 
-        [Header("Lift to avoid clipping into water")]
-        public float liftUpDistance = 0.5f;
-
         [Header("Velocity inheritance")]
         public float inheritVelocityMultiplier = 1f;
 
@@ -70,11 +67,6 @@ namespace _01_Scripts.Gameplay
 
             // detach character
             characterRoot.SetParent(null);
-
-            // lift slightly
-            Vector3 liftedPos = transform.position;
-            liftedPos.y += liftUpDistance;
-            characterRoot.position = liftedPos;
 
             // enable ragdoll
             foreach (var rb in _ragdollBodies)
