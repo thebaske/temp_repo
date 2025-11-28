@@ -52,7 +52,7 @@ namespace _01_Scripts.Gameplay
 
         private void FixedUpdate()
         {
-            if (!_isDragging) return;
+            if (!IsAirborne && !_isDragging) return;
             
             float screenX = _inputManager.ScreenPosition.x;
             float horizontal = (screenX / Screen.width) * 2f - 1f;
