@@ -166,8 +166,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2211b2fe29dc0f444a10f25e4f0bca18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  inGameConsole: {fileID: 0}
-  useInGameConsole: 0
   useLogging: 1
 --- !u!1 &287978906
 GameObject:
@@ -417,6 +415,57 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1556334492
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1556334494}
+  - component: {fileID: 1556334493}
+  m_Layer: 0
+  m_Name: Auto Recorder - For Debug In Editor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!114 &1556334493
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1556334492}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 808b4be586a65d74b8e1af561838a02f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  enableAutoRecord: 0
+  outputFolder: Temp
+  width: 1080
+  height: 1920
+  frameRate: 60
+  format: 0
+  bitrate: 1
+--- !u!4 &1556334494
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1556334492}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1773149755
 GameObject:
   m_ObjectHideFlags: 0
@@ -574,3 +623,4 @@ SceneRoots:
   - {fileID: 1161416226}
   - {fileID: 44950717}
   - {fileID: 1773149756}
+  - {fileID: 1556334494}
