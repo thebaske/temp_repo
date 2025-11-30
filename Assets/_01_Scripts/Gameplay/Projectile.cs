@@ -10,11 +10,15 @@ namespace _01_Scripts.Gameplay
     {
         [Header("References")]
         [SerializeField] private RagdollActivator ragdollActivator;
+        [SerializeField] private DistanceTracker distanceTracker;   // <--- NEW
 
         [Header("Settings")]
         [SerializeField] private float flyCamActivateDelayAfterLaunch;
         [SerializeField] private float velocityThresholdToActivateRagdoll;
         [ShowInInspector, ReadOnly] private float _velocityDisplay;
+
+        [Header("Distance Scaling")]
+        [SerializeField] private float distanceMultiplier = 10f;
 
         [Header("Fly Settings")]
         public float turnStrength = 80f;
@@ -138,6 +142,12 @@ namespace _01_Scripts.Gameplay
             _isOnWater = true;
             SetSideWaterParticles(true);
 
+            // stop distance tracking when first touching water
+            if (distanceTracker != null)
+            {
+                distanceTracker.StopTracking();
+            }
+
             if (waterEntrySplash != null && !waterEntrySplash.isPlaying)
             {
                 // place splash roughly at character position on water level
@@ -218,7 +228,8 @@ namespace _01_Scripts.Gameplay
         {
             if (!IsAirborne || !_isDragging) return;
 
-            if (_rb.isKinematic) return; // FIX: Do not apply physics when kinematic
+            // don't try to modify velocity on kinematic body
+            if (_rb.isKinematic) return;
 
             float screenX = _inputManager.ScreenPosition.x;
             float horizontal = (screenX / Screen.width) * 2f - 1f;
@@ -261,6 +272,12 @@ namespace _01_Scripts.Gameplay
 
             IsAirborne = true;
             SetToKinematic(false);
+
+            // reset distance tracking on each new launch
+            if (distanceTracker != null)
+            {
+                distanceTracker.ResetTracking();
+            }
 
             _rb.AddForce(force, ForceMode.Impulse);
 
