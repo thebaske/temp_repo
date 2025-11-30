@@ -62,7 +62,12 @@ namespace _01_Scripts.Gameplay
         {
             Debug.LogWarning($"Collided with {collision.gameObject.name}");
             _canCheckCrash = true;
-            IsAirborne = false;
+
+            // Only end airborne state if it's NOT water
+            if (!collision.gameObject.CompareTag("Water"))
+            {
+                IsAirborne = false;
+            }
         }
 
         private void FixedUpdate()
