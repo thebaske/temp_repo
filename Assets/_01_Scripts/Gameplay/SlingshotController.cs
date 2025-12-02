@@ -25,17 +25,16 @@ namespace _01_Scripts.Gameplay
 
         [Header("Camera")]
         public CinemachineVirtualCamera vcam;
-        public Transform cameraFollowTarget;    // Proxy object that cinemachine follows
+        public Transform cameraFollowTarget; // Proxy object that cinemachine follows
 
         [Header("Camera Follow Settings")]
-        public float yFollowSpeed = 5f;   // Smooth Y-axis follow speed
-        public float yOffset = 0f;        // Offset above projectile/ragdoll
+        public float yFollowSpeed = 5f; // Smooth Y-axis follow speed
+        public float yOffset = 0f;      // Offset above projectile/ragdoll
 
         // ----- Private -----
         private Camera _mainCamera;
         private Transform _projectileTrans;
         private Transform _followSource;
-
         private Vector3 _projectileStartPos;
         private Vector2 _pressStartPos;
         private bool _isDragging;
@@ -56,16 +55,13 @@ namespace _01_Scripts.Gameplay
         private void OnPressStart(Vector2 obj)
         {
             if (_isProjectileLaunched) return;
-
             _pressStartPos = Input.mousePosition;
-            
             TryBeginDrag();
         }
 
         private void OnPressEnd(Vector2 obj)
         {
-            if (_isDragging)
-                Release();
+            if (_isDragging) Release();
         }
 
         private void Start()
@@ -86,8 +82,7 @@ namespace _01_Scripts.Gameplay
 
         private void Update()
         {
-            if (_isDragging)
-                DragProjectileXZ();
+            if (_isDragging) DragProjectileXZ();
         }
 
         private void LateUpdate()
@@ -118,7 +113,6 @@ namespace _01_Scripts.Gameplay
         private void TryBeginDrag()
         {
             Ray ray = _mainCamera.ScreenPointToRay(Input.mousePosition);
-
             if (Physics.Raycast(ray, out RaycastHit hit, 1000f))
             {
                 if (hit.rigidbody == projectile.GetRigidbody())
@@ -128,7 +122,7 @@ namespace _01_Scripts.Gameplay
                 }
             }
         }
-        
+
         private void DragProjectileXZ()
         {
             Vector2 currentPos = Input.mousePosition;
@@ -151,6 +145,17 @@ namespace _01_Scripts.Gameplay
             // Lock Y axis
             newPos.y = _projectileStartPos.y;
 
+            // *** NEW: orient projectile towards launch direction while dragging ***
+            // Launch direction is from pulled position back to start position.
+            Vector3 aimDir = _projectileStartPos - newPos;   // where it will fly when released
+            aimDir.y = 0f;                                   // keep it flat on XZ
+
+            if (aimDir.sqrMagnitude > 0.0001f)
+            {
+                _projectileTrans.forward = aimDir.normalized;
+            }
+            // *** END NEW ***
+
             _projectileTrans.position = newPos;
 
             UpdateRubberVisuals(newPos);
@@ -160,7 +165,7 @@ namespace _01_Scripts.Gameplay
         {
             _isDragging = false;
             _isProjectileLaunched = true;
-            
+
             // Direction to launch (XZ only)
             Vector3 dir = new Vector3(
                 _projectileStartPos.x - _projectileTrans.position.x,
@@ -169,7 +174,7 @@ namespace _01_Scripts.Gameplay
             );
 
             float stretchAmount = dir.magnitude;
-            
+
             projectile.LaunchProjectile(dir.normalized * stretchAmount * launchPower);
 
             // Reset rubber visuals
@@ -192,7 +197,7 @@ namespace _01_Scripts.Gameplay
                 rightRubber.SetPosition(1, projectilePos);
             }
         }
-        
+
         public void ChangeFollowSource(Transform newSource)
         {
             _followSource = newSource;
