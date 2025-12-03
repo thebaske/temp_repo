@@ -19,8 +19,8 @@ namespace _01_Scripts.Gameplay
         [ShowInInspector, ReadOnly] private float _velocityDisplay;
 
         [Header("Flag Settings")]
-        [SerializeField] private GameObject flagPrefab;          // real prefab asset, active
-        [SerializeField] private Transform ragdollRoot;          // hips or main ragdoll root
+        [SerializeField] private GameObject flagPrefab;
+        [SerializeField] private Transform ragdollRoot;
         [SerializeField] private Vector3 flagOffset = Vector3.zero;
         [SerializeField] private float ragdollStopDelay = 1.2f;
         [SerializeField] private string flagDistanceFormat = "{0:0} M";
@@ -42,16 +42,22 @@ namespace _01_Scripts.Gameplay
         [Header("Water Settings")]
         [SerializeField] private string waterTag = "Water";
 
-        [Tooltip("Side water spray particles (looping, placed on the character)")]
+        [Tooltip("Side water spray particles")]
         [SerializeField] private ParticleSystem[] sideWaterParticles;
 
-        [Tooltip("Optional one-shot splash on first water touch")]
+        [Tooltip("Splash on first water touch")]
         [SerializeField] private ParticleSystem waterEntrySplash;
 
         [Header("Debug")]
         [SerializeField] private bool debugWater = true;
 
         private bool _isOnWater;
+
+        // ---------------- JUMP PAD ----------------
+
+        [Header("Jump Pad Settings")]
+        [SerializeField] private float jumpPadForce = 15f;
+        [SerializeField] private float jumpPadUpBoost = 1.0f;
 
         // ---------------- INTERNAL ----------------
 
@@ -96,18 +102,20 @@ namespace _01_Scripts.Gameplay
             _isDragging = false;
         }
 
-        // -------- COLLISION / TRIGGER HANDLING --------
+        // ============================================================
+        //        COLLISION + TRIGGER SYSTEM (WATER + JUMPPAD)
+        // ============================================================
 
         private void OnCollisionEnter(Collision collision)
         {
             _canCheckCrash = true;
+
             HandleWaterEnter(collision.collider);
 
-            // solid hit (non-water) ends air control
             if (!collision.collider.CompareTag(waterTag))
             {
                 IsAirborne = false;
-                if (debugWater) Debug.Log($"[WaterDebug] Hit solid: {collision.gameObject.name} → stop airborne");
+                if (debugWater) Debug.Log($"[WaterDebug] Hit solid: {collision.gameObject.name}");
                 SetSideWaterParticles(false);
             }
         }
@@ -125,11 +133,19 @@ namespace _01_Scripts.Gameplay
         private void OnTriggerEnter(Collider other)
         {
             HandleWaterEnter(other);
+
+            // NEW: JumpPad logic
+            if (other.CompareTag("JumpPad"))
+                BounceFromJumpPad(other.transform);
         }
 
         private void OnTriggerStay(Collider other)
         {
             HandleWaterStay(other);
+
+            // optional: repeatable bounce
+            if (other.CompareTag("JumpPad"))
+                BounceFromJumpPad(other.transform);
         }
 
         private void OnTriggerExit(Collider other)
@@ -137,7 +153,9 @@ namespace _01_Scripts.Gameplay
             HandleWaterExit(other);
         }
 
-        // -------- COMMON WATER HELPERS --------
+        // ============================================================
+        //                        WATER HELPERS
+        // ============================================================
 
         private void HandleWaterEnter(Collider col)
         {
@@ -150,8 +168,6 @@ namespace _01_Scripts.Gameplay
             _isOnWater = true;
             SetSideWaterParticles(true);
 
-            // IMPORTANT: we don't stop distance here, we want sliding distance too.
-
             if (waterEntrySplash != null && !waterEntrySplash.isPlaying)
             {
                 waterEntrySplash.transform.position = transform.position;
@@ -161,16 +177,13 @@ namespace _01_Scripts.Gameplay
 
         private void HandleWaterStay(Collider col)
         {
-            if (!col.CompareTag(waterTag))
-                return;
-
-            _isOnWater = true;
+            if (col.CompareTag(waterTag))
+                _isOnWater = true;
         }
 
         private void HandleWaterExit(Collider col)
         {
-            if (!col.CompareTag(waterTag))
-                return;
+            if (!col.CompareTag(waterTag)) return;
 
             if (debugWater)
                 Debug.Log($"[WaterDebug] EXIT water via {col.name}");
@@ -187,20 +200,51 @@ namespace _01_Scripts.Gameplay
             {
                 if (ps == null) continue;
 
-                if (active && !ps.isPlaying)
-                    ps.Play();
-                else if (!active && ps.isPlaying)
-                    ps.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+                if (active && !ps.isPlaying) ps.Play();
+                else if (!active && ps.isPlaying) ps.Stop(true, ParticleSystemStopBehavior.StopEmitting);
             }
         }
 
-        // ---------------- FIXED UPDATE ----------------
+        // ============================================================
+        //                    JUMP PAD (NEW FEATURE)
+        // ============================================================
+
+        private void BounceFromJumpPad(Transform pad)
+        {
+            if (debugWater)
+                Debug.Log("[JumpPad] Bounce!");
+
+            SetToKinematic(false);
+            IsAirborne = true;
+            _canCheckCrash = false; // prevent immediate ragdoll
+
+            // Reset downward velocity
+            Vector3 v = _rb.velocity;
+            v.y = 0f;
+            _rb.velocity = v;
+
+            // Direction = UP + pad forward
+            Vector3 dir = pad.up * jumpPadUpBoost + pad.forward;
+            dir.Normalize();
+
+            _rb.AddForce(dir * jumpPadForce, ForceMode.VelocityChange);
+
+            // resume flying camera
+            CamController.Instance.UseFlyCam();
+
+            // restart distance tracking
+            if (distanceTracker != null)
+                distanceTracker.ResetTracking();
+        }
+
+        // ============================================================
+        //                        FIXED UPDATE
+        // ============================================================
 
         private void FixedUpdate()
         {
             _velocityDisplay = _rb.velocity.magnitude;
 
-            // trigger ragdoll once when we slow down enough
             if (_canCheckCrash &&
                 !_ragdollActivated &&
                 _rb.velocity.magnitude < velocityThresholdToActivateRagdoll)
@@ -212,26 +256,23 @@ namespace _01_Scripts.Gameplay
                 SetSideWaterParticles(false);
             }
 
-            // once ragdoll is active, wait a bit, then place flag
             if (_ragdollActivated && !_flagPlaced)
             {
                 _ragdollTimer += Time.fixedDeltaTime;
                 if (_ragdollTimer >= ragdollStopDelay)
-                {
                     PlaceFlag();
-                }
             }
 
             ControlFlying();
         }
 
-        // ---------------- FLY CONTROL ----------------
+        // ============================================================
+        //                       FLY CONTROL
+        // ============================================================
 
         private void ControlFlying()
         {
             if (!IsAirborne || !_isDragging) return;
-
-            // don't try to modify velocity on kinematic body
             if (_rb.isKinematic) return;
 
             float screenX = _inputManager.ScreenPosition.x;
@@ -264,47 +305,44 @@ namespace _01_Scripts.Gameplay
             );
         }
 
-        // ---------------- FLAG & DISTANCE ----------------
+        // ============================================================
+        //               FLAG SPAWN & DISTANCE STOP
+        // ============================================================
 
         private void PlaceFlag()
         {
             _flagPlaced = true;
 
             if (distanceTracker != null)
-            {
                 distanceTracker.StopTracking();
-            }
 
             if (flagPrefab == null)
             {
-                Debug.LogWarning("[Projectile] Flag prefab not assigned.");
+                Debug.LogWarning("[Projectile] No flag prefab!");
                 return;
             }
 
-            // Use ragdoll root if available; fall back to projectile.
-            Transform source = ragdollRoot != null ? ragdollRoot : transform;
+            Transform src = ragdollRoot != null ? ragdollRoot : transform;
 
-            Vector3 flagPos = source.position + flagOffset;
+            Vector3 pos = src.position + flagOffset;
+            Quaternion rot = flagPrefab.transform.rotation;
 
-            // Use prefab's own rotation so it looks exactly like in prefab
-            Quaternion flagRot = flagPrefab.transform.rotation;
+            GameObject flag = Instantiate(flagPrefab, pos, rot);
+            flag.SetActive(true);
 
-            GameObject flagInstance = Instantiate(flagPrefab, flagPos, flagRot);
-            flagInstance.SetActive(true);
-
-            // Set distance text above flag
             if (distanceTracker != null)
             {
-                var text = flagInstance.GetComponentInChildren<TMP_Text>();
-                if (text != null)
+                TMP_Text t = flag.GetComponentInChildren<TMP_Text>();
+                if (t != null)
                 {
-                    float distance = distanceTracker.CurrentDistance; // already scaled
-                    text.text = string.Format(flagDistanceFormat, distance);
+                    t.text = string.Format(flagDistanceFormat, distanceTracker.CurrentDistance);
                 }
             }
         }
 
-        // ---------------- PUBLIC API ----------------
+        // ============================================================
+        //                        PUBLIC API
+        // ============================================================
 
         public void SetToKinematic(bool state)
         {
@@ -322,11 +360,8 @@ namespace _01_Scripts.Gameplay
             _flagPlaced = false;
             _ragdollTimer = 0f;
 
-            // reset distance tracking on each new launch
             if (distanceTracker != null)
-            {
                 distanceTracker.ResetTracking();
-            }
 
             _rb.AddForce(force, ForceMode.Impulse);
 
