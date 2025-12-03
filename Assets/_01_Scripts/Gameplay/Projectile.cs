@@ -37,27 +37,59 @@ namespace _01_Scripts.Gameplay
 
         public bool IsAirborne { get; set; }
 
+        // ---------------- GLIDER UPGRADE (AIR TIME) ----------------
+
+        [Header("Glider Upgrade (Air Time)")]
+        [Tooltip("Upgrade level for glider (0 = no boost).")]
+        [SerializeField] private int gliderLevel = 0;
+
+        [Tooltip("Base upward acceleration during boost (at level 0).")]
+        [SerializeField] private float baseLift = 0f;
+
+        [Tooltip("Extra upward acceleration per glider level.")]
+        [SerializeField] private float liftPerLevel = 0.8f;
+
+        [Tooltip("Base duration of glider boost after launch (seconds).")]
+        [SerializeField] private float baseBoostDuration = 0.6f;
+
+        [Tooltip("Extra boost duration per glider level (seconds).")]
+        [SerializeField] private float boostDurationPerLevel = 0.25f;
+
+        private float _gliderBoostTimeRemaining = 0f;
+
+        // ---------------- BOARD UPGRADE (SURFACE GLIDE) ----------------
+
+        [Header("Board Upgrade (Surface Glide)")]
+        [Tooltip("Upgrade level for board (better glide on water/sand).")]
+        [SerializeField] private int boardLevel = 0;
+
+        [Tooltip("Base drag when sliding on surface (what you previously had on Rigidbody.drag).")]
+        [SerializeField] private float baseSurfaceDrag = 0.8f;
+
+        [Tooltip("How much of surface drag is reduced per board level (0-1).")]
+        [SerializeField, Range(0f, 0.5f)] private float dragReductionPerLevel = 0.12f;
+
+        [Tooltip("Minimum drag when fully upgraded (prevents infinite sliding).")]
+        [SerializeField] private float minSurfaceDrag = 0.1f;
+
+        [Tooltip("Air drag when fully airborne (usually small or zero).")]
+        [SerializeField] private float airDrag = 0.02f;
+
         // ---------------- WATER FX ----------------
 
         [Header("Water Settings")]
         [SerializeField] private string waterTag = "Water";
 
-        [Tooltip("Side water spray particles")]
+        [Tooltip("Side water spray particles (looping, placed on the character)")]
         [SerializeField] private ParticleSystem[] sideWaterParticles;
 
-        [Tooltip("Splash on first water touch")]
+        [Tooltip("Optional one-shot splash on first water touch")]
         [SerializeField] private ParticleSystem waterEntrySplash;
 
         [Header("Debug")]
         [SerializeField] private bool debugWater = true;
 
         private bool _isOnWater;
-
-        // ---------------- JUMP PAD ----------------
-
-        [Header("Jump Pad Settings")]
-        [SerializeField] private float jumpPadForce = 15f;
-        [SerializeField] private float jumpPadUpBoost = 1.0f;
 
         // ---------------- INTERNAL ----------------
 
@@ -70,6 +102,9 @@ namespace _01_Scripts.Gameplay
         {
             _inputManager = InputManager.Instance;
             _rb = GetComponent<Rigidbody>();
+
+            // you can zero out Rigidbody.drag in inspector and let code control it
+            _rb.drag = airDrag;
 
             SetSideWaterParticles(false);
 
@@ -102,20 +137,18 @@ namespace _01_Scripts.Gameplay
             _isDragging = false;
         }
 
-        // ============================================================
-        //        COLLISION + TRIGGER SYSTEM (WATER + JUMPPAD)
-        // ============================================================
+        // -------- COLLISION / TRIGGER HANDLING --------
 
         private void OnCollisionEnter(Collision collision)
         {
             _canCheckCrash = true;
-
             HandleWaterEnter(collision.collider);
 
+            // solid hit (non-water) ends air control
             if (!collision.collider.CompareTag(waterTag))
             {
                 IsAirborne = false;
-                if (debugWater) Debug.Log($"[WaterDebug] Hit solid: {collision.gameObject.name}");
+                if (debugWater) Debug.Log($"[WaterDebug] Hit solid: {collision.gameObject.name} → stop airborne");
                 SetSideWaterParticles(false);
             }
         }
@@ -133,19 +166,11 @@ namespace _01_Scripts.Gameplay
         private void OnTriggerEnter(Collider other)
         {
             HandleWaterEnter(other);
-
-            // NEW: JumpPad logic
-            if (other.CompareTag("JumpPad"))
-                BounceFromJumpPad(other.transform);
         }
 
         private void OnTriggerStay(Collider other)
         {
             HandleWaterStay(other);
-
-            // optional: repeatable bounce
-            if (other.CompareTag("JumpPad"))
-                BounceFromJumpPad(other.transform);
         }
 
         private void OnTriggerExit(Collider other)
@@ -153,9 +178,7 @@ namespace _01_Scripts.Gameplay
             HandleWaterExit(other);
         }
 
-        // ============================================================
-        //                        WATER HELPERS
-        // ============================================================
+        // -------- COMMON WATER HELPERS --------
 
         private void HandleWaterEnter(Collider col)
         {
@@ -177,13 +200,16 @@ namespace _01_Scripts.Gameplay
 
         private void HandleWaterStay(Collider col)
         {
-            if (col.CompareTag(waterTag))
-                _isOnWater = true;
+            if (!col.CompareTag(waterTag))
+                return;
+
+            _isOnWater = true;
         }
 
         private void HandleWaterExit(Collider col)
         {
-            if (!col.CompareTag(waterTag)) return;
+            if (!col.CompareTag(waterTag))
+                return;
 
             if (debugWater)
                 Debug.Log($"[WaterDebug] EXIT water via {col.name}");
@@ -200,51 +226,20 @@ namespace _01_Scripts.Gameplay
             {
                 if (ps == null) continue;
 
-                if (active && !ps.isPlaying) ps.Play();
-                else if (!active && ps.isPlaying) ps.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+                if (active && !ps.isPlaying)
+                    ps.Play();
+                else if (!active && ps.isPlaying)
+                    ps.Stop(true, ParticleSystemStopBehavior.StopEmitting);
             }
         }
 
-        // ============================================================
-        //                    JUMP PAD (NEW FEATURE)
-        // ============================================================
-
-        private void BounceFromJumpPad(Transform pad)
-        {
-            if (debugWater)
-                Debug.Log("[JumpPad] Bounce!");
-
-            SetToKinematic(false);
-            IsAirborne = true;
-            _canCheckCrash = false; // prevent immediate ragdoll
-
-            // Reset downward velocity
-            Vector3 v = _rb.velocity;
-            v.y = 0f;
-            _rb.velocity = v;
-
-            // Direction = UP + pad forward
-            Vector3 dir = pad.up * jumpPadUpBoost + pad.forward;
-            dir.Normalize();
-
-            _rb.AddForce(dir * jumpPadForce, ForceMode.VelocityChange);
-
-            // resume flying camera
-            CamController.Instance.UseFlyCam();
-
-            // restart distance tracking
-            if (distanceTracker != null)
-                distanceTracker.ResetTracking();
-        }
-
-        // ============================================================
-        //                        FIXED UPDATE
-        // ============================================================
+        // ---------------- FIXED UPDATE ----------------
 
         private void FixedUpdate()
         {
             _velocityDisplay = _rb.velocity.magnitude;
 
+            // trigger ragdoll once when we slow down enough
             if (_canCheckCrash &&
                 !_ragdollActivated &&
                 _rb.velocity.magnitude < velocityThresholdToActivateRagdoll)
@@ -254,25 +249,79 @@ namespace _01_Scripts.Gameplay
 
                 ragdollActivator.ActivateRagdoll();
                 SetSideWaterParticles(false);
+
+                // stop glider boost once we ragdoll
+                _gliderBoostTimeRemaining = 0f;
             }
 
+            // once ragdoll is active, wait a bit, then place flag
             if (_ragdollActivated && !_flagPlaced)
             {
                 _ragdollTimer += Time.fixedDeltaTime;
                 if (_ragdollTimer >= ragdollStopDelay)
+                {
                     PlaceFlag();
+                }
             }
+
+            // ---------- GLIDER LIFT BOOST (AIR TIME) ----------
+            if (IsAirborne &&
+                !_rb.isKinematic &&
+                !_ragdollActivated &&
+                !_isOnWater &&                     // only true air, not sliding on water
+                _gliderBoostTimeRemaining > 0f)
+            {
+                _gliderBoostTimeRemaining -= Time.fixedDeltaTime;
+
+                float liftAccel = baseLift + gliderLevel * liftPerLevel;
+                if (liftAccel > 0f)
+                {
+                    _rb.AddForce(Vector3.up * liftAccel, ForceMode.Acceleration);
+                }
+            }
+
+            // ---------- BOARD DRAG CONTROL (SURFACE GLIDE) ----------
+            ApplyBoardDrag();
 
             ControlFlying();
         }
 
-        // ============================================================
-        //                       FLY CONTROL
-        // ============================================================
+        // ---------------- BOARD DRAG HELPER ----------------
+
+        private void ApplyBoardDrag()
+        {
+            if (_rb == null) return;
+
+            // If ragdolled, keep normal surface drag so we don't slide forever
+            if (_ragdollActivated)
+            {
+                _rb.drag = baseSurfaceDrag;
+                return;
+            }
+
+            // Airborne (not on water / not grounded): use air drag
+            if (IsAirborne && !_isOnWater)
+            {
+                _rb.drag = airDrag;
+            }
+            else
+            {
+                // On water or grounded: use reduced surface drag based on board level
+                float factor = 1f - dragReductionPerLevel * boardLevel;
+                // factor in [minFactor, 1]
+                float minFactor = minSurfaceDrag / Mathf.Max(baseSurfaceDrag, 0.0001f);
+                factor = Mathf.Clamp(factor, minFactor, 1f);
+
+                _rb.drag = baseSurfaceDrag * factor;
+            }
+        }
+
+        // ---------------- FLY CONTROL ----------------
 
         private void ControlFlying()
         {
             if (!IsAirborne || !_isDragging) return;
+
             if (_rb.isKinematic) return;
 
             float screenX = _inputManager.ScreenPosition.x;
@@ -305,44 +354,43 @@ namespace _01_Scripts.Gameplay
             );
         }
 
-        // ============================================================
-        //               FLAG SPAWN & DISTANCE STOP
-        // ============================================================
+        // ---------------- FLAG & DISTANCE ----------------
 
         private void PlaceFlag()
         {
             _flagPlaced = true;
 
             if (distanceTracker != null)
+            {
                 distanceTracker.StopTracking();
+            }
 
             if (flagPrefab == null)
             {
-                Debug.LogWarning("[Projectile] No flag prefab!");
+                Debug.LogWarning("[Projectile] Flag prefab not assigned.");
                 return;
             }
 
-            Transform src = ragdollRoot != null ? ragdollRoot : transform;
+            Transform source = ragdollRoot != null ? ragdollRoot : transform;
 
-            Vector3 pos = src.position + flagOffset;
-            Quaternion rot = flagPrefab.transform.rotation;
+            Vector3 flagPos = source.position + flagOffset;
+            Quaternion flagRot = flagPrefab.transform.rotation;
 
-            GameObject flag = Instantiate(flagPrefab, pos, rot);
-            flag.SetActive(true);
+            GameObject flagInstance = Instantiate(flagPrefab, flagPos, flagRot);
+            flagInstance.SetActive(true);
 
             if (distanceTracker != null)
             {
-                TMP_Text t = flag.GetComponentInChildren<TMP_Text>();
-                if (t != null)
+                var text = flagInstance.GetComponentInChildren<TMP_Text>();
+                if (text != null)
                 {
-                    t.text = string.Format(flagDistanceFormat, distanceTracker.CurrentDistance);
+                    float distance = distanceTracker.CurrentDistance;
+                    text.text = string.Format(flagDistanceFormat, distance);
                 }
             }
         }
 
-        // ============================================================
-        //                        PUBLIC API
-        // ============================================================
+        // ---------------- PUBLIC API ----------------
 
         public void SetToKinematic(bool state)
         {
@@ -361,9 +409,15 @@ namespace _01_Scripts.Gameplay
             _ragdollTimer = 0f;
 
             if (distanceTracker != null)
+            {
                 distanceTracker.ResetTracking();
+            }
 
             _rb.AddForce(force, ForceMode.Impulse);
+
+            // start glider boost window based on glider level
+            _gliderBoostTimeRemaining =
+                Mathf.Max(0f, baseBoostDuration + gliderLevel * boostDurationPerLevel);
 
             DOVirtual.DelayedCall(flyCamActivateDelayAfterLaunch, () =>
             {
