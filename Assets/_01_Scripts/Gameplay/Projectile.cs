@@ -2,6 +2,7 @@
 using _01_Scripts.Managers;
 using DG.Tweening;
 using Sirenix.OdinInspector;
+using TMPro;
 using UnityEngine;
 
 namespace _01_Scripts.Gameplay
@@ -10,15 +11,23 @@ namespace _01_Scripts.Gameplay
     {
         [Header("References")]
         [SerializeField] private RagdollActivator ragdollActivator;
-        [SerializeField] private DistanceTracker distanceTracker;   // <--- NEW
+        [SerializeField] private DistanceTracker distanceTracker;
 
         [Header("Settings")]
-        [SerializeField] private float flyCamActivateDelayAfterLaunch;
-        [SerializeField] private float velocityThresholdToActivateRagdoll;
+        [SerializeField] private float flyCamActivateDelayAfterLaunch = 0.2f;
+        [SerializeField] private float velocityThresholdToActivateRagdoll = 3f;
         [ShowInInspector, ReadOnly] private float _velocityDisplay;
 
-        [Header("Distance Scaling")]
-        [SerializeField] private float distanceMultiplier = 10f;
+        [Header("Flag Settings")]
+        [SerializeField] private GameObject flagPrefab;          // real prefab asset, active
+        [SerializeField] private Transform ragdollRoot;          // hips or main ragdoll root
+        [SerializeField] private Vector3 flagOffset = Vector3.zero;
+        [SerializeField] private float ragdollStopDelay = 1.2f;
+        [SerializeField] private string flagDistanceFormat = "{0:0} M";
+
+        private bool _ragdollActivated = false;
+        private bool _flagPlaced = false;
+        private float _ragdollTimer = 0f;
 
         [Header("Fly Settings")]
         public float turnStrength = 80f;
@@ -56,7 +65,6 @@ namespace _01_Scripts.Gameplay
             _inputManager = InputManager.Instance;
             _rb = GetComponent<Rigidbody>();
 
-            // make sure particles are off at start
             SetSideWaterParticles(false);
 
             if (waterEntrySplash != null)
@@ -99,7 +107,7 @@ namespace _01_Scripts.Gameplay
             if (!collision.collider.CompareTag(waterTag))
             {
                 IsAirborne = false;
-                if (debugWater) Debug.Log($"[WaterDebug] Hit solid: {collision.collider.name} → stop airborne");
+                if (debugWater) Debug.Log($"[WaterDebug] Hit solid: {collision.gameObject.name} → stop airborne");
                 SetSideWaterParticles(false);
             }
         }
@@ -142,15 +150,10 @@ namespace _01_Scripts.Gameplay
             _isOnWater = true;
             SetSideWaterParticles(true);
 
-            // stop distance tracking when first touching water
-            if (distanceTracker != null)
-            {
-                distanceTracker.StopTracking();
-            }
+            // IMPORTANT: we don't stop distance here, we want sliding distance too.
 
             if (waterEntrySplash != null && !waterEntrySplash.isPlaying)
             {
-                // place splash roughly at character position on water level
                 waterEntrySplash.transform.position = transform.position;
                 waterEntrySplash.Play();
             }
@@ -161,11 +164,7 @@ namespace _01_Scripts.Gameplay
             if (!col.CompareTag(waterTag))
                 return;
 
-            if (!_isOnWater && debugWater)
-                Debug.Log($"[WaterDebug] STAY water via {col.name}");
-
             _isOnWater = true;
-            SetSideWaterParticles(true);
         }
 
         private void HandleWaterExit(Collider col)
@@ -173,7 +172,7 @@ namespace _01_Scripts.Gameplay
             if (!col.CompareTag(waterTag))
                 return;
 
-            if (_isOnWater && debugWater)
+            if (debugWater)
                 Debug.Log($"[WaterDebug] EXIT water via {col.name}");
 
             _isOnWater = false;
@@ -188,22 +187,10 @@ namespace _01_Scripts.Gameplay
             {
                 if (ps == null) continue;
 
-                if (active)
-                {
-                    if (!ps.isPlaying)
-                    {
-                        if (debugWater) Debug.Log($"[WaterDebug] PLAY side particle: {ps.name}");
-                        ps.Play();
-                    }
-                }
-                else
-                {
-                    if (ps.isPlaying)
-                    {
-                        if (debugWater) Debug.Log($"[WaterDebug] STOP side particle: {ps.name}");
-                        ps.Stop(true, ParticleSystemStopBehavior.StopEmitting);
-                    }
-                }
+                if (active && !ps.isPlaying)
+                    ps.Play();
+                else if (!active && ps.isPlaying)
+                    ps.Stop(true, ParticleSystemStopBehavior.StopEmitting);
             }
         }
 
@@ -213,10 +200,26 @@ namespace _01_Scripts.Gameplay
         {
             _velocityDisplay = _rb.velocity.magnitude;
 
-            if (_canCheckCrash && _rb.velocity.magnitude < velocityThresholdToActivateRagdoll)
+            // trigger ragdoll once when we slow down enough
+            if (_canCheckCrash &&
+                !_ragdollActivated &&
+                _rb.velocity.magnitude < velocityThresholdToActivateRagdoll)
             {
+                _ragdollActivated = true;
+                _ragdollTimer = 0f;
+
                 ragdollActivator.ActivateRagdoll();
                 SetSideWaterParticles(false);
+            }
+
+            // once ragdoll is active, wait a bit, then place flag
+            if (_ragdollActivated && !_flagPlaced)
+            {
+                _ragdollTimer += Time.fixedDeltaTime;
+                if (_ragdollTimer >= ragdollStopDelay)
+                {
+                    PlaceFlag();
+                }
             }
 
             ControlFlying();
@@ -261,6 +264,48 @@ namespace _01_Scripts.Gameplay
             );
         }
 
+        // ---------------- FLAG & DISTANCE ----------------
+
+        private void PlaceFlag()
+        {
+            _flagPlaced = true;
+
+            if (distanceTracker != null)
+            {
+                distanceTracker.StopTracking();
+            }
+
+            if (flagPrefab == null)
+            {
+                Debug.LogWarning("[Projectile] Flag prefab not assigned.");
+                return;
+            }
+
+            // Use ragdoll root if available; fall back to projectile.
+            Transform source = ragdollRoot != null ? ragdollRoot : transform;
+
+            Vector3 flagPos = source.position + flagOffset;
+
+            // Use prefab's own rotation so it looks exactly like in prefab
+            Quaternion flagRot = flagPrefab.transform.rotation;
+
+            GameObject flagInstance = Instantiate(flagPrefab, flagPos, flagRot);
+            flagInstance.SetActive(true);
+
+            // Set distance text above flag
+            if (distanceTracker != null)
+            {
+                var text = flagInstance.GetComponentInChildren<TMP_Text>();
+                if (text != null)
+                {
+                    float distance = distanceTracker.CurrentDistance; // already scaled
+                    text.text = string.Format(flagDistanceFormat, distance);
+                }
+            }
+        }
+
+        // ---------------- PUBLIC API ----------------
+
         public void SetToKinematic(bool state)
         {
             _rb.isKinematic = state;
@@ -272,6 +317,10 @@ namespace _01_Scripts.Gameplay
 
             IsAirborne = true;
             SetToKinematic(false);
+
+            _ragdollActivated = false;
+            _flagPlaced = false;
+            _ragdollTimer = 0f;
 
             // reset distance tracking on each new launch
             if (distanceTracker != null)

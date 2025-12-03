@@ -10,28 +10,35 @@ namespace _01_Scripts.Gameplay
         [Header("References")]
         public Transform leftPalm;
         public Transform rightPalm;
+        public Transform centerAnchor;     // The pocket / red part that must follow rubber midpoint
         public Projectile projectile;
 
         [Header("Rubber Visuals")]
         public LineRenderer leftRubber;
         public LineRenderer rightRubber;
 
+        [Tooltip("Rubber width at the projectile / pocket area.")]
+        public float rubberHalfWidth = 0.3f;
+
+        [Tooltip("Height offset of the rubber tips above projectile position.")]
+        public float rubberHeightOffset = 0.1f;
+
         [Header("Slingshot Settings")]
         public float limitX;
         public float limitZ;
-        public float dragSensitivity; // lower = slower movement
+        public float dragSensitivity;
         public float launchPower = 20f;
-        public float yOffsetForLaunch;
+        public float yOffsetForLaunch = 0f;
 
         [Header("Camera")]
         public CinemachineVirtualCamera vcam;
-        public Transform cameraFollowTarget; // Proxy object that cinemachine follows
+        public Transform cameraFollowTarget;
 
         [Header("Camera Follow Settings")]
-        public float yFollowSpeed = 5f; // Smooth Y-axis follow speed
-        public float yOffset = 0f;      // Offset above projectile/ragdoll
+        public float yFollowSpeed = 5f;
+        public float yOffset = 0f;
 
-        // ----- Private -----
+        // ---- Private ----
         private Camera _mainCamera;
         private Transform _projectileTrans;
         private Transform _followSource;
@@ -40,6 +47,7 @@ namespace _01_Scripts.Gameplay
         private bool _isDragging;
         private bool _isProjectileLaunched;
 
+        // ---------------------------------------------------------
         private void OnEnable()
         {
             InputManager.Instance.OnPressStart += OnPressStart;
@@ -52,18 +60,22 @@ namespace _01_Scripts.Gameplay
             InputManager.Instance.OnPressEnd -= OnPressEnd;
         }
 
+        // ---------------------------------------------------------
         private void OnPressStart(Vector2 obj)
         {
             if (_isProjectileLaunched) return;
+
             _pressStartPos = Input.mousePosition;
             TryBeginDrag();
         }
 
         private void OnPressEnd(Vector2 obj)
         {
-            if (_isDragging) Release();
+            if (_isDragging)
+                Release();
         }
 
+        // ---------------------------------------------------------
         private void Start()
         {
             _mainCamera = Camera.main;
@@ -73,7 +85,6 @@ namespace _01_Scripts.Gameplay
 
             projectile.SetToKinematic(true);
 
-            // Set Cinemachine to follow the proxy
             vcam.Follow = cameraFollowTarget;
             vcam.LookAt = cameraFollowTarget;
 
@@ -82,7 +93,8 @@ namespace _01_Scripts.Gameplay
 
         private void Update()
         {
-            if (_isDragging) DragProjectileXZ();
+            if (_isDragging)
+                DragProjectileXZ();
         }
 
         private void LateUpdate()
@@ -90,29 +102,25 @@ namespace _01_Scripts.Gameplay
             CamFollowerUpdate();
         }
 
+        // ---------------------------------------------------------
         private void CamFollowerUpdate()
         {
             Vector3 pos = cameraFollowTarget.position;
 
-            // ALWAYS follow X and Z
             pos.x = _followSource.position.x;
             pos.z = _followSource.position.z;
 
-            // ALWAYS follow Y smoothly (projectile AND ragdoll)
             float targetY = _followSource.position.y + yOffset;
-            pos.y = Mathf.Lerp(
-                pos.y,
-                targetY,
-                Time.deltaTime * yFollowSpeed
-            );
+            pos.y = Mathf.Lerp(pos.y, targetY, Time.deltaTime * yFollowSpeed);
 
-            // Apply final camera follow target position
             cameraFollowTarget.position = pos;
         }
 
+        // ---------------------------------------------------------
         private void TryBeginDrag()
         {
             Ray ray = _mainCamera.ScreenPointToRay(Input.mousePosition);
+
             if (Physics.Raycast(ray, out RaycastHit hit, 1000f))
             {
                 if (hit.rigidbody == projectile.GetRigidbody())
@@ -123,81 +131,95 @@ namespace _01_Scripts.Gameplay
             }
         }
 
+        // ---------------------------------------------------------
         private void DragProjectileXZ()
         {
             Vector2 currentPos = Input.mousePosition;
             Vector2 delta = currentPos - _pressStartPos;
 
-            // Convert screen delta to normalized values
             float dx = (delta.x / Screen.width) * dragSensitivity;
             float dz = (delta.y / Screen.height) * dragSensitivity;
 
-            // Create offset from drag
             Vector3 offset = new Vector3(dx * limitX, 0f, dz * limitZ);
 
-            // Clamp per axis
             offset.x = Mathf.Clamp(offset.x, -limitX, limitX);
             offset.z = Mathf.Clamp(offset.z, -limitZ, limitZ);
 
-            // Apply to starting position
             Vector3 newPos = _projectileStartPos + offset;
 
-            // Lock Y axis
             newPos.y = _projectileStartPos.y;
 
-            // *** NEW: orient projectile towards launch direction while dragging ***
-            // Launch direction is from pulled position back to start position.
-            Vector3 aimDir = _projectileStartPos - newPos;   // where it will fly when released
-            aimDir.y = 0f;                                   // keep it flat on XZ
+            // Orient projectile while dragging
+            Vector3 aimDir = _projectileStartPos - newPos;
+            aimDir.y = 0f;
 
             if (aimDir.sqrMagnitude > 0.0001f)
-            {
                 _projectileTrans.forward = aimDir.normalized;
-            }
-            // *** END NEW ***
 
             _projectileTrans.position = newPos;
 
             UpdateRubberVisuals(newPos);
         }
 
+        // ---------------------------------------------------------
         private void Release()
         {
             _isDragging = false;
             _isProjectileLaunched = true;
 
-            // Direction to launch (XZ only)
             Vector3 dir = new Vector3(
                 _projectileStartPos.x - _projectileTrans.position.x,
                 yOffsetForLaunch,
-                _projectileStartPos.z - _projectileTrans.position.z
-            );
+                _projectileStartPos.z - _projectileTrans.position.z);
 
             float stretchAmount = dir.magnitude;
 
             projectile.LaunchProjectile(dir.normalized * stretchAmount * launchPower);
 
-            // Reset rubber visuals
             UpdateRubberVisuals(_projectileStartPos);
         }
 
+        // ---------------------------------------------------------
+        // ⭐ NEW POCKET-FOLLOWING RUBBER SYSTEM
+        // ---------------------------------------------------------
         private void UpdateRubberVisuals(Vector3 projectilePos)
         {
+            if ((leftRubber == null && rightRubber == null))
+                return;
+
+            // 1) Compute base point near projectile
+            Vector3 up = Vector3.up;
+            Vector3 projRight = _projectileTrans.right;
+
+            Vector3 basePos = projectilePos + up * rubberHeightOffset;
+
+            Vector3 leftTip = basePos - projRight * rubberHalfWidth;
+            Vector3 rightTip = basePos + projRight * rubberHalfWidth;
+
+            // 2) Move pocket to midpoint (THIS FIXES YOUR ISSUE)
+            if (centerAnchor != null)
+            {
+                centerAnchor.position = (leftTip + rightTip) * 0.5f;
+            }
+
+            // 3) Update left rubber
             if (leftRubber != null)
             {
                 leftRubber.positionCount = 2;
                 leftRubber.SetPosition(0, leftPalm.position);
-                leftRubber.SetPosition(1, projectilePos);
+                leftRubber.SetPosition(1, leftTip);
             }
 
+            // 4) Update right rubber
             if (rightRubber != null)
             {
                 rightRubber.positionCount = 2;
                 rightRubber.SetPosition(0, rightPalm.position);
-                rightRubber.SetPosition(1, projectilePos);
+                rightRubber.SetPosition(1, rightTip);
             }
         }
 
+        // ---------------------------------------------------------
         public void ChangeFollowSource(Transform newSource)
         {
             _followSource = newSource;
