@@ -43,6 +43,10 @@ namespace _01_Scripts.Gameplay
         [Tooltip("Upgrade level for glider (0 = no boost).")]
         [SerializeField] private int gliderLevel = 0;
 
+        [Header("Airborne Speed Boost")]
+        [SerializeField] private float airborneForwardBoost = 0.3f;      // base boost
+        [SerializeField] private float airborneBoostPerLevel = 0.5f;     // upgrade scaling
+
         [Tooltip("Base upward acceleration during boost (at level 0).")]
         [SerializeField] private float baseLift = 0f;
 
@@ -280,11 +284,24 @@ namespace _01_Scripts.Gameplay
                 }
             }
 
+            // ---------- AIRBORNE SPEED BOOST ----------
+            if (IsAirborne && !_rb.isKinematic && !_ragdollActivated)
+            {
+                // horizontal forward
+                Vector3 flatForward = transform.forward;
+                flatForward.y = 0f;
+                flatForward.Normalize();
+
+                float boost = airborneForwardBoost + airborneBoostPerLevel * gliderLevel;
+                _rb.AddForce(flatForward * boost, ForceMode.Acceleration);
+            }
+
             // ---------- BOARD DRAG CONTROL (SURFACE GLIDE) ----------
             ApplyBoardDrag();
 
             ControlFlying();
         }
+
 
         // ---------------- BOARD DRAG HELPER ----------------
 
@@ -321,20 +338,24 @@ namespace _01_Scripts.Gameplay
         private void ControlFlying()
         {
             if (!IsAirborne || !_isDragging) return;
-
             if (_rb.isKinematic) return;
 
+            // 1) Read input left/right
             float screenX = _inputManager.ScreenPosition.x;
             float horizontal = (screenX / Screen.width) * 2f - 1f;
 
+            // 2) Turn around Y only (like a plane)
             float turnAmount = horizontal * turnStrength * Time.fixedDeltaTime;
             transform.Rotate(0f, turnAmount, 0f, Space.World);
 
+            // 3) Tilt (lean) visually, but don't let X tilt go wild
             float targetTiltZ = -horizontal * tiltAmount;
 
+            // keep yaw (Y), force pitch (X) to 0 to avoid nose-up/nose-down madness
+            float currentYaw = transform.eulerAngles.y;
             Quaternion targetRotation = Quaternion.Euler(
-                transform.eulerAngles.x,
-                transform.eulerAngles.y,
+                0f,              // force flat pitch in world space
+                currentYaw,
                 targetTiltZ
             );
 
@@ -344,14 +365,31 @@ namespace _01_Scripts.Gameplay
                 tiltSpeed * Time.fixedDeltaTime
             );
 
-            float speed = _rb.velocity.magnitude;
-            Vector3 desiredVelocity = transform.forward * speed;
+            // 4) Steer HORIZONTAL velocity only (XZ), keep current vertical speed
+            Vector3 vel = _rb.velocity;
 
-            _rb.velocity = Vector3.Lerp(
-                _rb.velocity,
-                desiredVelocity,
-                steerSharpness * Time.fixedDeltaTime
-            );
+            // horizontal velocity (on XZ plane)
+            Vector3 horizVel = new Vector3(vel.x, 0f, vel.z);
+            float speed = horizVel.magnitude;
+
+            if (speed > 0.01f)
+            {
+                // only use horizontal forward direction
+                Vector3 flatForward = transform.forward;
+                flatForward.y = 0f;
+                flatForward.Normalize();
+
+                Vector3 desiredHorizVel = flatForward * speed;
+
+                // steer horizontal part toward forward
+                Vector3 newHorizVel = Vector3.Lerp(
+                    horizVel,
+                    desiredHorizVel,
+                    steerSharpness * Time.fixedDeltaTime
+                );
+
+                _rb.velocity = new Vector3(newHorizVel.x, vel.y, newHorizVel.z);
+            }
         }
 
         // ---------------- FLAG & DISTANCE ----------------
