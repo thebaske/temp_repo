@@ -25,9 +25,9 @@ Material:
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
-  - _ALPHATEST_ON
   - _OVERLAY_UV_CHANNEL_UV0
-  m_InvalidKeywords: []
+  m_InvalidKeywords:
+  - _ALPHATEST_ON
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -87,7 +87,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Triplanar_Texture_Top:
-        m_Texture: {fileID: 2800000, guid: bb0c2d617ec649d4b90b166e8bd3776e, type: 3}
+        m_Texture: {fileID: 2800000, guid: ba8118ad729614644b6ae21bea275c3a, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - unity_Lightmaps:
@@ -124,8 +124,8 @@ Material:
     - _BUILTIN_ZWriteControl: 0
     - _Blend: 0
     - _BlendModePreserveSpecular: 0
-    - _Bottom_Metallic: 0
-    - _Bottom_Smoothness: 0
+    - _Bottom_Metallic: 0.492
+    - _Bottom_Smoothness: 0.967
     - _BumpScale: 1
     - _CastShadows: 1
     - _Cull: 2
@@ -165,7 +165,7 @@ Material:
     - _QueueOffset: 0
     - _ReceiveShadows: 1
     - _Sea_Level: 0
-    - _Side_Metallic: 0
+    - _Side_Metallic: 1
     - _Side_Smoothness: 0
     - _Smoothness: 0.2
     - _SmoothnessTextureChannel: 0
@@ -187,21 +187,21 @@ Material:
     - _SrcBlend: 1
     - _Surface: 0
     - _Tiling: 0.2
-    - _Top_Metallic: 0
-    - _Top_Smoothness: 0
+    - _Top_Metallic: 0.737
+    - _Top_Smoothness: 0.563
     - _Triplanar_Emission_Blend: 1
     - _Triplanar_Emission_Fade: 1
     - _Triplanar_Emission_Intensity: 1
     - _Triplanar_Emission_Tiling: 0.25
     - _Triplanar_Emission_Top_To_Side_Difference: 0
-    - _Triplanar_Fade: 1
+    - _Triplanar_Fade: 0
     - _Triplanar_Intensity: 1
     - _Triplanar_Normal_Fade: 5.9
     - _Triplanar_Normal_Intensity_Bottom: 1
     - _Triplanar_Normal_Intensity_Side: 1
     - _Triplanar_Normal_Intensity_Top: 1
     - _Triplanar_Normal_Top_To_Side_Difference: 0.2
-    - _Triplanar_Top_To_Side_Difference: 0.2
+    - _Triplanar_Top_To_Side_Difference: 0
     - _UVSec: 0
     - _Wave_Object_Offset: 0
     - _Wave_Scale: 1
