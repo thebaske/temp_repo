@@ -1,0 +1,39 @@
+using System;
+using TMPro;
+using UnityEngine;
+
+namespace _01_Scripts.Gameplay
+{
+    public class Flag : MonoBehaviour
+    {
+        [Header("Flag Settings")]
+        [SerializeField] private TMP_Text distanceTxt;
+        [SerializeField] private Vector3 flagOffset = Vector3.zero;
+        [SerializeField] private float ragdollStopDelay = 1.2f;
+        [SerializeField] private string flagDistanceFormat = "{0:0} M";
+
+        private void Start()
+        {
+            Projectile.Instance.OnCrashed += OnCrashed;
+        }
+
+        private void OnDisable()
+        {
+            Projectile.Instance.OnCrashed -= OnCrashed;
+        }
+
+        private void OnCrashed()
+        {
+            PlaceFlag();
+        }
+
+        private void PlaceFlag()
+        {
+            Vector3 flagPos = Projectile.Instance.GetRagdollRoot().position + flagOffset;
+            transform.position = flagPos;
+
+            float distance = DistanceTracker.Instance.CurrentDistance;
+            distanceTxt.text = string.Format(flagDistanceFormat, distance);
+        }
+    }
+}

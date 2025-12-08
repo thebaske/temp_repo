@@ -108,7 +108,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 16777215
+    rgba: 4294967295
   m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -180,6 +180,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3404073642439292383}
+  - component: {fileID: 433891480793839034}
   m_Layer: 0
   m_Name: Flag
   m_TagString: Untagged
@@ -197,12 +198,28 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -0.4542585, y: 23.405373, z: 51.288914}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 2.963644, y: 2.9636438, z: 2.9636438}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8052346239801631697}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &433891480793839034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4489544186626428779}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed913d1b654bf194097dca46d57b5941, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  distanceTxt: {fileID: 1315514558631060986}
+  flagOffset: {x: 0, y: 0, z: 0}
+  ragdollStopDelay: 1.2
+  flagDistanceFormat: '{0:0} M'
 --- !u!1 &7439744754050776896
 GameObject:
   m_ObjectHideFlags: 0
