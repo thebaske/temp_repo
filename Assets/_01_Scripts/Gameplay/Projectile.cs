@@ -12,6 +12,8 @@ namespace _01_Scripts.Gameplay
         [Header("References")]
         [SerializeField] private RagdollActivator ragdollActivator;
         [SerializeField] private DistanceTracker distanceTracker;
+        [SerializeField] private SteerLean spineLean;
+        [SerializeField] private SimpleHandGrip handGrip;
 
         [Header("Settings")]
         [SerializeField] private float flyCamActivateDelayAfterLaunch = 0.2f;
@@ -106,6 +108,14 @@ namespace _01_Scripts.Gameplay
         {
             _inputManager = InputManager.Instance;
             _rb = GetComponent<Rigidbody>();
+
+            // NEW: auto-assign handGrip if not wired in inspector
+            if (handGrip == null)
+            {
+                handGrip = GetComponentInChildren<SimpleHandGrip>();
+                if (handGrip == null)
+                    Debug.LogWarning("[Projectile] SimpleHandGrip not found in children!", this);
+            }
 
             // you can zero out Rigidbody.drag in inspector and let code control it
             _rb.drag = airDrag;
@@ -256,6 +266,9 @@ namespace _01_Scripts.Gameplay
 
                 // stop glider boost once we ragdoll
                 _gliderBoostTimeRemaining = 0f;
+
+                if (handGrip != null)
+                    handGrip.SetActive(IsAirborne && !_ragdollActivated);
             }
 
             // once ragdoll is active, wait a bit, then place flag
@@ -300,6 +313,10 @@ namespace _01_Scripts.Gameplay
             ApplyBoardDrag();
 
             ControlFlying();
+
+            // hands grip glider only while flying and not ragdolled
+            if (handGrip != null)
+                handGrip.SetActive(IsAirborne && !_ragdollActivated);
         }
 
 
@@ -343,6 +360,8 @@ namespace _01_Scripts.Gameplay
             // 1) Read input left/right
             float screenX = _inputManager.ScreenPosition.x;
             float horizontal = (screenX / Screen.width) * 2f - 1f;
+            if (spineLean != null)
+                spineLean.steerInput = horizontal;
 
             // 2) Turn around Y only (like a plane)
             float turnAmount = horizontal * turnStrength * Time.fixedDeltaTime;
@@ -456,6 +475,9 @@ namespace _01_Scripts.Gameplay
             // start glider boost window based on glider level
             _gliderBoostTimeRemaining =
                 Mathf.Max(0f, baseBoostDuration + gliderLevel * boostDurationPerLevel);
+
+            if (handGrip != null)
+                handGrip.SetActive(true);
 
             DOVirtual.DelayedCall(flyCamActivateDelayAfterLaunch, () =>
             {

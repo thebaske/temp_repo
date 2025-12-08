@@ -48,17 +48,34 @@ namespace _01_Scripts.Gameplay
         private bool _isProjectileLaunched;
 
         // ---------------------------------------------------------
+        private InputManager inputManager;
+
+        private void Awake()
+        {
+            inputManager = InputManager.Instance;
+        }
+
         private void OnEnable()
         {
-            InputManager.Instance.OnPressStart += OnPressStart;
-            InputManager.Instance.OnPressEnd += OnPressEnd;
+            if (inputManager == null)
+                inputManager = InputManager.Instance;
+
+            if (inputManager != null)
+            {
+                inputManager.OnPressStart += OnPressStart;
+                inputManager.OnPressEnd += OnPressEnd;
+            }
         }
 
         private void OnDisable()
         {
-            InputManager.Instance.OnPressStart -= OnPressStart;
-            InputManager.Instance.OnPressEnd -= OnPressEnd;
+            if (inputManager == null) return;
+
+            inputManager.OnPressStart -= OnPressStart;
+            inputManager.OnPressEnd -= OnPressEnd;
         }
+
+
 
         // ---------------------------------------------------------
         private void OnPressStart(Vector2 obj)
