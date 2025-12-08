@@ -35,17 +35,16 @@ namespace _01_Scripts.Gameplay
 
         public bool IsAirborne { get; set; }
 
-        [Tooltip("Optional one-shot splash on first water touch")]
-        [SerializeField] private ParticleSystem waterEntrySplash;
-
         // Private
         private InputManager _inputManager;
+        private UpgradesManager _upgradesManager;
         private Rigidbody _rb;
         private bool _isDragging;
         private bool _canCheckCrash;
         private bool _isOnWater;
         private bool _isOnGround;
         private bool _hasCrashed;
+        private float _gliderBoostTimeRemaining;
         
         private ParticleSystem.EmissionModule emission1;
         private ParticleSystem.EmissionModule emission2;
@@ -65,6 +64,8 @@ namespace _01_Scripts.Gameplay
 
         private void Start()
         {
+            _upgradesManager = UpgradesManager.Instance;
+            
             handGrip.SetActive(true);
 
             emission1 = waterSurfaceParticleLeft.emission;
@@ -100,8 +101,6 @@ namespace _01_Scripts.Gameplay
 
         private void OnCollisionEnter(Collision collision)
         {
-            Debug.LogWarning($"Enter collision with {collision.gameObject.name}");
-            
             // Crash
             if (collision.gameObject.layer.IsInMask(environmentLayer))
             {
@@ -122,8 +121,6 @@ namespace _01_Scripts.Gameplay
 
         private void OnCollisionExit(Collision collision)
         {
-            Debug.LogWarning($"Exit collision with {collision.gameObject.name}");
-            
             if (collision.gameObject.layer.IsInMask(waterLayer))
             {
                 _isOnWater = false;
@@ -137,44 +134,18 @@ namespace _01_Scripts.Gameplay
         
         private void HandleWaterEnter()
         {
-            Debug.LogWarning("ENTER WATER");
             PlaySideWaterParticles(true);
-
-            /*if (!waterEntrySplash.isEmitting)
-            {
-                waterEntrySplash.Play();
-            }*/
         }
 
         private void HandleWaterExit()
         {
-            Debug.LogWarning("EXIT WATER");
             PlaySideWaterParticles(false);
-            
-            /*if (waterEntrySplash.isEmitting)
-            {
-                waterEntrySplash.Stop();
-            }*/
         }
 
         private void PlaySideWaterParticles(bool active)
         {
             emission1.enabled = active;
             emission2.enabled = active;
-            
-            /*foreach (var ps in sideWaterParticles)
-            {
-                if (active && !ps.isEmitting)
-                {
-                    Debug.LogWarning("PLAY");
-                    ps.emission.enabled = true;
-                }
-                else if (!active && ps.isEmitting)
-                {
-                    Debug.LogWarning("STOP");
-                    ps.Stop();
-                }
-            }*/
         }
 
         private void FixedUpdate()
@@ -189,38 +160,43 @@ namespace _01_Scripts.Gameplay
                 Crash();
             }
 
-            /*// ---------- GLIDER LIFT BOOST (AIR TIME) ----------
-            if (IsAirborne &&
-                !_rb.isKinematic &&
-                !_ragdollActivated &&
-                !_isOnWater &&                     // only true air, not sliding on water
-                _gliderBoostTimeRemaining > 0f)
+            // GLIDER LIFT BOOST (AIR TIME) // only true air, not sliding on water
+            ApplyGliderLiftBoost();
+
+            // AIRBORNE SPEED BOOST
+            ApplyAirborneBoost();
+
+            ApplyBoardDrag();
+
+            ControlFlying();
+        }
+
+        private void ApplyGliderLiftBoost()
+        {
+            if (IsAirborne && !_rb.isKinematic && !_isOnWater && !_isOnGround && _gliderBoostTimeRemaining > 0f)
             {
                 _gliderBoostTimeRemaining -= Time.fixedDeltaTime;
 
-                float liftAccel = baseLift + gliderLevel * liftPerLevel;
+                float liftAccel = _upgradesManager.GetCalculatedGliderLift();
                 if (liftAccel > 0f)
                 {
                     _rb.AddForce(Vector3.up * liftAccel, ForceMode.Acceleration);
                 }
             }
+        }
 
-            // ---------- AIRBORNE SPEED BOOST ----------
-            if (IsAirborne && !_rb.isKinematic && !_ragdollActivated)
+        private void ApplyAirborneBoost()
+        {
+            if (IsAirborne && !_rb.isKinematic)
             {
                 // horizontal forward
                 Vector3 flatForward = transform.forward;
                 flatForward.y = 0f;
                 flatForward.Normalize();
 
-                float boost = airborneForwardBoost + airborneBoostPerLevel * gliderLevel;
+                float boost = _upgradesManager.GetAirborneForwardBoost();
                 _rb.AddForce(flatForward * boost, ForceMode.Acceleration);
-            }*/
-
-            // ---------- BOARD DRAG CONTROL (SURFACE GLIDE) ----------
-            ApplyBoardDrag();
-
-            ControlFlying();
+            }
         }
         
         private void Crash()
@@ -232,38 +208,23 @@ namespace _01_Scripts.Gameplay
             ragdollActivator.ActivateRagdoll();
             PlaySideWaterParticles(false);
             
+            _rb.drag = _upgradesManager.GetBaseSurfaceDrag();
+            
             OnCrashed?.Invoke();
         }
 
         private void ApplyBoardDrag()
         {
-            if (_rb == null) return;
-
-            /*// If ragdolled, keep normal surface drag so we don't slide forever
-            if (_ragdollActivated)
-            {
-                _rb.drag = baseSurfaceDrag;
-                return;
-            }
-
             // Airborne (not on water / not grounded): use air drag
-            if (IsAirborne && !_isOnWater)
+            if (IsAirborne && !_isOnWater && !_isOnGround)
             {
-                _rb.drag = airDrag;
+                _rb.drag = _upgradesManager.GetBaseAirDrag();
             }
             else
             {
-                // On water or grounded: use reduced surface drag based on board level
-                float factor = 1f - dragReductionPerLevel * boardLevel;
-                // factor in [minFactor, 1]
-                float minFactor = minSurfaceDrag / Mathf.Max(baseSurfaceDrag, 0.0001f);
-                factor = Mathf.Clamp(factor, minFactor, 1f);
-
-                _rb.drag = baseSurfaceDrag * factor;
-            }*/
+                _rb.drag = _upgradesManager.GetCalculatedSurfaceDrag();
+            }
         }
-
-        // ---------------- FLY CONTROL ----------------
 
         private void ControlFlying()
         {
@@ -273,8 +234,8 @@ namespace _01_Scripts.Gameplay
             // 1) Read input left/right
             float screenX = _inputManager.ScreenPosition.x;
             float horizontal = (screenX / Screen.width) * 2f - 1f;
-            if (spineLean != null)
-                spineLean.steerInput = horizontal;
+            
+            spineLean.steerInput = horizontal;
 
             // 2) Turn around Y only (like a plane)
             float turnAmount = horizontal * turnStrength * Time.fixedDeltaTime;
@@ -339,7 +300,7 @@ namespace _01_Scripts.Gameplay
             _rb.AddForce(force, ForceMode.Impulse);
 
             // start glider boost window based on glider level
-           //_gliderBoostTimeRemaining = Mathf.Max(0f, baseBoostDuration + gliderLevel * boostDurationPerLevel);
+            _gliderBoostTimeRemaining = Mathf.Max(0f, _upgradesManager.GetGliderBoostDuration());
 
             handGrip.SetActive(true);
 

@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace _01_Scripts.Managers
@@ -45,5 +46,33 @@ namespace _01_Scripts.Managers
 
         [Tooltip("Air drag when fully airborne (usually small or zero).")]
         [SerializeField] private float airDrag = 0.02f;
+
+        public static UpgradesManager Instance { get; private set; }
+        
+        private void Awake()
+        {
+            Instance = this;
+        }
+
+        public float GetCalculatedSurfaceDrag()
+        {
+            // On water or grounded: use reduced surface drag based on board level
+            float factor = 1f - dragReductionPerLevel * boardLevel;
+            // factor in [minFactor, 1]
+            float minFactor = minSurfaceDrag / Mathf.Max(baseSurfaceDrag, 0.0001f);
+            factor = Mathf.Clamp(factor, minFactor, 1f);
+
+            return baseSurfaceDrag * factor;
+        }
+        
+        public float GetAirborneForwardBoost() => airborneForwardBoost + airborneBoostPerLevel * gliderLevel;
+        
+        public float GetCalculatedGliderLift() => baseLift + liftPerLevel * gliderLevel;
+        
+        public float GetGliderBoostDuration() => baseBoostDuration + gliderLevel * boostDurationPerLevel;
+        
+        public float GetBaseAirDrag() => airDrag;
+        
+        public float GetBaseSurfaceDrag() => baseSurfaceDrag;
     }
 }
