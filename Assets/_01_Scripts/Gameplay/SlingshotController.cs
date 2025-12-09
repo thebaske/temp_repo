@@ -46,43 +46,30 @@ namespace _01_Scripts.Gameplay
         private Vector2 _pressStartPos;
         private bool _isDragging;
         private bool _isProjectileLaunched;
-
-        // ---------------------------------------------------------
-        private InputManager inputManager;
+        private InputManager _inputManager;
 
         private void Awake()
         {
-            inputManager = InputManager.Instance;
+            _inputManager = InputManager.Instance;
         }
 
         private void OnEnable()
         {
-            if (inputManager == null)
-                inputManager = InputManager.Instance;
-
-            if (inputManager != null)
-            {
-                inputManager.OnPressStart += OnPressStart;
-                inputManager.OnPressEnd += OnPressEnd;
-            }
+            _inputManager.OnPressStart += OnPressStart;
+            _inputManager.OnPressEnd += OnPressEnd;
         }
 
         private void OnDisable()
         {
-            if (inputManager == null) return;
-
-            inputManager.OnPressStart -= OnPressStart;
-            inputManager.OnPressEnd -= OnPressEnd;
+            _inputManager.OnPressStart -= OnPressStart;
+            _inputManager.OnPressEnd -= OnPressEnd;
         }
 
-
-
-        // ---------------------------------------------------------
-        private void OnPressStart(Vector2 obj)
+        private void OnPressStart(Vector2 value)
         {
             if (_isProjectileLaunched) return;
 
-            _pressStartPos = Input.mousePosition;
+            _pressStartPos = value;
             TryBeginDrag();
         }
 
@@ -92,7 +79,6 @@ namespace _01_Scripts.Gameplay
                 Release();
         }
 
-        // ---------------------------------------------------------
         private void Start()
         {
             _mainCamera = Camera.main;
@@ -119,7 +105,6 @@ namespace _01_Scripts.Gameplay
             CamFollowerUpdate();
         }
 
-        // ---------------------------------------------------------
         private void CamFollowerUpdate()
         {
             Vector3 pos = cameraFollowTarget.position;
@@ -133,10 +118,9 @@ namespace _01_Scripts.Gameplay
             cameraFollowTarget.position = pos;
         }
 
-        // ---------------------------------------------------------
         private void TryBeginDrag()
         {
-            Ray ray = _mainCamera.ScreenPointToRay(Input.mousePosition);
+            Ray ray = _mainCamera.ScreenPointToRay(_pressStartPos);
 
             if (Physics.Raycast(ray, out RaycastHit hit, 1000f))
             {
@@ -148,10 +132,9 @@ namespace _01_Scripts.Gameplay
             }
         }
 
-        // ---------------------------------------------------------
         private void DragProjectileXZ()
         {
-            Vector2 currentPos = Input.mousePosition;
+            Vector2 currentPos = _inputManager.ScreenPosition;
             Vector2 delta = currentPos - _pressStartPos;
 
             float dx = (delta.x / Screen.width) * dragSensitivity;
@@ -178,7 +161,6 @@ namespace _01_Scripts.Gameplay
             UpdateRubberVisuals(newPos);
         }
 
-        // ---------------------------------------------------------
         private void Release()
         {
             _isDragging = false;
@@ -195,16 +177,10 @@ namespace _01_Scripts.Gameplay
 
             UpdateRubberVisuals(_projectileStartPos);
         }
-
-        // ---------------------------------------------------------
-        // ⭐ NEW POCKET-FOLLOWING RUBBER SYSTEM
-        // ---------------------------------------------------------
+        
         private void UpdateRubberVisuals(Vector3 projectilePos)
         {
-            if ((leftRubber == null && rightRubber == null))
-                return;
-
-            // 1) Compute base point near projectile
+            // Compute base point near projectile
             Vector3 up = Vector3.up;
             Vector3 projRight = _projectileTrans.right;
 
@@ -213,30 +189,20 @@ namespace _01_Scripts.Gameplay
             Vector3 leftTip = basePos - projRight * rubberHalfWidth;
             Vector3 rightTip = basePos + projRight * rubberHalfWidth;
 
-            // 2) Move pocket to midpoint (THIS FIXES YOUR ISSUE)
-            if (centerAnchor != null)
-            {
-                centerAnchor.position = (leftTip + rightTip) * 0.5f;
-            }
+            // Move pocket to midpoint
+            centerAnchor.position = (leftTip + rightTip) * 0.5f;
 
-            // 3) Update left rubber
-            if (leftRubber != null)
-            {
-                leftRubber.positionCount = 2;
-                leftRubber.SetPosition(0, leftPalm.position);
-                leftRubber.SetPosition(1, leftTip);
-            }
+            // Update left rubber
+            leftRubber.positionCount = 2;
+            leftRubber.SetPosition(0, leftPalm.position);
+            leftRubber.SetPosition(1, leftTip);
 
-            // 4) Update right rubber
-            if (rightRubber != null)
-            {
-                rightRubber.positionCount = 2;
-                rightRubber.SetPosition(0, rightPalm.position);
-                rightRubber.SetPosition(1, rightTip);
-            }
+            // Update right rubber
+            rightRubber.positionCount = 2;
+            rightRubber.SetPosition(0, rightPalm.position);
+            rightRubber.SetPosition(1, rightTip);
         }
 
-        // ---------------------------------------------------------
         public void ChangeFollowSource(Transform newSource)
         {
             _followSource = newSource;
