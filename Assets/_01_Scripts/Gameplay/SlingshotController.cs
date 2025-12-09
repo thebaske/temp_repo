@@ -26,6 +26,9 @@ namespace _01_Scripts.Gameplay
         [Header("Slingshot Settings")]
         public float limitX;
         public float limitZ;
+        public float limitStretchSide;
+        public float limitStretchFront;
+        public float limitStretchBack;
         public float dragSensitivity;
         public float launchPower = 20f;
         public float yOffsetForLaunch = 0f;
@@ -131,7 +134,7 @@ namespace _01_Scripts.Gameplay
                 }
             }
         }
-
+        
         private void DragProjectileXZ()
         {
             Vector2 currentPos = _inputManager.ScreenPosition;
@@ -140,16 +143,19 @@ namespace _01_Scripts.Gameplay
             float dx = (delta.x / Screen.width) * dragSensitivity;
             float dz = (delta.y / Screen.height) * dragSensitivity;
 
-            Vector3 offset = new Vector3(dx * limitX, 0f, dz * limitZ);
+            // Feel multiply dz by a Z-limit value (use the larger one)
+            float dzMultiplier = dz * (dz >= 0f ? limitStretchFront : limitStretchBack);
 
+            Vector3 offset = new Vector3(dx * limitX, 0f, dzMultiplier);
+
+            // Clamp X and Z
             offset.x = Mathf.Clamp(offset.x, -limitX, limitX);
-            offset.z = Mathf.Clamp(offset.z, -limitZ, limitZ);
+            offset.z = Mathf.Clamp(offset.z, -limitStretchBack, limitStretchFront);
 
             Vector3 newPos = _projectileStartPos + offset;
-
             newPos.y = _projectileStartPos.y;
 
-            // Orient projectile while dragging
+            // Rotate projectile
             Vector3 aimDir = _projectileStartPos - newPos;
             aimDir.y = 0f;
 
