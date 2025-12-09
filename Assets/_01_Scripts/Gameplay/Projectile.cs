@@ -13,7 +13,7 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private RagdollActivator ragdollActivator;
         [SerializeField] private SteerLean spineLean;
         [SerializeField] private SimpleHandGrip handGrip;
-        [SerializeField] private Transform ragdollRoot;
+        [SerializeField] private Rigidbody ragdollRootRb;
         [SerializeField] private ParticleSystem waterSurfaceParticleLeft;
         [SerializeField] private ParticleSystem waterSurfaceParticleRight;
         
@@ -26,7 +26,9 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private float flyCamActivateDelayAfterLaunch = 0.2f;
         [SerializeField] private float velocityThresholdToActivateRagdoll = 3f;
         [ShowInInspector, ReadOnly] private float _velocityDisplay;
-
+        [ShowInInspector, ReadOnly] private float _ragdollVelocityDisplay;
+        [SerializeField] private float ragdollStopVelocityThreshold;
+        
         [Header("Fly Settings")]
         public float turnStrength = 80f;
         public float tiltAmount = 25f;
@@ -44,6 +46,7 @@ namespace _01_Scripts.Gameplay
         private bool _isOnWater;
         private bool _isOnGround;
         private bool _hasCrashed;
+        private bool _hasStoppedAfterCrash;
         private float _gliderBoostTimeRemaining;
         
         private ParticleSystem.EmissionModule emission1;
@@ -51,6 +54,7 @@ namespace _01_Scripts.Gameplay
         
         // Events
         public Action OnCrashed;
+        public Action OnCrashStopped;
         
         public static Projectile Instance { get; private set; } 
         
@@ -152,7 +156,21 @@ namespace _01_Scripts.Gameplay
         {
             _velocityDisplay = _rb.velocity.magnitude;
 
-            if (_hasCrashed) return;
+            if (_hasCrashed)
+            {
+                if (!_hasStoppedAfterCrash)
+                {
+                    _ragdollVelocityDisplay = ragdollRootRb.velocity.magnitude;
+
+                    if (_ragdollVelocityDisplay < ragdollStopVelocityThreshold)
+                    {
+                        _hasStoppedAfterCrash = true;
+                        OnCrashStopped?.Invoke();
+                    }
+                }
+                
+                return;
+            }
             
             // trigger ragdoll once when we slow down enough
             if (_canCheckCrash && !_hasCrashed && _rb.velocity.magnitude < velocityThresholdToActivateRagdoll)
@@ -312,6 +330,6 @@ namespace _01_Scripts.Gameplay
 
         public Rigidbody GetRigidbody() => _rb;
         
-        public Transform GetRagdollRoot() => ragdollRoot;
+        public Transform GetRagdollRoot() => ragdollRootRb.transform;
     }
 }

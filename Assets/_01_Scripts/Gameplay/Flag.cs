@@ -14,15 +14,15 @@ namespace _01_Scripts.Gameplay
 
         private void Start()
         {
-            Projectile.Instance.OnCrashed += OnCrashed;
+            Projectile.Instance.OnCrashStopped += OnCrashStopped;
         }
 
         private void OnDisable()
         {
-            Projectile.Instance.OnCrashed -= OnCrashed;
+            Projectile.Instance.OnCrashStopped -= OnCrashStopped;
         }
 
-        private void OnCrashed()
+        private void OnCrashStopped()
         {
             PlaceFlag();
         }
