@@ -12,7 +12,8 @@ namespace _01_Scripts.Gameplay
         public Transform rightPalm;
         public Transform centerAnchor;     // The pocket / red part that must follow rubber midpoint
         public Projectile projectile;
-
+        [SerializeField] private SlingshotUpgrade upgradeReference;
+        
         [Header("Rubber Visuals")]
         public LineRenderer leftRubber;
         public LineRenderer rightRubber;
@@ -24,13 +25,10 @@ namespace _01_Scripts.Gameplay
         public float rubberHeightOffset = 0.1f;
 
         [Header("Slingshot Settings")]
-        public float limitX;
-        public float limitZ;
         public float limitStretchSide;
         public float limitStretchFront;
         public float limitStretchBack;
         public float dragSensitivity;
-        public float launchPower = 20f;
         public float yOffsetForLaunch = 0f;
 
         [Header("Camera")]
@@ -41,6 +39,9 @@ namespace _01_Scripts.Gameplay
         public float yFollowSpeed = 5f;
         public float yOffset = 0f;
 
+        // ---- Public ----
+        public bool CanLaunch { get; set; }
+        
         // ---- Private ----
         private Camera _mainCamera;
         private Transform _projectileTrans;
@@ -70,7 +71,7 @@ namespace _01_Scripts.Gameplay
 
         private void OnPressStart(Vector2 value)
         {
-            if (_isProjectileLaunched) return;
+            if (!CanLaunch || _isProjectileLaunched) return;
 
             _pressStartPos = value;
             TryBeginDrag();
@@ -146,10 +147,10 @@ namespace _01_Scripts.Gameplay
             // Feel multiply dz by a Z-limit value (use the larger one)
             float dzMultiplier = dz * (dz >= 0f ? limitStretchFront : limitStretchBack);
 
-            Vector3 offset = new Vector3(dx * limitX, 0f, dzMultiplier);
+            Vector3 offset = new Vector3(dx * limitStretchSide, 0f, dzMultiplier);
 
             // Clamp X and Z
-            offset.x = Mathf.Clamp(offset.x, -limitX, limitX);
+            offset.x = Mathf.Clamp(offset.x, -limitStretchSide, limitStretchSide);
             offset.z = Mathf.Clamp(offset.z, -limitStretchBack, limitStretchFront);
 
             Vector3 newPos = _projectileStartPos + offset;
@@ -179,7 +180,7 @@ namespace _01_Scripts.Gameplay
 
             float stretchAmount = dir.magnitude;
 
-            projectile.LaunchProjectile(dir.normalized * stretchAmount * launchPower);
+            projectile.LaunchProjectile(dir.normalized * stretchAmount * upgradeReference.GetLaunchPower());
 
             UpdateRubberVisuals(_projectileStartPos);
         }

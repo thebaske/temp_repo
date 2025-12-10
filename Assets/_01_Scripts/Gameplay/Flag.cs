@@ -9,7 +9,6 @@ namespace _01_Scripts.Gameplay
         [Header("Flag Settings")]
         [SerializeField] private TMP_Text distanceTxt;
         [SerializeField] private Vector3 flagOffset = Vector3.zero;
-        [SerializeField] private float ragdollStopDelay = 1.2f;
         [SerializeField] private string flagDistanceFormat = "{0:0} M";
 
         private void Start()

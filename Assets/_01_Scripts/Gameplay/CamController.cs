@@ -6,6 +6,7 @@ namespace _01_Scripts.Gameplay
 {
     public class CamController : MonoBehaviour
     {
+        public CinemachineVirtualCamera upgradesCam;
         public CinemachineVirtualCamera launchCam;
         public CinemachineVirtualCamera flyCam;
 
@@ -17,8 +18,9 @@ namespace _01_Scripts.Gameplay
         {
             Instance = this;
 
-            CurrentCam = launchCam;
-            launchCam.gameObject.SetActive(true);
+            CurrentCam = upgradesCam;
+            upgradesCam.gameObject.SetActive(true);
+            launchCam.gameObject.SetActive(false);
             flyCam.gameObject.SetActive(false);
         }
 
@@ -39,12 +41,6 @@ namespace _01_Scripts.Gameplay
 
         public void UseLaunchCam()
         {
-            var mainCam = Camera.main;
-            if (mainCam != null)
-            {
-                launchCam.ForceCameraPosition(mainCam.transform.position, mainCam.transform.rotation);
-            }
-
             CurrentCam.gameObject.SetActive(false);
             launchCam.gameObject.SetActive(true);
             CurrentCam = launchCam;

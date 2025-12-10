@@ -1,4 +1,5 @@
 using System;
+using DG.Tweening;
 using UnityEngine;
 
 namespace _01_Scripts.Managers
@@ -16,13 +17,16 @@ namespace _01_Scripts.Managers
             Debug.unityLogger.logEnabled = useLogging;
 
             // Put save file in cache for access
+            if (ES3.GetFiles().Length == 0)
+                ES3.Save("Test", 0);
+            
             ES3.CacheFile();
             
             //TinySauce.SubscribeOnInitFinishedEvent(OnInitFinished);
         }
 
         private void Start()
-        { 
+        {
             SceneLoaderManager.Instance.LoadScene(SceneLoaderManager.SceneID.Game);
         }
 

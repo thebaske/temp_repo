@@ -1,0 +1,111 @@
+using System;
+using _01_Scripts.Interfaces;
+using _01_Scripts.Managers;
+using UnityEngine;
+
+namespace _01_Scripts.Gameplay
+{
+    public abstract class UpgradeProgress : MonoBehaviour, ISaveData
+    {
+        [Serializable]
+        public class TierData
+        {
+            public Sprite icon;
+            public int basePrice;
+            public int priceIncreasePerLevel;
+        }
+
+        [Header("Tier Setup")]
+        public TierData[] tiers;
+
+        private const int MaxLevelsPerTier = 5;
+
+        public int CurrentTier { get; private set; }
+        public int CurrentLevel { get; private set; } 
+        public int CurrentPrice { get; private set; }
+
+        public bool IsMaxLevelOfTier => CurrentLevel >= MaxLevelsPerTier;
+        public bool HasNextTier => CurrentTier < tiers.Length - 1;
+
+        // Events
+        public event Action<UpgradeProgress, int> OnTierChanged;
+        public event Action<UpgradeProgress, int> OnLevelChanged;
+
+        private void Awake()
+        {
+            LoadData();
+            RecalculatePrice();
+        }
+
+        protected virtual void Start()
+        {
+            SaveCaller.Instance.AddSaver(this);
+        }
+
+        public void RecalculatePrice()
+        {
+            var tier = tiers[CurrentTier];
+            CurrentPrice = tier.basePrice + CurrentLevel * tier.priceIncreasePerLevel;
+        }
+
+        public Sprite GetIcon()
+        {
+            return tiers[CurrentTier].icon;
+        }
+
+        public void TryBuyUpgrade()
+        {
+            /*if (!CanAfford(CurrentPrice))
+                return;
+
+            Spend(CurrentPrice);*/
+            
+            Upgrade();
+        }
+
+        private void Upgrade()
+        {
+            if (!IsMaxLevelOfTier)
+            {
+                CurrentLevel++;
+                RecalculatePrice();
+                OnLevelChanged?.Invoke(this, CurrentLevel);
+                OnLevelChangedInternal();
+                SaveData();
+            }
+            else
+            {
+                if (!HasNextTier)
+                    return;
+                
+                CurrentTier++;
+                CurrentLevel = 1;
+                RecalculatePrice();
+                OnTierChanged?.Invoke(this, CurrentTier);
+                OnTierChangedInternal();
+                SaveData();
+            }
+        }
+
+        // Child upgrades override these for their specific logic
+        protected abstract void OnLevelChangedInternal();
+        protected abstract void OnTierChangedInternal();
+
+        public int GetTotalLevels()
+        {
+            return CurrentTier * MaxLevelsPerTier + CurrentLevel;
+        }
+        
+        public void SaveData()
+        {
+            ES3.Save($"{name}_CurrentLevel", CurrentLevel);
+            ES3.Save($"{name}_CurrentTier", CurrentTier);
+        }
+
+        public void LoadData()
+        {
+            CurrentLevel = ES3.Load($"{name}_CurrentLevel", 0);
+            CurrentTier = ES3.Load($"{name}_CurrentTier", 0);
+        }
+    }
+}
