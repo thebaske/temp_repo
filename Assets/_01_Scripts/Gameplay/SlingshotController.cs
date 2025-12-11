@@ -213,5 +213,10 @@ namespace _01_Scripts.Gameplay
             rightRubber.SetPosition(0, rightPalm.position);
             rightRubber.SetPosition(1, rightTip);
         }
+
+        public void ChangeFollowSource(Transform newSource)
+        {
+            _followSource = newSource;
+        }
     }
 }

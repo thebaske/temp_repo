@@ -7,12 +7,18 @@ namespace _01_Scripts.Gameplay
         [Header("Character root (parent of all ragdoll RBs, usually no RB here)")]
         public Transform characterRoot;
 
+        [Header("Optional: specific bone for camera to follow (pelvis/hips/etc.)")]
+        public Transform ragdollCameraTarget;
+
         [Header("Projectile components")]
         public Rigidbody projectileRb;
         public Collider projectileCollider;
 
         [Header("Velocity inheritance")]
         public float inheritVelocityMultiplier = 1f;
+
+        [Header("Camera follow")]
+        public SlingshotController slingshot;   // drag object with Slingshot3D here
 
         private Rigidbody[] _ragdollBodies;
         private Collider[] _ragdollColliders;
@@ -74,6 +80,14 @@ namespace _01_Scripts.Gameplay
                 col.enabled = true;
 
             Debug.Log("Ragdoll activated, velocity: " + inheritedVelocity);
+
+            // 🔥 tell camera which transform to follow
+            if (slingshot != null)
+            {
+                // if you assigned a pelvis/hips bone, use that; otherwise fall back to root
+                Transform target = ragdollCameraTarget != null ? ragdollCameraTarget : characterRoot;
+                slingshot.ChangeFollowSource(target);
+            }
             
             _activated = true;
         }
