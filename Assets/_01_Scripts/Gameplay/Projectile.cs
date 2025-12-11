@@ -192,6 +192,9 @@ namespace _01_Scripts.Gameplay
 
             // Board drag from upgrade
             ApplyBoardDrag();
+            
+            // Board forward boost
+            ApplyBoardBoost();
 
             ControlFlying();
         }
@@ -201,8 +204,11 @@ namespace _01_Scripts.Gameplay
             if (_isOnGround || _isOnWater) return;
             
             // Up boost
-            _rb.AddForce(Vector3.up * gliderUpgrade.GetAirborneUpBoost(), ForceMode.Acceleration);
+            _rb.AddForce(Vector3.up * gliderUpgrade.GetUplift(), ForceMode.Acceleration);
                 
+            // Temp Up boost
+            _rb.AddForce(Vector3.up * gliderUpgrade.GetAirborneTimedBoost(), ForceMode.Acceleration);
+            
             // Forward boost
             Vector3 flatForward = transform.forward;
             flatForward.y = 0f;
@@ -234,6 +240,16 @@ namespace _01_Scripts.Gameplay
             _rb.drag = boardUpgrade.GetBaseSurfaceDrag();
             
             OnCrashed?.Invoke();
+        }
+
+        private void ApplyBoardBoost()
+        {
+            // Forward boost
+            Vector3 flatForward = transform.forward;
+            flatForward.y = 0f;
+            flatForward.Normalize();
+
+            _rb.AddForce(flatForward * boardUpgrade.GetForwardTimedBoost(), ForceMode.Acceleration);
         }
 
         private void ApplyBoardDrag()

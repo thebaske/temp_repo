@@ -19773,6 +19773,10 @@ MonoBehaviour:
   baseSurfaceDrag: 0.5
   dragReductionPerLevel: 1
   minSurfaceDrag: 0.01
+  baseForwardBoost: 1
+  forwardBoostPerLevel: 0.5
+  baseForwardBoostTime: 5
+  forwardBoostTimePerLevel: 1
   airDrag: 0
 --- !u!1 &572346631
 GameObject:
@@ -32527,7 +32531,6 @@ MonoBehaviour:
   leftPalm: {fileID: 508220486}
   rightPalm: {fileID: 1017281250}
   centerAnchor: {fileID: 1485462428}
-  projectile: {fileID: 258783656}
   upgradeReference: {fileID: 2081938432}
   leftRubber: {fileID: 1381829461}
   rightRubber: {fileID: 1800634711}
@@ -32538,8 +32541,6 @@ MonoBehaviour:
   limitStretchBack: 10
   dragSensitivity: 2
   yOffsetForLaunch: 1
-  yFollowSpeed: 5
-  yOffset: 0
 --- !u!4 &1542308177
 Transform:
   m_ObjectHideFlags: 0
@@ -46324,6 +46325,10 @@ MonoBehaviour:
   airborneBoostPerLevel: 0.5
   baseLift: 5
   liftPerLevel: 0.7
+  baseUpBoost: 1
+  upBoostPerLevel: 0.7
+  baseUpBoostTime: 5
+  upBoostTimePerLevel: 1
 --- !u!1 &2059115448
 GameObject:
   m_ObjectHideFlags: 0

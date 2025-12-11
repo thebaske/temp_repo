@@ -8,9 +8,16 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private float baseSurfaceDrag;
         [SerializeField] private float dragReductionPerLevel;
         [SerializeField] private float minSurfaceDrag;
-
         [Tooltip("Air drag when fully airborne (usually small or zero).")]
         [SerializeField] private float airDrag;
+        
+        [Header("Timed Forward Boost")]
+        [SerializeField] private float baseForwardBoost;
+        [SerializeField] private float forwardBoostPerLevel;
+        [SerializeField] private float baseForwardBoostTime;
+        [SerializeField] private float forwardBoostTimePerLevel;
+        
+        private float _timer;
         
         protected override void OnLevelChangedInternal()
         {
@@ -19,7 +26,14 @@ namespace _01_Scripts.Gameplay
         protected override void OnTierChangedInternal()
         {
         }
-        
+
+        protected override void Start()
+        {
+            base.Start();
+            
+            _timer = baseForwardBoostTime + forwardBoostTimePerLevel * GetTotalLevels();;
+        }
+
         public float GetCalculatedSurfaceDrag()
         {
             // On water or grounded: use reduced surface drag based on board level
@@ -34,5 +48,15 @@ namespace _01_Scripts.Gameplay
         public float GetBaseAirDrag() => airDrag;
         
         public float GetBaseSurfaceDrag() => baseSurfaceDrag;
+        
+        public float GetForwardTimedBoost()
+        {
+            if (_timer > 0f)
+            {
+                _timer -= Time.deltaTime;
+                return baseForwardBoost + forwardBoostPerLevel * GetTotalLevels();
+            }
+            return 0f;
+        }
     }
 }

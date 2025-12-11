@@ -1,3 +1,5 @@
+using System;
+using System.Collections;
 using UnityEngine;
 
 namespace _01_Scripts.Gameplay
@@ -8,10 +10,18 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private float airborneForwardBoost = 0.3f;
         [SerializeField] private float airborneBoostPerLevel = 0.5f;
 
-        [Header("Airborne Up Boost")]
+        [Header("Uplift")]
         [SerializeField] private float baseLift;
         [SerializeField] private float liftPerLevel;
+        
+        [Header("Airborne Up Boost Timed")]
+        [SerializeField] private float baseUpBoost;
+        [SerializeField] private float upBoostPerLevel;
+        [SerializeField] private float baseUpBoostTime;
+        [SerializeField] private float upBoostTimePerLevel;
 
+        private float _timer;
+        
         protected override void OnLevelChangedInternal()
         {
         }
@@ -20,8 +30,44 @@ namespace _01_Scripts.Gameplay
         {
         }
         
+        private void OnDisable()
+        {
+            Projectile.Instance.OnLaunched -= OnLaunched;
+        }
+
+        protected override void Start()
+        {
+            base.Start();
+            
+            Projectile.Instance.OnLaunched += OnLaunched;
+        }
+
+        private void OnLaunched()
+        {
+            StartCoroutine(TimerCoroutine());
+        }
+
+        private IEnumerator TimerCoroutine()
+        {
+            _timer = baseUpBoostTime + upBoostTimePerLevel * GetTotalLevels();
+
+            while (_timer > 0f)
+            {
+                _timer -= Time.deltaTime;
+                yield return null;
+            }
+
+            _timer = 0f;
+        }
+        
         public float GetAirborneForwardBoost() => airborneForwardBoost + airborneBoostPerLevel * GetTotalLevels();
         
-        public float GetAirborneUpBoost() => baseLift + liftPerLevel * GetTotalLevels();
+        public float GetUplift() => baseLift + liftPerLevel * GetTotalLevels();
+
+        public float GetAirborneTimedBoost()
+        {
+            if (_timer > 0f) return baseUpBoost + upBoostPerLevel * GetTotalLevels();
+            return 0f;
+        }
     }
 }
