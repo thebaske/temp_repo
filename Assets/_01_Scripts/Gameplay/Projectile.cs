@@ -10,10 +10,14 @@ namespace _01_Scripts.Gameplay
     public class Projectile : MonoBehaviour
     {
         [Header("References General")]
-        [SerializeField] private RagdollActivator ragdollActivator;
+        public RagdollActivator ragdollActivator;
         [SerializeField] private SteerLean spineLean;
         [SerializeField] private SimpleHandGrip handGrip;
+        [Header("Reference physics")]
+        [SerializeField] private Rigidbody projectileRb;
+        [SerializeField] private Collider projectileCollider;
         [SerializeField] private Rigidbody ragdollRootRb;
+        [Header("Reference Other")]
         [SerializeField] private ParticleSystem waterSurfaceParticleLeft;
         [SerializeField] private ParticleSystem waterSurfaceParticleRight;
         
@@ -71,6 +75,8 @@ namespace _01_Scripts.Gameplay
 
         private void Start()
         {
+            SetToKinematic(true);
+            
             handGrip.SetActive(true);
 
             emission1 = waterSurfaceParticleLeft.emission;
@@ -107,7 +113,7 @@ namespace _01_Scripts.Gameplay
         private void OnCollisionEnter(Collision collision)
         {
             // Crash
-            if (collision.gameObject.layer.IsInMask(environmentLayer))
+            if (!_hasCrashed && collision.gameObject.layer.IsInMask(environmentLayer))
             {
                 Crash();
             }
@@ -210,8 +216,19 @@ namespace _01_Scripts.Gameplay
             _hasCrashed = true;
             
             handGrip.SetActive(false);
+
+            Vector3 lastVelocity = projectileRb.velocity;
             
-            ragdollActivator.ActivateRagdoll();
+            projectileRb.velocity = Vector3.zero;
+            projectileRb.angularVelocity = Vector3.zero;
+            projectileRb.isKinematic = true;
+            
+            projectileCollider.enabled = false;
+            
+            ragdollActivator.ActivateRagdoll(lastVelocity);
+            
+            CamController.Instance.ChangeFollowSource(GetRagdollRoot());
+            
             PlaySideWaterParticles(false);
             
             _rb.drag = boardUpgrade.GetBaseSurfaceDrag();
@@ -291,11 +308,6 @@ namespace _01_Scripts.Gameplay
             }
         }
 
-        public void SetToKinematic(bool state)
-        {
-            _rb.isKinematic = state;
-        }
-
         public void LaunchProjectile(Vector3 force)
         {
             if (IsLaunched) return;
@@ -313,6 +325,11 @@ namespace _01_Scripts.Gameplay
             {
                 CamController.Instance.UseFlyCam();
             }, false);
+        }
+
+        private void SetToKinematic(bool state)
+        {
+            _rb.isKinematic = state;
         }
 
         public Rigidbody GetRigidbody() => _rb;

@@ -7167,11 +7167,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   characterRoot: {fileID: 2672283783268530664}
-  ragdollCameraTarget: {fileID: 2672283783268530664}
-  projectileRb: {fileID: 258783654}
-  projectileCollider: {fileID: 1800117858}
-  inheritVelocityMultiplier: 1
-  slingshot: {fileID: 1542308176}
 --- !u!54 &258783654
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -7214,6 +7209,8 @@ MonoBehaviour:
   ragdollActivator: {fileID: 258783653}
   spineLean: {fileID: 5259926969315977868}
   handGrip: {fileID: 25517193}
+  projectileRb: {fileID: 258783654}
+  projectileCollider: {fileID: 1800117858}
   ragdollRootRb: {fileID: 3532668732511147078}
   waterSurfaceParticleLeft: {fileID: 229925779}
   waterSurfaceParticleRight: {fileID: 1877647573}
@@ -22986,6 +22983,7 @@ GameObject:
   - component: {fileID: 901898541}
   - component: {fileID: 901898540}
   - component: {fileID: 901898539}
+  - component: {fileID: 901898542}
   m_Layer: 0
   m_Name: Button
   m_TagString: Untagged
@@ -23057,9 +23055,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 11400000, guid: 9987c49508743b6489869f0a415a11da, type: 2}
-        m_TargetAssemblyTypeName: _01_Scripts.GameDataSystemScripts.RestartSO, Assembly-CSharp
-        m_MethodName: RestartLevel
+      - m_Target: {fileID: 901898542}
+        m_TargetAssemblyTypeName: _01_Scripts.Helpers.UIButtonSceneLoader, Assembly-CSharp
+        m_MethodName: LoadScene
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -23107,6 +23105,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 901898537}
   m_CullTransparentMesh: 1
+--- !u!114 &901898542
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 901898537}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d20e8c9163f9dff4bb90d8e0446d6c7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sceneToLoad: 2
 --- !u!1 &908315649
 GameObject:
   m_ObjectHideFlags: 0
@@ -26638,6 +26649,10 @@ MonoBehaviour:
   upgradesCam: {fileID: 1990628067}
   launchCam: {fileID: 1000644832}
   flyCam: {fileID: 648812586}
+  cameraFollowTarget: {fileID: 2109546948}
+  flagReference: {fileID: 516017845}
+  yFollowSpeed: 5
+  yOffset: 0
 --- !u!1 &1295621911
 GameObject:
   m_ObjectHideFlags: 0
@@ -32514,7 +32529,6 @@ MonoBehaviour:
   centerAnchor: {fileID: 1485462428}
   projectile: {fileID: 258783656}
   upgradeReference: {fileID: 2081938432}
-  flagReference: {fileID: 516017845}
   leftRubber: {fileID: 1381829461}
   rightRubber: {fileID: 1800634711}
   rubberHalfWidth: 0.5
@@ -32524,7 +32538,6 @@ MonoBehaviour:
   limitStretchBack: 10
   dragSensitivity: 2
   yOffsetForLaunch: 1
-  cameraFollowTarget: {fileID: 2109546948}
   yFollowSpeed: 5
   yOffset: 0
 --- !u!4 &1542308177

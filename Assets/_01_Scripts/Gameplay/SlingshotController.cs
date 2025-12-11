@@ -1,6 +1,5 @@
 ﻿using System;
 using _01_Scripts.Managers;
-using Cinemachine;
 using UnityEngine;
 
 namespace _01_Scripts.Gameplay
@@ -11,9 +10,7 @@ namespace _01_Scripts.Gameplay
         public Transform leftPalm;
         public Transform rightPalm;
         public Transform centerAnchor;     // The pocket / red part that must follow rubber midpoint
-        public Projectile projectile;
         [SerializeField] private SlingshotUpgrade upgradeReference;
-        [SerializeField] private Flag flagReference;
         
         [Header("Rubber Visuals")]
         public LineRenderer leftRubber;
@@ -32,20 +29,13 @@ namespace _01_Scripts.Gameplay
         public float dragSensitivity;
         public float yOffsetForLaunch = 0f;
 
-        [Header("Camera")]
-        public Transform cameraFollowTarget;
-
-        [Header("Camera Follow Settings")]
-        public float yFollowSpeed = 5f;
-        public float yOffset = 0f;
-
         // ---- Public ----
         public bool CanLaunch { get; set; }
         
         // ---- Private ----
         private Camera _mainCamera;
+        private Projectile _projectile;
         private Transform _projectileTrans;
-        private Transform _followSource;
         private Vector3 _projectileStartPos;
         private Vector2 _pressStartPos;
         private bool _isDragging;
@@ -67,7 +57,6 @@ namespace _01_Scripts.Gameplay
         {
             _inputManager.OnPressStart -= OnPressStart;
             _inputManager.OnPressEnd -= OnPressEnd;
-            projectile.OnCrashStopped -= OnCrashStopped;
         }
 
         private void OnPressStart(Vector2 value)
@@ -87,19 +76,11 @@ namespace _01_Scripts.Gameplay
         private void Start()
         {
             _mainCamera = Camera.main;
-            _projectileTrans = projectile.transform;
+            _projectile = Projectile.Instance;
+            _projectileTrans = _projectile.transform;
             _projectileStartPos = _projectileTrans.position;
-            _followSource = _projectileTrans;
-
-            projectile.SetToKinematic(true);
-            projectile.OnCrashStopped += OnCrashStopped;
 
             UpdateRubberVisuals(_projectileTrans.position);
-        }
-
-        private void OnCrashStopped()
-        {
-            _followSource = flagReference.transform;
         }
 
         private void Update()
@@ -108,34 +89,15 @@ namespace _01_Scripts.Gameplay
                 DragProjectileXZ();
         }
 
-        private void LateUpdate()
-        {
-            CamFollowerUpdate();
-        }
-
-        private void CamFollowerUpdate()
-        {
-            Vector3 pos = cameraFollowTarget.position;
-
-            pos.x = _followSource.position.x;
-            pos.z = _followSource.position.z;
-
-            float targetY = _followSource.position.y + yOffset;
-            pos.y = Mathf.Lerp(pos.y, targetY, Time.deltaTime * yFollowSpeed);
-
-            cameraFollowTarget.position = pos;
-        }
-
         private void TryBeginDrag()
         {
             Ray ray = _mainCamera.ScreenPointToRay(_pressStartPos);
 
             if (Physics.Raycast(ray, out RaycastHit hit, 1000f))
             {
-                if (hit.rigidbody == projectile.GetRigidbody())
+                if (hit.rigidbody == _projectile.GetRigidbody())
                 {
                     _isDragging = true;
-                    projectile.SetToKinematic(true);
                 }
             }
         }
@@ -184,7 +146,7 @@ namespace _01_Scripts.Gameplay
 
             float stretchAmount = dir.magnitude;
 
-            projectile.LaunchProjectile(dir.normalized * stretchAmount * upgradeReference.GetLaunchPower());
+            _projectile.LaunchProjectile(dir.normalized * stretchAmount * upgradeReference.GetLaunchPower());
 
             UpdateRubberVisuals(_projectileStartPos);
         }
@@ -212,11 +174,6 @@ namespace _01_Scripts.Gameplay
             rightRubber.positionCount = 2;
             rightRubber.SetPosition(0, rightPalm.position);
             rightRubber.SetPosition(1, rightTip);
-        }
-
-        public void ChangeFollowSource(Transform newSource)
-        {
-            _followSource = newSource;
         }
     }
 }
