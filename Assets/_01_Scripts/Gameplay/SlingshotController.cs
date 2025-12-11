@@ -32,7 +32,6 @@ namespace _01_Scripts.Gameplay
         public float yOffsetForLaunch = 0f;
 
         [Header("Camera")]
-        public CinemachineVirtualCamera vcam;
         public Transform cameraFollowTarget;
 
         [Header("Camera Follow Settings")]
@@ -91,9 +90,6 @@ namespace _01_Scripts.Gameplay
             _followSource = _projectileTrans;
 
             projectile.SetToKinematic(true);
-
-            vcam.Follow = cameraFollowTarget;
-            vcam.LookAt = cameraFollowTarget;
 
             UpdateRubberVisuals(_projectileTrans.position);
         }
