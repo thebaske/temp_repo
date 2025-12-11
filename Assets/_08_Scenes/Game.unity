@@ -7166,12 +7166,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbb711285507f574884c9518d81da085, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  characterRoot: {fileID: 5259926969315977866}
-  ragdollCameraTarget: {fileID: 2672283783268530664}
+  characterRoot: {fileID: 2672283783268530664}
   projectileRb: {fileID: 258783654}
   projectileCollider: {fileID: 1800117858}
   inheritVelocityMultiplier: 1
-  slingshot: {fileID: 1542308176}
 --- !u!54 &258783654
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -14446,6 +14444,17 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 64263fc9774fcc64f8e8ab2ac3937951, type: 3}
+--- !u!114 &516017845 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 433891480793839034, guid: 64263fc9774fcc64f8e8ab2ac3937951, type: 3}
+  m_PrefabInstance: {fileID: 516017844}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed913d1b654bf194097dca46d57b5941, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &517387467
 GameObject:
   m_ObjectHideFlags: 0
@@ -32503,6 +32512,7 @@ MonoBehaviour:
   centerAnchor: {fileID: 1485462428}
   projectile: {fileID: 258783656}
   upgradeReference: {fileID: 2081938432}
+  flagReference: {fileID: 516017845}
   leftRubber: {fileID: 1381829461}
   rightRubber: {fileID: 1800634711}
   rubberHalfWidth: 0.5

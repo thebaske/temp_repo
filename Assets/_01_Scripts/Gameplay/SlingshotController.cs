@@ -13,6 +13,7 @@ namespace _01_Scripts.Gameplay
         public Transform centerAnchor;     // The pocket / red part that must follow rubber midpoint
         public Projectile projectile;
         [SerializeField] private SlingshotUpgrade upgradeReference;
+        [SerializeField] private Flag flagReference;
         
         [Header("Rubber Visuals")]
         public LineRenderer leftRubber;
@@ -66,6 +67,7 @@ namespace _01_Scripts.Gameplay
         {
             _inputManager.OnPressStart -= OnPressStart;
             _inputManager.OnPressEnd -= OnPressEnd;
+            projectile.OnCrashStopped -= OnCrashStopped;
         }
 
         private void OnPressStart(Vector2 value)
@@ -90,8 +92,14 @@ namespace _01_Scripts.Gameplay
             _followSource = _projectileTrans;
 
             projectile.SetToKinematic(true);
+            projectile.OnCrashStopped += OnCrashStopped;
 
             UpdateRubberVisuals(_projectileTrans.position);
+        }
+
+        private void OnCrashStopped()
+        {
+            _followSource = flagReference.transform;
         }
 
         private void Update()
@@ -204,11 +212,6 @@ namespace _01_Scripts.Gameplay
             rightRubber.positionCount = 2;
             rightRubber.SetPosition(0, rightPalm.position);
             rightRubber.SetPosition(1, rightTip);
-        }
-
-        public void ChangeFollowSource(Transform newSource)
-        {
-            _followSource = newSource;
         }
     }
 }
