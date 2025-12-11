@@ -57,6 +57,7 @@ namespace _01_Scripts.Gameplay
         // Events
         public Action OnCrashed;
         public Action OnCrashStopped;
+        public Action OnLaunched;
         
         public static Projectile Instance { get; private set; } 
         
@@ -302,6 +303,8 @@ namespace _01_Scripts.Gameplay
             IsLaunched = true;
             SetToKinematic(false);
 
+            OnLaunched?.Invoke();
+            
             _rb.AddForce(force, ForceMode.Impulse);
 
             handGrip.SetActive(true);
