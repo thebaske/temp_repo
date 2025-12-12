@@ -7175,7 +7175,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 258783651}
   serializedVersion: 4
-  m_Mass: 50
+  m_Mass: 70
   m_Drag: 0
   m_AngularDrag: 0
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -19770,14 +19770,20 @@ MonoBehaviour:
   - icon: {fileID: 21300000, guid: 3a48dc3447b3df94484e35750f6e6b3c, type: 3}
     basePrice: 2000
     priceIncreasePerLevel: 200
+  - icon: {fileID: 21300000, guid: 3a48dc3447b3df94484e35750f6e6b3c, type: 3}
+    basePrice: 3000
+    priceIncreasePerLevel: 300
+  - icon: {fileID: 21300000, guid: 3a48dc3447b3df94484e35750f6e6b3c, type: 3}
+    basePrice: 3000
+    priceIncreasePerLevel: 300
   baseSurfaceDrag: 0.5
   dragReductionPerLevel: 1
   minSurfaceDrag: 0.01
-  baseForwardBoost: 1
+  airDrag: 0
+  baseForwardBoost: 3
   forwardBoostPerLevel: 0.5
   baseForwardBoostTime: 5
   forwardBoostTimePerLevel: 1
-  airDrag: 0
 --- !u!1 &572346631
 GameObject:
   m_ObjectHideFlags: 0
@@ -46323,12 +46329,12 @@ MonoBehaviour:
     priceIncreasePerLevel: 200
   airborneForwardBoost: 1
   airborneBoostPerLevel: 0.5
-  baseLift: 5
-  liftPerLevel: 0.7
-  baseUpBoost: 1
-  upBoostPerLevel: 0.7
-  baseUpBoostTime: 5
-  upBoostTimePerLevel: 1
+  baseLift: 0
+  liftPerLevel: 0.2
+  baseUpBoost: 0
+  upBoostPerLevel: 0.2
+  baseUpBoostTime: 2
+  upBoostTimePerLevel: 0.5
 --- !u!1 &2059115448
 GameObject:
   m_ObjectHideFlags: 0
@@ -46508,9 +46514,15 @@ MonoBehaviour:
   - icon: {fileID: 21300000, guid: 8d337f857c942d8459a0cec6a489d5f4, type: 3}
     basePrice: 2000
     priceIncreasePerLevel: 200
+  - icon: {fileID: 21300000, guid: 8d337f857c942d8459a0cec6a489d5f4, type: 3}
+    basePrice: 3000
+    priceIncreasePerLevel: 300
+  - icon: {fileID: 21300000, guid: 8d337f857c942d8459a0cec6a489d5f4, type: 3}
+    basePrice: 4000
+    priceIncreasePerLevel: 400
   launchPowerDefault: 300
   launchPowerIncrement: 100
-  launchPowerMax: 1000
+  launchPowerMax: 1500
 --- !u!1 &2102213570
 GameObject:
   m_ObjectHideFlags: 0
