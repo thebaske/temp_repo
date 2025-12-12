@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using _01_Scripts.GameDataSystemScripts;
 using _01_Scripts.Managers;
 using DG.Tweening;
@@ -13,6 +14,7 @@ namespace _01_Scripts.Gameplay
         public RagdollActivator ragdollActivator;
         [SerializeField] private SteerLean spineLean;
         [SerializeField] private SimpleHandGrip handGrip;
+        [SerializeField] private List<Transform> visualsForRoll;
         [Header("Reference physics")]
         [SerializeField] private Rigidbody projectileRb;
         [SerializeField] private Collider projectileCollider;
@@ -43,6 +45,10 @@ namespace _01_Scripts.Gameplay
         public float tiltSpeed = 5f;
         public float steerSharpness = 2f;
 
+        [Header("Roll Settings")]
+        public float minRollSpeed = 90f;
+        public float maxRollSpeed = 720f;
+        
         public bool IsLaunched { get; set; }
 
         // Private
@@ -54,6 +60,8 @@ namespace _01_Scripts.Gameplay
         private bool _isOnGround;
         private bool _hasCrashed;
         private bool _hasStoppedAfterCrash;
+        private bool _isRolling;
+        private float _accumulatedRollingDegrees;
         
         private ParticleSystem.EmissionModule emission1;
         private ParticleSystem.EmissionModule emission2;
@@ -196,6 +204,8 @@ namespace _01_Scripts.Gameplay
             // Board forward boost
             ApplyBoardBoost();
 
+            ApplyRolling();
+            
             ControlFlying();
         }
 
@@ -274,7 +284,8 @@ namespace _01_Scripts.Gameplay
             float screenX = _inputManager.ScreenPosition.x;
             float horizontal = (screenX / Screen.width) * 2f - 1f;
             
-            spineLean.steerInput = horizontal;
+            if (!_isRolling)
+                spineLean.steerInput = horizontal;
 
             // 2) Turn around Y only (like a plane)
             float turnAmount = horizontal * turnStrength * Time.fixedDeltaTime;
@@ -322,6 +333,66 @@ namespace _01_Scripts.Gameplay
 
                 _rb.velocity = new Vector3(newHorizVel.x, vel.y, newHorizVel.z);
             }
+        }
+
+        private void ApplyRolling()
+        {
+            if (!_isRolling || _hasCrashed) return;
+
+            float distToGround = DistanceToGround();
+
+            // Estimated time before impact
+            float downwardSpeed = Mathf.Abs(projectileRb.velocity.y);
+            float tToImpact = downwardSpeed > 0.1f ? (distToGround / downwardSpeed) : 999f;
+
+            // Determine how much rotation is left
+            float remaining = Mathf.Max(360f - _accumulatedRollingDegrees, 0f);
+
+            // Calculate required rotation speed to finish before ground
+            float requiredSpeed =
+                tToImpact > 0.01f ? (remaining / tToImpact) : maxRollSpeed;
+
+            // Clamp speed
+            float finalSpeed = Mathf.Clamp(requiredSpeed, minRollSpeed, maxRollSpeed);
+            
+            // Rotate
+            float delta = finalSpeed * Time.fixedDeltaTime;
+
+            foreach (Transform visual in visualsForRoll)
+            {
+                visual.Rotate(delta, 0f, 0f, Space.Self);
+            }
+            _accumulatedRollingDegrees += delta;
+
+            // 7) Stop when done
+            if (_accumulatedRollingDegrees >= 360f)
+                EndRoll();
+        }
+        
+        float DistanceToGround()
+        {
+            // Raycast down infinitely
+            if (Physics.Raycast(projectileRb.position, Vector3.down, out RaycastHit hit, Mathf.Infinity, waterLayer))
+                return hit.distance;
+            
+            if (Physics.Raycast(projectileRb.position, Vector3.down, out hit, Mathf.Infinity, groundLayer))
+                return hit.distance;
+
+            return Mathf.Infinity; // no ground found
+        }
+
+        public void StartRoll()
+        {
+            if (_isRolling) return;
+            
+            _isRolling = true;
+            _accumulatedRollingDegrees = 0f;
+        }
+
+        private void EndRoll()
+        {
+            _isRolling = false;
+            _accumulatedRollingDegrees = 0f;
         }
 
         public void LaunchProjectile(Vector3 force)
