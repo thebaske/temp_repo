@@ -1,4 +1,5 @@
 using System;
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 
@@ -28,7 +29,18 @@ namespace _01_Scripts.Ui
 
         public void SetRewardText(int rewardAmount)
         {
-            rewardTxt.text = rewardAmount.ToString();
+            int currentValue = 0;
+            
+            DOTween.To(
+                () => currentValue,
+                x =>
+                {
+                    currentValue = x;
+                    rewardTxt.text = currentValue.ToString();
+                },
+                rewardAmount,
+                2f
+            );
         }
     }
 }

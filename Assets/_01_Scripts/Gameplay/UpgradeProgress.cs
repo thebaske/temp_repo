@@ -55,10 +55,10 @@ namespace _01_Scripts.Gameplay
 
         public void TryBuyUpgrade()
         {
-            /*if (!CanAfford(CurrentPrice))
+            if (!Bank.Instance.CanSpendMoney(CurrentPrice))
                 return;
 
-            Spend(CurrentPrice);*/
+            Bank.Instance.SpendMoney(CurrentPrice);
             
             Upgrade();
         }

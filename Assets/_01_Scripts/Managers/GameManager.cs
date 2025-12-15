@@ -33,8 +33,8 @@ namespace _01_Scripts.Managers
                 int totalReward = (int)DistanceTracker.Instance.CurrentDistance * rewardPerMeter;
                 
                 Bank.Instance.AddMoney(totalReward);
-                GameEndCanvas.Instance.SetRewardText(totalReward);
                 GameEndCanvas.Instance.OpenPanel();
+                GameEndCanvas.Instance.SetRewardText(totalReward);
             });
         }
 
