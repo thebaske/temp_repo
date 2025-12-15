@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 
 namespace _01_Scripts.Ui
@@ -6,6 +7,7 @@ namespace _01_Scripts.Ui
     public class GameEndCanvas : MonoBehaviour
     {
         [SerializeField] private GameObject panelHolder;
+        [SerializeField] private TMP_Text rewardTxt;
         
         public static GameEndCanvas Instance { get; private set; }
         
@@ -22,6 +24,11 @@ namespace _01_Scripts.Ui
         public void ClosePanel()
         {
             panelHolder.SetActive(false);
+        }
+
+        public void SetRewardText(int rewardAmount)
+        {
+            rewardTxt.text = rewardAmount.ToString();
         }
     }
 }

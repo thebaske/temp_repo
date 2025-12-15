@@ -8,8 +8,12 @@ namespace _01_Scripts.Managers
 {
     public class GameManager : MonoBehaviour
     {
+        [Header("References")]
         [SerializeField] private SlingshotController slingshotController;
 
+        [Header("Settings")] 
+        [SerializeField] private int rewardPerMeter;
+        
         private void Start()
         {
             DistanceTracker.Instance.EnableDistanceTrackerUi(false);
@@ -24,13 +28,21 @@ namespace _01_Scripts.Managers
 
         private void OnCrashStopped()
         {
-            DOVirtual.DelayedCall(1f, () => { GameEndCanvas.Instance.OpenPanel(); });
+            DOVirtual.DelayedCall(1f, () =>
+            {
+                int totalReward = (int)DistanceTracker.Instance.CurrentDistance * rewardPerMeter;
+                
+                Bank.Instance.AddMoney(totalReward);
+                GameEndCanvas.Instance.SetRewardText(totalReward);
+                GameEndCanvas.Instance.OpenPanel();
+            });
         }
 
         public void PrepareForLaunch()
         {
             CamController.Instance.UseLaunchCam();
             UpgradesCanvas.Instance.ClosePanel();
+            CurrencyCanvas.Instance.ClosePanel();
             DistanceTracker.Instance.EnableDistanceTrackerUi(true);
             
             slingshotController.CanLaunch = true;
