@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using _01_Scripts.GameDataSystemScripts;
 using _01_Scripts.Managers;
+using BasicCore.Helpers.TrackValue;
 using DG.Tweening;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -35,8 +36,8 @@ namespace _01_Scripts.Gameplay
         [Header("Settings")]
         [SerializeField] private float flyCamActivateDelayAfterLaunch = 0.2f;
         [SerializeField] private float velocityThresholdToActivateRagdoll = 3f;
-        [ShowInInspector, ReadOnly] private float _velocityDisplay;
-        [ShowInInspector, ReadOnly] private float _ragdollVelocityDisplay;
+        [TrackValue] private float _velocityDisplay;
+        [TrackValue] private float _ragdollVelocityDisplay;
         [SerializeField] private float ragdollStopVelocityThreshold;
         
         [Header("Fly Settings")]
@@ -50,6 +51,7 @@ namespace _01_Scripts.Gameplay
         public float maxRollSpeed = 720f;
         
         public bool IsLaunched { get; set; }
+        public bool HasCrashed { get; private set; }
 
         // Private
         private InputManager _inputManager;
@@ -58,7 +60,6 @@ namespace _01_Scripts.Gameplay
         private bool _canCheckCrash;
         private bool _isOnWater;
         private bool _isOnGround;
-        private bool _hasCrashed;
         private bool _hasStoppedAfterCrash;
         private bool _isRolling;
         private float _accumulatedRollingDegrees;
@@ -121,7 +122,7 @@ namespace _01_Scripts.Gameplay
         private void OnCollisionEnter(Collision collision)
         {
             // Crash
-            if (!_hasCrashed && collision.gameObject.layer.IsInMask(environmentLayer))
+            if (!HasCrashed && collision.gameObject.layer.IsInMask(environmentLayer))
             {
                 Crash();
             }
@@ -172,25 +173,21 @@ namespace _01_Scripts.Gameplay
             if (!IsLaunched) return;
             
             _velocityDisplay = _rb.velocity.magnitude;
+            _ragdollVelocityDisplay = ragdollRootRb.velocity.magnitude;
 
-            if (_hasCrashed)
+            if (HasCrashed)
             {
-                if (!_hasStoppedAfterCrash)
+                if (!_hasStoppedAfterCrash && _ragdollVelocityDisplay < ragdollStopVelocityThreshold)
                 {
-                    _ragdollVelocityDisplay = ragdollRootRb.velocity.magnitude;
-
-                    if (_ragdollVelocityDisplay < ragdollStopVelocityThreshold)
-                    {
-                        _hasStoppedAfterCrash = true;
-                        OnCrashStopped?.Invoke();
-                    }
+                    _hasStoppedAfterCrash = true;
+                    OnCrashStopped?.Invoke();
                 }
                 
                 return;
             }
             
             // trigger ragdoll once when we slow down enough
-            if (_canCheckCrash && !_hasCrashed && _rb.velocity.magnitude < velocityThresholdToActivateRagdoll)
+            if (_canCheckCrash && !HasCrashed && _rb.velocity.magnitude < velocityThresholdToActivateRagdoll)
             {
                 Crash();
             }
@@ -229,7 +226,7 @@ namespace _01_Scripts.Gameplay
         
         private void Crash()
         {
-            _hasCrashed = true;
+            HasCrashed = true;
             
             handGrip.SetActive(false);
 
@@ -337,7 +334,7 @@ namespace _01_Scripts.Gameplay
 
         private void ApplyRolling()
         {
-            if (!_isRolling || _hasCrashed) return;
+            if (!_isRolling || HasCrashed) return;
 
             float distToGround = DistanceToGround();
 
@@ -422,5 +419,8 @@ namespace _01_Scripts.Gameplay
         public Rigidbody GetRigidbody() => _rb;
         
         public Transform GetRagdollRoot() => ragdollRootRb.transform;
+        
+        public float GetProjectileVelocity() => _velocityDisplay;
+        public float GetRagdollVelocity() => _ragdollVelocityDisplay;
     }
 }
