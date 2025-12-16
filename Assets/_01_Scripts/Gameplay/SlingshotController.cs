@@ -91,6 +91,8 @@ namespace _01_Scripts.Gameplay
 
         private void TryBeginDrag()
         {
+            if (_isDragging) return;
+            
             Ray ray = _mainCamera.ScreenPointToRay(_pressStartPos);
 
             if (Physics.Raycast(ray, out RaycastHit hit, 1000f))
@@ -98,6 +100,8 @@ namespace _01_Scripts.Gameplay
                 if (hit.rigidbody == _projectile.GetRigidbody())
                 {
                     _isDragging = true;
+                    
+                    SoundManager.Instance.ActivateSlingshotStretchSfx(true);
                 }
             }
         }
@@ -146,6 +150,9 @@ namespace _01_Scripts.Gameplay
 
             float stretchAmount = dir.magnitude;
 
+            SoundManager.Instance.ActivateSlingshotStretchSfx(false);
+            SoundManager.Instance.PlaySlingshotReleaseSfx();
+            
             _projectile.LaunchProjectile(dir.normalized * stretchAmount * upgradeReference.GetLaunchPower());
 
             UpdateRubberVisuals(_projectileStartPos);

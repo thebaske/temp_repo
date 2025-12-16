@@ -18,10 +18,9 @@ namespace _01_Scripts.Managers
         [SerializeField] private MMF_Player genericBtnSfxPlayer;
         [SerializeField] private MMF_Player waterContactSfxPlayer;
         [SerializeField] private MMF_Player sandContactSfxPlayer;
+        [SerializeField] private MMF_Player airborneSfxPlayer;
         [SerializeField] private MMF_Player slingshotStretchSfxPlayer;
         [SerializeField] private MMF_Player slingshotReleaseSfxPlayer;
-        
-        private MMF_Player _currentSfxPlayer;
         
         public static SoundManager Instance { get; private set; }
         
@@ -81,22 +80,36 @@ namespace _01_Scripts.Managers
             genericBtnSfxPlayer.PlayFeedbacks();
         }
         
-        public void PlayWaterContactSfx()
+        public void ActivateWaterContactSfx(bool state)
         {
-            _currentSfxPlayer = waterContactSfxPlayer;
-            waterContactSfxPlayer.PlayFeedbacks();
+            if (state)
+                waterContactSfxPlayer.PlayFeedbacks();
+            else
+                waterContactSfxPlayer.StopFeedbacks();
         }
 
-        public void PlaySandContactSfx()
+        public void ActivateSandContactSfx(bool state)
         {
-            _currentSfxPlayer = sandContactSfxPlayer;
-            sandContactSfxPlayer.PlayFeedbacks();
+            if (state)
+                sandContactSfxPlayer.PlayFeedbacks();
+            else
+                sandContactSfxPlayer.StopFeedbacks();
+        }
+
+        public void ActivateAirborneSfx(bool state)
+        {
+            if (state)
+                airborneSfxPlayer.PlayFeedbacks();
+            else
+                airborneSfxPlayer.StopFeedbacks();
         }
         
-        public void PlaySlingshotStretchSfx()
+        public void ActivateSlingshotStretchSfx(bool state)
         {
-            _currentSfxPlayer = slingshotStretchSfxPlayer;
-            slingshotStretchSfxPlayer.PlayFeedbacks();
+            if (state)
+                slingshotStretchSfxPlayer.PlayFeedbacks();
+            else
+                slingshotStretchSfxPlayer.StopFeedbacks();
         }
         
         public void PlaySlingshotReleaseSfx()
@@ -104,9 +117,12 @@ namespace _01_Scripts.Managers
             slingshotReleaseSfxPlayer.PlayFeedbacks();
         }
 
-        public void StopCurrentSfx()
+        public void StopAllSfx()
         {
-            _currentSfxPlayer?.StopFeedbacks();
+            waterContactSfxPlayer.StopFeedbacks();
+            sandContactSfxPlayer.StopFeedbacks();
+            airborneSfxPlayer.StopFeedbacks();
+            slingshotStretchSfxPlayer.StopFeedbacks();
         }
         
         #endregion
