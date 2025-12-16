@@ -43,7 +43,8 @@ namespace _01_Scripts.Gameplay
         [TrackValue] private float _velocityDisplay;
         [TrackValue] private float _ragdollVelocityDisplay;
         [SerializeField] private float ragdollStopVelocityThreshold;
-        [SerializeField] private float airTimeForBumpAnim;
+        [SerializeField] private float upVelocityChangeForBumpAnim;
+        [SerializeField] private float downVelocityAmountForBumpAnim;
         
         [Header("Fly Settings")]
         public float turnStrength = 80f;
@@ -68,7 +69,9 @@ namespace _01_Scripts.Gameplay
         private bool _hasStoppedAfterCrash;
         private bool _isRolling;
         private float _accumulatedRollingDegrees;
-        [TrackValue] private float _airTime;
+        private float _rbYVelocityMinBeforeCollision;
+        private float _lastRbYUpVelocity;
+        private bool _rbYVelocityUp;
         
         private ParticleSystem.EmissionModule emission1;
         private ParticleSystem.EmissionModule emission2;
@@ -137,19 +140,35 @@ namespace _01_Scripts.Gameplay
                 _isOnWater = true;
                 HandleWaterEnter();
                 _canCheckCrash = true;
-                SoundManager.Instance.PlayWaterContactSfx();
+                SoundManager.Instance.ActivateAirborneSfx(false);
+                SoundManager.Instance.ActivateWaterContactSfx(true);
                 
-                if (_airTime >= airTimeForBumpAnim)
+                if (_rbYVelocityMinBeforeCollision <= downVelocityAmountForBumpAnim)
+                {
+                    Debug.LogWarning($"PLAY VEL IS MIN {_rbYVelocityMinBeforeCollision}");
+                    
+                    _rbYVelocityMinBeforeCollision = 0f;
                     animator.SetTrigger(Bump);
+                }
+                
+                _rbYVelocityUp = false;
             }
             else if (collision.gameObject.layer.IsInMask(groundLayer))
             {
                 _isOnGround = true;
                 _canCheckCrash = true;
-                SoundManager.Instance.PlaySandContactSfx();
+                SoundManager.Instance.ActivateAirborneSfx(false);
+                SoundManager.Instance.ActivateSandContactSfx(true);
                 
-                if (_airTime >= airTimeForBumpAnim)
+                if (_rbYVelocityMinBeforeCollision <= downVelocityAmountForBumpAnim)
+                {
+                    Debug.LogWarning($"PLAY VEL IS MIN {_rbYVelocityMinBeforeCollision}");
+                    
+                    _rbYVelocityMinBeforeCollision = 0f;
                     animator.SetTrigger(Bump);
+                }
+                
+                _rbYVelocityUp = false;
             }
         }
 
@@ -159,12 +178,14 @@ namespace _01_Scripts.Gameplay
             {
                 _isOnWater = false;
                 HandleWaterExit();
-                SoundManager.Instance.StopCurrentSfx();
+                SoundManager.Instance.ActivateWaterContactSfx(false);
+                SoundManager.Instance.ActivateAirborneSfx(true);
             }
             else if (collision.gameObject.layer.IsInMask(groundLayer))
             {
                 _isOnGround = false;
-                SoundManager.Instance.StopCurrentSfx();
+                SoundManager.Instance.ActivateSandContactSfx(false);
+                SoundManager.Instance.ActivateAirborneSfx(true);
             }
         }
         
@@ -183,7 +204,7 @@ namespace _01_Scripts.Gameplay
             emission1.enabled = active;
             emission2.enabled = active;
         }
-
+        
         private void FixedUpdate()
         {
             if (!IsLaunched) return;
@@ -191,10 +212,21 @@ namespace _01_Scripts.Gameplay
             _velocityDisplay = _rb.velocity.magnitude;
             _ragdollVelocityDisplay = ragdollRootRb.velocity.magnitude;
 
-            if (!_isOnWater && !_isOnGround)
-                _airTime += Time.deltaTime;
-            else
-                _airTime = 0f;
+            float rbYVelocity = _rb.velocity.y;
+            float deltaY = rbYVelocity - _lastRbYUpVelocity;
+            
+            if (rbYVelocity < _rbYVelocityMinBeforeCollision)
+                _rbYVelocityMinBeforeCollision = rbYVelocity;
+            
+            if (!_rbYVelocityUp && deltaY > upVelocityChangeForBumpAnim)
+            {
+                Debug.LogWarning($"PLAY ANIM FOR UP CURRENT {rbYVelocity} LAST {_lastRbYUpVelocity}");
+                _rbYVelocityUp = true;
+                _rbYVelocityMinBeforeCollision = 0f;
+                animator.SetTrigger(Bump);
+            }
+
+            _lastRbYUpVelocity = Mathf.Max(rbYVelocity, 0);
             
             if (HasCrashed)
             {
@@ -258,6 +290,8 @@ namespace _01_Scripts.Gameplay
             projectileRb.isKinematic = true;
             
             projectileCollider.enabled = false;
+
+            animator.enabled = false;
             
             ragdollActivator.ActivateRagdoll(lastVelocity);
             
@@ -267,7 +301,7 @@ namespace _01_Scripts.Gameplay
             
             _rb.drag = boardUpgrade.GetBaseSurfaceDrag();
             
-            SoundManager.Instance.StopCurrentSfx();
+            SoundManager.Instance.StopAllSfx();
             
             OnCrashed?.Invoke();
         }
