@@ -8,14 +8,15 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: StylizedWater2_River
-  m_Shader: {fileID: -6465566751694194690, guid: d7b0192b9bf19c949900035fa781fdc4,
-    type: 3}
+  m_Shader: {fileID: -6465566751694194690, guid: d7b0192b9bf19c949900035fa781fdc4, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
-  - _ADVANCED_SHADING
   - _CAUSTICS
   - _DISTANCE_NORMALS
   - _FOAM
   - _NORMALMAP
+  - _RECEIVE_SHADOWS_OFF
   - _REFRACTION
   - _RIVER
   - _SMOOTH_INTERSECTION
@@ -25,17 +26,19 @@ Material:
   - ADVANCED_LIGHTING
   - _DEPTHEXP_ON
   - _DEPTH_TEX
+  - _RECEIVEDYNAMICEFFECTS_ON
   - _VERTEXCOLORDEPTH_ON
   - _VERTEXCOLORFOAM_ON
   - _VERTEXCOLORWAVEFLATTENING_ON
   - _WORLDSPACEUV_ON
   - _ZCLIP_ON
   m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
+  m_EnableInstancingVariants: 1
   m_DoubleSidedGI: 0
-  m_CustomRenderQueue: 3001
+  m_CustomRenderQueue: -1
   stringTagMap: {}
   disabledShaderPasses: []
+  m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
@@ -117,12 +120,13 @@ Material:
     - _Blend: 0
     - _BumpScale: 1
     - _CausticsBrightness: 5
+    - _CausticsChromance: 1
     - _CausticsDistortion: 0.418
     - _CausticsOn: 1
     - _CausticsSpeed: 0.1
     - _CausticsTiling: 0.1
     - _ColorAbsorption: 0
-    - _Cull: 2
+    - _Cull: 0
     - _Cutoff: 0.5
     - _Depth: 2.07
     - _DepthExp: 1
@@ -157,6 +161,7 @@ Material:
     - _GlossyReflections: 0
     - _HorizonDistance: 7.7
     - _IntersectionClipping: 0.166
+    - _IntersectionDistortion: 0.2
     - _IntersectionFalloff: 0.355
     - _IntersectionLength: 1.48
     - _IntersectionRippleDist: 64
@@ -182,7 +187,8 @@ Material:
     - _PointSpotLightReflectionStrength: 10
     - _QueueOffset: 0
     - _RAMMode: 1
-    - _ReceiveShadows: 1
+    - _ReceiveDynamicEffects: 1
+    - _ReceiveShadows: 0
     - _ReflectionBlur: 0.013
     - _ReflectionDistortion: 0.075
     - _ReflectionFresnel: 6
@@ -192,7 +198,7 @@ Material:
     - _RefractionOn: 1
     - _RefractionStrength: 0.346
     - _RiverModeOn: 1
-    - _ShadingMode: 1
+    - _ShadingMode: 0
     - _ShadowStrength: 1
     - _SlopeAngleFalloff: 25
     - _SlopeAngleThreshold: 15
@@ -213,6 +219,9 @@ Material:
     - _SunReflectionSize: 0.937
     - _SunReflectionStrength: 5
     - _Surface: 0
+    - _TessMax: 15
+    - _TessMin: 0
+    - _TessValue: 16
     - _TranslucencyCurvatureMask: 0.446
     - _TranslucencyExp: 1.85
     - _TranslucencyOn: 1
@@ -239,7 +248,7 @@ Material:
     m_Colors:
     - _BaseColor: {r: 0, g: 0.16451614, b: 0.34, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _Direction: {r: 0, g: -1, b: 0, a: 0}
+    - _Direction: {r: 0, g: 1, b: 0, a: 0}
     - _DistanceNormalsFadeDist: {r: 0, g: 114.86487, b: 0, a: 0}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _FoamColor: {r: 1, g: 1, b: 1, a: 1}
