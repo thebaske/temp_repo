@@ -16,6 +16,12 @@ namespace _01_Scripts.Managers
 
         [Header("Sfx")]
         [SerializeField] private MMF_Player genericBtnSfxPlayer;
+        [SerializeField] private MMF_Player waterContactSfxPlayer;
+        [SerializeField] private MMF_Player sandContactSfxPlayer;
+        [SerializeField] private MMF_Player slingshotStretchSfxPlayer;
+        [SerializeField] private MMF_Player slingshotReleaseSfxPlayer;
+        
+        private MMF_Player _currentSfxPlayer;
         
         public static SoundManager Instance { get; private set; }
         
@@ -73,6 +79,34 @@ namespace _01_Scripts.Managers
         public void PlayGenericBtnSfx()
         {
             genericBtnSfxPlayer.PlayFeedbacks();
+        }
+        
+        public void PlayWaterContactSfx()
+        {
+            _currentSfxPlayer = waterContactSfxPlayer;
+            waterContactSfxPlayer.PlayFeedbacks();
+        }
+
+        public void PlaySandContactSfx()
+        {
+            _currentSfxPlayer = sandContactSfxPlayer;
+            sandContactSfxPlayer.PlayFeedbacks();
+        }
+        
+        public void PlaySlingshotStretchSfx()
+        {
+            _currentSfxPlayer = slingshotStretchSfxPlayer;
+            slingshotStretchSfxPlayer.PlayFeedbacks();
+        }
+        
+        public void PlaySlingshotReleaseSfx()
+        {
+            slingshotReleaseSfxPlayer.PlayFeedbacks();
+        }
+
+        public void StopCurrentSfx()
+        {
+            _currentSfxPlayer?.StopFeedbacks();
         }
         
         #endregion

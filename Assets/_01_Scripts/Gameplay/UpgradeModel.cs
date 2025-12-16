@@ -70,6 +70,7 @@ namespace _01_Scripts.Gameplay
             {
                 for (var i = 0; i < rigidBodiesToActivate.Count; i++)
                 {
+                    rigidBodiesToActivate[i].transform.parent = null;
                     rigidBodiesToActivate[i].isKinematic = false;
                     _collidersToActivate[i].enabled = true;
                 }

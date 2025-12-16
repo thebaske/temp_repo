@@ -11,11 +11,15 @@ namespace _01_Scripts.Gameplay
 {
     public class Projectile : MonoBehaviour
     {
+        private static readonly int Bump = Animator.StringToHash("Bump");
+        private static readonly int FlyIdle = Animator.StringToHash("FlyIdle");
+
         [Header("References General")]
         public RagdollActivator ragdollActivator;
         [SerializeField] private SteerLean spineLean;
         [SerializeField] private SimpleHandGrip handGrip;
         [SerializeField] private List<Transform> visualsForRoll;
+        [SerializeField] private Animator animator;
         [Header("Reference physics")]
         [SerializeField] private Rigidbody projectileRb;
         [SerializeField] private Collider projectileCollider;
@@ -39,6 +43,7 @@ namespace _01_Scripts.Gameplay
         [TrackValue] private float _velocityDisplay;
         [TrackValue] private float _ragdollVelocityDisplay;
         [SerializeField] private float ragdollStopVelocityThreshold;
+        [SerializeField] private float airTimeForBumpAnim;
         
         [Header("Fly Settings")]
         public float turnStrength = 80f;
@@ -63,6 +68,7 @@ namespace _01_Scripts.Gameplay
         private bool _hasStoppedAfterCrash;
         private bool _isRolling;
         private float _accumulatedRollingDegrees;
+        [TrackValue] private float _airTime;
         
         private ParticleSystem.EmissionModule emission1;
         private ParticleSystem.EmissionModule emission2;
@@ -131,11 +137,19 @@ namespace _01_Scripts.Gameplay
                 _isOnWater = true;
                 HandleWaterEnter();
                 _canCheckCrash = true;
+                SoundManager.Instance.PlayWaterContactSfx();
+                
+                if (_airTime >= airTimeForBumpAnim)
+                    animator.SetTrigger(Bump);
             }
             else if (collision.gameObject.layer.IsInMask(groundLayer))
             {
                 _isOnGround = true;
                 _canCheckCrash = true;
+                SoundManager.Instance.PlaySandContactSfx();
+                
+                if (_airTime >= airTimeForBumpAnim)
+                    animator.SetTrigger(Bump);
             }
         }
 
@@ -145,10 +159,12 @@ namespace _01_Scripts.Gameplay
             {
                 _isOnWater = false;
                 HandleWaterExit();
+                SoundManager.Instance.StopCurrentSfx();
             }
             else if (collision.gameObject.layer.IsInMask(groundLayer))
             {
                 _isOnGround = false;
+                SoundManager.Instance.StopCurrentSfx();
             }
         }
         
@@ -175,6 +191,11 @@ namespace _01_Scripts.Gameplay
             _velocityDisplay = _rb.velocity.magnitude;
             _ragdollVelocityDisplay = ragdollRootRb.velocity.magnitude;
 
+            if (!_isOnWater && !_isOnGround)
+                _airTime += Time.deltaTime;
+            else
+                _airTime = 0f;
+            
             if (HasCrashed)
             {
                 if (!_hasStoppedAfterCrash && _ragdollVelocityDisplay < ragdollStopVelocityThreshold)
@@ -245,6 +266,8 @@ namespace _01_Scripts.Gameplay
             PlaySideWaterParticles(false);
             
             _rb.drag = boardUpgrade.GetBaseSurfaceDrag();
+            
+            SoundManager.Instance.StopCurrentSfx();
             
             OnCrashed?.Invoke();
         }
@@ -400,6 +423,8 @@ namespace _01_Scripts.Gameplay
             SetToKinematic(false);
 
             OnLaunched?.Invoke();
+            
+            animator.SetTrigger(FlyIdle);
             
             _rb.AddForce(force, ForceMode.Impulse);
 

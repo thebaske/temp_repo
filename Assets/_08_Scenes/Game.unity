@@ -10048,6 +10048,7 @@ MonoBehaviour:
   visualsForRoll:
   - {fileID: 976472792954999211}
   - {fileID: 25517192}
+  animator: {fileID: 8825313834120479853}
   projectileRb: {fileID: 258783654}
   projectileCollider: {fileID: 1800117858}
   ragdollRootRb: {fileID: 8357058210712187442}
@@ -10067,6 +10068,7 @@ MonoBehaviour:
   flyCamActivateDelayAfterLaunch: 0
   velocityThresholdToActivateRagdoll: 10
   ragdollStopVelocityThreshold: 1
+  airTimeForBumpAnim: 0.75
   turnStrength: 80
   tiltAmount: 25
   tiltSpeed: 5
@@ -83984,7 +83986,6 @@ GameObject:
   m_Component:
   - component: {fileID: 507157117981026460}
   - component: {fileID: 4168096993034087236}
-  - component: {fileID: 4168096993034087237}
   m_Layer: 0
   m_Name: Caveman_Animations_02
   m_TagString: Untagged
@@ -84008,22 +84009,6 @@ MonoBehaviour:
   maxLeanAngle: 45
   leanSmoothing: 10
   steerInput: 0
---- !u!111 &4168096993034087237
-Animation:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4168096993034087235}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Animation: {fileID: 7400000, guid: 6c09f79bea0efee43b989b8ae59753dd, type: 2}
-  m_Animations:
-  - {fileID: 7400000, guid: 82f8977be7002ea4fb6af66c8ab74667, type: 2}
-  m_WrapMode: 0
-  m_PlayAutomatically: 1
-  m_AnimatePhysics: 0
-  m_CullingType: 0
 --- !u!4 &4180187735541157961
 Transform:
   m_ObjectHideFlags: 0
