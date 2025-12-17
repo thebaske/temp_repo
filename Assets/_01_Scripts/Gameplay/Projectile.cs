@@ -4,7 +4,6 @@ using _01_Scripts.GameDataSystemScripts;
 using _01_Scripts.Managers;
 using BasicCore.Helpers.TrackValue;
 using DG.Tweening;
-using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace _01_Scripts.Gameplay
@@ -17,11 +16,9 @@ namespace _01_Scripts.Gameplay
         [Header("References General")]
         public RagdollActivator ragdollActivator;
         [SerializeField] private SteerLean spineLean;
-        [SerializeField] private SimpleHandGrip handGrip;
         [SerializeField] private List<Transform> visualsForRoll;
         [SerializeField] private Animator animator;
         [Header("Reference physics")]
-        [SerializeField] private Rigidbody projectileRb;
         [SerializeField] private Collider projectileCollider;
         [SerializeField] private Rigidbody ragdollRootRb;
         [Header("Reference Other")]
@@ -56,6 +53,9 @@ namespace _01_Scripts.Gameplay
         public float minRollSpeed = 90f;
         public float maxRollSpeed = 720f;
         
+        [Header("Sound")]
+        [SerializeField] private float fadeSpeed = 10f;
+        
         public bool IsLaunched { get; set; }
         public bool HasCrashed { get; private set; }
 
@@ -85,11 +85,6 @@ namespace _01_Scripts.Gameplay
         }
         
         private SurfaceType _targetSurface = SurfaceType.Air;
-
-        [SerializeField] private float surfaceReleaseGrace;
-        
-        [SerializeField] private float fadeSpeed = 10f;
-
         private float waterVol;
         private float sandVol;
         private float airVol;
@@ -118,8 +113,6 @@ namespace _01_Scripts.Gameplay
             
             SetToKinematic(true);
             
-            handGrip.SetActive(true);
-
             emission1 = waterSurfaceParticleLeft.emission;
             emission2 = waterSurfaceParticleRight.emission;
             waterSurfaceParticleLeft.Play();
@@ -156,6 +149,7 @@ namespace _01_Scripts.Gameplay
             // Crash
             if (!HasCrashed && collision.gameObject.layer.IsInMask(environmentLayer))
             {
+                _soundManager.PlayGroundHitSfx();
                 Crash();
             }
             else if (collision.gameObject.layer.IsInMask(waterLayer))
@@ -169,6 +163,7 @@ namespace _01_Scripts.Gameplay
                 {
                     _rbYVelocityMinBeforeCollision = 0f;
                     animator.SetTrigger(Bump);
+                    _soundManager.PlayWaterHitSfx();
                 }
                 
                 _rbYVelocityUp = false;
@@ -183,6 +178,7 @@ namespace _01_Scripts.Gameplay
                 {
                     _rbYVelocityMinBeforeCollision = 0f;
                     animator.SetTrigger(Bump);
+                    _soundManager.PlayGroundHitSfx();
                 }
                 
                 _rbYVelocityUp = false;
@@ -315,15 +311,13 @@ namespace _01_Scripts.Gameplay
         
         private void Crash()
         {
-            HasCrashed = true;
+            spineLean.enabled = false;
             
-            handGrip.SetActive(false);
-
-            Vector3 lastVelocity = projectileRb.velocity;
+            Vector3 lastVelocity = _rb.velocity;
             
-            projectileRb.velocity = Vector3.zero;
-            projectileRb.angularVelocity = Vector3.zero;
-            projectileRb.isKinematic = true;
+            _rb.velocity = Vector3.zero;
+            _rb.angularVelocity = Vector3.zero;
+            _rb.isKinematic = true;
             
             projectileCollider.enabled = false;
 
@@ -340,6 +334,8 @@ namespace _01_Scripts.Gameplay
             _soundManager.GetWaterSoundController().SetVolume(0f);
             _soundManager.GetSandSoundController().SetVolume(0f);
             _soundManager.GetAirborneSoundController().SetVolume(0f);
+            
+            HasCrashed = true;
             
             OnCrashed?.Invoke();
         }
@@ -434,7 +430,7 @@ namespace _01_Scripts.Gameplay
             float distToGround = DistanceToGround();
 
             // Estimated time before impact
-            float downwardSpeed = Mathf.Abs(projectileRb.velocity.y);
+            float downwardSpeed = Mathf.Abs(_rb.velocity.y);
             float tToImpact = downwardSpeed > 0.1f ? (distToGround / downwardSpeed) : 999f;
 
             // Determine how much rotation is left
@@ -464,10 +460,10 @@ namespace _01_Scripts.Gameplay
         float DistanceToGround()
         {
             // Raycast down infinitely
-            if (Physics.Raycast(projectileRb.position, Vector3.down, out RaycastHit hit, Mathf.Infinity, waterLayer))
+            if (Physics.Raycast(_rb.position, Vector3.down, out RaycastHit hit, Mathf.Infinity, waterLayer))
                 return hit.distance;
             
-            if (Physics.Raycast(projectileRb.position, Vector3.down, out hit, Mathf.Infinity, groundLayer))
+            if (Physics.Raycast(_rb.position, Vector3.down, out hit, Mathf.Infinity, groundLayer))
                 return hit.distance;
 
             return Mathf.Infinity; // no ground found
@@ -499,8 +495,6 @@ namespace _01_Scripts.Gameplay
             animator.SetTrigger(FlyIdle);
             
             _rb.AddForce(force, ForceMode.Impulse);
-
-            handGrip.SetActive(true);
 
             DOVirtual.DelayedCall(flyCamActivateDelayAfterLaunch, () =>
             {

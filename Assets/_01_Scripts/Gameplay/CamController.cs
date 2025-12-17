@@ -90,8 +90,6 @@ namespace _01_Scripts.Gameplay
 
         private void LateUpdate()
         {
-            //Debug.LogWarning(Vector3.Distance(flyCam.transform.position, cameraFollowTarget.position));
-
             float speed = _projectile.GetProjectileVelocity();
             if (_projectile.HasCrashed)
                 speed = _projectile.GetRagdollVelocity();

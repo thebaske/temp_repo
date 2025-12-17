@@ -22,6 +22,8 @@ namespace _01_Scripts.Managers
         [SerializeField] private CustomSoundController airborneSoundController;
         [SerializeField] private MMF_Player slingshotStretchSfxPlayer;
         [SerializeField] private MMF_Player slingshotReleaseSfxPlayer;
+        [SerializeField] private MMF_Player waterHitSfxPlayer;
+        [SerializeField] private MMF_Player groundHitSfxPlayer;
         
         public static SoundManager Instance { get; private set; }
         
@@ -92,6 +94,16 @@ namespace _01_Scripts.Managers
         public void PlaySlingshotReleaseSfx()
         {
             slingshotReleaseSfxPlayer.PlayFeedbacks();
+        }
+        
+        public void PlayWaterHitSfx()
+        {
+            waterHitSfxPlayer.PlayFeedbacks();
+        }
+        
+        public void PlayGroundHitSfx()
+        {
+            groundHitSfxPlayer.PlayFeedbacks();
         }
         
         public CustomSoundController GetWaterSoundController() => waterSoundController;
