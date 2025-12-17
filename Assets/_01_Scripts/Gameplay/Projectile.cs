@@ -61,6 +61,7 @@ namespace _01_Scripts.Gameplay
 
         // Private
         private InputManager _inputManager;
+        private SoundManager _soundManager;
         private Rigidbody _rb;
         private bool _isDragging;
         private bool _canCheckCrash;
@@ -76,6 +77,23 @@ namespace _01_Scripts.Gameplay
         private ParticleSystem.EmissionModule emission1;
         private ParticleSystem.EmissionModule emission2;
         
+        public enum SurfaceType
+        {
+            Air,
+            Water,
+            Sand
+        }
+        
+        private SurfaceType _targetSurface = SurfaceType.Air;
+
+        [SerializeField] private float surfaceReleaseGrace;
+        
+        [SerializeField] private float fadeSpeed = 10f;
+
+        private float waterVol;
+        private float sandVol;
+        private float airVol;
+        
         // Events
         public Action OnCrashed;
         public Action OnCrashStopped;
@@ -88,11 +106,16 @@ namespace _01_Scripts.Gameplay
             Instance = this;
             
             _inputManager = InputManager.Instance;
+            _soundManager = SoundManager.Instance;
             _rb = GetComponent<Rigidbody>();
         }
 
         private void Start()
         {
+            _soundManager.GetWaterSoundController().SetVolume(0f);
+            _soundManager.GetSandSoundController().SetVolume(0f);
+            _soundManager.GetAirborneSoundController().SetVolume(0f);
+            
             SetToKinematic(true);
             
             handGrip.SetActive(true);
@@ -140,13 +163,10 @@ namespace _01_Scripts.Gameplay
                 _isOnWater = true;
                 HandleWaterEnter();
                 _canCheckCrash = true;
-                SoundManager.Instance.ActivateAirborneSfx(false);
-                SoundManager.Instance.ActivateWaterContactSfx(true);
+                ChangeSurface(SurfaceType.Water);
                 
                 if (_rbYVelocityMinBeforeCollision <= downVelocityAmountForBumpAnim)
                 {
-                    Debug.LogWarning($"PLAY VEL IS MIN {_rbYVelocityMinBeforeCollision}");
-                    
                     _rbYVelocityMinBeforeCollision = 0f;
                     animator.SetTrigger(Bump);
                 }
@@ -157,13 +177,10 @@ namespace _01_Scripts.Gameplay
             {
                 _isOnGround = true;
                 _canCheckCrash = true;
-                SoundManager.Instance.ActivateAirborneSfx(false);
-                SoundManager.Instance.ActivateSandContactSfx(true);
+                ChangeSurface(SurfaceType.Sand);
                 
                 if (_rbYVelocityMinBeforeCollision <= downVelocityAmountForBumpAnim)
                 {
-                    Debug.LogWarning($"PLAY VEL IS MIN {_rbYVelocityMinBeforeCollision}");
-                    
                     _rbYVelocityMinBeforeCollision = 0f;
                     animator.SetTrigger(Bump);
                 }
@@ -178,15 +195,18 @@ namespace _01_Scripts.Gameplay
             {
                 _isOnWater = false;
                 HandleWaterExit();
-                SoundManager.Instance.ActivateWaterContactSfx(false);
-                SoundManager.Instance.ActivateAirborneSfx(true);
+                ChangeSurface(SurfaceType.Air);
             }
             else if (collision.gameObject.layer.IsInMask(groundLayer))
             {
                 _isOnGround = false;
-                SoundManager.Instance.ActivateSandContactSfx(false);
-                SoundManager.Instance.ActivateAirborneSfx(true);
+                ChangeSurface(SurfaceType.Air);
             }
+        }
+        
+        private void ChangeSurface(SurfaceType surfaceType)
+        {
+            _targetSurface = surfaceType;
         }
         
         private void HandleWaterEnter()
@@ -220,7 +240,6 @@ namespace _01_Scripts.Gameplay
             
             if (!_rbYVelocityUp && deltaY > upVelocityChangeForBumpAnim)
             {
-                Debug.LogWarning($"PLAY ANIM FOR UP CURRENT {rbYVelocity} LAST {_lastRbYUpVelocity}");
                 _rbYVelocityUp = true;
                 _rbYVelocityMinBeforeCollision = 0f;
                 animator.SetTrigger(Bump);
@@ -238,6 +257,8 @@ namespace _01_Scripts.Gameplay
                 
                 return;
             }
+            
+            UpdateVolumes();
             
             // trigger ragdoll once when we slow down enough
             if (_canCheckCrash && !HasCrashed && _rb.velocity.magnitude < velocityThresholdToActivateRagdoll)
@@ -259,6 +280,21 @@ namespace _01_Scripts.Gameplay
             ControlFlying();
         }
 
+        private void UpdateVolumes()
+        {
+            float waterTarget = _targetSurface == SurfaceType.Water ? 1f : 0f;
+            float sandTarget  = _targetSurface == SurfaceType.Sand  ? 1f : 0f;
+            float airTarget   = _targetSurface == SurfaceType.Air   ? 1f : 0f;
+
+            waterVol = Mathf.MoveTowards(waterVol, waterTarget, fadeSpeed * Time.deltaTime);
+            sandVol  = Mathf.MoveTowards(sandVol,  sandTarget,  fadeSpeed * Time.deltaTime);
+            airVol   = Mathf.MoveTowards(airVol,   airTarget,   fadeSpeed * Time.deltaTime);
+
+            _soundManager.GetWaterSoundController().SetVolume(waterVol);
+            _soundManager.GetSandSoundController().SetVolume(sandVol);
+            _soundManager.GetAirborneSoundController().SetVolume(airVol);
+        }
+        
         private void ApplyAirborneBoost()
         {
             if (_isOnGround || _isOnWater) return;
@@ -301,7 +337,9 @@ namespace _01_Scripts.Gameplay
             
             _rb.drag = boardUpgrade.GetBaseSurfaceDrag();
             
-            SoundManager.Instance.StopAllSfx();
+            _soundManager.GetWaterSoundController().SetVolume(0f);
+            _soundManager.GetSandSoundController().SetVolume(0f);
+            _soundManager.GetAirborneSoundController().SetVolume(0f);
             
             OnCrashed?.Invoke();
         }

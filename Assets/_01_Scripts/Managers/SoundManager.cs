@@ -1,5 +1,6 @@
 using System;
 using _01_Scripts.GameDataSystemScripts;
+using _01_Scripts.Gameplay;
 using MoreMountains.Feedbacks;
 using MoreMountains.Tools;
 using UnityEngine;
@@ -16,9 +17,9 @@ namespace _01_Scripts.Managers
 
         [Header("Sfx")]
         [SerializeField] private MMF_Player genericBtnSfxPlayer;
-        [SerializeField] private MMF_Player waterContactSfxPlayer;
-        [SerializeField] private MMF_Player sandContactSfxPlayer;
-        [SerializeField] private MMF_Player airborneSfxPlayer;
+        [SerializeField] private CustomSoundController waterSoundController;
+        [SerializeField] private CustomSoundController sandSoundController;
+        [SerializeField] private CustomSoundController airborneSoundController;
         [SerializeField] private MMF_Player slingshotStretchSfxPlayer;
         [SerializeField] private MMF_Player slingshotReleaseSfxPlayer;
         
@@ -80,30 +81,6 @@ namespace _01_Scripts.Managers
             genericBtnSfxPlayer.PlayFeedbacks();
         }
         
-        public void ActivateWaterContactSfx(bool state)
-        {
-            if (state)
-                waterContactSfxPlayer.PlayFeedbacks();
-            else
-                waterContactSfxPlayer.StopFeedbacks();
-        }
-
-        public void ActivateSandContactSfx(bool state)
-        {
-            if (state)
-                sandContactSfxPlayer.PlayFeedbacks();
-            else
-                sandContactSfxPlayer.StopFeedbacks();
-        }
-
-        public void ActivateAirborneSfx(bool state)
-        {
-            if (state)
-                airborneSfxPlayer.PlayFeedbacks();
-            else
-                airborneSfxPlayer.StopFeedbacks();
-        }
-        
         public void ActivateSlingshotStretchSfx(bool state)
         {
             if (state)
@@ -116,14 +93,10 @@ namespace _01_Scripts.Managers
         {
             slingshotReleaseSfxPlayer.PlayFeedbacks();
         }
-
-        public void StopAllSfx()
-        {
-            waterContactSfxPlayer.StopFeedbacks();
-            sandContactSfxPlayer.StopFeedbacks();
-            airborneSfxPlayer.StopFeedbacks();
-            slingshotStretchSfxPlayer.StopFeedbacks();
-        }
+        
+        public CustomSoundController GetWaterSoundController() => waterSoundController;
+        public CustomSoundController GetSandSoundController() => sandSoundController;
+        public CustomSoundController GetAirborneSoundController() => airborneSoundController;
         
         #endregion
     }

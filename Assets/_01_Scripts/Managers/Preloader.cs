@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using DG.Tweening;
 using UnityEngine;
 
@@ -25,8 +26,12 @@ namespace _01_Scripts.Managers
             //TinySauce.SubscribeOnInitFinishedEvent(OnInitFinished);
         }
 
-        private void Start()
+        private IEnumerator Start()
         {
+            // Small delay for stuff to load
+            yield return new WaitForSeconds(1f);
+            
+            SoundManager.Instance.backgroundMusicController.RestoreVolume();
             SceneLoaderManager.Instance.LoadScene(SceneLoaderManager.SceneID.Game);
         }
 

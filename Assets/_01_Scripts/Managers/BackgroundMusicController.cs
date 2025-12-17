@@ -11,7 +11,7 @@ namespace _01_Scripts.Managers
         [SerializeField] private float musicLowerToPercent;
         
         private AudioSource _musicAudioSource;
-        private float _currentMusicVolume;
+        private float _originalMusicVolume;
 
         private bool _isLowered;
 
@@ -19,15 +19,16 @@ namespace _01_Scripts.Managers
         private IEnumerator Start()
         {
             // Give it some time so music starts first on start
-            yield return new WaitForSeconds(1f);
+            yield return new WaitForSeconds(0.5f);
             
             _musicAudioSource = MMSoundManager.Instance.FindByID(100);
-            _currentMusicVolume = _musicAudioSource.volume;
+            _originalMusicVolume = _musicAudioSource.volume;
+            _musicAudioSource.volume = 0f;
         }
 
-        public void LowerMusicVolume()
+        /*public void LowerMusicVolume()
         {
-            FadeVolume(_currentMusicVolume * (musicLowerToPercent / 100f), 1f);
+            FadeVolume(_originalMusicVolume * (musicLowerToPercent / 100f), 1f);
             _isLowered = true;
         }
 
@@ -37,10 +38,10 @@ namespace _01_Scripts.Managers
             {
                 if (!_isLowered) return;
                 
-                FadeVolume(_currentMusicVolume, 1f);
+                FadeVolume(_originalMusicVolume, 1f);
                 _isLowered = false;
             }
-        }
+        }*/
         
         public void FadeVolume(float targetVolume, float duration)
         {
@@ -53,5 +54,9 @@ namespace _01_Scripts.Managers
                     duration)
                 .SetEase(Ease.Linear);
         }
+        
+        public void SetVolume(float volume) => _musicAudioSource.volume = volume;
+        
+        public void RestoreVolume() => _musicAudioSource.volume = _originalMusicVolume;
     }
 }
