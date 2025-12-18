@@ -17,8 +17,6 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private float yOffset = 0f;
         
         [Header("Camera Distance")]
-        [SerializeField] private float slowDistance = 10f;
-        [SerializeField] private float fastDistance = 20f;
         [SerializeField] private float distanceSmooth = 5f;
         [SerializeField] private float minZ;
         [SerializeField] private float defaultZ;
@@ -81,6 +79,7 @@ namespace _01_Scripts.Gameplay
         private void OnCrashed()
         {
             _stopNoiseUse = true;
+            _noise.m_AmplitudeGain = 0f;
         }
 
         private void OnCrashStopped()
@@ -111,21 +110,6 @@ namespace _01_Scripts.Gameplay
 
             cameraFollowTarget.position = pos;
         }
-        
-        /*private void UpdateCameraDistance(float speed)
-        {
-            float t = Mathf.Clamp01(speed / camMaxDistanceSpeed);
-            float targetDistance = Mathf.Lerp(slowDistance, fastDistance, t);
-
-            _currentCamDistance = Mathf.Lerp(
-                _currentCamDistance,
-                targetDistance,
-                Time.deltaTime * distanceSmooth
-            );
-
-            _framing.m_CameraDistance = _currentCamDistance;
-        }*/
-        
         
         private void UpdateFollowOffset(float speed)
         {
