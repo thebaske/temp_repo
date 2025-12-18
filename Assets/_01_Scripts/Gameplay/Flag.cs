@@ -10,6 +10,7 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private TMP_Text distanceTxt;
         [SerializeField] private Vector3 flagOffset = Vector3.zero;
         [SerializeField] private string flagDistanceFormat = "{0:0} M";
+        [SerializeField] private ParticleSystem coinBurstParticle;
 
         private void Start()
         {
@@ -33,6 +34,8 @@ namespace _01_Scripts.Gameplay
 
             float distance = DistanceTracker.Instance.CurrentDistance;
             distanceTxt.text = string.Format(flagDistanceFormat, distance);
+            
+            coinBurstParticle.Play();
         }
     }
 }
