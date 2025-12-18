@@ -405,6 +405,7 @@ GameObject:
   - component: {fileID: 4589898557377865236}
   - component: {fileID: 7511664335475730664}
   - component: {fileID: 1106440491470897018}
+  - component: {fileID: 5512034879782958567}
   m_Layer: 0
   m_Name: Pelvis
   m_TagString: Untagged
@@ -498,6 +499,25 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &5512034879782958567
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1492069979915485715}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b3ce6afd5ce237458476bba79dd93a3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  waterLayer:
+    serializedVersion: 2
+    m_Bits: 16
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 256
+  downVelocityAmountForSfx: -10
 --- !u!1 &1937115013643202068
 GameObject:
   m_ObjectHideFlags: 0
