@@ -8,6 +8,8 @@ namespace _01_Scripts.Managers
     public class Preloader : MonoBehaviour
     {
         public bool useLogging;
+        public bool useInGameConsole;
+        public GameObject inGameConsole;
         
         private void Awake()
         {
@@ -22,6 +24,8 @@ namespace _01_Scripts.Managers
                 ES3.Save("Test", 0);
             
             ES3.CacheFile();
+            
+            inGameConsole.SetActive(useInGameConsole);
             
             //TinySauce.SubscribeOnInitFinishedEvent(OnInitFinished);
         }

@@ -27,6 +27,7 @@ namespace _01_Scripts.Gameplay
 
         private void OnCrashed()
         {
+            _rb.interpolation = RigidbodyInterpolation.Interpolate;
             _canCheckCollision = true;
         }
 

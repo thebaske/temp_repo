@@ -23,12 +23,9 @@ namespace _01_Scripts.Gameplay
         {
             float lean = -steerInput * maxLeanAngle;
 
-            Quaternion target =
-                _baseRot *
-                Quaternion.Euler(0f, 0f, lean); // Lean on Z axis
+            Quaternion target = _baseRot * Quaternion.Euler(0f, 0f, lean); // Lean on Z axis
 
-            spineBone.localRotation =
-                Quaternion.Slerp(spineBone.localRotation, target, Time.deltaTime * leanSmoothing);
+            spineBone.localRotation = Quaternion.Slerp(spineBone.localRotation, target, Time.deltaTime * leanSmoothing);
         }
     }
 }

@@ -76,7 +76,6 @@ GameObject:
   - component: {fileID: 1498838656928567074}
   - component: {fileID: 2575733571284597109}
   - component: {fileID: 4307213464521220950}
-  - component: {fileID: 5203503144953097748}
   m_Layer: 0
   m_Name: Middle Spine
   m_TagString: Untagged
@@ -197,22 +196,6 @@ CharacterJoint:
   m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
---- !u!114 &5203503144953097748
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 904115719124982011}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d94dd4bf47201fa41a11915a47b4ec31, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  spineBone: {fileID: 6383796851285616975}
-  maxLeanAngle: 45
-  leanSmoothing: 10
-  steerInput: 0
 --- !u!1 &1070280272986848527
 GameObject:
   m_ObjectHideFlags: 0
@@ -614,7 +597,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   spineBone: {fileID: 6383796851285616975}
   maxLeanAngle: 45
-  leanSmoothing: 10
+  leanSmoothing: 20
   steerInput: 0
 --- !u!1 &2469382382863298383
 GameObject:
@@ -16995,6 +16978,7 @@ GameObject:
   - component: {fileID: 1524608989023447296}
   - component: {fileID: 7464036468443763612}
   - component: {fileID: 4934385638104323787}
+  - component: {fileID: 4209502274130134441}
   m_Layer: 0
   m_Name: Pelvis
   m_TagString: Untagged
@@ -17089,6 +17073,25 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &4209502274130134441
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7623152418532019428}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b3ce6afd5ce237458476bba79dd93a3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  waterLayer:
+    serializedVersion: 2
+    m_Bits: 16
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 256
+  downVelocityAmountForSfx: -10
 --- !u!1 &7644867212348870585
 GameObject:
   m_ObjectHideFlags: 0
