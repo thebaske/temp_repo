@@ -12,11 +12,12 @@ namespace _01_Scripts.Gameplay
         [HideInInspector] public float steerInput;
 
         private Quaternion _baseRot;
+        private Quaternion _newValue;
 
         private void Start()
         {
-            if (spineBone != null)
-                _baseRot = spineBone.localRotation;
+            _baseRot = spineBone.localRotation;
+            _newValue = _baseRot;
         }
 
         private void LateUpdate()
@@ -25,7 +26,9 @@ namespace _01_Scripts.Gameplay
 
             Quaternion target = _baseRot * Quaternion.Euler(0f, 0f, lean); // Lean on Z axis
 
-            spineBone.localRotation = Quaternion.Slerp(spineBone.localRotation, target, Time.deltaTime * leanSmoothing);
+            _newValue = Quaternion.Slerp(_newValue, target, Time.deltaTime * leanSmoothing);
+
+            spineBone.localRotation = _newValue;
         }
     }
 }
