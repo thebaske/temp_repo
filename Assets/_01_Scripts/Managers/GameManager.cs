@@ -13,6 +13,7 @@ namespace _01_Scripts.Managers
 
         [Header("Settings")] 
         [SerializeField] private int rewardPerMeter;
+        [SerializeField] private float rewardScreenShowDelay;
         
         private void Start()
         {
@@ -28,14 +29,14 @@ namespace _01_Scripts.Managers
 
         private void OnCrashStopped()
         {
-            DOVirtual.DelayedCall(1f, () =>
+            int totalReward = (int)DistanceTracker.Instance.CurrentDistance * rewardPerMeter;
+            Bank.Instance.AddMoney(totalReward);
+            
+            DOVirtual.DelayedCall(rewardScreenShowDelay, () =>
             {
-                int totalReward = (int)DistanceTracker.Instance.CurrentDistance * rewardPerMeter;
-                
-                Bank.Instance.AddMoney(totalReward);
                 GameEndCanvas.Instance.OpenPanel();
                 GameEndCanvas.Instance.SetRewardText(totalReward);
-            });
+            }, false);
         }
 
         public void PrepareForLaunch()

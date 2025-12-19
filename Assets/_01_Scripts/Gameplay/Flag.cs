@@ -1,4 +1,5 @@
 using System;
+using _01_Scripts.Managers;
 using TMPro;
 using UnityEngine;
 
@@ -36,6 +37,7 @@ namespace _01_Scripts.Gameplay
             distanceTxt.text = string.Format(flagDistanceFormat, distance);
             
             coinBurstParticle.Play();
+            SoundManager.Instance.PlayCoinsDropSfx();
         }
     }
 }

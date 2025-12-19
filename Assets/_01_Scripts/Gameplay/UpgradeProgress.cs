@@ -55,10 +55,13 @@ namespace _01_Scripts.Gameplay
 
         public void TryBuyUpgrade()
         {
+            SoundManager.Instance.PlayGenericBtnSfx();
+            
             if (!Bank.Instance.CanSpendMoney(CurrentPrice))
                 return;
 
             Bank.Instance.SpendMoney(CurrentPrice);
+            SoundManager.Instance.PlayUpgradeSfx();
             
             Upgrade();
         }
