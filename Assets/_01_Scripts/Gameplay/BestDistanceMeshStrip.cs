@@ -57,6 +57,8 @@ namespace _01_Scripts.Gameplay
             float halfWidth = width * 0.5f;
 
             Vector3 lastSurfacePoint = Vector3.zero;
+            Vector3 lastNormal = Vector3.up;
+            Vector3 surfaceNormal;
             bool hasLast = false;
 
             for (int i = 0; i <= segments; i++)
@@ -70,23 +72,29 @@ namespace _01_Scripts.Gameplay
 
                 if (Physics.Raycast(rayPos, Vector3.down, out RaycastHit hit, Mathf.Infinity, groundMask))
                 {
-                    var surfaceNormal = hit.normal.normalized;
+                    surfaceNormal = hit.normal.normalized;
                     surfacePoint = hit.point + surfaceNormal * surfaceOffset;
 
                     lastSurfacePoint = surfacePoint;
+                    lastNormal = surfaceNormal;
                     hasLast = true;
                 }
                 else if (hasLast)
                 {
+                    // Prevent snapping / stretching
                     surfacePoint = lastSurfacePoint;
+                    surfaceNormal = lastNormal;
                 }
                 else
                 {
                     continue;
                 }
 
-                // thickness direction is constant
-                Vector3 thicknessDir = Vector3.forward;
+                // Project forward direction onto surface plane
+                Vector3 forward = Vector3.forward;
+                Vector3 surfaceForward = Vector3.ProjectOnPlane(forward, surfaceNormal).normalized;
+                
+                Vector3 thicknessDir = surfaceForward;
 
                 int vi = i * 2;
 
