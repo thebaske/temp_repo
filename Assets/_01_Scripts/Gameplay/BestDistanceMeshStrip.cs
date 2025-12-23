@@ -1,5 +1,6 @@
 using _01_Scripts.Interfaces;
 using _01_Scripts.Managers;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace _01_Scripts.Gameplay
@@ -12,7 +13,8 @@ namespace _01_Scripts.Gameplay
         public int segments;
         public float surfaceOffset;
         public LayerMask groundMask;
-
+        public bool drawVertical = true;
+        
         private Mesh _mesh;
 
         private float _lastZ;
@@ -47,6 +49,7 @@ namespace _01_Scripts.Gameplay
                 _lastZ = projectileRagdollZ;
         }
 
+        [Button]
         private void Rebuild()
         {
             Vector3[] verts = new Vector3[(segments + 1) * 2];
@@ -95,6 +98,9 @@ namespace _01_Scripts.Gameplay
                 Vector3 surfaceForward = Vector3.ProjectOnPlane(forward, surfaceNormal).normalized;
                 
                 Vector3 thicknessDir = surfaceForward;
+                
+                if (drawVertical)
+                    thicknessDir = Vector3.up;
 
                 int vi = i * 2;
 
