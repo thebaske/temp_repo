@@ -23,7 +23,6 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private float worldYOffset = 2f;          // height above character
 
         private Transform _projectileTrans;
-        private Camera _mainCam;
         private Vector3 _startPosForDistance;
         private Vector3 _levelStartRawPos;
         private Vector3 _levelEndRawPos;
@@ -42,7 +41,6 @@ namespace _01_Scripts.Gameplay
         private void Start()
         {
             _projectileTrans = Projectile.Instance.transform;
-            _mainCam = Camera.main;
             
             _startPosForDistance = GetPos(startPoint.position);
             _levelStartRawPos = GetPos(startPoint.position);
@@ -65,9 +63,6 @@ namespace _01_Scripts.Gameplay
             // World text above character (billboard facing camera)
             Transform t = worldDistanceText.transform;
             t.position = _projectileTrans.position + Vector3.up * worldYOffset;
-
-            // Look towards camera, keep upright
-            t.rotation = Quaternion.LookRotation(_mainCam.transform.forward, Vector3.up);
 
             worldDistanceText.text = string.Format(displayFormat, traveled);
 
