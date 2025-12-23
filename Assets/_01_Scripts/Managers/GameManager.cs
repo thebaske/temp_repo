@@ -19,12 +19,19 @@ namespace _01_Scripts.Managers
         {
             DistanceTracker.Instance.EnableDistanceTrackerUi(false);
             
+            Projectile.Instance.OnLaunched += OnLaunched;
             Projectile.Instance.OnCrashStopped += OnCrashStopped;
         }
 
         private void OnDisable()
         {
+            Projectile.Instance.OnLaunched -= OnLaunched;
             Projectile.Instance.OnCrashStopped -= OnCrashStopped;
+        }
+
+        private void OnLaunched()
+        {
+            DistanceTracker.Instance.EnableDistanceTrackerUi(true);
         }
 
         private void OnCrashStopped()
@@ -44,7 +51,6 @@ namespace _01_Scripts.Managers
             CamController.Instance.UseLaunchCam();
             UpgradesCanvas.Instance.ClosePanel();
             CurrencyCanvas.Instance.ClosePanel();
-            DistanceTracker.Instance.EnableDistanceTrackerUi(true);
             
             slingshotController.CanLaunch = true;
         }

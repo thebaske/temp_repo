@@ -60,9 +60,9 @@ namespace _01_Scripts.Gameplay
             // HUD text
             hudDistanceText.text = string.Format(displayFormat, traveled);
 
-            // World text above character (billboard facing camera)
+            /*// World text above character (billboard facing camera)
             Transform t = worldDistanceText.transform;
-            t.position = _projectileTrans.position + Vector3.up * worldYOffset;
+            t.position = _projectileTrans.position + Vector3.up * worldYOffset;*/
 
             worldDistanceText.text = string.Format(displayFormat, traveled);
 
