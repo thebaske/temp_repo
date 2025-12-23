@@ -5,6 +5,7 @@ using _01_Scripts.Managers;
 using BasicCore.Helpers.TrackValue;
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace _01_Scripts.Gameplay
 {
@@ -93,6 +94,10 @@ namespace _01_Scripts.Gameplay
         public Action OnCrashed;
         public Action OnCrashStopped;
         public Action OnLaunched;
+
+        [SerializeField] private UnityEvent OnLaunchedUnityEvent;
+        [SerializeField] private UnityEvent OnCrashedUnityEvent;
+        [SerializeField] private UnityEvent OnCrashStoppedUnityEvent;
         
         public static Projectile Instance { get; private set; } 
         
@@ -249,6 +254,7 @@ namespace _01_Scripts.Gameplay
                 {
                     _hasStoppedAfterCrash = true;
                     OnCrashStopped?.Invoke();
+                    OnCrashStoppedUnityEvent?.Invoke();
                 }
                 
                 return;
@@ -338,6 +344,7 @@ namespace _01_Scripts.Gameplay
             HasCrashed = true;
             
             OnCrashed?.Invoke();
+            OnCrashedUnityEvent?.Invoke();
         }
 
         private void ApplyBoardBoost()
@@ -491,6 +498,7 @@ namespace _01_Scripts.Gameplay
             SetToKinematic(false);
 
             OnLaunched?.Invoke();
+            OnLaunchedUnityEvent?.Invoke();
             
             animator.SetTrigger(FlyIdle);
             

@@ -1,4 +1,5 @@
-﻿using TMPro;
+﻿using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -40,7 +41,7 @@ namespace _01_Scripts.Gameplay
 
         private void Start()
         {
-            _projectileTrans = Projectile.Instance.transform;
+            _projectileTrans = Projectile.Instance.GetRagdollRoot().transform;
             
             _startPosForDistance = GetPos(startPoint.position);
             _levelStartRawPos = GetPos(startPoint.position);
