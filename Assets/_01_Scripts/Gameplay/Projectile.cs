@@ -75,8 +75,8 @@ namespace _01_Scripts.Gameplay
         private float _lastRbYUpVelocity;
         private bool _rbYVelocityUp;
         
-        private ParticleSystem.EmissionModule emission1;
-        private ParticleSystem.EmissionModule emission2;
+        private ParticleSystem.EmissionModule _emission1;
+        private ParticleSystem.EmissionModule _emission2;
         
         public enum SurfaceType
         {
@@ -118,12 +118,12 @@ namespace _01_Scripts.Gameplay
             
             SetToKinematic(true);
             
-            emission1 = waterSurfaceParticleLeft.emission;
-            emission2 = waterSurfaceParticleRight.emission;
+            _emission1 = waterSurfaceParticleLeft.emission;
+            _emission2 = waterSurfaceParticleRight.emission;
             waterSurfaceParticleLeft.Play();
             waterSurfaceParticleRight.Play();
-            emission1.enabled = false;
-            emission2.enabled = false;
+            _emission1.enabled = false;
+            _emission2.enabled = false;
         }
 
         private void OnEnable()
@@ -227,8 +227,8 @@ namespace _01_Scripts.Gameplay
 
         private void PlaySideWaterParticles(bool active)
         {
-            emission1.enabled = active;
-            emission2.enabled = active;
+            _emission1.enabled = active;
+            _emission2.enabled = active;
         }
         
         private void FixedUpdate()

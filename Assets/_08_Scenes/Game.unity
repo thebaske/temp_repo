@@ -3143,7 +3143,6 @@ MonoBehaviour:
   hudProgressSlider: {fileID: 1465780486736359862}
   startPoint: {fileID: 538718660}
   endPoint: {fileID: 876774399}
-  trackXZOnly: 1
   distanceMultiplier: 0.2
   displayFormat: '{0:0}m'
   worldYOffset: 3.9
@@ -12192,6 +12191,11 @@ Transform:
   - {fileID: 1148765893}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!198 &2026835318 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 5767286027313829880, guid: 880ea1418decdd74eafada64144ec690, type: 3}
+  m_PrefabInstance: {fileID: 8673490106760627525}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2039923357
 GameObject:
   m_ObjectHideFlags: 0
@@ -14625,6 +14629,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 4209502274130134441, guid: 880ea1418decdd74eafada64144ec690, type: 3}
+      propertyPath: waterSurfaceParticle
+      value: 
+      objectReference: {fileID: 2026835318}
     - target: {fileID: 4242098886527376621, guid: 880ea1418decdd74eafada64144ec690, type: 3}
       propertyPath: m_Layer
       value: 6

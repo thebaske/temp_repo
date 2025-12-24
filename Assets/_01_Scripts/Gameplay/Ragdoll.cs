@@ -9,11 +9,14 @@ namespace _01_Scripts.Gameplay
     {
         [SerializeField] private LayerMask waterLayer;
         [SerializeField] private LayerMask groundLayer;
+        [SerializeField] private ParticleSystem waterSurfaceParticle;
         [SerializeField] private float downVelocityAmountForSfx;
         private float _rbYVelocityMinBeforeCollision;
 
         private Rigidbody _rb;
         private bool _canCheckCollision;
+        
+        private ParticleSystem.EmissionModule _waterParticleEmission;
 
         private void Awake()
         {
@@ -22,6 +25,10 @@ namespace _01_Scripts.Gameplay
 
         private void Start()
         {
+            _waterParticleEmission = waterSurfaceParticle.emission;
+            waterSurfaceParticle.Play();
+            _waterParticleEmission.enabled = false;
+            
             Projectile.Instance.OnCrashed += OnCrashed;
         }
 
@@ -42,6 +49,8 @@ namespace _01_Scripts.Gameplay
             
             if (collision.gameObject.layer.IsInMask(waterLayer))
             {
+                PlayWaterParticles(true);
+                
                 if (_rbYVelocityMinBeforeCollision <= downVelocityAmountForSfx)
                 {
                     _rbYVelocityMinBeforeCollision = 0f;
@@ -57,6 +66,17 @@ namespace _01_Scripts.Gameplay
                 }
             }
         }
+        
+        private void OnCollisionExit(Collision collision)
+        {
+            if (collision.gameObject.layer.IsInMask(waterLayer))
+            {
+                PlayWaterParticles(false);
+            }
+            else if (collision.gameObject.layer.IsInMask(groundLayer))
+            {
+            }
+        }
 
         private void FixedUpdate()
         {
@@ -66,6 +86,11 @@ namespace _01_Scripts.Gameplay
 
             if (rbYVelocity < _rbYVelocityMinBeforeCollision)
                 _rbYVelocityMinBeforeCollision = rbYVelocity;
+        }
+        
+        private void PlayWaterParticles(bool active)
+        {
+            _waterParticleEmission.enabled = active;
         }
     }
 }
