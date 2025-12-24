@@ -1,0 +1,98 @@
+using System.Collections;
+using DG.Tweening;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace _01_Scripts.Managers
+{
+    public class AirTimeDisplay : MonoBehaviour
+    {
+        [Header("UI")]
+        [SerializeField] private TextMeshProUGUI airTimeText;
+        [SerializeField] private Image coinImg;
+        [SerializeField] private float fadeDuration = 0.3f;
+
+        [Header("Timing")]
+        [SerializeField] private float displayDelay = 2f;
+
+        private float _airTime;
+        private bool _isDisplaying;
+        private bool _isAirborne;
+
+        private Coroutine _delayCoroutine;
+
+        public static AirTimeDisplay Instance { get; private set; }
+        
+        private void Awake()
+        {
+            Instance = this;
+            FadeOut(0f);
+        }
+
+        private void Update()
+        {
+            if (!_isDisplaying)
+                return;
+
+            _airTime += Time.deltaTime;
+            airTimeText.text = $"Air time: {_airTime:0}";
+        }
+
+        public void StartDisplay()
+        {
+            _isAirborne = true;
+            _isDisplaying = false;
+            _airTime = 0f;
+
+            StopDelayCoroutine();
+            _delayCoroutine = StartCoroutine(DisplayAfterDelay());
+        }
+
+        public void StopDisplay()
+        {
+            _isAirborne = false;
+
+            StopDelayCoroutine();
+
+            if (_isDisplaying)
+            {
+                _isDisplaying = false;
+                FadeOut(fadeDuration);
+                Bank.Instance.AddMoney((int)_airTime);
+            }
+        }
+        
+        private IEnumerator DisplayAfterDelay()
+        {
+            yield return new WaitForSeconds(displayDelay);
+
+            if (!_isAirborne)
+                yield break;
+
+            _isDisplaying = true;
+            FadeIn(fadeDuration);
+        }
+
+        private void FadeIn(float duration)
+        {
+            airTimeText.DOFade(1f, duration);
+            coinImg.DOFade(1f, duration);
+        }
+
+        private void FadeOut(float duration)
+        {
+            airTimeText.DOFade(0f, duration);
+            coinImg.DOFade(0f, duration);
+        }
+
+        private void StopDelayCoroutine()
+        {
+            if (_delayCoroutine != null)
+            {
+                StopCoroutine(_delayCoroutine);
+                _delayCoroutine = null;
+            }
+        }
+    }
+}

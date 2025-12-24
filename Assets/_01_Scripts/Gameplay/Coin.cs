@@ -30,6 +30,7 @@ namespace _01_Scripts.Gameplay
             
             _collected = true;
             Bank.Instance.AddMoney(moneyAmountToAdd);
+            CoinPickupDisplay.Instance.Show(moneyAmountToAdd);
             gameObject.SetActive(false);
         }
 

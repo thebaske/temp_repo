@@ -86,6 +86,7 @@ namespace _01_Scripts.Gameplay
         public void EnableDistanceTrackerUi(bool state)
         {
             distanceTrackerUiHolder.SetActive(state);
+            worldDistanceText.gameObject.SetActive(state);
         }
     }
 }

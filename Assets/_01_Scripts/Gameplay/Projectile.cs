@@ -172,6 +172,7 @@ namespace _01_Scripts.Gameplay
                 }
                 
                 _rbYVelocityUp = false;
+                AirTimeDisplay.Instance.StopDisplay();
             }
             else if (collision.gameObject.layer.IsInMask(groundLayer))
             {
@@ -187,6 +188,7 @@ namespace _01_Scripts.Gameplay
                 }
                 
                 _rbYVelocityUp = false;
+                AirTimeDisplay.Instance.StopDisplay();
             }
         }
 
@@ -203,6 +205,9 @@ namespace _01_Scripts.Gameplay
                 _isOnGround = false;
                 ChangeSurface(SurfaceType.Air);
             }
+            
+            if (!_isOnWater && !_isOnGround)
+                AirTimeDisplay.Instance.StartDisplay();
         }
         
         private void ChangeSurface(SurfaceType surfaceType)
