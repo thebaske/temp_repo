@@ -320,8 +320,10 @@ namespace _01_Scripts.Gameplay
             _rb.AddForce(flatForward * gliderUpgrade.GetAirborneForwardBoost(), ForceMode.Acceleration);
         }
         
-        private void Crash()
+        public void Crash()
         {
+            if (HasCrashed) return;
+            
             spineLean.enabled = false;
             
             Vector3 lastVelocity = _rb.velocity;
@@ -345,6 +347,8 @@ namespace _01_Scripts.Gameplay
             _soundManager.GetWaterSoundController().SetVolume(0f);
             _soundManager.GetSandSoundController().SetVolume(0f);
             _soundManager.GetAirborneSoundController().SetVolume(0f);
+            
+            AirTimeDisplay.Instance.StopDisplay();
             
             HasCrashed = true;
             

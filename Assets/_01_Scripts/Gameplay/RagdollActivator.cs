@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Linq;
+using UnityEngine;
 
 namespace _01_Scripts.Gameplay
 {
@@ -14,9 +15,9 @@ namespace _01_Scripts.Gameplay
 
         private void Start()
         {
-            _ragdollBodies = characterRoot.GetComponentsInChildren<Rigidbody>();
-            _ragdollColliders = characterRoot.GetComponentsInChildren<Collider>();
-
+            _ragdollBodies = characterRoot.GetComponentsInChildren<Rigidbody>().Where(rb => !rb.CompareTag("Ignore")).ToArray();
+            _ragdollColliders = characterRoot.GetComponentsInChildren<Collider>().Where(rb => !rb.CompareTag("Ignore")).ToArray();;
+            
             SetRagdollState(false);
         }
         
