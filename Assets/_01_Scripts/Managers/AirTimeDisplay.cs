@@ -16,6 +16,9 @@ namespace _01_Scripts.Managers
         [Header("Timing")]
         [SerializeField] private float displayDelay = 2f;
 
+        [Header("Reward")] 
+        [SerializeField] private float rewardMultiplier;
+        
         private float _airTime;
         private bool _isDisplaying;
         private bool _isAirborne;
@@ -36,7 +39,7 @@ namespace _01_Scripts.Managers
                 return;
 
             _airTime += Time.deltaTime;
-            airTimeText.text = $"Air time: {_airTime:0}";
+            airTimeText.text = $"Air time: {_airTime * rewardMultiplier:0}";
         }
 
         public void StartDisplay()
@@ -59,7 +62,7 @@ namespace _01_Scripts.Managers
             {
                 _isDisplaying = false;
                 FadeOut(fadeDuration);
-                Bank.Instance.AddMoney((int)_airTime);
+                Bank.Instance.AddMoney((int)(_airTime * rewardMultiplier));
             }
         }
         

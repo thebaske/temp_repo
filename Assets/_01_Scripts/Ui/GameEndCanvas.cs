@@ -9,6 +9,7 @@ namespace _01_Scripts.Ui
     {
         [SerializeField] private GameObject panelHolder;
         [SerializeField] private TMP_Text rewardTxt;
+        [SerializeField] private float coinFillUpDuration;
         
         public static GameEndCanvas Instance { get; private set; }
         
@@ -39,7 +40,7 @@ namespace _01_Scripts.Ui
                     rewardTxt.text = currentValue.ToString();
                 },
                 rewardAmount,
-                2f
+                coinFillUpDuration
             );
         }
     }

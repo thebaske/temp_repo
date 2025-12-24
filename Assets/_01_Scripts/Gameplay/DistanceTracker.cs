@@ -1,4 +1,5 @@
 ﻿using System;
+using _01_Scripts.GameDataSystemScripts;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -9,18 +10,17 @@ namespace _01_Scripts.Gameplay
     {
         [Header("References")] 
         [SerializeField] private GameObject distanceTrackerUiHolder;
-        [SerializeField] private TMP_Text hudDistanceText;    // UI text on canvas
-        [SerializeField] private TMP_Text worldDistanceText;  // text above character
+        [SerializeField] private TMP_Text percentDistanceText;
+        [SerializeField] private TMP_Text uiDistanceText;
 
         [Header("Progress Slider (Paper Plane style)")]
-        [SerializeField] private Slider hudProgressSlider;    // UI slider
-        [SerializeField] private Transform startPoint;        // "Start" transform in scene
-        [SerializeField] private Transform endPoint;          // "End" transform in scene
+        [SerializeField] private Slider hudProgressSlider;
+        [SerializeField] private Transform startPoint;
+        [SerializeField] private Transform endPoint;
 
         [Header("Settings")]
-        [SerializeField] private bool trackXZOnly = true;          // ignore height
-        [SerializeField] private float distanceMultiplier = 0.2f;  // tweak to taste
-        [SerializeField] private string displayFormat = "{0:0} M"; // e.g. "123 M"
+        [SerializeField] private float distanceMultiplier = 0.2f;
+        [SerializeField] private string displayFormat = "{0:0}m";
         [SerializeField] private float worldYOffset = 2f;          // height above character
 
         private Transform _projectileTrans;
@@ -58,35 +58,29 @@ namespace _01_Scripts.Gameplay
             float traveled = rawDistanceFromStart * distanceMultiplier;
             _lastTraveled = traveled;
 
-            // HUD text
-            hudDistanceText.text = string.Format(displayFormat, traveled);
+            uiDistanceText.text = string.Format(displayFormat, traveled);
 
-            /*// World text above character (billboard facing camera)
-            Transform t = worldDistanceText.transform;
-            t.position = _projectileTrans.position + Vector3.up * worldYOffset;*/
-
-            worldDistanceText.text = string.Format(displayFormat, traveled);
-
-            // ---- 2) Progress slider from fixed Start -> End ----
+            // Progress slider from start to end
             if (_levelTotalRaw > 0.001f)
             {
                 // distance from cached level start to current projectile pos
                 float rawFromLevelStart = Vector3.Distance(_levelStartRawPos, current);
                 float progress01 = Mathf.Clamp01(rawFromLevelStart / _levelTotalRaw);
                 hudProgressSlider.value = progress01;
+                
+                percentDistanceText.text = Utility.Remap(progress01, 0f, 1f, 0f, 100f).ToString("0") + "%";
             }
         }
 
         private Vector3 GetPos(Vector3 pos)
         {
-            if (!trackXZOnly) return pos;
             return new Vector3(pos.x, 0f, pos.z);
         }
 
         public void EnableDistanceTrackerUi(bool state)
         {
             distanceTrackerUiHolder.SetActive(state);
-            worldDistanceText.gameObject.SetActive(state);
+            uiDistanceText.gameObject.SetActive(state);
         }
     }
 }
