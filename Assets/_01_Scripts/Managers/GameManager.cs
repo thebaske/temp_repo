@@ -15,6 +15,15 @@ namespace _01_Scripts.Managers
         [SerializeField] private int rewardPerMeter;
         [SerializeField] private float rewardScreenShowDelay;
         
+        public int TotalReward { get; private set; }
+
+        public static GameManager Instance { get; private set; }
+        
+        private void Awake()
+        {
+            Instance = this;
+        }
+
         private void Start()
         {
             DistanceTracker.Instance.EnableDistanceTrackerUi(false);
@@ -36,14 +45,15 @@ namespace _01_Scripts.Managers
 
         private void OnCrashStopped()
         {
-            int totalReward = (int)DistanceTracker.Instance.CurrentDistance * rewardPerMeter;
-            Bank.Instance.AddMoney(totalReward);
+            TotalReward = (int)DistanceTracker.Instance.CurrentDistance * rewardPerMeter;
             
             DOVirtual.DelayedCall(rewardScreenShowDelay, () =>
             {
                 GameEndCanvas.Instance.OpenPanel();
-                GameEndCanvas.Instance.SetRewardText(totalReward);
-            }, false);
+                GameEndCanvas.Instance.SetRewardText(TotalReward);
+            }, false).SetLink(gameObject);
+            
+            CurrencyCanvas.Instance.OpenPanel();
         }
 
         public void PrepareForLaunch()

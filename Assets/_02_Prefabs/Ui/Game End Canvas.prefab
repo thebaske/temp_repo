@@ -412,7 +412,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &3345643060586754920
 RectTransform:
   m_ObjectHideFlags: 0
@@ -687,7 +687,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   panelHolder: {fileID: 3986328285271479118}
   rewardTxt: {fileID: 6253802572690852023}
-  coinFillUpDuration: 1.5
+  coinImage: {fileID: 5692746183358874511}
+  coinFillUpDuration: 1
+  restartDelay: 1
 --- !u!1 &7070571891636412671
 GameObject:
   m_ObjectHideFlags: 0
@@ -834,7 +836,6 @@ GameObject:
   - component: {fileID: 3744235062863765661}
   - component: {fileID: 4477416746248841021}
   - component: {fileID: 7924060000247690749}
-  - component: {fileID: 2051474350951052400}
   m_Layer: 0
   m_Name: Button
   m_TagString: Untagged
@@ -944,9 +945,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2051474350951052400}
-        m_TargetAssemblyTypeName: _01_Scripts.Helpers.UIButtonSceneLoader, Assembly-CSharp
-        m_MethodName: LoadScene
+      - m_Target: {fileID: 5593379257009521536}
+        m_TargetAssemblyTypeName: _01_Scripts.Ui.GameEndCanvas, Assembly-CSharp
+        m_MethodName: CollectCoinsAndRestartScene
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -956,16 +957,3 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &2051474350951052400
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7440953360538757617}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d20e8c9163f9dff4bb90d8e0446d6c7a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  sceneToLoad: 2

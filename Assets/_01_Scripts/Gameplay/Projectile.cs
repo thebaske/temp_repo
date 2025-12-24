@@ -516,7 +516,7 @@ namespace _01_Scripts.Gameplay
             DOVirtual.DelayedCall(flyCamActivateDelayAfterLaunch, () =>
             {
                 CamController.Instance.UseFlyCam();
-            }, false);
+            }, false).SetLink(gameObject);
         }
 
         private void SetToKinematic(bool state)

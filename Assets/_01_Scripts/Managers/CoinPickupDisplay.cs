@@ -30,7 +30,7 @@ namespace _01_Scripts.Managers
             coinText.text = $"+{amount}";
             FadeIn(fadeDuration);
 
-            DOVirtual.DelayedCall(fadeOutDelay, () => FadeOut(fadeDuration));
+            DOVirtual.DelayedCall(fadeOutDelay, () => FadeOut(fadeDuration), false).SetLink(gameObject);
         }
 
         private void FadeIn(float duration)
