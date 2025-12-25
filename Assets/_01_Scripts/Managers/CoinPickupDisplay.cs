@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using DG.Tweening;
 using TMPro;
@@ -23,6 +24,12 @@ namespace _01_Scripts.Managers
         {
             Instance = this;
             FadeOut(0f);
+        }
+
+        private void OnDestroy()
+        {
+            coinText.DOKill();
+            coinImg.DOKill();
         }
 
         public void Show(int amount)

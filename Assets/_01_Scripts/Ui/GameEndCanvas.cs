@@ -12,9 +12,12 @@ namespace _01_Scripts.Ui
     {
         [SerializeField] private GameObject panelHolder;
         [SerializeField] private TMP_Text rewardTxt;
+        [SerializeField] private TMP_Text airtimeRewardTxt;
         [SerializeField] private Image coinImage;
         [SerializeField] private float coinFillUpDuration;
         [SerializeField] private float restartDelay;
+
+        private bool _isCollected;
         
         public static GameEndCanvas Instance { get; private set; }
         
@@ -26,6 +29,8 @@ namespace _01_Scripts.Ui
         public void OpenPanel()
         {
             panelHolder.SetActive(true);
+            
+            SetAirTimeRewardText(AirTimeDisplay.Instance.TotalReward);
         }
         
         public void ClosePanel()
@@ -49,11 +54,33 @@ namespace _01_Scripts.Ui
             );
         }
 
+        private void SetAirTimeRewardText(int rewardAmount)
+        {
+            int currentValue = 0;
+            
+            DOTween.To(
+                () => currentValue,
+                x =>
+                {
+                    currentValue = x;
+                    airtimeRewardTxt.text = currentValue.ToString();
+                },
+                rewardAmount,
+                coinFillUpDuration
+            );
+        }
+
         public void CollectCoinsAndRestartScene()
         {
+            if (_isCollected) return;
+
+            _isCollected = true;
+            
+            SoundManager.Instance.PlayGameEndRewardCollectSfx();
+            
             CoinsParticlePlayer.Instance.PlayParticleInUiPos(coinImage.transform.position, () =>
             {
-                Bank.Instance.AddMoney(GameManager.Instance.TotalReward);
+                Bank.Instance.AddMoney(GameManager.Instance.TotalReward + AirTimeDisplay.Instance.TotalReward);
                 
                 DOVirtual.DelayedCall(restartDelay, () =>
                 {

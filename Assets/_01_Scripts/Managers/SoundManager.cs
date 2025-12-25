@@ -26,6 +26,7 @@ namespace _01_Scripts.Managers
         [SerializeField] private MMF_Player groundHitSfxPlayer;
         [SerializeField] private MMF_Player coinsDropSfxPlayer;
         [SerializeField] private MMF_Player upgradeSfxPlayer;
+        [SerializeField] private MMF_Player gameEndRewardCollectSfxPlayer;
         
         public static SoundManager Instance { get; private set; }
         
@@ -116,6 +117,11 @@ namespace _01_Scripts.Managers
         public void PlayUpgradeSfx()
         {
             upgradeSfxPlayer.PlayFeedbacks();
+        }
+        
+        public void PlayGameEndRewardCollectSfx()
+        {
+            gameEndRewardCollectSfxPlayer.PlayFeedbacks();
         }
         
         public CustomSoundController GetWaterSoundController() => waterSoundController;

@@ -14,6 +14,7 @@ namespace _01_Scripts.Managers
         [Header("Settings")] 
         [SerializeField] private int rewardPerMeter;
         [SerializeField] private float rewardScreenShowDelay;
+        [SerializeField] private float launchCOntrolsDelay;
         
         public int TotalReward { get; private set; }
 
@@ -54,15 +55,22 @@ namespace _01_Scripts.Managers
             }, false).SetLink(gameObject);
             
             CurrencyCanvas.Instance.OpenPanel();
+            
+            Analytics.Instance.CallGameEnd();
         }
 
         public void PrepareForLaunch()
         {
+            Analytics.Instance.CallGameStart();
+            
             CamController.Instance.UseLaunchCam();
             UpgradesCanvas.Instance.ClosePanel();
             CurrencyCanvas.Instance.ClosePanel();
             
-            slingshotController.CanLaunch = true;
+            DOVirtual.DelayedCall(launchCOntrolsDelay, () =>
+            {
+                slingshotController.CanLaunch = true;
+            }, false).SetLink(gameObject);
         }
     }
 }

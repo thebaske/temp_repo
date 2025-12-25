@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using DG.Tweening;
 using TMPro;
@@ -24,6 +25,8 @@ namespace _01_Scripts.Managers
         private bool _isAirborne;
 
         private Coroutine _delayCoroutine;
+        
+        public int TotalReward { get; private set; }
 
         public static AirTimeDisplay Instance { get; private set; }
         
@@ -31,6 +34,12 @@ namespace _01_Scripts.Managers
         {
             Instance = this;
             FadeOut(0f);
+        }
+
+        private void OnDestroy()
+        {
+            airTimeText.DOKill();
+            coinImg.DOKill();
         }
 
         private void Update()
@@ -62,7 +71,7 @@ namespace _01_Scripts.Managers
             {
                 _isDisplaying = false;
                 FadeOut(fadeDuration);
-                Bank.Instance.AddMoney((int)(_airTime * rewardMultiplier));
+                TotalReward += (int)(_airTime * rewardMultiplier);
             }
         }
         
