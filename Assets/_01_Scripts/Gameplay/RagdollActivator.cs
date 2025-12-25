@@ -7,7 +7,8 @@ namespace _01_Scripts.Gameplay
     {
         [Header("Ragdoll root")]
         public Transform characterRoot;
-
+        [SerializeField] private float minimumRagdollForwardVelocity;
+        
         // ----- Private -----
         private Rigidbody[] _ragdollBodies;
         private Collider[] _ragdollColliders;
@@ -25,6 +26,8 @@ namespace _01_Scripts.Gameplay
         {
             if (_activated) return;
 
+            if (inheritedVelocity.z < minimumRagdollForwardVelocity) inheritedVelocity.z = minimumRagdollForwardVelocity;
+            
             // detach character
             characterRoot.SetParent(null);
 
