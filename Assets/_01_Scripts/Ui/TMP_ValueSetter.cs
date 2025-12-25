@@ -33,6 +33,7 @@ namespace _01_Scripts.UI
         {
             if (subToValueSo)
             {
+                SetValue(valueSo.Value.ToString());
                 valueSo.MyValueChanged += ValueChanged;
             }
         }
