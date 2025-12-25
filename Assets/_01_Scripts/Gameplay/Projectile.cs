@@ -38,7 +38,8 @@ namespace _01_Scripts.Gameplay
         [Header("Settings")]
         [SerializeField] private float flyCamActivateDelayAfterLaunch = 0.2f;
         [SerializeField] private float velocityThresholdToActivateRagdoll = 3f;
-        [TrackValue] private float _velocityDisplay;
+        [TrackValue] private Vector3 _projectileVelocityDisplay;
+        [TrackValue] private float _velocityMagnitudeDisplay;
         [TrackValue] private float _ragdollVelocityDisplay;
         [SerializeField] private float ragdollStopVelocityThreshold;
         [SerializeField] private float upVelocityChangeForBumpAnim;
@@ -235,7 +236,8 @@ namespace _01_Scripts.Gameplay
         {
             if (!IsLaunched) return;
             
-            _velocityDisplay = _rb.velocity.magnitude;
+            _projectileVelocityDisplay = _rb.velocity;
+            _velocityMagnitudeDisplay = _rb.velocity.magnitude;
             _ragdollVelocityDisplay = ragdollRootRb.velocity.magnitude;
 
             float rbYVelocity = _rb.velocity.y;
@@ -269,6 +271,11 @@ namespace _01_Scripts.Gameplay
             
             // trigger ragdoll once when we slow down enough
             if (_canCheckCrash && !HasCrashed && _rb.velocity.magnitude < velocityThresholdToActivateRagdoll)
+            {
+                Crash();
+            }
+
+            if (_velocityMagnitudeDisplay > 0 && _projectileVelocityDisplay.z <= 0 && !HasCrashed)
             {
                 Crash();
             }
@@ -528,7 +535,7 @@ namespace _01_Scripts.Gameplay
         
         public Transform GetRagdollRoot() => ragdollRootRb.transform;
         
-        public float GetProjectileVelocity() => _velocityDisplay;
+        public float GetProjectileVelocity() => _velocityMagnitudeDisplay;
         public float GetRagdollVelocity() => _ragdollVelocityDisplay;
     }
 }
