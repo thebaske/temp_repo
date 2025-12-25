@@ -24,12 +24,16 @@ namespace _01_Scripts.UI
             _originalScale = rect.localScale;
         }
 
+        private void OnDestroy()
+        {
+            rect.DOKill();
+        }
+
         private void OnEnable()
         {
             if (subToValueSo)
             {
                 valueSo.MyValueChanged += ValueChanged;
-                SetValue(valueSo.Value.ToString());
             }
         }
 
@@ -37,6 +41,14 @@ namespace _01_Scripts.UI
         {
             if (subToValueSo)
                 valueSo.MyValueChanged -= ValueChanged;
+        }
+
+        private void Start()
+        {
+            if (subToValueSo)
+            {
+                SetValue(valueSo.Value.ToString());
+            }
         }
 
         private void ValueChanged(int value)
