@@ -87,7 +87,7 @@ namespace _01_Scripts.Gameplay
             _followSource = flagReference.transform;
         }
 
-        private void LateUpdate()
+        private void FixedUpdate()
         {
             float speed = _projectile.GetProjectileVelocity();
             if (_projectile.HasCrashed)

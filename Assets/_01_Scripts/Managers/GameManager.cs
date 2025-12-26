@@ -14,7 +14,7 @@ namespace _01_Scripts.Managers
         [Header("Settings")] 
         [SerializeField] private int rewardPerMeter;
         [SerializeField] private float rewardScreenShowDelay;
-        [SerializeField] private float launchCOntrolsDelay;
+        [SerializeField] private float launchControlsDelay;
         
         public int TotalReward { get; private set; }
 
@@ -67,7 +67,7 @@ namespace _01_Scripts.Managers
             UpgradesCanvas.Instance.ClosePanel();
             CurrencyCanvas.Instance.ClosePanel();
             
-            DOVirtual.DelayedCall(launchCOntrolsDelay, () =>
+            DOVirtual.DelayedCall(launchControlsDelay, () =>
             {
                 slingshotController.CanLaunch = true;
             }, false).SetLink(gameObject);
