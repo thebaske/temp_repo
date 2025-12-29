@@ -30,13 +30,9 @@ namespace _01_Scripts.Managers
             //TinySauce.SubscribeOnInitFinishedEvent(OnInitFinished);
         }
 
-        private IEnumerator Start()
+        private void Start()
         {
-            // Small delay for stuff to load
-            yield return new WaitForSeconds(1f);
-            
-            SoundManager.Instance.backgroundMusicController.RestoreVolume();
-            SceneLoaderManager.Instance.LoadScene(SceneLoaderManager.SceneID.Game);
+            StartCoroutine(StarCall());
         }
 
         private void OnInitFinished(bool success, bool consents)
@@ -47,16 +43,23 @@ namespace _01_Scripts.Managers
             {
                 // SDK initialized successfully
                 // Add any additional initialization logic here if needed
-                SceneLoaderManager.Instance.LoadScene(SceneLoaderManager.SceneID.Game);
-
+                StartCoroutine(StarCall());
             }
             else
             {
-                SceneLoaderManager.Instance.LoadScene(SceneLoaderManager.SceneID.Game);
+                StartCoroutine(StarCall());
 
                 Debug.LogWarning("TinySauce SDK failed to initialize");
             }
         }
 
+        private IEnumerator StarCall()
+        {
+            // Small delay for stuff to load
+            yield return new WaitForSeconds(1f);
+            
+            SoundManager.Instance.backgroundMusicController.RestoreVolume();
+            SceneLoaderManager.Instance.LoadScene(SceneLoaderManager.SceneID.Game);
+        }
     }
 }
