@@ -72,7 +72,6 @@ namespace _01_Scripts.Gameplay
                 {
                     rigidBodiesToActivate[i].transform.parent = null;
                     rigidBodiesToActivate[i].isKinematic = false;
-                    rigidBodiesToActivate[i].interpolation = RigidbodyInterpolation.Interpolate;
                     _collidersToActivate[i].enabled = true;
                 }
             }

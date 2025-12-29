@@ -27,6 +27,8 @@ namespace _01_Scripts.Managers
 
         private void Start()
         {
+            Analytics.Instance.CallGameStart();
+            
             DistanceTracker.Instance.EnableDistanceTrackerUi(false);
             
             Projectile.Instance.OnLaunched += OnLaunched;
@@ -61,8 +63,6 @@ namespace _01_Scripts.Managers
 
         public void PrepareForLaunch()
         {
-            Analytics.Instance.CallGameStart();
-            
             CamController.Instance.UseLaunchCam();
             UpgradesCanvas.Instance.ClosePanel();
             CurrencyCanvas.Instance.ClosePanel();
