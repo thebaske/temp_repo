@@ -60,9 +60,6 @@ namespace _01_Scripts.Gameplay
             if (!Bank.Instance.CanSpendMoney(CurrentPrice))
                 return;
 
-            Bank.Instance.SpendMoney(CurrentPrice);
-            SoundManager.Instance.PlayUpgradeSfx();
-            
             Upgrade();
         }
 
@@ -70,6 +67,9 @@ namespace _01_Scripts.Gameplay
         {
             if (!IsMaxLevelOfTier)
             {
+                Bank.Instance.SpendMoney(CurrentPrice);
+                SoundManager.Instance.PlayUpgradeSfx();
+                
                 CurrentLevel++;
                 RecalculatePrice();
                 OnLevelChanged?.Invoke(this, CurrentLevel);
@@ -80,6 +80,9 @@ namespace _01_Scripts.Gameplay
             {
                 if (!HasNextTier)
                     return;
+             
+                Bank.Instance.SpendMoney(CurrentPrice);
+                SoundManager.Instance.PlayUpgradeSfx();
                 
                 CurrentTier++;
                 CurrentLevel = 1;
