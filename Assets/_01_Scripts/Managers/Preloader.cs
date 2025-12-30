@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using DG.Tweening;
+using Tabtale.TTPlugins;
 using UnityEngine;
 
 namespace _01_Scripts.Managers
@@ -13,7 +14,7 @@ namespace _01_Scripts.Managers
         
         private void Awake()
         {
-            // TTPCore.Setup();
+            TTPCore.Setup();
             
             // Default settings we want
             Application.targetFrameRate = 60;
