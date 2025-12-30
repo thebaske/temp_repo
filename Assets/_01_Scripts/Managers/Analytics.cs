@@ -18,6 +18,7 @@ namespace _01_Scripts.Managers
 
             Instance = this;
             DontDestroyOnLoad(gameObject);
+            TTPCore.Setup();
         }
         public Dictionary<string, object> parameters;
 
@@ -70,12 +71,20 @@ namespace _01_Scripts.Managers
 
         public void CallGameStart()
         {
-            Debug.Log("Game Start");
+            int mojlevel = PlayerPrefs.GetInt("mojLevel", 1);
+            CallLevelStarted(mojlevel);
+            Debug.Log("#analytics Game Start mojlevel " + mojlevel);
         }
 
         public void CallGameEnd()
         {
-            Debug.Log("Game End");
+            int mojlevel = PlayerPrefs.GetInt("mojLevel", 1);
+
+            Debug.Log("#analytics Game End mojlevel " + mojlevel);
+            CallLevelCompleted(mojlevel);
+            mojlevel++;
+            PlayerPrefs.SetInt("mojLevel", mojlevel);
+            
         }
     }
 }
