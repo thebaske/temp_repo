@@ -91,7 +91,7 @@ namespace _01_Scripts.Gameplay
         {
             float speed = _projectile.GetProjectileVelocity();
             if (_projectile.HasCrashed)
-                speed = _projectile.GetRagdollVelocity();
+                speed = _projectile.RagdollVelocity;
             
             CamFollowerUpdate();
             UpdateFollowOffset(speed);

@@ -9,7 +9,7 @@ namespace _01_Scripts.Gameplay
         [Header("References")]
         public Transform leftPalm;
         public Transform rightPalm;
-        public Transform centerAnchor;     // The pocket / red part that must follow rubber midpoint
+        public Transform centerAnchor; // The pocket red part that must follow rubber midpoint
         [SerializeField] private SlingshotUpgrade upgradeReference;
         
         [Header("Rubber Visuals")]

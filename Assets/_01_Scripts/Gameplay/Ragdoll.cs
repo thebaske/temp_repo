@@ -7,6 +7,7 @@ namespace _01_Scripts.Gameplay
 {
     public class Ragdoll : MonoBehaviour
     {
+        [SerializeField] private LayerMask environmentLayer;
         [SerializeField] private LayerMask waterLayer;
         [SerializeField] private LayerMask groundLayer;
         [SerializeField] private ParticleSystem waterSurfaceParticle;
@@ -45,8 +46,12 @@ namespace _01_Scripts.Gameplay
         private void OnCollisionEnter(Collision collision)
         {
             if (!_canCheckCollision) return;
-            
-            if (collision.gameObject.layer.IsInMask(waterLayer))
+
+            if (collision.gameObject.layer.IsInMask(environmentLayer))
+            {
+                SoundManager.Instance.PlayGroundHitSfx();
+            }
+            else if (collision.gameObject.layer.IsInMask(waterLayer))
             {
                 PlayWaterParticles(true);
                 

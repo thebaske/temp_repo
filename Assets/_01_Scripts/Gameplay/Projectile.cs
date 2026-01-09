@@ -38,9 +38,7 @@ namespace _01_Scripts.Gameplay
         [Header("Settings")]
         [SerializeField] private float flyCamActivateDelayAfterLaunch = 0.2f;
         [SerializeField] private float velocityThresholdToActivateRagdoll = 3f;
-        [TrackValue] private Vector3 _projectileVelocityDisplay;
-        [TrackValue] private float _velocityMagnitudeDisplay;
-        [TrackValue] private float _ragdollVelocityDisplay;
+
         [SerializeField] private float ragdollStopVelocityThreshold;
         [SerializeField] private float upVelocityChangeForBumpAnim;
         [SerializeField] private float downVelocityAmountForBumpAnim;
@@ -51,6 +49,10 @@ namespace _01_Scripts.Gameplay
         public float tiltSpeed = 5f;
         public float steerSharpness = 2f;
 
+        [Header("Fly Settings New")] 
+        public bool useFlySettingsNew;
+        public float moveHorizontalStrength;
+        
         [Header("Roll Settings")]
         public float minRollSpeed = 90f;
         public float maxRollSpeed = 720f;
@@ -60,7 +62,10 @@ namespace _01_Scripts.Gameplay
         
         public bool IsLaunched { get; set; }
         public bool HasCrashed { get; private set; }
-
+        [TrackValue] public Vector3 ProjectileVelocity { get; private set; }
+        [TrackValue] public float ProjectileVelocityMagnitude { get; private set; }
+        [TrackValue] public float RagdollVelocity { get; private set; }
+        
         // Private
         private InputManager _inputManager;
         private SoundManager _soundManager;
@@ -236,9 +241,9 @@ namespace _01_Scripts.Gameplay
         {
             if (!IsLaunched) return;
             
-            _projectileVelocityDisplay = _rb.velocity;
-            _velocityMagnitudeDisplay = _rb.velocity.magnitude;
-            _ragdollVelocityDisplay = ragdollRootRb.velocity.magnitude;
+            ProjectileVelocity = _rb.velocity;
+            ProjectileVelocityMagnitude = _rb.velocity.magnitude;
+            RagdollVelocity = ragdollRootRb.velocity.magnitude;
 
             float rbYVelocity = _rb.velocity.y;
             float deltaY = rbYVelocity - _lastRbYUpVelocity;
@@ -257,7 +262,7 @@ namespace _01_Scripts.Gameplay
             
             if (HasCrashed)
             {
-                if (!_hasStoppedAfterCrash && _ragdollVelocityDisplay < ragdollStopVelocityThreshold)
+                if (!_hasStoppedAfterCrash && RagdollVelocity < ragdollStopVelocityThreshold)
                 {
                     _hasStoppedAfterCrash = true;
                     OnCrashStopped?.Invoke();
@@ -275,7 +280,7 @@ namespace _01_Scripts.Gameplay
                 Crash();
             }
 
-            if (_velocityMagnitudeDisplay > 0 && _projectileVelocityDisplay.z <= 0 && !HasCrashed)
+            if (ProjectileVelocityMagnitude > 0 && ProjectileVelocity.z <= 0 && !HasCrashed)
             {
                 Crash();
             }
@@ -291,7 +296,10 @@ namespace _01_Scripts.Gameplay
 
             ApplyRolling();
             
-            ControlFlying();
+            if (useFlySettingsNew)
+                NewControlFlying();
+            else
+                ControlFlying();
         }
 
         private void UpdateVolumes()
@@ -446,6 +454,23 @@ namespace _01_Scripts.Gameplay
             }
         }
 
+        private void NewControlFlying()
+        {
+            if (!IsLaunched || !_isDragging) return;
+            if (_rb.isKinematic) return;
+
+            // 1) Read input left/right
+            float screenX = _inputManager.ScreenPosition.x;
+            float horizontal = (screenX / Screen.width) * 2f - 1f;
+            
+            Vector3 force = new Vector3(horizontal * ProjectileVelocity.z * moveHorizontalStrength, 0f, 0f);
+            
+            if (!_isRolling)
+                spineLean.steerInput = horizontal;
+            
+            _rb.AddForce(force, ForceMode.Acceleration);
+        }
+
         private void ApplyRolling()
         {
             if (!_isRolling || HasCrashed) return;
@@ -535,7 +560,6 @@ namespace _01_Scripts.Gameplay
         
         public Transform GetRagdollRoot() => ragdollRootRb.transform;
         
-        public float GetProjectileVelocity() => _velocityMagnitudeDisplay;
-        public float GetRagdollVelocity() => _ragdollVelocityDisplay;
+        public float GetProjectileVelocity() => ProjectileVelocityMagnitude;
     }
 }

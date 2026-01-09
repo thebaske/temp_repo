@@ -42,8 +42,6 @@ namespace _01_Scripts.Gameplay
             foreach (var col in _ragdollColliders)
                 col.enabled = true;
 
-            Debug.Log("Ragdoll activated, velocity: " + inheritedVelocity);
-            
             _activated = true;
         }
 
@@ -58,7 +56,5 @@ namespace _01_Scripts.Gameplay
             foreach (var col in _ragdollColliders)
                 col.enabled = enable;
         }
-        
-        public Transform GetCharacterRoot() => characterRoot;
     }
 }
