@@ -36,6 +36,8 @@ namespace _01_Scripts.Gameplay
         private SurfaceTypes _targetSurface;
         private void UpdateVolumes()
         {
+            _targetSurface = groundRaycaster.surface;
+            
             float waterTarget = _targetSurface == SurfaceTypes.Water ? 1f : 0f;
             float sandTarget = _targetSurface == SurfaceTypes.Sand ? 1f : 0f;
             float airTarget = _targetSurface == SurfaceTypes.Air ? 1f : 0f;
