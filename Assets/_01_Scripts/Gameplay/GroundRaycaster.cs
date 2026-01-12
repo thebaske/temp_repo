@@ -1,3 +1,4 @@
+using BasicTools;
 using MK.Toon;
 using Unity.PlasticSCM.Editor.WebApi;
 using UnityEngine;
@@ -14,7 +15,7 @@ namespace _01_Scripts.Gameplay
         
         [SerializeField] private LayerMask currentLayer;
         [SerializeField] private LayerMask environmentLayer, waterLayer, groundLayer, airLayer;
-
+        [SerializeField] private float groundOffset = 2f;
         public bool IsGrounded => grounded;
         public float GroundDistance => groundDistance;
         public SurfaceTypes surface { get; private set; }
@@ -47,7 +48,7 @@ namespace _01_Scripts.Gameplay
         }
         private bool GroundChecker()
         {
-            if (Physics.SphereCast(transform.position, 0.6f, Vector3.down,out RaycastHit hitINfo, Mathf.Infinity, currentLayer))
+            if (Physics.SphereCast(transform.position + new Vector3(0f, groundOffset, 0f), 0.6f, Vector3.down,out RaycastHit hitINfo, Mathf.Infinity))
             {
                 groundDistance = transform.position.y - hitINfo.point.y;
                 if (groundDistance >= groundCriteria)
@@ -58,7 +59,7 @@ namespace _01_Scripts.Gameplay
                 else
                 {
                     grounded = true;
-                    currentLayer = hitINfo.transform.gameObject.layer;
+                    currentLayer = BTools.GetLayerMask(hitINfo.transform.gameObject.layer);
                 }
             }
             else

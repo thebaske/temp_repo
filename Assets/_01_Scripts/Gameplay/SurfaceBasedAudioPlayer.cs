@@ -55,8 +55,17 @@ namespace _01_Scripts.Gameplay
             UpdateVolumes();
         }
 
+        private LayerMask lastPlayed;
         private void ReadLayerPlayAudio()
         {
+            if (lastPlayed != groundRaycaster.CurrentLayer)
+            {
+                lastPlayed = groundRaycaster.CurrentLayer;
+            }
+            else
+            {
+                return;
+            }
             if (groundRaycaster.CurrentLayer == environmentLayer)
             {
                 _soundManager.PlayGroundHitSfx();
