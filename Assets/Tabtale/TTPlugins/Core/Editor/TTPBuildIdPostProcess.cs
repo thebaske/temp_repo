@@ -7,10 +7,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEditor;
 using UnityEditor.Android;
-using UnityEditor.iOS.Xcode;
 using UnityEditor.Callbacks;
+#if UNITY_IOS
+using UnityEditor.iOS.Xcode;
 using UnityEditor.iOS.Xcode.Extensions;
-
+#endif
 using Tabtale.TTPlugins;
 
 namespace Tabtale.TTPlugins

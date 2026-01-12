@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using System.IO;
+#if UNITY_IOS
 using UnityEditor.iOS.Xcode;
+#endif
 using UnityEditor;
 using UnityEditor.Callbacks;
 using UnityEngine;

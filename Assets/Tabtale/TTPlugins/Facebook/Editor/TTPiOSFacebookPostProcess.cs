@@ -3,7 +3,9 @@ using System.IO;
 using Tabtale.TTPlugins;
 using UnityEditor;
 using UnityEditor.Callbacks;
+#if UNITY_IOS
 using UnityEditor.iOS.Xcode;
+#endif
 using UnityEngine;
 
 namespace Tabtale.TTPlugins
