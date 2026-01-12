@@ -11922,6 +11922,7 @@ MonoBehaviour:
   spineLean: {fileID: 3557071802833724107}
   visualsForRoll:
   - {fileID: 1710800797684117374}
+  modelVisual: {fileID: 1710800797684117374}
   animator: {fileID: 4934385638104323787}
   projectileCollider: {fileID: 9160683687332971505}
   ragdollRootRb: {fileID: 7464036468443763612}
@@ -11947,10 +11948,21 @@ MonoBehaviour:
   tiltAmount: 25
   tiltSpeed: 5
   steerSharpness: 2
-  useFlySettingsNew: 0
+  choice: 0
   moveHorizontalStrength: 0.25
   minRollSpeed: 150
   maxRollSpeed: 150
+  maxSideOffset: 6
+  steerRangeScreenPercent: 0.3
+  recenterWhenMaxed: 1
+  inputDeadzone: 0.03
+  sideSpring: 30
+  sideDamping: 12
+  maxSideSpeed: 18
+  steerMinSpeed: 8
+  steerMaxSpeed: 55
+  minSteerMultiplier: 0.25
+  springPower: 1.6
   fadeSpeed: 5
   OnLaunchedUnityEvent:
     m_PersistentCalls:

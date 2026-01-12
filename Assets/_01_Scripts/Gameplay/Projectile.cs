@@ -4,6 +4,7 @@ using _01_Scripts.GameDataSystemScripts;
 using _01_Scripts.Managers;
 using BasicCore.Helpers.TrackValue;
 using DG.Tweening;
+using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -11,6 +12,14 @@ namespace _01_Scripts.Gameplay
 {
     public class Projectile : MonoBehaviour
     {
+        public enum Choice
+        {
+            OldFly,
+            NewFly,
+            VladaNewFly,
+            NewFlyWithModelTurning,
+        }
+        
         private static readonly int Bump = Animator.StringToHash("Bump");
         private static readonly int FlyIdle = Animator.StringToHash("FlyIdle");
 
@@ -18,6 +27,7 @@ namespace _01_Scripts.Gameplay
         public RagdollActivator ragdollActivator;
         [SerializeField] private SteerLean spineLean;
         [SerializeField] private List<Transform> visualsForRoll;
+        [SerializeField] private Transform modelVisual;
         [SerializeField] private Animator animator;
         [Header("Reference physics")]
         [SerializeField] private Collider projectileCollider;
@@ -50,7 +60,7 @@ namespace _01_Scripts.Gameplay
         public float steerSharpness = 2f;
 
         [Header("Fly Settings New")]
-        public bool useFlySettingsNew;
+        [EnumToggleButtons]public Choice choice;
         public float moveHorizontalStrength;
 
         [Header("Roll Settings")]
@@ -320,10 +330,21 @@ namespace _01_Scripts.Gameplay
 
             ApplyRolling();
 
-            if (useFlySettingsNew)
-                NewControlFlying();
-            else
-                ControlFlying();
+            switch (choice)
+            {
+                case Choice.OldFly:
+                    ControlFlying();
+                    break;
+                case Choice.VladaNewFly:
+                    NewControlFlyingVlada();
+                    break;
+                case Choice.NewFly:
+                    NewControlFlying();
+                    break;
+                case Choice.NewFlyWithModelTurning:
+                    NewControlFlyingWithModelTurning();
+                    break;
+            }
         }
 
         private void UpdateVolumes()
@@ -477,8 +498,65 @@ namespace _01_Scripts.Gameplay
                 _rb.velocity = new Vector3(newHorizVel.x, vel.y, newHorizVel.z);
             }
         }
-
+        
         private void NewControlFlying()
+        {
+            if (!IsLaunched || !_isDragging) return;
+            if (_rb.isKinematic) return;
+
+            // 1) Read input left/right
+            float screenX = _inputManager.ScreenPosition.x;
+            float horizontal = (screenX / Screen.width) * 2f - 1f;
+            var clampHorizontal = Mathf.Clamp(horizontal, -1f, 1f);
+            
+            Vector3 force = new Vector3(clampHorizontal * ProjectileVelocity.z * moveHorizontalStrength, 0f, 0f);
+            
+            if (!_isRolling)
+                spineLean.steerInput = horizontal;
+            
+            _rb.AddForce(force, ForceMode.Acceleration);
+        }
+        
+        private void NewControlFlyingWithModelTurning()
+        {
+            if (!IsLaunched || !_isDragging) return;
+            if (_rb.isKinematic) return;
+
+            // 1) Read input left/right
+            float screenX = _inputManager.ScreenPosition.x;
+            float horizontal = (screenX / Screen.width) * 2f - 1f;
+            var clampHorizontal = Mathf.Clamp(horizontal, -1f, 1f);
+
+            Vector3 force = new Vector3(clampHorizontal * ProjectileVelocity.z * moveHorizontalStrength, 0f, 0f);
+            
+            if (!_isRolling)
+                spineLean.steerInput = horizontal;
+            
+            _rb.AddForce(force, ForceMode.Acceleration);
+            
+            // 2) Turn around Y only (like a plane)
+            float turnAmount = clampHorizontal * turnStrength * Time.fixedDeltaTime;
+            modelVisual.Rotate(0f, turnAmount, 0f, Space.World);
+
+            // 3) Tilt (lean) visually, but don't let X tilt go wild
+            float targetTiltZ = -clampHorizontal * tiltAmount;
+
+            // keep yaw (Y), force pitch (X) to 0 to avoid nose-up/nose-down madness
+            float currentYaw = modelVisual.eulerAngles.y;
+            Quaternion targetRotation = Quaternion.Euler(
+                0f,              // force flat pitch in world space
+                currentYaw,
+                targetTiltZ
+            );
+
+            modelVisual.rotation = Quaternion.Lerp(
+                modelVisual.rotation,
+                targetRotation,
+                tiltSpeed * Time.fixedDeltaTime
+            );
+        }
+
+        private void NewControlFlyingVlada()
         {
             if (!IsLaunched || !_isDragging) return;
             if (_rb.isKinematic) return;
