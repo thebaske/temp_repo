@@ -16528,7 +16528,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   grounded: 0
   groundDistance: 0
-  groundCriteria: 5
+  groundCriteria: 9
   currentLayer:
     serializedVersion: 2
     m_Bits: 0
@@ -16544,6 +16544,7 @@ MonoBehaviour:
   airLayer:
     serializedVersion: 2
     m_Bits: 0
+  groundOffset: 2
   projectile: {fileID: 437422076}
 --- !u!114 &8673490106760627530
 MonoBehaviour:
@@ -16561,12 +16562,6 @@ MonoBehaviour:
   environmentLayer:
     serializedVersion: 2
     m_Bits: 512
-  water:
-    serializedVersion: 2
-    m_Bits: 16
-  ground:
-    serializedVersion: 2
-    m_Bits: 256
   fadeSpeed: 10
   initialized: 0
 --- !u!1001 &9051194701717971186

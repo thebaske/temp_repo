@@ -8,7 +8,7 @@ namespace _01_Scripts.Gameplay
     public class SurfaceBasedAudioPlayer : MonoBehaviour
     {
         [SerializeField] private GroundRaycaster groundRaycaster;
-        [SerializeField] private LayerMask environmentLayer,water, ground;
+        [SerializeField] private LayerMask environmentLayer;
         [Header("Sound")]
         [SerializeField] private float fadeSpeed = 10f;
         private float waterVol;
@@ -66,20 +66,19 @@ namespace _01_Scripts.Gameplay
             {
                 return;
             }
-            if (groundRaycaster.CurrentLayer == environmentLayer)
+            if (groundRaycaster.surface == SurfaceTypes.Sand)
             {
                 _soundManager.PlayGroundHitSfx();
             }
-
-            if (groundRaycaster.CurrentLayer == water)
+            if (groundRaycaster.surface == SurfaceTypes.Water)
             {
                 _soundManager.PlayWaterHitSfx();
             }
 
-            if (groundRaycaster.CurrentLayer == ground)
-            {
-                _soundManager.PlayGroundHitSfx();
-            }
+            // if (groundRaycaster.surface == SurfaceTypes.Air)
+            // {
+            //     _soundManager.PlayGroundHitSfx();
+            // }
         }
     }
 }
