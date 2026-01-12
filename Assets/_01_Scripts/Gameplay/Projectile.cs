@@ -194,7 +194,7 @@ namespace _01_Scripts.Gameplay
             // Crash
             if (!HasCrashed && collision.gameObject.layer.IsInMask(environmentLayer))
             {
-                _soundManager.PlayGroundHitSfx();
+                //_soundManager.PlayGroundHitSfx();
                 Crash();
             }
             else if (collision.gameObject.layer.IsInMask(waterLayer))
@@ -208,7 +208,7 @@ namespace _01_Scripts.Gameplay
                 {
                     _rbYVelocityMinBeforeCollision = 0f;
                     animator.SetTrigger(Bump);
-                    _soundManager.PlayWaterHitSfx();
+                   // _soundManager.PlayWaterHitSfx();
                 }
 
                 _rbYVelocityUp = false;
@@ -224,7 +224,7 @@ namespace _01_Scripts.Gameplay
                 {
                     _rbYVelocityMinBeforeCollision = 0f;
                     animator.SetTrigger(Bump);
-                    _soundManager.PlayGroundHitSfx();
+                   // _soundManager.PlayGroundHitSfx();
                 }
 
                 _rbYVelocityUp = false;
