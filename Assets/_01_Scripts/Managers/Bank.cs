@@ -1,3 +1,4 @@
+using System;
 using _01_Scripts.GameDataSystemScripts;
 using _01_Scripts.Interfaces;
 using UnityEngine;
@@ -7,11 +8,15 @@ namespace _01_Scripts.Managers
 {
     public class Bank : MonoBehaviour, ISaveData
     {
+        public enum Currency { Money, Gems, PremiumGems }
+        
         [SerializeField] private IntValue moneyValueSo;
         [SerializeField] private IntValue gemsValueSo;
+        [SerializeField] private IntValue premiumGemsValueSo;
 
         public UnityAction<int> OnMoneyAmountChanged;
         public UnityAction<int> OnGemsAmountChanged;
+        public UnityAction<int> OnPremiumGemsAmountChanged;
 
         public static Bank Instance { get; private set; }
 
@@ -25,12 +30,14 @@ namespace _01_Scripts.Managers
         {
             moneyValueSo.MyValueChanged += MoneyValueChanged;
             gemsValueSo.MyValueChanged += GemsValueChanged;
+            premiumGemsValueSo.MyValueChanged += PremiumGemsValueChanged;
         }
 
         private void OnDisable()
         {
             moneyValueSo.MyValueChanged -= MoneyValueChanged;
             gemsValueSo.MyValueChanged -= GemsValueChanged;
+            premiumGemsValueSo.MyValueChanged -= PremiumGemsValueChanged;
         }
 
         private void Start()
@@ -89,17 +96,81 @@ namespace _01_Scripts.Managers
         public bool CanSpendGems(int amount) => amount <= gemsValueSo.Value;
 
         #endregion
+        
+        #region Premium
+
+        private void PremiumGemsValueChanged(int value)
+        {
+            OnPremiumGemsAmountChanged?.Invoke(value);
+        }
+
+        public void AddPremiumGems(int value)
+        {
+            premiumGemsValueSo.Value += value;
+        }
+
+        public void SpendPremiumGems(int amount)
+        {
+            if (CanSpendPremiumGems(amount))
+            {
+                premiumGemsValueSo.Value -= amount;
+            }
+        }
+
+        public int GetPremiumGemsAmount() => premiumGemsValueSo.Value;
+
+        public bool CanSpendPremiumGems(int amount) => amount <= premiumGemsValueSo.Value;
+
+        #endregion
+
+        public void SpendCurrency(Currency currency, int amount)
+        {
+            if (CanSpendCurrency(currency, amount))
+            {
+                switch (currency)
+                {
+                    case Currency.Money:
+                        SpendMoney(amount);
+                        break;
+                    case Currency.Gems:
+                        SpendGems(amount);
+                        break;
+                    case Currency.PremiumGems:
+                        SpendPremiumGems(amount);
+                        break;
+                    default:
+                        throw new ArgumentOutOfRangeException(nameof(currency), currency, null);
+                }
+            }
+        }
+
+        public bool CanSpendCurrency(Currency currency, int amount)
+        {
+            switch (currency)
+            {
+                case Currency.Money:
+                    return CanSpendMoney(amount);
+                case Currency.Gems:
+                    return CanSpendGems(amount);
+                case Currency.PremiumGems:
+                    return CanSpendPremiumGems(amount);
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(currency), currency, null);
+            }
+        }
 
         public void SaveData()
         {
             moneyValueSo.SaveData();
             gemsValueSo.SaveData();
+            premiumGemsValueSo.SaveData();
         }
 
         public void LoadData()
         {
             moneyValueSo.LoadData();
             gemsValueSo.LoadData();
+            premiumGemsValueSo.LoadData();
         }
     }
 }

@@ -7,6 +7,9 @@ namespace _01_Scripts.Gameplay
 {
     public abstract class UpgradeProgress : MonoBehaviour, ISaveData
     {
+        [SerializeField] private int maxLevelsPerTier = 5;
+        [SerializeField] private Bank.Currency currencyToUse;
+        
         [Serializable]
         public class TierData
         {
@@ -18,13 +21,11 @@ namespace _01_Scripts.Gameplay
         [Header("Tier Setup")]
         public TierData[] tiers;
 
-        private const int MaxLevelsPerTier = 5;
-
         public int CurrentTier { get; private set; }
         public int CurrentLevel { get; private set; } 
         public int CurrentPrice { get; private set; }
 
-        public bool IsMaxLevelOfTier => CurrentLevel >= MaxLevelsPerTier;
+        public bool IsMaxLevelOfTier => CurrentLevel >= maxLevelsPerTier;
         public bool HasNextTier => CurrentTier < tiers.Length - 1;
 
         // Events
@@ -57,7 +58,7 @@ namespace _01_Scripts.Gameplay
         {
             SoundManager.Instance.PlayGenericBtnSfx();
             
-            if (!Bank.Instance.CanSpendMoney(CurrentPrice))
+            if (!Bank.Instance.CanSpendCurrency(currencyToUse, CurrentPrice))
                 return;
 
             Upgrade();
@@ -67,7 +68,7 @@ namespace _01_Scripts.Gameplay
         {
             if (!IsMaxLevelOfTier)
             {
-                Bank.Instance.SpendMoney(CurrentPrice);
+                Bank.Instance.SpendCurrency(currencyToUse, CurrentPrice);
                 SoundManager.Instance.PlayUpgradeSfx();
                 
                 CurrentLevel++;
@@ -81,7 +82,7 @@ namespace _01_Scripts.Gameplay
                 if (!HasNextTier)
                     return;
              
-                Bank.Instance.SpendMoney(CurrentPrice);
+                Bank.Instance.SpendCurrency(currencyToUse, CurrentPrice);
                 SoundManager.Instance.PlayUpgradeSfx();
                 
                 CurrentTier++;
@@ -99,7 +100,10 @@ namespace _01_Scripts.Gameplay
 
         public int GetTotalLevels()
         {
-            return CurrentTier * MaxLevelsPerTier + CurrentLevel;
+            if (maxLevelsPerTier == 0)
+                return CurrentTier;
+            
+            return CurrentTier * maxLevelsPerTier + CurrentLevel;
         }
         
         public void SaveData()

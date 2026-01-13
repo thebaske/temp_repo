@@ -1,0 +1,604 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &453337477058429481
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8091780224614516570}
+  - component: {fileID: 5950936895715493922}
+  m_Layer: 0
+  m_Name: Board Upgrade
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8091780224614516570
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 453337477058429481}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5899834110542317609}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5950936895715493922
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 453337477058429481}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d940d75db8c830f44b66e678260796ae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxLevelsPerTier: 5
+  currencyToUse: 0
+  tiers:
+  - icon: {fileID: 21300000, guid: c502af39527052c4d9092b9e64e1181c, type: 3}
+    basePrice: 20
+    priceIncreasePerLevel: 80
+  - icon: {fileID: 21300000, guid: c502af39527052c4d9092b9e64e1181c, type: 3}
+    basePrice: 2000
+    priceIncreasePerLevel: 200
+  - icon: {fileID: 21300000, guid: c502af39527052c4d9092b9e64e1181c, type: 3}
+    basePrice: 3000
+    priceIncreasePerLevel: 300
+  - icon: {fileID: 21300000, guid: c502af39527052c4d9092b9e64e1181c, type: 3}
+    basePrice: 5000
+    priceIncreasePerLevel: 400
+  baseSurfaceDrag: 0.3
+  dragReductionPerLevel: 1
+  minSurfaceDrag: 0
+  airDrag: 0
+  baseForwardBoost: 3
+  forwardBoostPerLevel: 0.5
+  baseForwardBoostTime: 5
+  forwardBoostTimePerLevel: 1
+--- !u!1 &1463529023863975757
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8290781870398948007}
+  - component: {fileID: 2900078398276710205}
+  m_Layer: 0
+  m_Name: Slingshot Upgrade
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8290781870398948007
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1463529023863975757}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5899834110542317609}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2900078398276710205
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1463529023863975757}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eee8d03095dc594498720a2235dbc818, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxLevelsPerTier: 5
+  currencyToUse: 0
+  tiers:
+  - icon: {fileID: 21300000, guid: 38f7f1b60cc6e9a46a050029e72a74dd, type: 3}
+    basePrice: 50
+    priceIncreasePerLevel: 200
+  - icon: {fileID: 21300000, guid: 38f7f1b60cc6e9a46a050029e72a74dd, type: 3}
+    basePrice: 2000
+    priceIncreasePerLevel: 200
+  - icon: {fileID: 21300000, guid: 38f7f1b60cc6e9a46a050029e72a74dd, type: 3}
+    basePrice: 3000
+    priceIncreasePerLevel: 300
+  - icon: {fileID: 21300000, guid: 38f7f1b60cc6e9a46a050029e72a74dd, type: 3}
+    basePrice: 5000
+    priceIncreasePerLevel: 400
+  launchPowerDefault: 1500
+  launchPowerIncrement: 120
+  launchPowerMax: 2600
+--- !u!1 &1993877951667450182
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 855296076945629633}
+  - component: {fileID: 6496231317478387957}
+  m_Layer: 0
+  m_Name: Glider Upgrade
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &855296076945629633
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1993877951667450182}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5899834110542317609}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6496231317478387957
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1993877951667450182}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fd57a4bfe080964cbc32e2b176d2e16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxLevelsPerTier: 5
+  currencyToUse: 0
+  tiers:
+  - icon: {fileID: 21300000, guid: 0385c29b2960ba646b37b31ad11802e2, type: 3}
+    basePrice: 20
+    priceIncreasePerLevel: 80
+  - icon: {fileID: 21300000, guid: 0385c29b2960ba646b37b31ad11802e2, type: 3}
+    basePrice: 2000
+    priceIncreasePerLevel: 200
+  - icon: {fileID: 21300000, guid: 0385c29b2960ba646b37b31ad11802e2, type: 3}
+    basePrice: 3000
+    priceIncreasePerLevel: 300
+  - icon: {fileID: 21300000, guid: 0385c29b2960ba646b37b31ad11802e2, type: 3}
+    basePrice: 5000
+    priceIncreasePerLevel: 400
+  airborneForwardBoost: 5
+  airborneBoostPerLevel: 0.5
+  baseLift: 0
+  liftPerLevel: 0.2
+  baseUpBoost: 0
+  upBoostPerLevel: 0.2
+  baseUpBoostTime: 2
+  upBoostTimePerLevel: 0.5
+--- !u!1 &2822604295631903457
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3734587180549283772}
+  m_Layer: 0
+  m_Name: End
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3734587180549283772
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2822604295631903457}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -324, y: 15.6, z: 10014}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9143935459547747386}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &3446374251376342352
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8788364863325938765}
+  - component: {fileID: 8910993309973459811}
+  m_Layer: 0
+  m_Name: Game Manager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8788364863325938765
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3446374251376342352}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8490287968754561570}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8910993309973459811
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3446374251376342352}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bad3044e14844649b32178a2d2a0a10, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  slingshotController: {fileID: 0}
+  rewardPerMeter: 1
+  rewardScreenShowDelay: 3
+  launchControlsDelay: 1
+--- !u!1 &4159270022562826810
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5899834110542317609}
+  m_Layer: 0
+  m_Name: Upgrades
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5899834110542317609
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4159270022562826810}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 8290781870398948007}
+  - {fileID: 855296076945629633}
+  - {fileID: 8091780224614516570}
+  - {fileID: 8674672815642723713}
+  m_Father: {fileID: 8490287968754561570}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &7504536075189814276
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9143935459547747386}
+  - component: {fileID: 5812329141918195642}
+  m_Layer: 0
+  m_Name: DistanceTracker
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &9143935459547747386
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7504536075189814276}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 5.299999, z: -0.17000198}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 7707624028850305884}
+  - {fileID: 3734587180549283772}
+  m_Father: {fileID: 8490287968754561570}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5812329141918195642
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7504536075189814276}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 728d5cc5a9a931b4481998af375ae0f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  distanceTrackerUiHolder: {fileID: 0}
+  percentDistanceText: {fileID: 0}
+  uiDistanceText: {fileID: 0}
+  hudProgressSlider: {fileID: 0}
+  startPoint: {fileID: 7707624028850305884}
+  endPoint: {fileID: 3734587180549283772}
+  distanceMultiplier: 0.2
+  displayFormat: '{0:0}m'
+  worldYOffset: 3.9
+--- !u!1 &7550718430230685527
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4692857776947067180}
+  - component: {fileID: 7810843215862169025}
+  m_Layer: 0
+  m_Name: Cam Controller
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4692857776947067180
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7550718430230685527}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8490287968754561570}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7810843215862169025
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7550718430230685527}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3afd34a0f8d6ec429cd85d6f307b826, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  upgradesCam: {fileID: 0}
+  launchCam: {fileID: 0}
+  flyCam: {fileID: 0}
+  cameraFollowTarget: {fileID: 0}
+  flagReference: {fileID: 0}
+  yFollowSpeed: 5
+  yOffset: 0
+  distanceSmooth: 5
+  minZ: -15
+  defaultZ: -5
+  camMaxDistanceSpeed: 200
+  noiseStartSpeed: 100
+  maxNoiseAmplitude: 0.6
+  noiseSmooth: 10
+  disableCamDistance: 0
+  disableNoise: 0
+--- !u!1 &7763948023130261677
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8674672815642723713}
+  - component: {fileID: 3756001369915202198}
+  m_Layer: 0
+  m_Name: Booster Upgrade
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8674672815642723713
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7763948023130261677}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5899834110542317609}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3756001369915202198
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7763948023130261677}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9b8c25183dab2d42817d1e33aa82ba9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxLevelsPerTier: 0
+  currencyToUse: 2
+  tiers:
+  - icon: {fileID: 21300000, guid: 0385c29b2960ba646b37b31ad11802e2, type: 3}
+    basePrice: 1
+    priceIncreasePerLevel: 0
+  - icon: {fileID: 21300000, guid: 0385c29b2960ba646b37b31ad11802e2, type: 3}
+    basePrice: 1
+    priceIncreasePerLevel: 0
+  - icon: {fileID: 21300000, guid: 0385c29b2960ba646b37b31ad11802e2, type: 3}
+    basePrice: 2
+    priceIncreasePerLevel: 0
+  - icon: {fileID: 21300000, guid: 0385c29b2960ba646b37b31ad11802e2, type: 3}
+    basePrice: 2
+    priceIncreasePerLevel: 0
+  baseUpBoost: 0
+  upBoostPerLevel: 0.2
+  baseUpBoostTime: 2
+  upBoostTimePerLevel: 0.5
+--- !u!1 &7880423919588997784
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7707624028850305884}
+  m_Layer: 0
+  m_Name: Start
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7707624028850305884
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7880423919588997784}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 2.72, y: 18.33, z: 49.73}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9143935459547747386}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &8359202337772768378
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8490287968754561570}
+  m_Layer: 0
+  m_Name: Managers
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8490287968754561570
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8359202337772768378}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4692857776947067180}
+  - {fileID: 8788364863325938765}
+  - {fileID: 5899834110542317609}
+  - {fileID: 9143935459547747386}
+  - {fileID: 3531187855568471750}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &9165069499133867443
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3531187855568471750}
+  - component: {fileID: 4570346322612752951}
+  m_Layer: 0
+  m_Name: Bank
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3531187855568471750
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9165069499133867443}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8490287968754561570}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4570346322612752951
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9165069499133867443}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8405c5e6850f98441af930380b45036b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  moneyValueSo: {fileID: 11400000, guid: 281a13dace78be34f9b7a9b5d10bd692, type: 2}
+  gemsValueSo: {fileID: 11400000, guid: f3267a4cbcc3e604999abc982f813159, type: 2}
+  premiumGemsValueSo: {fileID: 11400000, guid: 32c39217c60a08549b6a887592d3372b, type: 2}
