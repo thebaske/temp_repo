@@ -1,6 +1,7 @@
 
 using System;
 using GameSystems.SlingShot;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace GameSystems.RopeSystem
@@ -17,7 +18,7 @@ namespace GameSystems.RopeSystem
         {
             PositionTheRope();
         }
-
+        [Button("PositionTheRope")]
         void PositionTheRope()
         {
             ropeWayPoints[2].position = leftAnchor.AttachmentPoint.position;
