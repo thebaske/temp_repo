@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using _01_Scripts.Managers;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace _01_Scripts.Gameplay
@@ -9,70 +10,93 @@ namespace _01_Scripts.Gameplay
     {
         [SerializeField] private GroundRaycaster groundRaycaster;
         [SerializeField] private LayerMask environmentLayer;
+        
         [Header("Sound")]
         [SerializeField] private float fadeSpeed = 10f;
-        private float waterVol;
-        private float sandVol;
-        private float airVol;
+        private float _waterVol;
+        private float _sandVol;
+        private float _airVol;
+        private SurfaceTypes _targetSurface;
+        private LayerMask _lastPlayed;
         private SoundManager _soundManager;
-        [SerializeField] private bool initialized;
+        private Projectile _projectile;
+        [ShowInInspector, ReadOnly] private bool _initialized;
+        
         private void Awake()
         {
             StartCoroutine(AwaitInstance());
         }
-        IEnumerator AwaitInstance()
+
+        private IEnumerator AwaitInstance()
         {
             while (SoundManager.Instance is null)
             {
                 yield return null;
             }
+            
             _soundManager = SoundManager.Instance;
             _soundManager.GetWaterSoundController().SetVolume(0f);
             _soundManager.GetSandSoundController().SetVolume(0f);
             _soundManager.GetAirborneSoundController().SetVolume(0f);
-            initialized = true;
+            _initialized = true;
         }
 
-        private SurfaceTypes _targetSurface;
+        private void Start()
+        {
+            _projectile = Projectile.Instance;
+            _projectile.OnCrashed += OnCrashed;
+        }
+
+        private void OnDisable()
+        {
+            _projectile.OnCrashed -= OnCrashed;
+        }
+
+        private void OnCrashed()
+        {
+            _soundManager.GetWaterSoundController().SetVolume(0f);
+            _soundManager.GetSandSoundController().SetVolume(0f);
+            _soundManager.GetAirborneSoundController().SetVolume(0f);
+        }
+
         private void UpdateVolumes()
         {
-            _targetSurface = groundRaycaster.surface;
+            _targetSurface = groundRaycaster.Surface;
             
             float waterTarget = _targetSurface == SurfaceTypes.Water ? 1f : 0f;
             float sandTarget = _targetSurface == SurfaceTypes.Sand ? 1f : 0f;
             float airTarget = _targetSurface == SurfaceTypes.Air ? 1f : 0f;
 
-            waterVol = Mathf.MoveTowards(waterVol, waterTarget, fadeSpeed * Time.deltaTime);
-            sandVol = Mathf.MoveTowards(sandVol, sandTarget, fadeSpeed * Time.deltaTime);
-            airVol = Mathf.MoveTowards(airVol, airTarget, fadeSpeed * Time.deltaTime);
+            _waterVol = Mathf.MoveTowards(_waterVol, waterTarget, fadeSpeed * Time.deltaTime);
+            _sandVol = Mathf.MoveTowards(_sandVol, sandTarget, fadeSpeed * Time.deltaTime);
+            _airVol = Mathf.MoveTowards(_airVol, airTarget, fadeSpeed * Time.deltaTime);
 
-            _soundManager.GetWaterSoundController().SetVolume(waterVol);
-            _soundManager.GetSandSoundController().SetVolume(sandVol);
-            _soundManager.GetAirborneSoundController().SetVolume(airVol);
+            _soundManager.GetWaterSoundController().SetVolume(_waterVol);
+            _soundManager.GetSandSoundController().SetVolume(_sandVol);
+            _soundManager.GetAirborneSoundController().SetVolume(_airVol);
         }
         private void LateUpdate()
         {
-            if (!initialized) return;
+            if (!_initialized || !_projectile.IsLaunched || _projectile.HasCrashed) return;
             ReadLayerPlayAudio();
             UpdateVolumes();
         }
 
-        private LayerMask lastPlayed;
         private void ReadLayerPlayAudio()
         {
-            if (lastPlayed != groundRaycaster.CurrentLayer)
+            if (_lastPlayed != groundRaycaster.CurrentLayer)
             {
-                lastPlayed = groundRaycaster.CurrentLayer;
+                _lastPlayed = groundRaycaster.CurrentLayer;
             }
             else
             {
                 return;
             }
-            if (groundRaycaster.surface == SurfaceTypes.Sand)
+            if (groundRaycaster.Surface == SurfaceTypes.Sand)
             {
                 _soundManager.PlayGroundHitSfx();
             }
-            if (groundRaycaster.surface == SurfaceTypes.Water)
+            if (groundRaycaster.Surface == SurfaceTypes.Water)
             {
                 _soundManager.PlayWaterHitSfx();
             }
