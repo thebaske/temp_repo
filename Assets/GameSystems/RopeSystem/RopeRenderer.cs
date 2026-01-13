@@ -47,7 +47,7 @@ namespace GameSystems.RopeSystem
             for (int i = points.Length - 1; i > 0; i--)
             {
                 
-                lineRenderer3D.pathData.positions.Add(points[i]);
+                lineRenderer3D.pathData.positions.Add(transform.InverseTransformPoint(points[i]));
                 lineIndex++;
             }
             lineRenderer3D.UpdateMesh();
