@@ -1,19 +1,20 @@
 ﻿using System;
 using _01_Scripts.GameDataSystemScripts;
+using _01_Scripts.Interfaces;
+using _01_Scripts.Managers;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace _01_Scripts.Gameplay
 {
-    public class DistanceTracker : MonoBehaviour
+    public class DistanceTracker : MonoBehaviour, ISaveData
     {
         [Header("References")] 
         [SerializeField] private GameObject distanceTrackerUiHolder;
         [SerializeField] private TMP_Text percentDistanceText;
         [SerializeField] private TMP_Text uiDistanceText;
-
-        [Header("Progress Slider (Paper Plane style)")]
+        [SerializeField] private RectTransform bestDistanceStrip;
         [SerializeField] private Slider hudProgressSlider;
         [SerializeField] private Transform startPoint;
         [SerializeField] private Transform endPoint;
@@ -21,32 +22,58 @@ namespace _01_Scripts.Gameplay
         [Header("Settings")]
         [SerializeField] private float distanceMultiplier = 0.2f;
         [SerializeField] private string displayFormat = "{0:0}m";
-        [SerializeField] private float worldYOffset = 2f;          // height above character
+        [SerializeField] private float bestStripAnchorFromX;
+        [SerializeField] private float bestStripAnchorToX;
 
         private Transform _projectileTrans;
-        private Vector3 _startPosForDistance;
-        private Vector3 _levelStartRawPos;
-        private Vector3 _levelEndRawPos;
-        private float _levelTotalRaw;
-
-        private float _lastTraveled;
-        public float CurrentDistance => _lastTraveled;
+        private Vector3 _startPos;
+        private Vector3 _endPos;
+        private float _levelTotal;
+        private float _sliderProgress;
+        private float _bestSliderProgress;
+        
+        public float CurrentDistance { get; private set; }
+        public float BestDistance { get; private set; }
 
         public static DistanceTracker Instance { get; private set; }
         
         private void Awake()
         {
             Instance = this;
+            bestDistanceStrip.gameObject.SetActive(false);
+            
+            LoadData();
+            
+            if (BestDistance > 0f)
+                SetBestDistanceStrip();
         }
 
         private void Start()
         {
+            SaveCaller.Instance.AddSaver(this);
             _projectileTrans = Projectile.Instance.GetRagdollRoot().transform;
             
-            _startPosForDistance = GetPos(startPoint.position);
-            _levelStartRawPos = GetPos(startPoint.position);
-            _levelEndRawPos = GetPos(endPoint.position);
-            _levelTotalRaw = Vector3.Distance(_levelStartRawPos, _levelEndRawPos);
+            _startPos = GetPos(startPoint.position);
+            _endPos = GetPos(endPoint.position);
+            _levelTotal = Vector3.Distance(_startPos, _endPos);
+            
+            Projectile.Instance.OnCrashStopped += OnCrashStopped;
+        }
+
+        private void OnDisable()
+        {
+            Projectile.Instance.OnCrashStopped -= OnCrashStopped;
+        }
+
+        private void OnCrashStopped()
+        {
+            if (CurrentDistance > BestDistance)
+            {
+                BestDistance = CurrentDistance;
+                _bestSliderProgress = _sliderProgress;
+                
+                SetBestDistanceStrip();
+            }
         }
 
         private void Update()
@@ -54,21 +81,21 @@ namespace _01_Scripts.Gameplay
             Vector3 current = GetPos(_projectileTrans.position);
 
             // ---- 1) Distance text (HUD + world) ----
-            float rawDistanceFromStart = Vector3.Distance(_startPosForDistance, current);
-            float traveled = rawDistanceFromStart * distanceMultiplier;
-            _lastTraveled = traveled;
+            float distanceFromStart = Vector3.Distance(_startPos, current);
+            float traveled = distanceFromStart * distanceMultiplier;
+            CurrentDistance = traveled;
 
-            uiDistanceText.text = string.Format(displayFormat, traveled);
+            uiDistanceText.text = string.Format(displayFormat, CurrentDistance);
 
             // Progress slider from start to end
-            if (_levelTotalRaw > 0.001f)
+            if (_levelTotal > 0.001f)
             {
                 // distance from cached level start to current projectile pos
-                float rawFromLevelStart = Vector3.Distance(_levelStartRawPos, current);
-                float progress01 = Mathf.Clamp01(rawFromLevelStart / _levelTotalRaw);
-                hudProgressSlider.value = progress01;
+                float rawFromLevelStart = Vector3.Distance(_startPos, current);
+                _sliderProgress = Mathf.Clamp01(rawFromLevelStart / _levelTotal);
+                hudProgressSlider.value = _sliderProgress;
                 
-                percentDistanceText.text = Utility.Remap(progress01, 0f, 1f, 0f, 100f).ToString("0") + "%";
+                percentDistanceText.text = Utility.Remap(_sliderProgress, 0f, 1f, 0f, 100f).ToString("0") + "%";
             }
         }
 
@@ -81,6 +108,26 @@ namespace _01_Scripts.Gameplay
         {
             distanceTrackerUiHolder.SetActive(state);
             uiDistanceText.gameObject.SetActive(state);
+        }
+
+        private void SetBestDistanceStrip()
+        {
+            bestDistanceStrip.gameObject.SetActive(true);
+            Vector3 pos = bestDistanceStrip.anchoredPosition;
+            pos.x = Utility.Remap(_bestSliderProgress, 0f, 1f, bestStripAnchorFromX, bestStripAnchorToX);
+            bestDistanceStrip.anchoredPosition = pos;
+        }
+
+        public void SaveData()
+        {
+            ES3.Save($"{transform.name}_BestDistance", BestDistance);
+            ES3.Save($"{transform.name}_bestSliderProgress", _bestSliderProgress);
+        }
+
+        public void LoadData()
+        {
+            BestDistance = ES3.Load($"{transform.name}_BestDistance", 0f);
+            _bestSliderProgress = ES3.Load($"{transform.name}_bestSliderProgress", 0f);
         }
     }
 }
