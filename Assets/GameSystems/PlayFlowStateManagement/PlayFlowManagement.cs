@@ -1,0 +1,61 @@
+using System;
+using System.Collections;
+using System.Transactions;
+using BasicCore.Helpers;
+using BasicTools.InjectorMaster;
+using UnityEngine;
+using UnityEngine.Serialization;
+using UnityEngine.Timeline;
+
+namespace GameSystems
+{
+    public enum PlayState
+    {
+        PrePlay,
+        Launch,
+        Play,
+        Finish
+    }
+    public class PlayFlowManagement : MonoBehaviour
+    {
+        public Action<PlayState> OnPlayStateChanged;
+        [SerializeField] private PlayState currentCurrentPlayState;
+
+        public PlayState CurrentPlayState => currentCurrentPlayState;
+        private IEnumerator Start()
+        {
+            while (!InputReader.IsInputReady)
+            {
+                yield return null;
+            }
+            
+            currentCurrentPlayState = PlayState.PrePlay;
+            InjectorMaster.CreateDependency(this);
+            PrePlay();
+            //subscribe to input events so it gets listend 
+        }
+
+        public void PrePlay()
+        {
+            currentCurrentPlayState = PlayState.PrePlay;
+            OnPlayStateChanged?.Invoke(currentCurrentPlayState);
+        }
+
+        public void LaunchState()
+        {
+            currentCurrentPlayState = PlayState.Launch;
+            OnPlayStateChanged?.Invoke(currentCurrentPlayState);
+        }
+        public void StartPlay()
+        {
+            currentCurrentPlayState = PlayState.Play;
+            OnPlayStateChanged?.Invoke(currentCurrentPlayState);
+        }
+
+        public void FinishPlay()
+        {
+            currentCurrentPlayState = PlayState.Finish;
+            OnPlayStateChanged?.Invoke(currentCurrentPlayState);
+        }
+    }
+}

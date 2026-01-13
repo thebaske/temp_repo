@@ -1,11 +1,18 @@
 ﻿using System;
 using _01_Scripts.Managers;
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace _01_Scripts.Gameplay
 {
     public class SlingshotController : MonoBehaviour
     {
+        public UnityAction OnLaunched;
+        public UnityAction OnFinished;
+        private float pullCapacity;
+        public float PullCapacity => pullCapacity;
+        [SerializeField] private Transform projectile_Player;
+        public Transform GetPlayer => projectile_Player;
         [Header("References")]
         public Transform leftPalm;
         public Transform rightPalm;
