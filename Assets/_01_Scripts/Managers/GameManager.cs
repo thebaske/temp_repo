@@ -10,6 +10,7 @@ namespace _01_Scripts.Managers
     {
         [Header("References")]
         [SerializeField] private SlingshotController slingshotController;
+        [SerializeField] private UpgradeProgress multiplierUpgrade;
 
         [Header("Settings")] 
         [SerializeField] private int rewardPerMeter;
@@ -48,7 +49,7 @@ namespace _01_Scripts.Managers
 
         private void OnCrashStopped()
         {
-            TotalReward = (int)DistanceTracker.Instance.CurrentDistance * rewardPerMeter;
+            TotalReward = (int)((DistanceTracker.Instance.CurrentDistance * rewardPerMeter) * multiplierUpgrade.GetValue());
             
             DOVirtual.DelayedCall(rewardScreenShowDelay, () =>
             {

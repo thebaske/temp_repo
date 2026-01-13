@@ -8,14 +8,18 @@ namespace _01_Scripts.Gameplay
 {
     public class UpgradeUi : MonoBehaviour
     {
-        [Header("References")] 
-        [SerializeField] private UpgradeProgress upgradeReference;
+        [Header("References")] [SerializeField]
+        private UpgradeProgress upgradeReference;
+
         [SerializeField] private Image upgradeIcon;
         [SerializeField] private List<Image> upgradeBars;
-        [SerializeField] private Color upgradeBarDefaultColor;
-        [SerializeField] private Color upgradeBarUpgradedColor;
+        [SerializeField] private TMP_Text valueDisplayText;
         [SerializeField] private TMP_Text upgradeCostText;
         [SerializeField] private TMP_Text upgradeLevelText;
+
+        [Header("Settings")] [SerializeField] private Color upgradeBarDefaultColor;
+        [SerializeField] private Color upgradeBarUpgradedColor;
+        [SerializeField] private string valuetextPrefix;
 
         private void OnEnable()
         {
@@ -52,12 +56,16 @@ namespace _01_Scripts.Gameplay
             {
                 if (i >= upgradeReference.CurrentLevel)
                     upgradeBars[i].color = upgradeBarDefaultColor;
-                else 
+                else
                     upgradeBars[i].color = upgradeBarUpgradedColor;
             }
-            
-            upgradeLevelText.text = upgradeReference.GetTotalLevels().ToString();
-            upgradeCostText.text = upgradeReference.CurrentPrice.ToString();
+
+            if (upgradeLevelText != null)
+                upgradeLevelText.text = upgradeReference.GetTotalLevels().ToString();
+            if (upgradeCostText != null)
+                upgradeCostText.text = upgradeReference.CurrentPrice.ToString();
+            if (valueDisplayText != null)
+                valueDisplayText.text = $"{valuetextPrefix}{upgradeReference.GetValue()}";
         }
 
         public void CallUpgrade()

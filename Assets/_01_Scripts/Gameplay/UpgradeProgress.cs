@@ -49,11 +49,6 @@ namespace _01_Scripts.Gameplay
             CurrentPrice = tier.basePrice + CurrentLevel * tier.priceIncreasePerLevel;
         }
 
-        public Sprite GetIcon()
-        {
-            return tiers[CurrentTier].icon;
-        }
-
         public void TryBuyUpgrade()
         {
             SoundManager.Instance.PlayGenericBtnSfx();
@@ -104,6 +99,16 @@ namespace _01_Scripts.Gameplay
                 return CurrentTier;
             
             return CurrentTier * maxLevelsPerTier + CurrentLevel;
+        }
+        
+        public Sprite GetIcon()
+        {
+            return tiers[CurrentTier].icon;
+        }
+
+        public virtual float GetValue()
+        {
+            return 0f;
         }
         
         public void SaveData()
