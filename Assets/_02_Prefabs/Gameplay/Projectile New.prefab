@@ -5399,7 +5399,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1710800797684117374}
-  - component: {fileID: 3557071802833724107}
   m_Layer: 0
   m_Name: Caveman_Animations_03
   m_TagString: Untagged
@@ -5425,22 +5424,6 @@ Transform:
   - {fileID: 1390256987035082656}
   m_Father: {fileID: 1515250494620569731}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3557071802833724107
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2086904880091035076}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d94dd4bf47201fa41a11915a47b4ec31, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  spineBone: {fileID: 6383796851285616975}
-  maxLeanAngle: 35
-  leanSmoothing: 40
-  steerInput: 0
 --- !u!1 &2469382382863298383
 GameObject:
   m_ObjectHideFlags: 0
@@ -11857,6 +11840,7 @@ GameObject:
   - component: {fileID: 4040713025253017879}
   - component: {fileID: 3733295463375386442}
   - component: {fileID: 1430180480995323468}
+  - component: {fileID: 5283034845071619406}
   m_Layer: 7
   m_Name: Projectile New
   m_TagString: Water
@@ -11922,9 +11906,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ragdollActivator: {fileID: 2197628766431934102}
-  spineLean: {fileID: 3557071802833724107}
-  visualsForRoll:
-  - {fileID: 1710800797684117374}
+  spineLean: {fileID: 5283034845071619406}
   modelVisual: {fileID: 1710800797684117374}
   animator: {fileID: 4934385638104323787}
   projectileCollider: {fileID: 9160683687332971505}
@@ -11949,6 +11931,8 @@ MonoBehaviour:
   tiltAmount: 25
   tiltSpeed: 5
   moveHorizontalStrength: 1
+  returnForce: 30
+  rotationReturnSpeed: 3
   minRollSpeed: 150
   maxRollSpeed: 150
 --- !u!114 &2197628766431934102
@@ -12028,6 +12012,22 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   groundOffset: 2
+--- !u!114 &5283034845071619406
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7207151983021030093}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d94dd4bf47201fa41a11915a47b4ec31, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spineBone: {fileID: 6383796851285616975}
+  maxLeanAngle: 35
+  leanSmoothing: 40
+  steerInput: 0
 --- !u!1 &7462435957229994942
 GameObject:
   m_ObjectHideFlags: 0

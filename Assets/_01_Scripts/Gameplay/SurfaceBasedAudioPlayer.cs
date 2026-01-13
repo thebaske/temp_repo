@@ -16,9 +16,10 @@ namespace _01_Scripts.Gameplay
         private float _waterVol;
         private float _sandVol;
         private float _airVol;
-        private SoundManager _soundManager;
         private SurfaceTypes _targetSurface;
         private LayerMask _lastPlayed;
+        private SoundManager _soundManager;
+        private Projectile _projectile;
         [ShowInInspector, ReadOnly] private bool _initialized;
         
         private void Awake()
@@ -42,12 +43,13 @@ namespace _01_Scripts.Gameplay
 
         private void Start()
         {
-            Projectile.Instance.OnCrashed += OnCrashed;
+            _projectile = Projectile.Instance;
+            _projectile.OnCrashed += OnCrashed;
         }
 
         private void OnDisable()
         {
-            Projectile.Instance.OnCrashed -= OnCrashed;
+            _projectile.OnCrashed -= OnCrashed;
         }
 
         private void OnCrashed()
@@ -75,7 +77,7 @@ namespace _01_Scripts.Gameplay
         }
         private void LateUpdate()
         {
-            if (!_initialized) return;
+            if (!_initialized || !_projectile.IsLaunched || _projectile.HasCrashed) return;
             ReadLayerPlayAudio();
             UpdateVolumes();
         }

@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using _01_Scripts.Managers;
 using BasicCore.Helpers.TrackValue;
 using DG.Tweening;
@@ -15,7 +14,6 @@ namespace _01_Scripts.Gameplay
         [Header("References General")]
         public RagdollActivator ragdollActivator;
         [SerializeField] private SteerLean spineLean;
-        [SerializeField] private List<Transform> visualsForRoll;
         [SerializeField] private Transform modelVisual;
         [SerializeField] private Animator animator;
         [Header("Reference physics")]
@@ -40,17 +38,13 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private float downVelocityAmountForBumpAnim;
 
         [Header("Fly Settings")]
-        public float turnStrength = 80f;
-        public float tiltAmount = 25f;
-        public float tiltSpeed = 5f;
-
-        [Header("Fly Settings New")]
+        public float turnStrength;
+        public float tiltAmount;
+        public float tiltSpeed;
         public float moveHorizontalStrength;
-
-        [Header("Roll Settings")]
-        public float minRollSpeed = 90f;
-        public float maxRollSpeed = 720f;
-
+        [Tooltip("How quickly to return to straight movement if no input")] public float returnForce;
+        [Tooltip("How quickly to return model rotation to zero if no input")] public float rotationReturnSpeed;
+        
         public bool IsLaunched { get; set; }
         public bool HasCrashed { get; private set; }
         [TrackValue] public Vector3 ProjectileVelocity { get; private set; }
@@ -65,12 +59,10 @@ namespace _01_Scripts.Gameplay
         private bool _isOnWater;
         private bool _isOnGround;
         private bool _hasStoppedAfterCrash;
-        private bool _isRolling;
-        private float _accumulatedRollingDegrees;
         private float _rbYVelocityMinBeforeCollision;
         private float _lastRbYUpVelocity;
         private bool _rbYVelocityUp;
-        private float _currentOffset;
+        private float _horizontalInput;
 
         // Events
         public Action OnCrashed;
@@ -108,9 +100,6 @@ namespace _01_Scripts.Gameplay
         {
             if (!IsLaunched) return;
             _isDragging = true;
-
-            // Reset offset state when player starts steering (prevents sudden snap)
-            _currentOffset = 0f;
         }
 
         private void OnPressEnd(Vector2 value)
@@ -123,7 +112,6 @@ namespace _01_Scripts.Gameplay
             // Crash
             if (!HasCrashed && collision.gameObject.layer.IsInMask(environmentLayer))
             {
-                //_soundManager.PlayGroundHitSfx();
                 Crash();
             }
             else if (collision.gameObject.layer.IsInMask(waterLayer))
@@ -135,7 +123,6 @@ namespace _01_Scripts.Gameplay
                 {
                     _rbYVelocityMinBeforeCollision = 0f;
                     animator.SetTrigger(Bump);
-                   // _soundManager.PlayWaterHitSfx();
                 }
 
                 _rbYVelocityUp = false;
@@ -150,7 +137,6 @@ namespace _01_Scripts.Gameplay
                 {
                     _rbYVelocityMinBeforeCollision = 0f;
                     animator.SetTrigger(Bump);
-                   // _soundManager.PlayGroundHitSfx();
                 }
 
                 _rbYVelocityUp = false;
@@ -227,9 +213,7 @@ namespace _01_Scripts.Gameplay
             // Board forward boost
             ApplyBoardBoost();
 
-            ApplyRolling();
-
-            NewControlFlyingWithModelTurning();
+            ControlFlying();
         }
 
         private void ApplyAirborneBoost()
@@ -302,20 +286,32 @@ namespace _01_Scripts.Gameplay
             }
         }
         
-        private void NewControlFlyingWithModelTurning()
+        private void ControlFlying()
         {
-            if (!IsLaunched || !_isDragging) return;
+            if (!IsLaunched) return;
             if (_rb.isKinematic) return;
 
+            // If player is controlling
+            if (_isDragging)
+            {
+                PlayerControlFlying();
+            }
+            // If player is not controlling move straight
+            else
+            {
+                NonPlayerControlFlying();
+            }
+        }
+
+        private void PlayerControlFlying()
+        {
             // 1) Read input left/right
             float screenX = _inputManager.ScreenPosition.x;
-            float horizontal = (screenX / Screen.width) * 2f - 1f;
-            var clampHorizontal = Mathf.Clamp(horizontal, -1f, 1f);
+                
+            _horizontalInput = (screenX / Screen.width) * 2f - 1f;
+            var clampHorizontal = Mathf.Clamp(_horizontalInput, -1f, 1f);
 
             Vector3 force = new Vector3(clampHorizontal * ProjectileVelocity.z * moveHorizontalStrength, 0f, 0f);
-            
-            if (!_isRolling)
-                spineLean.steerInput = horizontal;
             
             _rb.AddForce(force, ForceMode.Acceleration);
             
@@ -341,64 +337,23 @@ namespace _01_Scripts.Gameplay
             );
         }
 
-        private void ApplyRolling()
+        private void NonPlayerControlFlying()
         {
-            if (!_isRolling || HasCrashed) return;
+            // Adjust steer lean towards 0 
+            _horizontalInput = Mathf.MoveTowards(_horizontalInput, 0f, rotationReturnSpeed * Time.fixedDeltaTime);
+            spineLean.steerInput = _horizontalInput;
+                
+            // Move X velocity toward 0
+            Vector3 v = _rb.velocity;
+            v.x = Mathf.MoveTowards(v.x, 0f, returnForce * Time.fixedDeltaTime);
+            _rb.velocity = v;
 
-            float distToGround = DistanceToGround();
-
-            // Estimated time before impact
-            float downwardSpeed = Mathf.Abs(_rb.velocity.y);
-            float tToImpact = downwardSpeed > 0.1f ? (distToGround / downwardSpeed) : 999f;
-
-            // Determine how much rotation is left
-            float remaining = Mathf.Max(360f - _accumulatedRollingDegrees, 0f);
-
-            // Calculate required rotation speed to finish before ground
-            float requiredSpeed =
-                tToImpact > 0.01f ? (remaining / tToImpact) : maxRollSpeed;
-
-            // Clamp speed
-            float finalSpeed = Mathf.Clamp(requiredSpeed, minRollSpeed, maxRollSpeed);
-
-            // Rotate
-            float delta = finalSpeed * Time.fixedDeltaTime;
-
-            foreach (Transform visual in visualsForRoll)
-            {
-                visual.Rotate(delta, 0f, 0f, Space.Self);
-            }
-            _accumulatedRollingDegrees += delta;
-
-            // 7) Stop when done
-            if (_accumulatedRollingDegrees >= 360f)
-                EndRoll();
-        }
-
-        float DistanceToGround()
-        {
-            // Raycast down infinitely
-            if (Physics.Raycast(_rb.position, Vector3.down, out RaycastHit hit, Mathf.Infinity, waterLayer))
-                return hit.distance;
-
-            if (Physics.Raycast(_rb.position, Vector3.down, out hit, Mathf.Infinity, groundLayer))
-                return hit.distance;
-
-            return Mathf.Infinity; // no ground found
-        }
-
-        public void StartRoll()
-        {
-            if (_isRolling) return;
-
-            _isRolling = true;
-            _accumulatedRollingDegrees = 0f;
-        }
-
-        private void EndRoll()
-        {
-            _isRolling = false;
-            _accumulatedRollingDegrees = 0f;
+            // Rotate transform back to (0,0,0)
+            modelVisual.localRotation = Quaternion.Lerp(
+                modelVisual.localRotation,
+                Quaternion.identity,
+                rotationReturnSpeed * Time.deltaTime
+            );
         }
 
         public void LaunchProjectile(Vector3 force)
