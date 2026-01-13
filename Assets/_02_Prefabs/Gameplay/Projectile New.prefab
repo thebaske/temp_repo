@@ -5438,7 +5438,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   spineBone: {fileID: 6383796851285616975}
-  maxLeanAngle: 40
+  maxLeanAngle: 35
   leanSmoothing: 40
   steerInput: 0
 --- !u!1 &2469382382863298383
@@ -11854,6 +11854,9 @@ GameObject:
   - component: {fileID: 3912277950723579399}
   - component: {fileID: 4923224097371705914}
   - component: {fileID: 2197628766431934102}
+  - component: {fileID: 4040713025253017879}
+  - component: {fileID: 3733295463375386442}
+  - component: {fileID: 1430180480995323468}
   m_Layer: 7
   m_Name: Projectile New
   m_TagString: Water
@@ -11926,8 +11929,6 @@ MonoBehaviour:
   animator: {fileID: 4934385638104323787}
   projectileCollider: {fileID: 9160683687332971505}
   ragdollRootRb: {fileID: 7464036468443763612}
-  waterSurfaceParticleLeft: {fileID: 9029370293984070804}
-  waterSurfaceParticleRight: {fileID: 7499362374193704663}
   environmentLayer:
     serializedVersion: 2
     m_Bits: 512
@@ -11947,32 +11948,9 @@ MonoBehaviour:
   turnStrength: 80
   tiltAmount: 25
   tiltSpeed: 5
-  steerSharpness: 2
-  choice: 0
-  moveHorizontalStrength: 0.25
+  moveHorizontalStrength: 1
   minRollSpeed: 150
   maxRollSpeed: 150
-  maxSideOffset: 6
-  steerRangeScreenPercent: 0.3
-  recenterWhenMaxed: 1
-  inputDeadzone: 0.03
-  sideSpring: 30
-  sideDamping: 12
-  maxSideSpeed: 18
-  steerMinSpeed: 8
-  steerMaxSpeed: 55
-  minSteerMultiplier: 0.25
-  springPower: 1.6
-  fadeSpeed: 5
-  OnLaunchedUnityEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  OnCrashedUnityEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  OnCrashStoppedUnityEvent:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!114 &2197628766431934102
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11987,6 +11965,69 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   characterRoot: {fileID: 8735026918016793943}
   minimumRagdollForwardVelocity: 50
+--- !u!114 &4040713025253017879
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7207151983021030093}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b344d9dbf7c571748ad4280e5e7a23c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  groundRaycaster: {fileID: 1430180480995323468}
+  environmentLayer:
+    serializedVersion: 2
+    m_Bits: 512
+  fadeSpeed: 10
+--- !u!114 &3733295463375386442
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7207151983021030093}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b569aeec53973d24b95df532f05c0fb3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  groundRaycaster: {fileID: 1430180480995323468}
+  waterSurfaceParticleLeft: {fileID: 9029370293984070804}
+  waterSurfaceParticleRight: {fileID: 7499362374193704663}
+--- !u!114 &1430180480995323468
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7207151983021030093}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08170c2b6fa2e7745a5fb824fc001539, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  grounded: 0
+  groundDistance: 0
+  groundCriteria: 9
+  currentLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  environmentLayer:
+    serializedVersion: 2
+    m_Bits: 512
+  waterLayer:
+    serializedVersion: 2
+    m_Bits: 16
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 256
+  airLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  groundOffset: 2
 --- !u!1 &7462435957229994942
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,9 +1,6 @@
+using System;
 using BasicTools;
-using MK.Toon;
-using Unity.PlasticSCM.Editor.WebApi;
 using UnityEngine;
-using UnityEngine.Serialization;
-
 
 namespace _01_Scripts.Gameplay
 {
@@ -18,14 +15,21 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private float groundOffset = 2f;
         public bool IsGrounded => grounded;
         public float GroundDistance => groundDistance;
-        public SurfaceTypes surface { get; private set; }
+        public SurfaceTypes Surface { get; private set; }
         public LayerMask CurrentLayer => currentLayer;
-        [SerializeField] private Projectile projectile;
-       
+        
+        public Action<SurfaceTypes> OnSurfaceChanged;
+        
+        private Projectile _projectile;
+
+        private void Start()
+        {
+            _projectile = Projectile.Instance;
+        }
 
         private void FixedUpdate()
         {
-            if (projectile.IsLaunched)
+            if (_projectile.IsLaunched)
             {
                 GroundChecker();
                 ChangeSurface();
@@ -35,17 +39,30 @@ namespace _01_Scripts.Gameplay
         {
             if (currentLayer == groundLayer)
             {
-                surface = SurfaceTypes.Sand;
+                if (Surface != SurfaceTypes.Sand)
+                {
+                    Surface = SurfaceTypes.Sand;
+                    OnSurfaceChanged?.Invoke(Surface);
+                }
             }
             else if (currentLayer == waterLayer)
             {
-                surface = SurfaceTypes.Water;
+                if (Surface != SurfaceTypes.Water)
+                {
+                    Surface = SurfaceTypes.Water;
+                    OnSurfaceChanged?.Invoke(Surface);
+                }
             }
             else
             {
-                surface = SurfaceTypes.Air;
+                if (Surface != SurfaceTypes.Air)
+                {
+                    Surface = SurfaceTypes.Air;
+                    OnSurfaceChanged?.Invoke(Surface);
+                }
             }
         }
+        
         private bool GroundChecker()
         {
             if (Physics.SphereCast(transform.position + new Vector3(0f, groundOffset, 0f), 0.6f, Vector3.down,out RaycastHit hitINfo, Mathf.Infinity))
