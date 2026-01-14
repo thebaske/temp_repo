@@ -72,6 +72,10 @@ namespace _01_Scripts.Managers
             CurrencyCanvas.Instance.OpenPanel();
             
             Analytics.Instance.CallGameEnd();
+            if (playFlowManagement != null)
+            {
+                playFlowManagement.SetState(PlayState.Finish);
+            }
         }
 
         public void PrepareForLaunch()
