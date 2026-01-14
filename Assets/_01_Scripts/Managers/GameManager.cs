@@ -12,7 +12,6 @@ namespace _01_Scripts.Managers
     {
         [Header("References")]
         [SerializeField] private SlingshotController slingshotController;
-        [SerializeField] private UpgradeProgress multiplierUpgrade;
 
         [Header("Settings")] 
         [SerializeField] private int rewardPerMeter;
@@ -21,6 +20,8 @@ namespace _01_Scripts.Managers
         private PlayFlowManagement playFlowManagement;
         public int TotalReward { get; private set; }
 
+        private UpgradeProgress _multiplierUpgrade;
+        
         public static GameManager Instance { get; private set; }
         
         private void Awake()
@@ -39,6 +40,7 @@ namespace _01_Scripts.Managers
             Analytics.Instance.CallGameStart();
             
             DistanceTracker.Instance.EnableDistanceTrackerUi(false);
+            _multiplierUpgrade = UpgradesFetcher.Instance.FetchUpgrade(UpgradeTypes.Income);
             
             Projectile.Instance.OnLaunched += OnLaunched;
             Projectile.Instance.OnCrashStopped += OnCrashStopped;
@@ -61,7 +63,7 @@ namespace _01_Scripts.Managers
 
         private void OnCrashStopped()
         {
-            TotalReward = (int)((DistanceTracker.Instance.CurrentDistance * rewardPerMeter) * multiplierUpgrade.GetValue());
+            TotalReward = (int)((DistanceTracker.Instance.CurrentDistance * rewardPerMeter) * _multiplierUpgrade.GetValue());
             
             DOVirtual.DelayedCall(rewardScreenShowDelay, () =>
             {

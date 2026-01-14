@@ -1,5 +1,6 @@
 using System;
 using _01_Scripts.Gameplay;
+using _01_Scripts.Managers;
 using UnityEngine;
 
 namespace _01_Scripts.Ui
@@ -7,7 +8,8 @@ namespace _01_Scripts.Ui
     public class BoosterButton : MonoBehaviour
     {
         [SerializeField] private GameObject buttonHolder;
-        [SerializeField] private BoosterUpgrade boosterUpgrade;
+        
+        private BoosterUpgrade _boosterUpgrade;
         
         private void Awake()
         {
@@ -16,6 +18,7 @@ namespace _01_Scripts.Ui
 
         private void Start()
         {
+            _boosterUpgrade = (BoosterUpgrade)UpgradesFetcher.Instance.FetchUpgrade(UpgradeTypes.Booster);
             Projectile.Instance.OnLaunched += OnLaunched;
         }
 
@@ -31,7 +34,7 @@ namespace _01_Scripts.Ui
 
         public void Use()
         {
-            boosterUpgrade.Use();
+            _boosterUpgrade.Use();
             buttonHolder.SetActive(false);
         }
     }

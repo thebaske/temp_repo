@@ -28,10 +28,6 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private LayerMask waterLayer;
         [SerializeField] private LayerMask groundLayer;
 
-        [Header("Upgrades")]
-        [SerializeField] private GliderUpgrade gliderUpgrade;
-        [SerializeField] private BoardUpgrade boardUpgrade;
-
         [Header("Settings")]
         [SerializeField] private float flyCamActivateDelayAfterLaunch = 0.2f;
         [SerializeField] private float velocityThresholdToActivateRagdoll = 3f;
@@ -59,6 +55,8 @@ namespace _01_Scripts.Gameplay
         // Private
         private InputManager _inputManager;
         private Rigidbody _rb;
+        private GliderUpgrade _gliderUpgrade;
+        private BoardUpgrade _boardUpgrade;
         private bool _isDragging;
         private bool _canCheckCrash;
         private bool _isOnWater;
@@ -88,6 +86,9 @@ namespace _01_Scripts.Gameplay
         private void Start()
         {
             SetToKinematic(true);
+
+            _gliderUpgrade = (GliderUpgrade)UpgradesFetcher.Instance.FetchUpgrade(UpgradeTypes.Glider);
+            _boardUpgrade = (BoardUpgrade)UpgradesFetcher.Instance.FetchUpgrade(UpgradeTypes.Board);
         }
 
         private void OnEnable()
@@ -229,17 +230,17 @@ namespace _01_Scripts.Gameplay
             if (_isOnGround || _isOnWater) return;
 
             // Up boost
-            _rb.AddForce(Vector3.up * gliderUpgrade.GetUplift(), ForceMode.Acceleration);
+            _rb.AddForce(Vector3.up * _gliderUpgrade.GetUplift(), ForceMode.Acceleration);
 
             // Temp Up boost
-            _rb.AddForce(Vector3.up * gliderUpgrade.GetAirborneTimedBoost(), ForceMode.Acceleration);
+            _rb.AddForce(Vector3.up * _gliderUpgrade.GetAirborneTimedBoost(), ForceMode.Acceleration);
 
             // Forward boost
             Vector3 flatForward = transform.forward;
             flatForward.y = 0f;
             flatForward.Normalize();
 
-            _rb.AddForce(flatForward * gliderUpgrade.GetAirborneForwardBoost(), ForceMode.Acceleration);
+            _rb.AddForce(flatForward * _gliderUpgrade.GetAirborneForwardBoost(), ForceMode.Acceleration);
         }
 
         public void Crash()
@@ -262,7 +263,7 @@ namespace _01_Scripts.Gameplay
 
             CamController.Instance.ChangeFollowSource(GetRagdollRoot());
 
-            _rb.drag = boardUpgrade.GetBaseSurfaceDrag();
+            _rb.drag = _boardUpgrade.GetBaseSurfaceDrag();
 
             AirTimeDisplay.Instance.StopDisplay();
 
@@ -278,7 +279,7 @@ namespace _01_Scripts.Gameplay
             flatForward.y = 0f;
             flatForward.Normalize();
 
-            _rb.AddForce(flatForward * boardUpgrade.GetForwardTimedBoost(), ForceMode.Acceleration);
+            _rb.AddForce(flatForward * _boardUpgrade.GetForwardTimedBoost(), ForceMode.Acceleration);
         }
 
         private void ApplyBoardDrag()
@@ -286,11 +287,11 @@ namespace _01_Scripts.Gameplay
             // Airborne (not on water / not grounded): use air drag
             if (!_isOnWater && !_isOnGround)
             {
-                _rb.drag = boardUpgrade.GetBaseAirDrag();
+                _rb.drag = _boardUpgrade.GetBaseAirDrag();
             }
             else
             {
-                _rb.drag = boardUpgrade.GetCalculatedSurfaceDrag();
+                _rb.drag = _boardUpgrade.GetCalculatedSurfaceDrag();
             }
         }
         

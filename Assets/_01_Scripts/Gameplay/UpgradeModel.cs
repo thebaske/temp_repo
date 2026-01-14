@@ -1,27 +1,52 @@
 using System;
 using System.Collections.Generic;
+using _01_Scripts.Managers;
 using UnityEngine;
 
 namespace _01_Scripts.Gameplay
 {
     public class UpgradeModel : MonoBehaviour
     {
-        [SerializeField] private UpgradeProgress upgradeToReactTo;
+        [SerializeField] private UpgradeTypes upgradeTypeToReactTo;
         [SerializeField] private GameObject modelHolder;
         [SerializeField] private List<Rigidbody> rigidBodiesToActivate;
         private List<Collider> _collidersToActivate = new List<Collider>();
         [SerializeField] private int unlockTier;
 
         private bool _isActive;
-        
-        private void OnEnable()
+        private UpgradeProgress _upgradeToReactTo;
+
+        private void Start()
         {
-            upgradeToReactTo.OnTierChanged += UpgradeToReactToOnOnTierChanged;
+            _upgradeToReactTo = UpgradesFetcher.Instance.FetchUpgrade(upgradeTypeToReactTo);
+            _upgradeToReactTo.OnTierChanged += UpgradeToReactToOnOnTierChanged;
+            
+            foreach (Rigidbody rb in rigidBodiesToActivate)
+            {
+                Collider col = rb.GetComponent<Collider>();
+                _collidersToActivate.Add(col);
+                col.enabled = false;
+                
+                rb.isKinematic = true;
+            }
+
+            if (_upgradeToReactTo.CurrentTier == unlockTier)
+            {
+                _isActive = true;
+                modelHolder.SetActive(true);
+            }
+            else
+            {
+                _isActive = false;
+                modelHolder.SetActive(false);
+            }
+            
+            Projectile.Instance.OnCrashed += OnCrashed;
         }
 
         private void OnDisable()
         {
-            upgradeToReactTo.OnTierChanged -= UpgradeToReactToOnOnTierChanged;
+            _upgradeToReactTo.OnTierChanged -= UpgradeToReactToOnOnTierChanged;
             Projectile.Instance.OnCrashed -= OnCrashed;
         }
 
@@ -37,31 +62,6 @@ namespace _01_Scripts.Gameplay
                 _isActive = true;
                 modelHolder.SetActive(true);
             }
-        }
-
-        private void Start()
-        {
-            foreach (Rigidbody rb in rigidBodiesToActivate)
-            {
-                Collider col = rb.GetComponent<Collider>();
-                _collidersToActivate.Add(col);
-                col.enabled = false;
-                
-                rb.isKinematic = true;
-            }
-
-            if (upgradeToReactTo.CurrentTier == unlockTier)
-            {
-                _isActive = true;
-                modelHolder.SetActive(true);
-            }
-            else
-            {
-                _isActive = false;
-                modelHolder.SetActive(false);
-            }
-            
-            Projectile.Instance.OnCrashed += OnCrashed;
         }
 
         private void OnCrashed()

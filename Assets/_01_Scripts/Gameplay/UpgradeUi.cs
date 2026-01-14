@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using _01_Scripts.Managers;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -8,9 +9,8 @@ namespace _01_Scripts.Gameplay
 {
     public class UpgradeUi : MonoBehaviour
     {
-        [Header("References")] [SerializeField]
-        private UpgradeProgress upgradeReference;
-
+        [Header("References")] 
+        [SerializeField] private UpgradeTypes upgradeTypeToReactTo;
         [SerializeField] private Image upgradeIcon;
         [SerializeField] private List<Image> upgradeBars;
         [SerializeField] private TMP_Text valueDisplayText;
@@ -21,16 +21,21 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private Color upgradeBarUpgradedColor;
         [SerializeField] private string valuetextPrefix;
 
-        private void OnEnable()
+        private UpgradeProgress _upgradeReference;
+
+        private void Start()
         {
-            upgradeReference.OnLevelChanged += UpgradeReferenceOnOnLevelChanged;
-            upgradeReference.OnTierChanged += UpgradeReferenceOnOnTierChanged;
+            _upgradeReference = UpgradesFetcher.Instance.FetchUpgrade(upgradeTypeToReactTo);
+            _upgradeReference.OnLevelChanged += UpgradeReferenceOnOnLevelChanged;
+            _upgradeReference.OnTierChanged += UpgradeReferenceOnOnTierChanged;
+            
+            UpdateUi();
         }
 
-        private void OnDisable()
+        private void OnDestroy()
         {
-            upgradeReference.OnLevelChanged -= UpgradeReferenceOnOnLevelChanged;
-            upgradeReference.OnTierChanged -= UpgradeReferenceOnOnTierChanged;
+            _upgradeReference.OnLevelChanged -= UpgradeReferenceOnOnLevelChanged;
+            _upgradeReference.OnTierChanged -= UpgradeReferenceOnOnTierChanged;
         }
 
         private void UpgradeReferenceOnOnLevelChanged(UpgradeProgress arg1, int arg2)
@@ -43,34 +48,29 @@ namespace _01_Scripts.Gameplay
             UpdateUi();
         }
 
-        private void Start()
-        {
-            UpdateUi();
-        }
-
         private void UpdateUi()
         {
-            upgradeIcon.sprite = upgradeReference.GetIcon();
+            upgradeIcon.sprite = _upgradeReference.GetIcon();
 
             for (int i = 0; i < upgradeBars.Count; i++)
             {
-                if (i >= upgradeReference.CurrentLevel)
+                if (i >= _upgradeReference.CurrentLevel)
                     upgradeBars[i].color = upgradeBarDefaultColor;
                 else
                     upgradeBars[i].color = upgradeBarUpgradedColor;
             }
 
             if (upgradeLevelText != null)
-                upgradeLevelText.text = upgradeReference.GetTotalLevels().ToString();
+                upgradeLevelText.text = _upgradeReference.GetTotalLevels().ToString();
             if (upgradeCostText != null)
-                upgradeCostText.text = upgradeReference.CurrentPrice.ToString();
+                upgradeCostText.text = _upgradeReference.CurrentPrice.ToString();
             if (valueDisplayText != null)
-                valueDisplayText.text = $"{valuetextPrefix}{upgradeReference.GetValue()}";
+                valueDisplayText.text = $"{valuetextPrefix}{_upgradeReference.GetValue()}";
         }
 
         public void CallUpgrade()
         {
-            upgradeReference.TryBuyUpgrade();
+            _upgradeReference.TryBuyUpgrade();
         }
     }
 }
