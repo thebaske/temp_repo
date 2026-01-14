@@ -7,8 +7,10 @@ namespace _01_Scripts.Gameplay
 {
     public abstract class UpgradeProgress : MonoBehaviour, ISaveData
     {
+        [Header("Settings")]
         [SerializeField] private int maxLevelsPerTier = 5;
         [SerializeField] private Bank.Currency currencyToUse;
+        [SerializeField] protected float showcaseTextDelay = 1f;
         [SerializeField] protected float showcaseCamDuration = 3f;
         [SerializeField] protected float showcaseCamDoneDelay = 1f;
         
@@ -18,6 +20,7 @@ namespace _01_Scripts.Gameplay
             public Sprite icon;
             public int basePrice;
             public int priceIncreasePerLevel;
+            public string unlockTierText;
         }
 
         [Header("Tier Setup")]
