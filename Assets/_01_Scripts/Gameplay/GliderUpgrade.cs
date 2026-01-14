@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using _01_Scripts.Ui;
 using UnityEngine;
 
 namespace _01_Scripts.Gameplay
@@ -28,6 +29,17 @@ namespace _01_Scripts.Gameplay
 
         protected override void OnTierChangedInternal()
         {
+            StartCoroutine(CamShowcase());
+        }
+
+        private IEnumerator CamShowcase()
+        {
+            UpgradesCanvas.Instance.ClosePanel();
+            CamController.Instance.UseGliderUpgradeCam();
+            yield return new WaitForSeconds(showcaseCamDuration);
+            CamController.Instance.UseUpgradeCam();
+            yield return new WaitForSeconds(showcaseCamDoneDelay);
+            UpgradesCanvas.Instance.OpenPanel();
         }
         
         private void OnDisable()

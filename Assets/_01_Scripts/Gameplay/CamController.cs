@@ -6,20 +6,19 @@ namespace _01_Scripts.Gameplay
 {
     public class CamController : MonoBehaviour
     {
-        public CinemachineVirtualCamera upgradesCam;
-        public CinemachineVirtualCamera launchCam;
-        public CinemachineVirtualCamera flyCam;
+        [Header("Cameras")]
+        [SerializeField] private CinemachineVirtualCamera upgradesCam;
+        [SerializeField] private CinemachineVirtualCamera launchCam;
+        [SerializeField] private CinemachineVirtualCamera flyCam;
+        [SerializeField] private CinemachineVirtualCamera dieCam;
+        [SerializeField] private CinemachineVirtualCamera boardUpgradeCam;
+        [SerializeField] private CinemachineVirtualCamera gliderUpgradeCam;
+        [SerializeField] private CinemachineVirtualCamera slingshotUpgradeCam;
+        [SerializeField] private CinemachineVirtualCamera boosterUpgradeCam;
         
         [Header("Camera Follow")]
         [SerializeField] private Transform cameraFollowTarget;
         [SerializeField] private Flag flagReference;
-        [SerializeField] private float yFollowSpeed = 5f;
-        [SerializeField] private float yOffset = 0f;
-        
-        [Header("Camera Distance")]
-        [SerializeField] private float distanceSmooth = 5f;
-        [SerializeField] private float minZ;
-        [SerializeField] private float defaultZ;
         
         [Header("Speed Mapping")]
         [Tooltip("Speed at which camera reaches max distance")]
@@ -31,16 +30,14 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private float maxNoiseAmplitude = 1f;
         [SerializeField] private float noiseSmooth = 5f;
 
-        public bool disableCamDistance;
-        public bool disableNoise;
+        [SerializeField] private bool disableNoise;
         
         public CinemachineVirtualCamera CurrentCam { get; private set; }
 
+        // Private
         private Projectile _projectile;
         private Transform _followSource;
-        private CinemachineTransposer _transposer;
-        private float _currentCamDistance;
-        private float _currentZ;
+        
         // For camera shake - noise
         private CinemachineBasicMultiChannelPerlin _noise;
         private float _currentNoiseAmplitude;
@@ -56,8 +53,8 @@ namespace _01_Scripts.Gameplay
             upgradesCam.gameObject.SetActive(true);
             launchCam.gameObject.SetActive(false);
             flyCam.gameObject.SetActive(false);
+            dieCam.gameObject.SetActive(false);
             
-            _transposer = flyCam.GetCinemachineComponent<CinemachineTransposer>();
             _noise = flyCam.GetCinemachineComponent<CinemachineBasicMultiChannelPerlin>();
         }
 
@@ -80,6 +77,7 @@ namespace _01_Scripts.Gameplay
         {
             _stopNoiseUse = true;
             _noise.m_AmplitudeGain = 0f;
+            UseDieCam();
         }
 
         private void OnCrashStopped()
@@ -94,44 +92,15 @@ namespace _01_Scripts.Gameplay
                 speed = _projectile.RagdollVelocity;
             
             CamFollowerUpdate();
-            UpdateFollowOffset(speed);
-            UpdateNoise(speed);
+            UpdateCameraShakeNoise(speed);
         }
         
         private void CamFollowerUpdate()
         {
-            Vector3 pos = cameraFollowTarget.position;
-
-            pos.x = _followSource.position.x;
-            pos.z = _followSource.position.z;
-
-            float targetY = _followSource.position.y + yOffset;
-            pos.y = Mathf.Lerp(pos.y, targetY, Time.deltaTime * yFollowSpeed);
-
-            cameraFollowTarget.position = pos;
+            cameraFollowTarget.position = _followSource.position;
         }
         
-        private void UpdateFollowOffset(float speed)
-        {
-            if (disableCamDistance) return;
-            
-            // 0 speed = minZ
-            // >= referenceSpeed = defaultZ
-            float t = Mathf.Clamp01(speed / camMaxDistanceSpeed);
-            float targetZ = Mathf.Lerp(minZ, defaultZ, t);
-
-            _currentZ = Mathf.Lerp(
-                _currentZ,
-                targetZ,
-                Time.deltaTime * distanceSmooth
-            );
-
-            Vector3 offset = _transposer.m_FollowOffset;
-            offset.z = _currentZ;
-            _transposer.m_FollowOffset = offset;
-        }
-        
-        private void UpdateNoise(float speed)
+        private void UpdateCameraShakeNoise(float speed)
         {
             if (disableNoise) return;
             
@@ -155,26 +124,51 @@ namespace _01_Scripts.Gameplay
             _noise.m_AmplitudeGain = _currentNoiseAmplitude;
         }
 
+        public void UseUpgradeCam()
+        {
+            ChangeToCamera(upgradesCam);
+        }
+        
         public void UseFlyCam()
         {
-            // 1) Make flyCam start from the current camera position/rotation
-            var mainCam = Camera.main;
-            if (mainCam != null)
-            {
-                flyCam.ForceCameraPosition(mainCam.transform.position, mainCam.transform.rotation);
-            }
-
-            // 2) Switch cams
-            CurrentCam.gameObject.SetActive(false);
-            flyCam.gameObject.SetActive(true);
-            CurrentCam = flyCam;
+            ChangeToCamera(flyCam);
         }
 
         public void UseLaunchCam()
         {
+            ChangeToCamera(launchCam);
+        }
+
+        public void UseDieCam()
+        {
+            ChangeToCamera(dieCam);
+        }
+
+        public void UseBoardUpgradeCam()
+        {
+            ChangeToCamera(boardUpgradeCam);
+        }
+        
+        public void UseGliderUpgradeCam()
+        {
+            ChangeToCamera(gliderUpgradeCam);
+        }
+
+        public void UseSlingshotUpgradeCam()
+        {
+            ChangeToCamera(slingshotUpgradeCam);
+        }
+        
+        public void UseBoosterUpgradeCam()
+        {
+            ChangeToCamera(boosterUpgradeCam);
+        }
+
+        private void ChangeToCamera(CinemachineVirtualCamera cam)
+        {
             CurrentCam.gameObject.SetActive(false);
-            launchCam.gameObject.SetActive(true);
-            CurrentCam = launchCam;
+            cam.gameObject.SetActive(true);
+            CurrentCam = cam;
         }
 
         public void ChangeFollowSource(Transform source)

@@ -47,6 +47,7 @@ namespace _01_Scripts.Gameplay
         [Tooltip("How quickly to return to straight movement if no input")] [SerializeField] private float returnForce;
         [Tooltip("How quickly to return model rotation to zero if no input")] [SerializeField] private float rotationReturnSpeed;
         [Tooltip("Pixels for full input")] [SerializeField] private float maxDragDistance;
+        public bool disableReturnToDefault;
         
         public bool IsLaunched { get; set; }
         public bool HasCrashed { get; private set; }
@@ -349,7 +350,10 @@ namespace _01_Scripts.Gameplay
         {
             // Adjust steer lean towards 0 
             _horizontalInput = Mathf.MoveTowards(_horizontalInput, 0f, rotationReturnSpeed * Time.fixedDeltaTime);
-                
+
+            if (disableReturnToDefault)
+                return;
+            
             // Move X velocity toward 0
             Vector3 v = _rb.velocity;
             v.x = Mathf.MoveTowards(v.x, 0f, returnForce * Time.fixedDeltaTime);

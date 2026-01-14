@@ -9,6 +9,8 @@ namespace _01_Scripts.Gameplay
     {
         [SerializeField] private int maxLevelsPerTier = 5;
         [SerializeField] private Bank.Currency currencyToUse;
+        [SerializeField] protected float showcaseCamDuration = 3f;
+        [SerializeField] protected float showcaseCamDoneDelay = 1f;
         
         [Serializable]
         public class TierData

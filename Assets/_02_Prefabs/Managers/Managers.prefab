@@ -46,6 +46,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxLevelsPerTier: 5
   currencyToUse: 0
+  showcaseCamDuration: 3
+  showcaseCamDoneDelay: 1
   tiers:
   - icon: {fileID: 21300000, guid: c502af39527052c4d9092b9e64e1181c, type: 3}
     basePrice: 20
@@ -113,6 +115,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxLevelsPerTier: 5
   currencyToUse: 0
+  showcaseCamDuration: 3
+  showcaseCamDoneDelay: 1
   tiers:
   - icon: {fileID: 21300000, guid: 38f7f1b60cc6e9a46a050029e72a74dd, type: 3}
     basePrice: 50
@@ -126,9 +130,9 @@ MonoBehaviour:
   - icon: {fileID: 21300000, guid: 38f7f1b60cc6e9a46a050029e72a74dd, type: 3}
     basePrice: 5000
     priceIncreasePerLevel: 400
-  launchPowerDefault: 1500
-  launchPowerIncrement: 120
-  launchPowerMax: 2600
+  launchPowerDefault: 15000
+  launchPowerIncrement: 1200
+  launchPowerMax: 26000
 --- !u!1 &1993877951667450182
 GameObject:
   m_ObjectHideFlags: 0
@@ -175,6 +179,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxLevelsPerTier: 5
   currencyToUse: 0
+  showcaseCamDuration: 3
+  showcaseCamDoneDelay: 1
   tiers:
   - icon: {fileID: 21300000, guid: 0385c29b2960ba646b37b31ad11802e2, type: 3}
     basePrice: 20
@@ -358,6 +364,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxLevelsPerTier: 5
   currencyToUse: 0
+  showcaseCamDuration: 3
+  showcaseCamDoneDelay: 2
   tiers:
   - icon: {fileID: 21300000, guid: 05809a2a90d36574381dee94b6540b92, type: 3}
     basePrice: 20
@@ -477,18 +485,17 @@ MonoBehaviour:
   upgradesCam: {fileID: 0}
   launchCam: {fileID: 0}
   flyCam: {fileID: 0}
+  dieCam: {fileID: 0}
+  boardUpgradeCam: {fileID: 0}
+  gliderUpgradeCam: {fileID: 0}
+  slingshotUpgradeCam: {fileID: 0}
+  boosterUpgradeCam: {fileID: 0}
   cameraFollowTarget: {fileID: 0}
   flagReference: {fileID: 0}
-  yFollowSpeed: 5
-  yOffset: 0
-  distanceSmooth: 5
-  minZ: -15
-  defaultZ: -5
   camMaxDistanceSpeed: 200
   noiseStartSpeed: 100
   maxNoiseAmplitude: 0.6
   noiseSmooth: 10
-  disableCamDistance: 0
   disableNoise: 0
 --- !u!1 &7763948023130261677
 GameObject:
@@ -536,6 +543,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxLevelsPerTier: 0
   currencyToUse: 2
+  showcaseCamDuration: 3
+  showcaseCamDoneDelay: 1
   tiers:
   - icon: {fileID: 21300000, guid: 0385c29b2960ba646b37b31ad11802e2, type: 3}
     basePrice: 1
