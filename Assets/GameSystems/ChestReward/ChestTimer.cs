@@ -1,0 +1,133 @@
+using System;
+using System.Collections; // Needed for Coroutines
+using Cinemachine;
+using UnityEngine;
+using UnityEngine.UI; // Assuming you are using standard UI
+
+namespace GameSystems.ChestReward
+{
+    public class ChestTimer : MonoBehaviour
+    {
+        [Header("Settings")]
+        [SerializeField] private float chestIntervalDuration = 900f; // 15 minutes in seconds
+        [SerializeField] private CinemachineVirtualCamera chestCamera;
+        [SerializeField] private GameObject chestButtonUI; // Drag your button here
+        
+        // Key for saving data to PlayerPrefs
+        private const string ChestSaveKey = "Chest_LastOpened_Ticks";
+
+        private void OnEnable()
+        {
+            // Ensure button is hidden by default until we verify time
+            if(chestButtonUI != null) chestButtonUI.SetActive(false);
+            
+            StartChestCycle();
+        }
+
+        private void StartChestCycle()
+        {
+            if (CheckChestTimer(out float remainingTime))
+            {
+                ShowChestButton();
+            }
+            else
+            {
+                Debug.Log($"Chest on cooldown. Remaining: {remainingTime} seconds.");
+                // Use a Coroutine for the wait so we don't block the main thread
+                // and it's cleaner than Invoke for long durations
+                StartCoroutine(WaitLoop(remainingTime));
+            }
+        }
+
+        private IEnumerator WaitLoop(float seconds)
+        {
+            // Optional: You could update a UI text here to show the countdown
+            yield return new WaitForSeconds(seconds);
+            ShowChestButton();
+        }
+
+        private void ShowChestButton()
+        {
+            if(chestButtonUI != null)
+                chestButtonUI.SetActive(true);
+            
+            Debug.Log("Chest is ready to open!");
+        }
+
+        private bool CheckChestTimer(out float remainingSeconds)
+        {
+            // 1. Load the last saved time (as a long integer of Ticks)
+            // If no key exists, default to 0 (meaning it was never opened or very long ago)
+            string lastTimeStr = PlayerPrefs.GetString(ChestSaveKey, string.Empty);
+
+            // If we have no save data, the chest is ready immediately
+            if (string.IsNullOrEmpty(lastTimeStr))
+            {
+                remainingSeconds = 0;
+                return true;
+            }
+
+            long lastTicks = long.Parse(lastTimeStr);
+            DateTime lastOpenedTime = new DateTime(lastTicks);
+
+            // 2. Calculate the difference
+            TimeSpan timeSinceLastOpen = DateTime.Now - lastOpenedTime;
+
+            // 3. Check if interval has passed
+            if (timeSinceLastOpen.TotalSeconds >= chestIntervalDuration)
+            {
+                remainingSeconds = 0;
+                return true;
+            }
+            else
+            {
+                remainingSeconds = (float)(chestIntervalDuration - timeSinceLastOpen.TotalSeconds);
+                return false;
+            }
+        }
+
+        // Call this via your UI Button OnClick event
+        public void OpenChest()
+        {
+            ResetTimer();
+            GiveReward();
+            
+            // Hide the button again and restart the cycle
+            if(chestButtonUI != null) chestButtonUI.SetActive(false);
+            StartChestCycle(); 
+        }
+
+        private void GiveReward()
+        {
+            int rewarded = CalculateReward();
+            Debug.Log($"You got {rewarded} coins!");
+            // Add logic here to add coins to player inventory
+        }
+
+        private int CalculateReward()
+        {
+            // You can add randomization logic here
+            return 100;
+        }
+
+        private void ResetTimer()
+        {
+            // Save the current time as Ticks (converts date to a long number)
+            // We save as String to avoid precision loss in older Unity PlayerPrefs versions
+            PlayerPrefs.SetString(ChestSaveKey, DateTime.Now.Ticks.ToString());
+            PlayerPrefs.Save();
+        }
+
+        public void GoToChest()
+        {
+            if(chestCamera != null)
+                chestCamera.Priority = 999;
+        }
+        
+        public void ExitChestView()
+        {
+            if(chestCamera != null)
+                chestCamera.Priority = 0; // Reset priority to return to main camera
+        }
+    }
+}
