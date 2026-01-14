@@ -12,7 +12,7 @@ public class SpeedReader : MonoBehaviour
     [SerializeField] private ParticleSystem speedParticles;
     private void LateUpdate()
     {
-        speed = managger.Speed;
+        //speed = managger.Speed;
         int numberOfParticles = 0;
         if (speed >= 150)
         { 

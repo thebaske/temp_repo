@@ -1,5 +1,8 @@
 ﻿using System;
+using System.Collections;
+using System.Collections.Generic;
 using _01_Scripts.Managers;
+using GameSystems.SlingShot;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -18,7 +21,7 @@ namespace _01_Scripts.Gameplay
         public Transform rightPalm;
         public Transform centerAnchor; // The pocket red part that must follow rubber midpoint
         [SerializeField] private SlingshotUpgrade upgradeReference;
-        
+        [SerializeField] private Launcher launcherBrain;
         [Header("Rubber Visuals")]
         public LineRenderer leftRubber;
         public LineRenderer rightRubber;
@@ -87,7 +90,7 @@ namespace _01_Scripts.Gameplay
             _projectileTrans = _projectile.transform;
             _projectileStartPos = _projectileTrans.position;
 
-            UpdateRubberVisuals(_projectileTrans.position);
+            
         }
 
         private void Update()
@@ -141,53 +144,141 @@ namespace _01_Scripts.Gameplay
                 _projectileTrans.forward = aimDir.normalized;
 
             _projectileTrans.position = newPos;
-
-            UpdateRubberVisuals(newPos);
+            pullCapacity = BasicTools.BTools.RemapValues(limitStretchBack, limitStretchFront, 0f, 1f,
+                (_projectileStartPos - _projectileTrans.position).magnitude);
+            centerAnchor.position = newPos;
+            //UpdateRubberVisuals(newPos);
         }
 
+        private Vector3 _launchDirection;
+        
         private void Release()
         {
             _isDragging = false;
             _isProjectileLaunched = true;
-
-            Vector3 dir = new Vector3(
+            
+            _launchDirection = new Vector3(
                 _projectileStartPos.x - _projectileTrans.position.x,
                 yOffsetForLaunch,
                 _projectileStartPos.z - _projectileTrans.position.z);
-
-            float stretchAmount = dir.magnitude;
-
+            
+            pullCapacity = _launchDirection.magnitude;
+            OnLaunchRequest();
             SoundManager.Instance.ActivateSlingshotStretchSfx(false);
             SoundManager.Instance.PlaySlingshotReleaseSfx();
-            
-            _projectile.LaunchProjectile(dir.normalized * stretchAmount * upgradeReference.GetLaunchPower());
 
-            UpdateRubberVisuals(_projectileStartPos);
+            //_projectile.LaunchProjectile(_launchDirection.normalized * stretchAmount * upgradeReference.GetLaunchPower());
+
+            //UpdateRubberVisuals(_projectileStartPos);
         }
         
-        private void UpdateRubberVisuals(Vector3 projectilePos)
+       
+
+        private float highestNumber = 0;
+        [SerializeField] private float currentDistance;
+        [SerializeField] private float pull, angle;
+        private Coroutine _launchRoutine;
+        public void OnLaunchRequest()
         {
-            // Compute base point near projectile
-            Vector3 up = Vector3.up;
-            Vector3 projRight = _projectileTrans.right;
+            // If a launch is already happening, stop it to prevent overlapping movements
+            if (_launchRoutine != null)
+            {
+                StopCoroutine(_launchRoutine);
+            }
+            
+            _launchRoutine = StartCoroutine(LaunchRoutine());
+        }
+        private IEnumerator LaunchRoutine()
+        {
+            float startX = centerAnchor.position.z;
+            float targetX = 0f;
+            float elapsed = 0f;
+            
+            bool launched = false;
+            highestNumber = -100f;
+            float oldHeight = 0f;
+            // Replicating your original logic where target is 70% of the pull distance
+            float targetToLaunch = Mathf.Abs(startX * 0.2f);
+            highestNumber = startX;
+            // Reset local state variables immediately
+            pull = 0;
+            angle = 0;
+            float slingshotLaunchSpeed = 1f;
+            while (elapsed < slingshotLaunchSpeed)
+            {
+                elapsed += Time.deltaTime;
+                float t = elapsed / slingshotLaunchSpeed;
 
-            Vector3 basePos = projectilePos + up * rubberHeightOffset;
+                // Calculate the eased position (OutElastic)
+                float currentX = CalculateElasticOut(startX, targetX, t);
+                bool growth = false;
+                // Tracking highest reached point for debug
+                if (currentX > highestNumber)
+                {
+                    highestNumber = currentX;
+                    growth = true;
+                }
+                    
 
-            Vector3 leftTip = basePos - projRight * rubberHalfWidth;
-            Vector3 rightTip = basePos + projRight * rubberHalfWidth;
+                // Triggering the launcher brain mid-snap
+                if (growth)
+                {
+                    launcherBrain.Pulling();
+                }
+                
+                if (currentX < highestNumber && !launched)
+                {
+                    
+                    launcherBrain.Launch( pullCapacity,_launchDirection, upgradeReference.GetLaunchPower());
+                    launched = true;
+                    centerAnchor.localPosition = new Vector3(0f, 0f, targetX);
+                    //_launchRoutine = null;
+                    
+                }
+                
+                // Update visual position
+                
+                centerAnchor.localPosition = new Vector3(0f, 0f, currentX);
 
-            // Move pocket to midpoint
-            centerAnchor.position = (leftTip + rightTip) * 0.5f;
+                yield return null;
+            }
 
-            // Update left rubber
-            leftRubber.positionCount = 2;
-            leftRubber.SetPosition(0, leftPalm.position);
-            leftRubber.SetPosition(1, leftTip);
+            if (!launched)
+            {
+                launcherBrain.Launch(pullCapacity, _launchDirection, upgradeReference.GetLaunchPower());
+                
+            }
+            launched = true;
+            // Final snap to zero
+            centerAnchor.localPosition = new Vector3(0f, 0f, targetX);
+            _launchRoutine = null;
+        }
 
-            // Update right rubber
-            rightRubber.positionCount = 2;
-            rightRubber.SetPosition(0, rightPalm.position);
-            rightRubber.SetPosition(1, rightTip);
+        /// <summary>
+        /// Replicates DOTween's Ease.OutElastic math
+        /// </summary>
+        private float CalculateElasticOut(float start, float end, float t)
+        {
+            if (t <= 0) return start;
+            if (t >= 1) return end;
+
+            float p = 0.3f;
+            float s = p / 4f;
+            float diff = end - start;
+
+            return (diff * Mathf.Pow(2, -10 * t) * Mathf.Sin((t - s) * (2 * Mathf.PI) / p) + diff + start);
+            
+        }
+
+        private void OnDrawGizmos()
+        {
+           // if (launcher == null || launchPoint == null) return;
+            
+            Gizmos.color = Color.red;
+            Gizmos.DrawSphere(centerAnchor.position, 1.5f);
+            Gizmos.color = Color.yellow;
+            Gizmos.DrawSphere(centerAnchor.position, 3f);
+            currentDistance = Vector3.Distance(centerAnchor.position, centerAnchor.position);
         }
     }
 }

@@ -13,7 +13,7 @@ namespace GameSystems.SlingShot
     {
         public SlingShotAnchor leftAnchor, rightAnchor;
         //[SerializeField] private SlingshotControler controler;
-        [SerializeField] private Projectile projectile;
+        //[SerializeField] private Projectile projectile;
         [SerializeField] private Transform human;
         public UnityAction OnStartDragging;
         public UnityAction OnLaunched;
@@ -22,7 +22,7 @@ namespace GameSystems.SlingShot
         [SerializeField]private bool launched = false;
 
         public float PullCapacity => 0f;//controler.PullCapacity;
-        public float Speed => projectile.Speed;
+        //public float Speed => projectile.Speed;
         public void Initialize()
         {
             InjectorMaster.GetDependency<PlayFlowManagement>(InjectPlayFlow);
@@ -43,7 +43,7 @@ namespace GameSystems.SlingShot
             InputReader.OnMove += OnInputMove;
             InputReader.OnRelease += OnRelease;
             InputReader.OnTap += OnTap;
-            projectile.OnFinished += PlayerFinishedTheRunHandler;
+            //projectile.OnFinished += PlayerFinishedTheRunHandler;
             
         }
         private void InjectPlayFlow(PlayFlowManagement obj)

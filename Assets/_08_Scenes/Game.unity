@@ -6863,6 +6863,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1542308177}
   - component: {fileID: 1542308176}
+  - component: {fileID: 1542308178}
   m_Layer: 0
   m_Name: Slingshot Controller
   m_TagString: Untagged
@@ -6887,6 +6888,7 @@ MonoBehaviour:
   rightPalm: {fileID: 1017281250}
   centerAnchor: {fileID: 1485462428}
   upgradeReference: {fileID: 2081938432}
+  launcherBrain: {fileID: 1542308178}
   leftRubber: {fileID: 1381829461}
   rightRubber: {fileID: 1800634711}
   rubberHalfWidth: 0.5
@@ -6896,6 +6898,9 @@ MonoBehaviour:
   limitStretchBack: 13
   dragSensitivity: 3
   yOffsetForLaunch: -0.2
+  currentDistance: 0
+  pull: 0
+  angle: 0
 --- !u!4 &1542308177
 Transform:
   m_ObjectHideFlags: 0
@@ -6917,6 +6922,22 @@ Transform:
   - {fileID: 1413993949}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1542308178
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1542308175}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7bca20abce4b724194772896699df63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  launchPoint: {fileID: 1485462428}
+  projectile: {fileID: 8673490106760627527}
+  forwardOffset: 3
+  launched: 0
 --- !u!1 &1592303849
 GameObject:
   m_ObjectHideFlags: 0
@@ -14583,6 +14604,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8796231852901560129}
+  - component: {fileID: 8796231852901560130}
   m_Layer: 0
   m_Name: LaunchPoint
   m_TagString: Untagged
@@ -14642,9 +14664,9 @@ MonoBehaviour:
     tangentOut: {x: -0.6286297, y: 0, z: -0.18457317}
     handleType: 2
   - anchor: {fileID: 2038464316092074871}
-    tangentIn: {x: 8.481049, y: 0, z: -0.14514732}
-    tangentOut: {x: -8.481049, y: -0, z: 0.14514732}
-    handleType: 2
+    tangentIn: {x: 0, y: 0, z: 0}
+    tangentOut: {x: 0, y: -0, z: 0}
+    handleType: 0
   - anchor: {fileID: 4541791654463201341}
     tangentIn: {x: 0.5252609, y: 0, z: 0.07787323}
     tangentOut: {x: -0.5252609, y: -0, z: -0.07787323}
@@ -17128,6 +17150,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1515250494620569731, guid: 880ea1418decdd74eafada64144ec690, type: 3}
   m_PrefabInstance: {fileID: 8673490106760627525}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &8673490106760627527 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4923224097371705914, guid: 880ea1418decdd74eafada64144ec690, type: 3}
+  m_PrefabInstance: {fileID: 8673490106760627525}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55e17b1a90e19454291a7e748b825391, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &8782056053303860993
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17158,6 +17191,20 @@ Transform:
   - {fileID: 8385162372445790052}
   m_Father: {fileID: 1727192771673233379}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8796231852901560130
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2626490778301783490}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91cea123277f2db45a27d293a425bb9d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  target: {fileID: 1485462428}
+  smoothFollow: 999
 --- !u!1 &8820001065163759867
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,3 +1,4 @@
+using _01_Scripts.Gameplay;
 using UnityEngine;
 
 namespace GameSystems.SlingShot
@@ -10,15 +11,17 @@ namespace GameSystems.SlingShot
         [SerializeField] private float forwardOffset = 3f;
         [SerializeField]private bool launched = false;
         
-        public void Launch(float pullCapacity)
+        public void Launch(float pullCapacity, Vector3 direction, float launchPower)
         {
             launched = true;
-            projectile.GO(pullCapacity, launchPoint.transform.forward);
+            Debug.DrawRay(transform.position, direction * 50, Color.black, 10f);
+            //projectile.GO(pullCapacity, launchPoint.transform.forward);
+            projectile.LaunchProjectile(pullCapacity * launchPower * direction.normalized);
         }
 
         public void Reset()
         {
-            projectile.Reset();
+            //projectile.Reset();
             launched = false;
         }
         public void Pulling()
