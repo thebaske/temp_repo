@@ -8,15 +8,12 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Tree 8
-  m_Shader: {fileID: 4800000, guid: 6c046203321edf34fb092959a05e5b4a, type: 3}
+  m_Shader: {fileID: 4800000, guid: 733fefdcde0d35f4b822d2935d5a22f4, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
   - _MK_ALBEDO_MAP
-  - _MK_COLOR_GRADING_ALBEDO
   - _MK_ENVIRONMENT_REFLECTIONS_AMBIENT
-  - _MK_LIGHT_CEL
-  - _MK_OUTLINE_HULL_CLIP
   - _MK_RECEIVE_SHADOWS
   m_InvalidKeywords:
   - TCP2_MATCAP
@@ -27,6 +24,7 @@ Material:
   - TCP2_SPECULAR_STYLIZED
   - TCP2_UV_NORMALS_FULL
   - _MK_ARTISTIC_ANIMATION_STUTTER
+  - _MK_OUTLINE_HULL_CLIP
   - _MK_WRAPPED_DIFFUSE
   - _RECEIVESHADOWS_ON
   - _WRAPPEDLIGHTING_ON
@@ -173,10 +171,10 @@ Material:
     m_Ints: []
     m_Floats:
     - _AddPrecomputedVelocity: 0
-    - _AdditionalLightsFalloff: 0.988
+    - _AdditionalLightsFalloff: 1
     - _AdditionalLightsThreshold: 0.613
-    - _AdvancedTab: 0
-    - _AlbedoMapIntensity: 0.958
+    - _AdvancedTab: 1
+    - _AlbedoMapIntensity: 1
     - _AlembicMotionVectors: 0
     - _AlphaClipping: 0
     - _AlphaCutoff: 0.5
@@ -191,7 +189,7 @@ Material:
     - _BlendSrcAlpha: 1
     - _Brightness: 1.13
     - _BumpScale: 1
-    - _ColorGrading: 1
+    - _ColorGrading: 0
     - _Contrast: 1.07
     - _Cull: 0
     - _Cutoff: 0.5
@@ -226,7 +224,7 @@ Material:
     - _IridescenceSize: 2.54
     - _IridescenceSmoothness: 0.5
     - _IridescenceThresholdOffset: 0
-    - _Light: 1
+    - _Light: 0
     - _LightBands: 4
     - _LightBandsScale: 0.5
     - _LightThreshold: 0.297
@@ -251,7 +249,7 @@ Material:
     - _OutlineNoise: 0
     - _OutlinePixelSizeType: 0
     - _OutlineSize: 5
-    - _OutlineTab: 0
+    - _OutlineTab: 1
     - _OutlineTextureLOD: 5
     - _OutlineTextureType: 0
     - _OutlineWidth: 10
@@ -266,7 +264,7 @@ Material:
     - _ReceiveShadowsOff: 1
     - _ReflectionMapType: 0
     - _ReflectionSmoothness: 0.5
-    - _RenderFace: 0
+    - _RenderFace: 2
     - _RenderPriority: 0
     - _RenderingMode: 0
     - _Rim: 0
@@ -328,7 +326,7 @@ Material:
     - _DissolveBorderColor: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _GoochBrightColor: {r: 1, g: 1, b: 1, a: 1}
-    - _GoochDarkColor: {r: 0.735849, g: 0.735849, b: 0.735849, a: 1}
+    - _GoochDarkColor: {r: 0.7735849, g: 0.7735849, b: 0.7735849, a: 1}
     - _HColor: {r: 1, g: 1, b: 1, a: 1}
     - _IridescenceColor: {r: 1, g: 1, b: 1, a: 0}
     - _MatCapColor: {r: 1, g: 1, b: 1, a: 1}
