@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using _01_Scripts.Managers;
 using BasicCore.BasicTools.DataCenter;
 using BasicCore.Helpers.TrackValue;
@@ -386,6 +387,23 @@ namespace _01_Scripts.Gameplay
             }, false).SetLink(gameObject);
         }
 
+        public void ApplyOutsideTimedForce(Vector3 force, float duration, ForceMode forceMode = ForceMode.Acceleration)
+        {
+            StartCoroutine(ApplyForceRoutine(force, duration, forceMode));
+        }
+
+        private IEnumerator ApplyForceRoutine(Vector3 force, float duration, ForceMode forceMode)
+        {
+            float elapsed = 0f;
+
+            while (elapsed < duration)
+            {
+                _rb.AddForce(force, forceMode);
+                elapsed += Time.fixedDeltaTime;
+                yield return new WaitForFixedUpdate();
+            }
+        }
+        
         private void SetToKinematic(bool state)
         {
             _rb.isKinematic = state;
