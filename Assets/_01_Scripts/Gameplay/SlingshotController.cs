@@ -16,6 +16,7 @@ namespace _01_Scripts.Gameplay
         [SerializeField]private float pullCapacity;
         public float PullCapacity => pullCapacity;
         [SerializeField] private Transform projectile_Player;
+        
         public Transform GetPlayer => projectile_Player;
         [Header("References")]
         public Transform leftPalm;

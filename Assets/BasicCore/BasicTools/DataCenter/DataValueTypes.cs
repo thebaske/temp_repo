@@ -12,6 +12,7 @@ namespace BasicCore.BasicTools.DataCenter
         CoinUpgradeLevel = 7,
         DistanceInGame = 8,
         RecordPosition = 9,
+        CurrentSpeed = 10,
     }
 
 }

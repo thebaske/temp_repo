@@ -13,7 +13,10 @@ namespace BasicCore.BasicTools.DataCenter
         private void Start()
         {
             dc.Initialize();
-            economyMap.Initialize(dc);
+            if (economyMap != null)
+            {
+                economyMap.Initialize(dc);
+            }
             InjectorMaster.CreateDependency(this);
             
         }

@@ -20,6 +20,8 @@ namespace BasicCore.BasicTools.DataCenter
         private Dictionary<DataValueTypes, DataValue<float>> _runtimeFloats;
         private Dictionary<DataValueTypes, DataValue<Vector3>> _runtimeVector3s;
 
+        public bool UseAsDynamicValue;
+
         public void Initialize()
         {
             _runtimeInts = new Dictionary<DataValueTypes, DataValue<int>>();
@@ -121,7 +123,15 @@ namespace BasicCore.BasicTools.DataCenter
             }
             else
             {
-                Debug.LogError($"Couldn't find value type {valueType} in DataCenter");
+                if (UseAsDynamicValue)
+                {
+                    OnValueChangedInt?.Invoke(valueType, value);
+                    OnAnyValueChanged?.Invoke(valueType, value.ToString());
+                }
+                else
+                {
+                    Debug.LogError($"Couldn't find value type {valueType} in DataCenter");    
+                }
             }
         }
 
@@ -151,7 +161,16 @@ namespace BasicCore.BasicTools.DataCenter
             }
             else
             {
-                Debug.LogError($"Couldn't find value type {valueType} in DataCenter");
+                if (UseAsDynamicValue)
+                {
+                    OnValueChangedFloat?.Invoke(valueType, value);
+                    OnAnyValueChanged?.Invoke(valueType, value.ToString());
+                }
+                else
+                {
+                    Debug.LogError($"Couldn't find value type {valueType} in DataCenter");    
+                }
+                
             }
         }
 
@@ -171,7 +190,15 @@ namespace BasicCore.BasicTools.DataCenter
             }
             else
             {
-                Debug.LogError($"Couldn't find value type {valueType} in DataCenter");
+                if (UseAsDynamicValue)
+                {
+                    OnValueChangedVector3?.Invoke(valueType, value);
+                    OnAnyValueChanged?.Invoke(valueType, value.ToString());
+                }
+                else
+                {
+                    Debug.LogError($"Couldn't find value type {valueType} in DataCenter");    
+                }
             }
         }
     }

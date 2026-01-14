@@ -1,7 +1,9 @@
 using System;
 using _01_Scripts.Gameplay;
 using _01_Scripts.Ui;
+using BasicTools.InjectorMaster;
 using DG.Tweening;
+using GameSystems;
 using UnityEngine;
 
 namespace _01_Scripts.Managers
@@ -16,7 +18,7 @@ namespace _01_Scripts.Managers
         [SerializeField] private int rewardPerMeter;
         [SerializeField] private float rewardScreenShowDelay;
         [SerializeField] private float launchControlsDelay;
-        
+        private PlayFlowManagement playFlowManagement;
         public int TotalReward { get; private set; }
 
         public static GameManager Instance { get; private set; }
@@ -24,6 +26,12 @@ namespace _01_Scripts.Managers
         private void Awake()
         {
             Instance = this;
+            InjectorMaster.GetDependency<PlayFlowManagement>(InjectPfm);
+        }
+        
+        private void InjectPfm(PlayFlowManagement obj)
+        {
+            playFlowManagement = obj;
         }
 
         private void Start()
@@ -45,6 +53,10 @@ namespace _01_Scripts.Managers
         private void OnLaunched()
         {
             DistanceTracker.Instance.EnableDistanceTrackerUi(true);
+            if (playFlowManagement != null)
+            {
+                playFlowManagement.SetState(PlayState.Play);
+            }
         }
 
         private void OnCrashStopped()
@@ -67,7 +79,10 @@ namespace _01_Scripts.Managers
             CamController.Instance.UseLaunchCam();
             UpgradesCanvas.Instance.ClosePanel();
             CurrencyCanvas.Instance.ClosePanel();
-            
+            if (playFlowManagement != null)
+            {
+                playFlowManagement.SetState(PlayState.Launch);
+            }
             DOVirtual.DelayedCall(launchControlsDelay, () =>
             {
                 slingshotController.CanLaunch = true;

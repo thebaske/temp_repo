@@ -1,6 +1,8 @@
 ﻿using System;
 using _01_Scripts.Managers;
+using BasicCore.BasicTools.DataCenter;
 using BasicCore.Helpers.TrackValue;
+using BasicTools.Switchers.TextSwitchers;
 using DG.Tweening;
 using UnityEngine;
 
@@ -305,7 +307,6 @@ namespace _01_Scripts.Gameplay
             {
                 NonPlayerControlFlying();
             }
-            
             spineLean.steerInput = _horizontalInput;
         }
 

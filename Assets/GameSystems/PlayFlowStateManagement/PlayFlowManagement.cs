@@ -24,11 +24,7 @@ namespace GameSystems
         public PlayState CurrentPlayState => currentCurrentPlayState;
         private IEnumerator Start()
         {
-            while (!InputReader.IsInputReady)
-            {
-                yield return null;
-            }
-            
+            yield return null;
             currentCurrentPlayState = PlayState.PrePlay;
             InjectorMaster.CreateDependency(this);
             PrePlay();
@@ -41,6 +37,11 @@ namespace GameSystems
             OnPlayStateChanged?.Invoke(currentCurrentPlayState);
         }
 
+        public void SetState(PlayState playState)
+        {
+            currentCurrentPlayState = playState;
+            OnPlayStateChanged?.Invoke(currentCurrentPlayState);
+        }
         public void LaunchState()
         {
             currentCurrentPlayState = PlayState.Launch;

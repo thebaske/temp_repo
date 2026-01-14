@@ -1,24 +1,32 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using BasicCore.BasicTools.DataCenter;
 using BasicTools;
+using BasicTools.InjectorMaster;
 using GameSystems.SlingShot;
 using UnityEngine;
 
 public class SpeedReader : MonoBehaviour
 {
-    [SerializeField] private SlingShotManager managger;
+    [SerializeField] private Rigidbody projectile;
     [SerializeField] private float speed;
-    [SerializeField] private ParticleSystem speedParticles;
+    [SerializeField] private DataCenter dCenter;
+    private void OnEnable()
+    {
+        InjectorMaster.GetDependency<DataManager>(InjectDataCenter);
+    }
+
+    private void InjectDataCenter(DataManager obj)
+    {
+        dCenter = obj.GetDataCenter();
+    }
+
     private void LateUpdate()
     {
-        //speed = managger.Speed;
-        int numberOfParticles = 0;
-        if (speed >= 150)
-        { 
-            numberOfParticles = (int)BTools.RemapValues(150f, 300f, 0f, 200f, speed);
+        if (dCenter != null)
+        {
+            dCenter.SetFloatResource(DataValueTypes.CurrentSpeed, (int)projectile.velocity.magnitude);
         }
-        ParticleSystem.EmissionModule em = speedParticles.emission;
-        em.rateOverTime = new ParticleSystem.MinMaxCurve(numberOfParticles);
     }
 }
