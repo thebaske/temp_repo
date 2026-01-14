@@ -1,3 +1,4 @@
+using System;
 using BasicCore.BasicTools.DataCenter;
 using BasicTools;
 using BasicTools.InjectorMaster;
@@ -22,6 +23,14 @@ namespace GameSystems.SlingShot
         {
             dCenter = obj.GetDataCenter();
             dCenter.OnValueChangedFloat += OnValueChangedFloatHandler;
+        }
+
+        private void OnDisable()
+        {
+            if (dCenter != null)
+            {
+                dCenter.OnValueChangedFloat -= OnValueChangedFloatHandler;
+            }
         }
 
         private void OnValueChangedFloatHandler(DataValueTypes dvt, float value)
