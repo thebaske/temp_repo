@@ -34,9 +34,13 @@ namespace _01_Scripts.Gameplay
         {
             UpgradesCanvas.Instance.ClosePanel();
             CamController.Instance.UseBoardUpgradeCam();
+            yield return new WaitForSeconds(showcaseTextDelay);
+            UpgradeTextCanvas.Instance.OpenPanel();
+            UpgradeTextCanvas.Instance.ShowText(tiers[CurrentTier].unlockTierText);
             yield return new WaitForSeconds(showcaseCamDuration);
             CamController.Instance.UseUpgradeCam();
             yield return new WaitForSeconds(showcaseCamDoneDelay);
+            UpgradeTextCanvas.Instance.ClosePanel();
             UpgradesCanvas.Instance.OpenPanel();
         }
 
