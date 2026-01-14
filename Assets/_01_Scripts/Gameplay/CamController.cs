@@ -11,6 +11,10 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private CinemachineVirtualCamera launchCam;
         [SerializeField] private CinemachineVirtualCamera flyCam;
         [SerializeField] private CinemachineVirtualCamera dieCam;
+        [SerializeField] private CinemachineVirtualCamera boardUpgradeCam;
+        [SerializeField] private CinemachineVirtualCamera gliderUpgradeCam;
+        [SerializeField] private CinemachineVirtualCamera slingshotUpgradeCam;
+        [SerializeField] private CinemachineVirtualCamera boosterUpgradeCam;
         
         [Header("Camera Follow")]
         [SerializeField] private Transform cameraFollowTarget;
@@ -88,7 +92,7 @@ namespace _01_Scripts.Gameplay
                 speed = _projectile.RagdollVelocity;
             
             CamFollowerUpdate();
-            UpdateNoise(speed);
+            UpdateCameraShakeNoise(speed);
         }
         
         private void CamFollowerUpdate()
@@ -96,7 +100,7 @@ namespace _01_Scripts.Gameplay
             cameraFollowTarget.position = _followSource.position;
         }
         
-        private void UpdateNoise(float speed)
+        private void UpdateCameraShakeNoise(float speed)
         {
             if (disableNoise) return;
             
@@ -120,25 +124,51 @@ namespace _01_Scripts.Gameplay
             _noise.m_AmplitudeGain = _currentNoiseAmplitude;
         }
 
+        public void UseUpgradeCam()
+        {
+            ChangeToCamera(upgradesCam);
+        }
+        
         public void UseFlyCam()
         {
-            CurrentCam.gameObject.SetActive(false);
-            flyCam.gameObject.SetActive(true);
-            CurrentCam = flyCam;
+            ChangeToCamera(flyCam);
         }
 
         public void UseLaunchCam()
         {
-            CurrentCam.gameObject.SetActive(false);
-            launchCam.gameObject.SetActive(true);
-            CurrentCam = launchCam;
+            ChangeToCamera(launchCam);
         }
 
         public void UseDieCam()
         {
+            ChangeToCamera(dieCam);
+        }
+
+        public void UseBoardUpgradeCam()
+        {
+            ChangeToCamera(boardUpgradeCam);
+        }
+        
+        public void UseGliderUpgradeCam()
+        {
+            ChangeToCamera(gliderUpgradeCam);
+        }
+
+        public void UseSlingshotUpgradeCam()
+        {
+            ChangeToCamera(slingshotUpgradeCam);
+        }
+        
+        public void UseBoosterUpgradeCam()
+        {
+            ChangeToCamera(boosterUpgradeCam);
+        }
+
+        private void ChangeToCamera(CinemachineVirtualCamera cam)
+        {
             CurrentCam.gameObject.SetActive(false);
-            dieCam.gameObject.SetActive(true);
-            CurrentCam = dieCam;
+            cam.gameObject.SetActive(true);
+            CurrentCam = cam;
         }
 
         public void ChangeFollowSource(Transform source)
