@@ -12,7 +12,7 @@ namespace _01_Scripts.Gameplay
     {
         public UnityAction OnLaunched;
         public UnityAction OnFinished;
-        private float pullCapacity;
+        [SerializeField]private float pullCapacity;
         public float PullCapacity => pullCapacity;
         [SerializeField] private Transform projectile_Player;
         public Transform GetPlayer => projectile_Player;
@@ -144,7 +144,7 @@ namespace _01_Scripts.Gameplay
                 _projectileTrans.forward = aimDir.normalized;
 
             _projectileTrans.position = newPos;
-            pullCapacity = BasicTools.BTools.RemapValues(limitStretchBack, limitStretchFront, 0f, 1f,
+            pullCapacity = BasicTools.BTools.RemapValues(limitStretchBack, limitStretchFront, 1f, 0f,
                 (_projectileStartPos - _projectileTrans.position).magnitude);
             centerAnchor.position = newPos;
             //UpdateRubberVisuals(newPos);
@@ -162,7 +162,7 @@ namespace _01_Scripts.Gameplay
                 yOffsetForLaunch,
                 _projectileStartPos.z - _projectileTrans.position.z);
             
-            pullCapacity = _launchDirection.magnitude;
+            //pullCapacity = _launchDirection.magnitude;
             OnLaunchRequest();
             SoundManager.Instance.ActivateSlingshotStretchSfx(false);
             SoundManager.Instance.PlaySlingshotReleaseSfx();
