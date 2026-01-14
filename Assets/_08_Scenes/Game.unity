@@ -4896,6 +4896,86 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5508809632550592307, guid: 4e3c703c2b4361e4480c22a6d867eae7, type: 3}
   m_PrefabInstance: {fileID: 5825823928125621999}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1178744449
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 403995057473988120, guid: dcd5b6eb7a11e834db7c686f0b1cc875, type: 3}
+      propertyPath: m_Follow
+      value: 
+      objectReference: {fileID: 8673490106760627528}
+    - target: {fileID: 403995057473988120, guid: dcd5b6eb7a11e834db7c686f0b1cc875, type: 3}
+      propertyPath: m_LookAt
+      value: 
+      objectReference: {fileID: 8673490106760627528}
+    - target: {fileID: 682090684856744986, guid: dcd5b6eb7a11e834db7c686f0b1cc875, type: 3}
+      propertyPath: m_Name
+      value: Virtual Camera Fly
+      objectReference: {fileID: 0}
+    - target: {fileID: 682090684856744986, guid: dcd5b6eb7a11e834db7c686f0b1cc875, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5005591027129624051, guid: dcd5b6eb7a11e834db7c686f0b1cc875, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -25.956001
+      objectReference: {fileID: 0}
+    - target: {fileID: 5005591027129624051, guid: dcd5b6eb7a11e834db7c686f0b1cc875, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 98.07344
+      objectReference: {fileID: 0}
+    - target: {fileID: 5005591027129624051, guid: dcd5b6eb7a11e834db7c686f0b1cc875, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -38.07186
+      objectReference: {fileID: 0}
+    - target: {fileID: 5005591027129624051, guid: dcd5b6eb7a11e834db7c686f0b1cc875, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.99583787
+      objectReference: {fileID: 0}
+    - target: {fileID: 5005591027129624051, guid: dcd5b6eb7a11e834db7c686f0b1cc875, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.09114263
+      objectReference: {fileID: 0}
+    - target: {fileID: 5005591027129624051, guid: dcd5b6eb7a11e834db7c686f0b1cc875, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.000000029678285
+      objectReference: {fileID: 0}
+    - target: {fileID: 5005591027129624051, guid: dcd5b6eb7a11e834db7c686f0b1cc875, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.0000000027162625
+      objectReference: {fileID: 0}
+    - target: {fileID: 5005591027129624051, guid: dcd5b6eb7a11e834db7c686f0b1cc875, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 5005591027129624051, guid: dcd5b6eb7a11e834db7c686f0b1cc875, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5005591027129624051, guid: dcd5b6eb7a11e834db7c686f0b1cc875, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: dcd5b6eb7a11e834db7c686f0b1cc875, type: 3}
+--- !u!114 &1178744450 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 403995057473988120, guid: dcd5b6eb7a11e834db7c686f0b1cc875, type: 3}
+  m_PrefabInstance: {fileID: 1178744449}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45e653bab7fb20e499bda25e1b646fea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1180757584
 GameObject:
   m_ObjectHideFlags: 0
@@ -14472,7 +14552,7 @@ PrefabInstance:
     - target: {fileID: 7810843215862169025, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: flyCam
       value: 
-      objectReference: {fileID: 648812586}
+      objectReference: {fileID: 1178744450}
     - target: {fileID: 7810843215862169025, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: launchCam
       value: 
@@ -17161,6 +17241,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55e17b1a90e19454291a7e748b825391, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!4 &8673490106760627528 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1710800797684117374, guid: 880ea1418decdd74eafada64144ec690, type: 3}
+  m_PrefabInstance: {fileID: 8673490106760627525}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &8782056053303860993
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17434,6 +17519,7 @@ SceneRoots:
   - {fileID: 287978908}
   - {fileID: 217532853}
   - {fileID: 1990628068}
+  - {fileID: 1178744449}
   - {fileID: 648812587}
   - {fileID: 1000644833}
   - {fileID: 2109546948}
