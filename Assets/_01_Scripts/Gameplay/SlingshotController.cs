@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using _01_Scripts.Managers;
+using BasicTools;
 using GameSystems.SlingShot;
 using UnityEngine;
 using UnityEngine.Events;
@@ -120,17 +121,18 @@ namespace _01_Scripts.Gameplay
         {
             Vector2 currentPos = _inputManager.ScreenPosition;
             Vector2 delta = currentPos - _pressStartPos;
-
+            
             float dx = (delta.x / Screen.width) * dragSensitivity;
             float dz = (delta.y / Screen.height) * dragSensitivity;
-
+            float usableStretchSide = BTools.RemapValues(0f, 1f, 1f, limitStretchSide, pullCapacity);
+            
             // Feel multiply dz by a Z-limit value (use the larger one)
             float dzMultiplier = dz * (dz >= 0f ? limitStretchFront : limitStretchBack);
 
-            Vector3 offset = new Vector3(dx * limitStretchSide, 0f, dzMultiplier);
+            Vector3 offset = new Vector3(dx * usableStretchSide, 0f, dzMultiplier);
 
             // Clamp X and Z
-            offset.x = Mathf.Clamp(offset.x, -limitStretchSide, limitStretchSide);
+            offset.x = Mathf.Clamp(offset.x, -usableStretchSide, usableStretchSide);
             offset.z = Mathf.Clamp(offset.z, -limitStretchBack, limitStretchFront);
 
             Vector3 newPos = _projectileStartPos + offset;
@@ -141,7 +143,7 @@ namespace _01_Scripts.Gameplay
             aimDir.y = 0f;
 
             if (aimDir.sqrMagnitude > 0.0001f)
-                _projectileTrans.forward = aimDir.normalized;
+                _projectileTrans.forward = (transform.position - centerAnchor.position).normalized.FlattenedXZ();
 
             _projectileTrans.position = newPos;
             pullCapacity = BasicTools.BTools.RemapValues(limitStretchBack, limitStretchFront, 1f, 0f,
