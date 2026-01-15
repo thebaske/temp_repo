@@ -1039,6 +1039,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6022819828375987916}
     m_Modifications:
+    - target: {fileID: 348461220334837823, guid: dcd5b6eb7a11e834db7c686f0b1cc875, type: 3}
+      propertyPath: m_LookaheadTime
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 348461220334837823, guid: dcd5b6eb7a11e834db7c686f0b1cc875, type: 3}
+      propertyPath: m_SoftZoneWidth
+      value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 348461220334837823, guid: dcd5b6eb7a11e834db7c686f0b1cc875, type: 3}
+      propertyPath: m_SoftZoneHeight
+      value: 0.25
+      objectReference: {fileID: 0}
     - target: {fileID: 682090684856744986, guid: dcd5b6eb7a11e834db7c686f0b1cc875, type: 3}
       propertyPath: m_Name
       value: Virtual Camera Fly
@@ -1134,7 +1146,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_NoiseProfile: {fileID: 11400000, guid: bcf6524ce6451f34cb7106d0c00da9a5, type: 2}
   m_PivotOffset: {x: 0, y: 0, z: 0}
-  m_AmplitudeGain: 1
+  m_AmplitudeGain: 0
   m_FrequencyGain: 1
   mNoiseOffsets: {x: 0, y: 0, z: 0}
 --- !u!4 &8531713265365268689 stripped
