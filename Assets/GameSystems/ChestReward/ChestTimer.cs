@@ -16,7 +16,7 @@ namespace GameSystems.ChestReward
         [SerializeField] private GameObject chestButtonUI; // Drag your button here
         [SerializeField] private Camera mainCam;
         [SerializeField] private GameObject tapToOpen;
-
+        [SerializeField] private GameObject hideUI;
         [SerializeField] private GameObject trippleIt;
 
         [SerializeField] private GameObject enableNotifications;
@@ -105,6 +105,7 @@ namespace GameSystems.ChestReward
         {
             ResetTimer();
             GiveReward();
+            tapToOpen.SetActive(false);
             DDBDbug.LogHigh($"Wait fixed time to show tripple it or wait animation to end...");
             Invoke(nameof(ShowTrippleIt), 2f);
             // Hide the button again and restart the cycle
@@ -120,11 +121,13 @@ namespace GameSystems.ChestReward
         public void TrippleItHandler()
         {
             DDBDbug.LogHigh($"Trippled reward = {initialRewardGiven * 3}");
+            trippleIt.SetActive(false);
             Invoke(nameof(ShowNotification), 1f);
         }
 
         public void ShowNotification()
         {
+            trippleIt.SetActive(false);
             enableNotifications.SetActive(true);
         }
 
@@ -159,7 +162,9 @@ namespace GameSystems.ChestReward
         {
             if (chestCamera != null)
             {
+                hideUI.SetActive(false);
                 chestCamera.Priority = 999;
+                chestButtonUI.SetActive(false);
                 StartCoroutine(TrackMainCamTransition());
             }
                 
@@ -176,8 +181,12 @@ namespace GameSystems.ChestReward
         }
         public void ExitChestView()
         {
-            if(chestCamera != null)
+            if (chestCamera != null)
+            {
                 chestCamera.Priority = 0; // Reset priority to return to main camera
+            }
+            hideUI.SetActive(true);
+            enableNotifications.SetActive(false);
         }
     }
 }
