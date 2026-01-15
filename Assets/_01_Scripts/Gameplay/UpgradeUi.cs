@@ -21,10 +21,13 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private Color upgradeBarUpgradedColor;
         [SerializeField] private string valuetextPrefix;
 
+        private RectTransform _myRectTransform;
         private UpgradeProgress _upgradeReference;
 
         private void Start()
         {
+            _myRectTransform = GetComponent<RectTransform>();
+            
             _upgradeReference = UpgradesFetcher.Instance.FetchUpgrade(upgradeTypeToReactTo);
             _upgradeReference.OnLevelChanged += UpgradeReferenceOnOnLevelChanged;
             _upgradeReference.OnTierChanged += UpgradeReferenceOnOnTierChanged;
@@ -72,5 +75,9 @@ namespace _01_Scripts.Gameplay
         {
             _upgradeReference.TryBuyUpgrade();
         }
+        
+        public UpgradeProgress GetUpgradeReference() => _upgradeReference;
+        
+        public RectTransform GetRectTransform() => _myRectTransform;
     }
 }
