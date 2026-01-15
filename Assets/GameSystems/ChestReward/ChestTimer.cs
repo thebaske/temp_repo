@@ -25,13 +25,32 @@ namespace GameSystems.ChestReward
         [SerializeField] private int initialRewardGiven;
         // Key for saving data to PlayerPrefs
         private const string ChestSaveKey = "Chest_LastOpened_Ticks";
-
+        private PlayFlowManagement playFlow;
+        
         private void OnEnable()
         {
             if(chestButtonUI != null) chestButtonUI.SetActive(false);
             InjectorMaster.GetDependency<DataManager>(InjectDataManager);
+            InjectorMaster.GetDependency<PlayFlowManagement>(InjectPlayFlow);
         }
 
+        private void InjectPlayFlow(PlayFlowManagement obj)
+        {
+            playFlow = obj;
+            playFlow.OnPlayStateChanged += PlayStateChangedHandler;
+        }
+
+        private void PlayStateChangedHandler(PlayState ps)
+        {
+            if (ps != PlayState.PrePlay)
+            {
+                if(chestButtonUI != null) chestButtonUI.SetActive(false);
+            }
+            else
+            {
+                if(chestButtonUI != null) chestButtonUI.SetActive(true);
+            }
+        }
         private void InjectDataManager(DataManager obj)
         {
             dataCenter = obj.GetDataCenter();
@@ -56,7 +75,12 @@ namespace GameSystems.ChestReward
         private IEnumerator WaitLoop(float seconds)
         {
             // Optional: You could update a UI text here to show the countdown
-            yield return new WaitForSeconds(seconds);
+            float counter = seconds;
+            while (counter > 0 || playFlow.CurrentPlayState != PlayState.PrePlay)
+            {
+                counter -= Time.deltaTime;
+                yield return null;
+            }
             ShowChestButton();
         }
 
