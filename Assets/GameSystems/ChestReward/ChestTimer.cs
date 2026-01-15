@@ -1,5 +1,7 @@
 using System;
 using System.Collections;
+using _01_Scripts.Gameplay;
+using _01_Scripts.Managers;
 using BasicCore.BasicTools.DataCenter;
 using BasicTools.InjectorMaster; // Needed for Coroutines
 using Cinemachine;
@@ -146,6 +148,7 @@ namespace GameSystems.ChestReward
         {
             DDBDbug.LogHigh($"Trippled reward = {initialRewardGiven * 3}");
             trippleIt.SetActive(false);
+            Bank.Instance.AddMoney(initialRewardGiven * 2);
             Invoke(nameof(ShowNotification), 1f);
         }
 
@@ -163,6 +166,7 @@ namespace GameSystems.ChestReward
         {
             initialRewardGiven = CalculateReward();
             dataCenter.SetIntResource(DataValueTypes.RewardGiven, initialRewardGiven);
+            Bank.Instance.AddMoney(initialRewardGiven);
             Debug.Log($"You got {initialRewardGiven} coins!");
             
             // Add logic here to add coins to player inventory
@@ -171,7 +175,12 @@ namespace GameSystems.ChestReward
         private int CalculateReward()
         {
             // You can add randomization logic here
-            return 100;
+            UpgradeProgress slingshot = UpgradesFetcher.Instance.FetchUpgrade(UpgradeTypes.Slingshot);
+            UpgradeProgress glider = UpgradesFetcher.Instance.FetchUpgrade(UpgradeTypes.Glider);
+            UpgradeProgress incom = UpgradesFetcher.Instance.FetchUpgrade(UpgradeTypes.Income);
+            UpgradeProgress board = UpgradesFetcher.Instance.FetchUpgrade(UpgradeTypes.Board);
+            int total = slingshot.CurrentPrice + glider.CurrentPrice + incom.CurrentPrice + board.CurrentPrice;
+            return total / 4;
         }
 
         private void ResetTimer()

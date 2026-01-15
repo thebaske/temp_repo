@@ -19,7 +19,9 @@ namespace BasicCore.BasicTools.DataCenter
         private Dictionary<DataValueTypes, DataValue<int>> _runtimeInts;
         private Dictionary<DataValueTypes, DataValue<float>> _runtimeFloats;
         private Dictionary<DataValueTypes, DataValue<Vector3>> _runtimeVector3s;
-
+        
+        
+        
         public bool UseAsDynamicValue;
 
         public void Initialize()
