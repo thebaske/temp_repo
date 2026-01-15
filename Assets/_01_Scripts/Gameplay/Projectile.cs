@@ -67,7 +67,8 @@ namespace _01_Scripts.Gameplay
         private bool _rbYVelocityUp;
         [TrackValue]private float _horizontalInput;
         private Vector2 _startPressPos;
-        
+
+        private Vector3 _lookCorrectionVector;
         // Events
         public Action OnCrashed;
         public Action OnCrashStopped;
@@ -225,6 +226,11 @@ namespace _01_Scripts.Gameplay
             ControlFlying();
         }
 
+        private void LateUpdate()
+        {
+            SetCorrectionVector();
+        }
+
         private void ApplyAirborneBoost()
         {
             if (_isOnGround || _isOnWater) return;
@@ -304,6 +310,7 @@ namespace _01_Scripts.Gameplay
             if (_isDragging)
             {
                 PlayerControlFlying();
+                controlTaken = true;
             }
             // If player is not controlling move straight
             else
@@ -313,6 +320,17 @@ namespace _01_Scripts.Gameplay
             spineLean.steerInput = _horizontalInput;
         }
 
+        private void SetCorrectionVector()
+        {
+            if (!controlTaken)
+            {
+                _lookCorrectionVector = _rb.velocity.FlattenedXZ();
+            }
+            else
+            {
+                _lookCorrectionVector = Vector3.forward;
+            }
+        }
         private void PlayerControlFlying()
         {
             // 1) Read input left/right
@@ -362,13 +380,22 @@ namespace _01_Scripts.Gameplay
             _rb.velocity = v;
 
             // Rotate transform back to (0,0,0)
-            modelVisual.localRotation = Quaternion.Lerp(
-                modelVisual.localRotation,
-                Quaternion.identity,
-                rotationReturnSpeed * Time.deltaTime
-            );
+            if (controlTaken)
+            {
+                modelVisual.localRotation = Quaternion.Lerp(
+                    modelVisual.localRotation,
+                    Quaternion.identity,
+                    rotationReturnSpeed * Time.deltaTime
+                );
+            }
+            else
+            {
+                modelVisual.forward = _rb.velocity;
+            }
+            
         }
 
+        private bool controlTaken = false;
         public void LaunchProjectile(Vector3 force)
         {
             if (IsLaunched) return;
@@ -381,7 +408,7 @@ namespace _01_Scripts.Gameplay
             animator.SetTrigger(FlyIdle);
 
             _rb.AddForce(force, ForceMode.Impulse);
-
+            controlTaken = false;
             DOVirtual.DelayedCall(flyCamActivateDelayAfterLaunch, () =>
             {
                 CamController.Instance.UseFlyCam();
