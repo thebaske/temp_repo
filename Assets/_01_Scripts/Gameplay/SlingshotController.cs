@@ -13,19 +13,17 @@ namespace _01_Scripts.Gameplay
     {
         public UnityAction OnLaunched;
         public UnityAction OnFinished;
-        [SerializeField]private float pullCapacity;
+        [SerializeField] private float pullCapacity;
         public float PullCapacity => pullCapacity;
         [SerializeField] private Transform projectile_Player;
-        
+
         public Transform GetPlayer => projectile_Player;
-        [Header("References")]
-        public Transform leftPalm;
+        [Header("References")] public Transform leftPalm;
         public Transform rightPalm;
         public Transform centerAnchor; // The pocket red part that must follow rubber midpoint
         [SerializeField] private SlingshotUpgrade upgradeReference;
         [SerializeField] private Launcher launcherBrain;
-        [Header("Rubber Visuals")]
-        public LineRenderer leftRubber;
+        [Header("Rubber Visuals")] public LineRenderer leftRubber;
         public LineRenderer rightRubber;
 
         [Tooltip("Rubber width at the projectile / pocket area.")]
@@ -34,8 +32,7 @@ namespace _01_Scripts.Gameplay
         [Tooltip("Height offset of the rubber tips above projectile position.")]
         public float rubberHeightOffset = 0.1f;
 
-        [Header("Slingshot Settings")]
-        public float limitStretchSide;
+        [Header("Slingshot Settings")] public float limitStretchSide;
         public float limitStretchFront;
         public float limitStretchBack;
         public float dragSensitivity;
@@ -43,7 +40,7 @@ namespace _01_Scripts.Gameplay
 
         // ---- Public ----
         public bool CanLaunch { get; set; }
-        
+
         // ---- Private ----
         private Camera _mainCamera;
         private Projectile _projectile;
@@ -91,8 +88,6 @@ namespace _01_Scripts.Gameplay
             _projectile = Projectile.Instance;
             _projectileTrans = _projectile.transform;
             _projectileStartPos = _projectileTrans.position;
-
-            
         }
 
         private void Update()
@@ -104,7 +99,7 @@ namespace _01_Scripts.Gameplay
         private void TryBeginDrag()
         {
             if (_isDragging) return;
-            
+
             Ray ray = _mainCamera.ScreenPointToRay(_pressStartPos);
 
             if (Physics.Raycast(ray, out RaycastHit hit, 1000f))
@@ -112,21 +107,21 @@ namespace _01_Scripts.Gameplay
                 if (hit.rigidbody == _projectile.GetRigidbody())
                 {
                     _isDragging = true;
-                    
+
                     SoundManager.Instance.ActivateSlingshotStretchSfx(true);
                 }
             }
         }
-        
+
         private void DragProjectileXZ()
         {
             Vector2 currentPos = _inputManager.ScreenPosition;
             Vector2 delta = currentPos - _pressStartPos;
-            
+
             float dx = (delta.x / Screen.width) * dragSensitivity;
             float dz = (delta.y / Screen.height) * dragSensitivity;
             float usableStretchSide = BTools.RemapValues(0f, 1f, 1f, limitStretchSide, pullCapacity);
-            
+
             // Feel multiply dz by a Z-limit value (use the larger one)
             float dzMultiplier = dz * (dz >= 0f ? limitStretchFront : limitStretchBack);
 
@@ -154,17 +149,17 @@ namespace _01_Scripts.Gameplay
         }
 
         private Vector3 _launchDirection;
-        
+
         private void Release()
         {
             _isDragging = false;
             _isProjectileLaunched = true;
-            
+
             _launchDirection = new Vector3(
                 _projectileStartPos.x - _projectileTrans.position.x,
                 yOffsetForLaunch,
                 _projectileStartPos.z - _projectileTrans.position.z);
-            
+
             //pullCapacity = _launchDirection.magnitude;
             OnLaunchRequest();
             SoundManager.Instance.ActivateSlingshotStretchSfx(false);
@@ -174,13 +169,13 @@ namespace _01_Scripts.Gameplay
 
             //UpdateRubberVisuals(_projectileStartPos);
         }
-        
-       
+
 
         private float highestNumber = 0;
         [SerializeField] private float currentDistance;
         [SerializeField] private float pull, angle;
         private Coroutine _launchRoutine;
+
         public void OnLaunchRequest()
         {
             // If a launch is already happening, stop it to prevent overlapping movements
@@ -188,95 +183,92 @@ namespace _01_Scripts.Gameplay
             {
                 StopCoroutine(_launchRoutine);
             }
-            
+
             _launchRoutine = StartCoroutine(LaunchRoutine());
         }
+
         private IEnumerator LaunchRoutine()
         {
-            float startX = centerAnchor.position.z;
-            float targetX = 0f;
+            Vector3 pulledStartPos = centerAnchor.position;
+            Vector3 restTargetPos = transform.position;
+
             float elapsed = 0f;
-            
+            float duration = 0.6f; // Adjust for snap speed
             bool launched = false;
-            highestNumber = -100f;
-            float oldHeight = 0f;
-            // Replicating your original logic where target is 70% of the pull distance
-            float targetToLaunch = Mathf.Abs(startX * 0.2f);
-            highestNumber = startX;
-            // Reset local state variables immediately
+    
+            // Track the elastic value of the previous frame
+            float prevElasticT = 0f;
+
             pull = 0;
             angle = 0;
-            float slingshotLaunchSpeed = 1f;
-            while (elapsed < slingshotLaunchSpeed)
+
+            // We keep the loop running to finish the visual wobble even after launch
+            while (elapsed < duration)
             {
                 elapsed += Time.deltaTime;
-                float t = elapsed / slingshotLaunchSpeed;
+                float t = elapsed / duration;
 
-                // Calculate the eased position (OutElastic)
-                float currentX = CalculateElasticOut(startX, targetX, t);
-                bool growth = false;
-                // Tracking highest reached point for debug
-                if (currentX > highestNumber)
-                {
-                    highestNumber = currentX;
-                    growth = true;
-                }
-                    
+                // Calculate current elastic position factor
+                float elasticT = CalculateElasticOutFactor(t);
 
-                // Triggering the launcher brain mid-snap
-                if (growth)
+                // 1. Update Position
+                centerAnchor.position = Vector3.LerpUnclamped(pulledStartPos, restTargetPos, elasticT);
+
+                // 2. Launch Logic (Peak Detection)
+                if (!launched)
                 {
-                    launcherBrain.Pulling();
+                    // CHECK: Have we passed the center (1.0) AND did we just start moving back?
+                    // elasticT < prevElasticT means the value is dropping (retracting)
+                    // prevElasticT > 1.0f ensures we don't trigger during the initial pull-forward phase
+                    if (prevElasticT > 1.0f && elasticT < prevElasticT)
+                    {
+                        launcherBrain.Launch(pullCapacity, _launchDirection, upgradeReference.GetLaunchPower());
+                        launched = true;
+                    }
+                    else
+                    {
+                        // Only pull while we are still expanding outward
+                        launcherBrain.Pulling();
+                    }
                 }
-                
-                if (currentX < highestNumber && !launched)
-                {
-                    
-                    launcherBrain.Launch( pullCapacity,_launchDirection, upgradeReference.GetLaunchPower());
-                    launched = true;
-                    centerAnchor.localPosition = new Vector3(0f, 0f, targetX);
-                    //_launchRoutine = null;
-                    
-                }
-                
-                // Update visual position
-                
-                centerAnchor.localPosition = new Vector3(0f, 0f, currentX);
+
+                // Store current T as previous for the next frame's comparison
+                prevElasticT = elasticT;
 
                 yield return null;
             }
 
+            // Safety: If the frame rate was weird and we never caught the peak, launch at the end
             if (!launched)
             {
                 launcherBrain.Launch(pullCapacity, _launchDirection, upgradeReference.GetLaunchPower());
-                
             }
+
             launched = true;
-            // Final snap to zero
-            centerAnchor.localPosition = new Vector3(0f, 0f, targetX);
+            centerAnchor.position = restTargetPos;
             _launchRoutine = null;
         }
 
         /// <summary>
-        /// Replicates DOTween's Ease.OutElastic math
+        /// Returns a multiplier for LerpUnclamped.
+        /// t=0 returns 0.
+        /// t=1 returns 1.
         /// </summary>
-        private float CalculateElasticOut(float start, float end, float t)
+        private float CalculateElasticOutFactor(float t)
         {
-            if (t <= 0) return start;
-            if (t >= 1) return end;
+            if (t == 0) return 0;
+            if (t >= 1) return 1; // You can remove this if you want the wobble to continue past t=1
 
-            float p = 0.3f;
-            float s = p / 4f;
-            float diff = end - start;
+            float p = 0.3f; // Period: smaller = more frantic wobble
 
-            return (diff * Mathf.Pow(2, -10 * t) * Mathf.Sin((t - s) * (2 * Mathf.PI) / p) + diff + start);
-            
+            // Standard EaseOutElastic formula normalized for 0-1 range
+            return Mathf.Pow(2, -10 * t) * Mathf.Sin((t - p / 4) * (2 * Mathf.PI) / p) + 1;
         }
 
         private void OnDrawGizmos()
         {
-           // if (launcher == null || launchPoint == null) return;
-            
+            // if (launcher == null || launchPoint == null) return;
+
             Gizmos.color = Color.red;
             Gizmos.DrawSphere(centerAnchor.position, 1.5f);
             Gizmos.color = Color.yellow;

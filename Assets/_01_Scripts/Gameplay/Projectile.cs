@@ -370,7 +370,13 @@ namespace _01_Scripts.Gameplay
         {
             // Adjust steer lean towards 0 
             _horizontalInput = Mathf.MoveTowards(_horizontalInput, 0f, rotationReturnSpeed * Time.fixedDeltaTime);
-
+            // Rotate transform back to (0,0,0)
+            if (!controlTaken)
+            {
+                Debug.DrawRay(modelVisual.position, _rb.velocity * 50, Color.blue, 1f);
+                modelVisual.forward = _rb.velocity;
+            }
+           
             if (disableReturnToDefault)
                 return;
             
@@ -390,12 +396,13 @@ namespace _01_Scripts.Gameplay
             }
             else
             {
+                Debug.DrawRay(modelVisual.position, _rb.velocity * 50, Color.blue, 1f);
                 modelVisual.forward = _rb.velocity;
             }
             
         }
 
-        private bool controlTaken = false;
+        [SerializeField]private bool controlTaken = false;
         public void LaunchProjectile(Vector3 force)
         {
             if (IsLaunched) return;
