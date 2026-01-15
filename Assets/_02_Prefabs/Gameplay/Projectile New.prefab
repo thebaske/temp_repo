@@ -64,6 +64,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 7713866885816745952}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &890661705679392609
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7204694359380092652}
+  m_Layer: 7
+  m_Name: Camera_Look_At
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7204694359380092652
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 890661705679392609}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 5.72}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1515250494620569731}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &904115719124982011
 GameObject:
   m_ObjectHideFlags: 0
@@ -11865,6 +11896,7 @@ Transform:
   - {fileID: 6637372326547313650}
   - {fileID: 1710800797684117374}
   - {fileID: 1161038155774257733}
+  - {fileID: 7204694359380092652}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &3912277950723579399
@@ -11930,10 +11962,10 @@ MonoBehaviour:
   tiltAmount: 10
   tiltSpeed: 5
   moveHorizontalStrength: 1
-  returnForce: 30
-  rotationReturnSpeed: 1.5
+  returnForce: 15
+  rotationReturnSpeed: 5
   maxDragDistance: 200
-  disableReturnToDefault: 0
+  disableReturnToDefault: 1
 --- !u!114 &2197628766431934102
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18565,7 +18597,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d9bd05ff1634d0346bbe12563d87f609, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.06
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d9bd05ff1634d0346bbe12563d87f609, type: 3}
       propertyPath: m_LocalPosition.y
