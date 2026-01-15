@@ -1,5 +1,7 @@
 using System;
-using System.Collections; // Needed for Coroutines
+using System.Collections;
+using BasicCore.BasicTools.DataCenter;
+using BasicTools.InjectorMaster; // Needed for Coroutines
 using Cinemachine;
 using UnityEngine;
 using UnityEngine.UI; // Assuming you are using standard UI
@@ -12,15 +14,27 @@ namespace GameSystems.ChestReward
         [SerializeField] private float chestIntervalDuration = 900f; // 15 minutes in seconds
         [SerializeField] private CinemachineVirtualCamera chestCamera;
         [SerializeField] private GameObject chestButtonUI; // Drag your button here
-        
+        [SerializeField] private Camera mainCam;
+        [SerializeField] private GameObject tapToOpen;
+
+        [SerializeField] private GameObject trippleIt;
+
+        [SerializeField] private GameObject enableNotifications;
+        [SerializeField] private DataCenter dataCenter;
+            
+        [SerializeField] private int initialRewardGiven;
         // Key for saving data to PlayerPrefs
         private const string ChestSaveKey = "Chest_LastOpened_Ticks";
 
         private void OnEnable()
         {
-            // Ensure button is hidden by default until we verify time
             if(chestButtonUI != null) chestButtonUI.SetActive(false);
-            
+            InjectorMaster.GetDependency<DataManager>(InjectDataManager);
+        }
+
+        private void InjectDataManager(DataManager obj)
+        {
+            dataCenter = obj.GetDataCenter();
             StartChestCycle();
         }
 
@@ -91,16 +105,39 @@ namespace GameSystems.ChestReward
         {
             ResetTimer();
             GiveReward();
-            
+            DDBDbug.LogHigh($"Wait fixed time to show tripple it or wait animation to end...");
+            Invoke(nameof(ShowTrippleIt), 2f);
             // Hide the button again and restart the cycle
             if(chestButtonUI != null) chestButtonUI.SetActive(false);
             StartChestCycle(); 
         }
 
+        private void ShowTrippleIt()
+        {
+            DDBDbug.LogCritical($"If add is available show tripple it, else show notification window");
+            trippleIt.SetActive(true);
+        }
+        public void TrippleItHandler()
+        {
+            DDBDbug.LogHigh($"Trippled reward = {initialRewardGiven * 3}");
+            Invoke(nameof(ShowNotification), 1f);
+        }
+
+        public void ShowNotification()
+        {
+            enableNotifications.SetActive(true);
+        }
+
+        public void EnableNotification()
+        {
+            ExitChestView();
+        }
         private void GiveReward()
         {
-            int rewarded = CalculateReward();
-            Debug.Log($"You got {rewarded} coins!");
+            initialRewardGiven = CalculateReward();
+            dataCenter.SetIntResource(DataValueTypes.RewardGiven, initialRewardGiven);
+            Debug.Log($"You got {initialRewardGiven} coins!");
+            
             // Add logic here to add coins to player inventory
         }
 
@@ -120,10 +157,23 @@ namespace GameSystems.ChestReward
 
         public void GoToChest()
         {
-            if(chestCamera != null)
+            if (chestCamera != null)
+            {
                 chestCamera.Priority = 999;
+                StartCoroutine(TrackMainCamTransition());
+            }
+                
         }
-        
+
+        IEnumerator TrackMainCamTransition()
+        {
+            mainCam = Camera.main;
+            while (mainCam != null && Vector3.Distance(mainCam.transform.position, chestCamera.transform.position) > 1f)
+            {
+                yield return null;
+            }
+            tapToOpen.SetActive(true);
+        }
         public void ExitChestView()
         {
             if(chestCamera != null)

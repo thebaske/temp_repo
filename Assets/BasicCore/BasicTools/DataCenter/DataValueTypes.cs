@@ -13,6 +13,7 @@ namespace BasicCore.BasicTools.DataCenter
         DistanceInGame = 8,
         RecordPosition = 9,
         CurrentSpeed = 10,
+        RewardGiven = 11,
     }
 
 }
