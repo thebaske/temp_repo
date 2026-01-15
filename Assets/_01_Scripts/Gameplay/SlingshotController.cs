@@ -228,7 +228,7 @@ namespace _01_Scripts.Gameplay
                     else
                     {
                         // Only pull while we are still expanding outward
-                        launcherBrain.Pulling();
+                        launcherBrain.Pulling(_launchDirection);
                     }
                 }
 
