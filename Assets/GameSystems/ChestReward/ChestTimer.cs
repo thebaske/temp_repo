@@ -23,7 +23,7 @@ namespace GameSystems.ChestReward
 
         [SerializeField] private GameObject enableNotifications;
         [SerializeField] private DataCenter dataCenter;
-            
+        [SerializeField] private bool useAds;
         [SerializeField] private int initialRewardGiven;
         // Key for saving data to PlayerPrefs
         private const string ChestSaveKey = "Chest_LastOpened_Ticks";

@@ -13,10 +13,19 @@ namespace GameSystems.SlingShot
         [SerializeField] private Image fillImage;
         [SerializeField] private SlingshotController manager;
         [SerializeField] private TMP_Text percentageText;
+        [SerializeField] private GameObject dragHand;
         private void Update()
         {
             fillImage.fillAmount = BTools.RemapValues(0f, 1f, pullrangeUI.x, pullrangeUI.y, manager.PullCapacity);
             percentageText.text = (manager.PullCapacity * 100).ToString("f0") + "%";
+            if (fillImage.fillAmount <= pullrangeUI.x)
+            {
+                dragHand.SetActive(true);
+            }
+            else
+            {
+                dragHand.SetActive(false);
+            }
         }
     }
 }
