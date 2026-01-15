@@ -5,6 +5,7 @@ using BasicTools.InjectorMaster;
 using DG.Tweening;
 using GameSystems;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace _01_Scripts.Managers
 {
@@ -17,6 +18,10 @@ namespace _01_Scripts.Managers
         [SerializeField] private int rewardPerMeter;
         [SerializeField] private float rewardScreenShowDelay;
         [SerializeField] private float launchControlsDelay;
+        [SerializeField] private float premiumCurrencyRewardChance;
+        [SerializeField] private int premiumCurrencyRewardAmountMin;
+        [SerializeField] private int premiumCurrencyRewardAmountMax;
+        
         private PlayFlowManagement playFlowManagement;
         public int TotalReward { get; private set; }
 
@@ -64,11 +69,20 @@ namespace _01_Scripts.Managers
         private void OnCrashStopped()
         {
             TotalReward = (int)((DistanceTracker.Instance.CurrentDistance * rewardPerMeter) * _multiplierUpgrade.GetValue());
+
+            int premiumReward = Random.Range(premiumCurrencyRewardAmountMin, premiumCurrencyRewardAmountMax);
             
             DOVirtual.DelayedCall(rewardScreenShowDelay, () =>
             {
                 GameEndCanvas.Instance.OpenPanel();
                 GameEndCanvas.Instance.SetRewardText(TotalReward);
+                
+                if (Random.Range(0f, 100f) < premiumCurrencyRewardChance)
+                {
+                    GameEndCanvas.Instance.ShowPremiumCurrencyReward(premiumReward);
+                    Bank.Instance.AddPremiumGems(premiumReward);
+                }
+                
             }, false).SetLink(gameObject);
             
             CurrencyCanvas.Instance.OpenPanel();

@@ -13,6 +13,8 @@ namespace _01_Scripts.Ui
         [SerializeField] private GameObject panelHolder;
         [SerializeField] private TMP_Text rewardTxt;
         [SerializeField] private TMP_Text airtimeRewardTxt;
+        [SerializeField] private TMP_Text premiumCurrencyRewardTxt;
+        [SerializeField] private GameObject premiumCurrencyRewardHolder;
         [SerializeField] private Image coinImage;
         [SerializeField] private float coinFillUpDuration;
         [SerializeField] private float restartDelay;
@@ -24,6 +26,7 @@ namespace _01_Scripts.Ui
         private void Awake()
         {
             Instance = this;
+            premiumCurrencyRewardHolder.SetActive(false);
         }
 
         public void OpenPanel()
@@ -36,6 +39,12 @@ namespace _01_Scripts.Ui
         public void ClosePanel()
         {
             panelHolder.SetActive(false);
+        }
+
+        public void ShowPremiumCurrencyReward(int rewardAmount)
+        {
+            premiumCurrencyRewardHolder.SetActive(true);
+            premiumCurrencyRewardTxt.text = rewardAmount.ToString();
         }
 
         public void SetRewardText(int rewardAmount)
