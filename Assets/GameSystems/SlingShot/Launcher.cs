@@ -30,8 +30,6 @@ namespace GameSystems.SlingShot
             {
                 launchPoint.forward = direction;
                 projectile.transform.position = launchPoint.position.WithAddZ(forwardOffset);
-                projectile.transform.forward = launchPoint.forward;
-                
             }
         }
     }

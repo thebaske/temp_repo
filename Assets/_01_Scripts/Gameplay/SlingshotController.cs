@@ -18,19 +18,10 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private Transform projectile_Player;
 
         public Transform GetPlayer => projectile_Player;
-        [Header("References")] public Transform leftPalm;
-        public Transform rightPalm;
+        [Header("References")] 
         public Transform centerAnchor; // The pocket red part that must follow rubber midpoint
         [SerializeField] private SlingshotUpgrade upgradeReference;
         [SerializeField] private Launcher launcherBrain;
-        [Header("Rubber Visuals")] public LineRenderer leftRubber;
-        public LineRenderer rightRubber;
-
-        [Tooltip("Rubber width at the projectile / pocket area.")]
-        public float rubberHalfWidth = 0.3f;
-
-        [Tooltip("Height offset of the rubber tips above projectile position.")]
-        public float rubberHeightOffset = 0.1f;
 
         [Header("Slingshot Settings")] public float limitStretchSide;
         public float limitStretchFront;
@@ -147,13 +138,12 @@ namespace _01_Scripts.Gameplay
             aimDir.y = 0f;
 
             if (aimDir.sqrMagnitude > 0.0001f)
-                _projectileTrans.forward = (transform.position - centerAnchor.position).normalized.FlattenedXZ();
+                _projectile.GetModelVisual().forward = (transform.position - centerAnchor.position).normalized.FlattenedXZ();
 
             _projectileTrans.position = newPos;
             pullCapacity = BasicTools.BTools.RemapValues(limitStretchBack, limitStretchFront, 1f, 0f,
                 (_projectileStartPos - _projectileTrans.position).magnitude);
             centerAnchor.position = newPos.WithY(transform.position.y);
-            //UpdateRubberVisuals(newPos);
         }
 
         private Vector3 _launchDirection;
@@ -168,14 +158,9 @@ namespace _01_Scripts.Gameplay
                 yOffsetForLaunch,
                 _projectileStartPos.z - _projectileTrans.position.z);
 
-            //pullCapacity = _launchDirection.magnitude;
             OnLaunchRequest();
             SoundManager.Instance.ActivateSlingshotStretchSfx(false);
             SoundManager.Instance.PlaySlingshotReleaseSfx();
-
-            //_projectile.LaunchProjectile(_launchDirection.normalized * stretchAmount * upgradeReference.GetLaunchPower());
-
-            //UpdateRubberVisuals(_projectileStartPos);
         }
 
         private IEnumerator HapticFeedbackRoutine()

@@ -485,5 +485,7 @@ namespace _01_Scripts.Gameplay
         public Transform GetRagdollRoot() => ragdollRootRb.transform;
 
         public float GetProjectileVelocity() => ProjectileVelocityMagnitude;
+        
+        public Transform GetModelVisual() => modelVisual;
     }
 }
