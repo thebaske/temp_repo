@@ -14,7 +14,7 @@ namespace GameSystems.RopeSystem
         [SerializeField] private SlingShotAnchor leftAnchor, rightAnchor;
         [SerializeField] private Transform launchPoint;
         
-        private void Update()
+        private void FixedUpdate()
         {
             PositionTheRope();
         }

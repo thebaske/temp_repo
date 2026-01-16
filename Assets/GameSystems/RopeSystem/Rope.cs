@@ -65,8 +65,13 @@ namespace GameSystems.RopeSystem
         private void Update()
         {
             ReadSpline();
-            renderer.RenderRope(ropeCheckPoints);
+            //renderer.RenderRope(ropeCheckPoints);
            
+        }
+
+        private void LateUpdate()
+        {
+            renderer.RenderRope(ropeCheckPoints);
         }
 
         private void ReadSpline()
