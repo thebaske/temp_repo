@@ -133,12 +133,6 @@ namespace _01_Scripts.Gameplay
             {
                 _isOnWater = true;
                 _canCheckCrash = true;
-                
-                if (useBoardGliderDisabler)
-                {
-                    if (gliderHolder.activeSelf)
-                        gliderHolder.SetActive(false);
-                }
 
                 if (_rbYVelocityMinBeforeCollision <= downVelocityAmountForBumpAnim)
                 {
@@ -153,12 +147,6 @@ namespace _01_Scripts.Gameplay
             {
                 _isOnGround = true;
                 _canCheckCrash = true;
-
-                if (useBoardGliderDisabler)
-                {
-                    if (gliderHolder.activeSelf)
-                        gliderHolder.SetActive(false);
-                }
                 
                 if (_rbYVelocityMinBeforeCollision <= downVelocityAmountForBumpAnim)
                 {
@@ -185,14 +173,6 @@ namespace _01_Scripts.Gameplay
             if (!_isOnWater && !_isOnGround)
             {
                 AirTimeDisplay.Instance.StartDisplay();
-
-                if (useBoardGliderDisabler)
-                {
-                    if (!boardsHolder.activeSelf)
-                        boardsHolder.SetActive(true);
-                    if (!gliderHolder.activeSelf)
-                        gliderHolder.SetActive(true);
-                }
             }
         }
 
@@ -251,6 +231,8 @@ namespace _01_Scripts.Gameplay
             ApplyBoardBoost();
 
             ControlFlying();
+            
+            BoardGliderDisabler();
         }
 
         private void LateUpdate()
@@ -427,6 +409,26 @@ namespace _01_Scripts.Gameplay
                 modelVisual.forward = _rb.velocity;
             }
             
+        }
+
+        private void BoardGliderDisabler()
+        {
+            if (!useBoardGliderDisabler) return;
+
+            if (!_isOnWater && !_isOnGround)
+            {
+                if (!gliderHolder.activeSelf)
+                    gliderHolder.SetActive(true);
+                if (boardsHolder.activeSelf)
+                    boardsHolder.SetActive(false);
+            }
+            else
+            {
+                if (gliderHolder.activeSelf)
+                    gliderHolder.SetActive(false);
+                if (!boardsHolder.activeSelf)
+                    boardsHolder.SetActive(true);
+            }
         }
 
         [SerializeField]private bool controlTaken = false;
