@@ -403,6 +403,7 @@ namespace _01_Scripts.Gameplay
         }
 
         [SerializeField]private bool controlTaken = false;
+        public bool IsControlTaken => controlTaken;
         public void LaunchProjectile(Vector3 force)
         {
             if (IsLaunched) return;
