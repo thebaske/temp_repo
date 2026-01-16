@@ -18,6 +18,8 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private Slider hudProgressSlider;
         [SerializeField] private Transform startPoint;
         [SerializeField] private Transform endPoint;
+        [SerializeField] private Flag currentFlag;
+        [SerializeField] private Flag bestFlag;
 
         [Header("Settings")]
         [SerializeField] private float distanceMultiplier = 0.2f;
@@ -58,6 +60,8 @@ namespace _01_Scripts.Gameplay
             _levelTotal = Vector3.Distance(_startPos, _endPos);
             
             Projectile.Instance.OnCrashStopped += OnCrashStopped;
+            
+            bestFlag.PositionFlagToLastSavedPos();
         }
 
         private void OnDisable()
@@ -73,6 +77,11 @@ namespace _01_Scripts.Gameplay
                 _bestSliderProgress = _sliderProgress;
                 
                 SetBestDistanceStrip();
+                bestFlag.RaiseFlag();
+            }
+            else
+            {
+                currentFlag.RaiseFlag();
             }
         }
 

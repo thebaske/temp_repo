@@ -1,43 +1,51 @@
 using System;
+using _01_Scripts.Interfaces;
 using _01_Scripts.Managers;
-using TMPro;
 using UnityEngine;
 
 namespace _01_Scripts.Gameplay
 {
-    public class Flag : MonoBehaviour
+    public class Flag : MonoBehaviour, ISaveData
     {
         [Header("Flag Settings")]
-        [SerializeField] private TMP_Text distanceTxt;
         [SerializeField] private Vector3 flagOffset = Vector3.zero;
-        [SerializeField] private string flagDistanceFormat = "{0:0} M";
         [SerializeField] private ParticleSystem coinBurstParticle;
+
+        private Vector3 _lastSavedPos;
+
+        private void Awake()
+        {
+            LoadData();
+        }
 
         private void Start()
         {
-            Projectile.Instance.OnCrashStopped += OnCrashStopped;
+            SaveCaller.Instance.AddSaver(this);
         }
 
-        private void OnDisable()
+        public void PositionFlagToLastSavedPos()
         {
-            Projectile.Instance.OnCrashStopped -= OnCrashStopped;
+            transform.position = _lastSavedPos;
         }
-
-        private void OnCrashStopped()
-        {
-            PlaceFlag();
-        }
-
-        private void PlaceFlag()
+        
+        public void RaiseFlag()
         {
             Vector3 flagPos = Projectile.Instance.GetRagdollRoot().position + flagOffset;
             transform.position = flagPos;
-
-            float distance = DistanceTracker.Instance.CurrentDistance;
-            distanceTxt.text = string.Format(flagDistanceFormat, distance);
+            _lastSavedPos = flagPos;
             
             coinBurstParticle.Play();
             SoundManager.Instance.PlayCoinsDropSfx();
+        }
+
+        public void SaveData()
+        {
+            ES3.Save($"{transform.name}_lastSavedPos", _lastSavedPos);
+        }
+
+        public void LoadData()
+        {
+            _lastSavedPos = ES3.Load($"{transform.name}_lastSavedPos", new Vector3(0f, 0f, -1000f));
         }
     }
 }

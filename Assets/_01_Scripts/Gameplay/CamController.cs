@@ -18,7 +18,6 @@ namespace _01_Scripts.Gameplay
         
         [Header("Camera Follow")]
         [SerializeField] private Transform cameraFollowTarget;
-        [SerializeField] private Flag flagReference;
         
         [Header("Speed Mapping")]
         [Tooltip("Speed at which camera reaches max distance")]
@@ -61,7 +60,6 @@ namespace _01_Scripts.Gameplay
         private void OnDisable()
         {
             _projectile.OnCrashed -= OnCrashed;
-            _projectile.OnCrashStopped -= OnCrashStopped;
         }
 
         private void Start()
@@ -70,7 +68,6 @@ namespace _01_Scripts.Gameplay
             _followSource = _projectile.transform;
             
             _projectile.OnCrashed += OnCrashed;
-            _projectile.OnCrashStopped += OnCrashStopped;
         }
 
         private void OnCrashed()
@@ -78,11 +75,6 @@ namespace _01_Scripts.Gameplay
             _stopNoiseUse = true;
             _noise.m_AmplitudeGain = 0f;
             UseDieCam();
-        }
-
-        private void OnCrashStopped()
-        {
-            _followSource = flagReference.transform;
         }
 
         private void FixedUpdate()
