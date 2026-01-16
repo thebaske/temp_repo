@@ -31,6 +31,7 @@ namespace _01_Scripts.Gameplay
             _collected = true;
             Bank.Instance.AddMoney(moneyAmountToAdd);
             CoinPickupDisplay.Instance.Show(moneyAmountToAdd);
+            HapticCaller.Instance.PlayLightHaptic();
             gameObject.SetActive(false);
         }
 

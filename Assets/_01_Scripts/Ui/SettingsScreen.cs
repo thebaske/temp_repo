@@ -1,5 +1,6 @@
 using System;
 using _01_Scripts.GameDataSystemScripts;
+using _01_Scripts.Managers;
 using UnityEngine;
 
 namespace _01_Scripts.UI
@@ -70,11 +71,13 @@ namespace _01_Scripts.UI
         public void OpenPanel()
         {
             panelHolder.SetActive(true);
+            HapticCaller.Instance.PlayLightHaptic();
         }
         
         public void ClosePanel()
         {
             panelHolder.SetActive(false);
+            HapticCaller.Instance.PlayLightHaptic();
         }
     }
 }

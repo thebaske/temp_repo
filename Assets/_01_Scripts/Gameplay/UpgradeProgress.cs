@@ -57,6 +57,7 @@ namespace _01_Scripts.Gameplay
         public void TryBuyUpgrade()
         {
             SoundManager.Instance.PlayGenericBtnSfx();
+            HapticCaller.Instance.PlayLightHaptic();
             
             if (!Bank.Instance.CanSpendCurrency(currencyToUse, CurrentPrice))
                 return;

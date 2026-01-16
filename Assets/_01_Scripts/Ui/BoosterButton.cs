@@ -34,6 +34,8 @@ namespace _01_Scripts.Ui
 
         public void Use()
         {
+            HapticCaller.Instance.PlayLightHaptic();
+            
             _boosterUpgrade.Use();
             buttonHolder.SetActive(false);
         }

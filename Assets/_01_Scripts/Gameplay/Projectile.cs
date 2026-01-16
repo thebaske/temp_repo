@@ -127,6 +127,7 @@ namespace _01_Scripts.Gameplay
             // Crash
             if (!HasCrashed && collision.gameObject.layer.IsInMask(environmentLayer))
             {
+                HapticCaller.Instance.PlayMediumHaptic();
                 Crash();
             }
             else if (collision.gameObject.layer.IsInMask(waterLayer))
@@ -452,6 +453,11 @@ namespace _01_Scripts.Gameplay
             }, false).SetLink(gameObject);
         }
 
+        public void ApplyOutsideForce(Vector3 force, ForceMode forceMode = ForceMode.Impulse)
+        {
+            _rb.AddForce(force, forceMode);
+        }
+        
         public void ApplyOutsideTimedForce(Vector3 force, float duration, ForceMode forceMode = ForceMode.Acceleration)
         {
             StartCoroutine(ApplyForceRoutine(force, duration, forceMode));
