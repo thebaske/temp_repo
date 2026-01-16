@@ -44,7 +44,12 @@ namespace _01_Scripts.Gameplay
         [Tooltip("How quickly to return to straight movement if no input")] [SerializeField] private float returnForce;
         [Tooltip("How quickly to return model rotation to zero if no input")] [SerializeField] private float rotationReturnSpeed;
         [Tooltip("Pixels for full input")] [SerializeField] private float maxDragDistance;
+
+        [Header("For Test")] 
+        [SerializeField] private GameObject boardsHolder;
+        [SerializeField] private GameObject gliderHolder;
         public bool disableReturnToDefault;
+        public bool useBoardGliderDisabler;
         
         public bool IsLaunched { get; set; }
         public bool HasCrashed { get; private set; }
@@ -128,6 +133,12 @@ namespace _01_Scripts.Gameplay
             {
                 _isOnWater = true;
                 _canCheckCrash = true;
+                
+                if (useBoardGliderDisabler)
+                {
+                    if (gliderHolder.activeSelf)
+                        gliderHolder.SetActive(false);
+                }
 
                 if (_rbYVelocityMinBeforeCollision <= downVelocityAmountForBumpAnim)
                 {
@@ -143,6 +154,12 @@ namespace _01_Scripts.Gameplay
                 _isOnGround = true;
                 _canCheckCrash = true;
 
+                if (useBoardGliderDisabler)
+                {
+                    if (gliderHolder.activeSelf)
+                        gliderHolder.SetActive(false);
+                }
+                
                 if (_rbYVelocityMinBeforeCollision <= downVelocityAmountForBumpAnim)
                 {
                     _rbYVelocityMinBeforeCollision = 0f;
@@ -166,7 +183,17 @@ namespace _01_Scripts.Gameplay
             }
 
             if (!_isOnWater && !_isOnGround)
+            {
                 AirTimeDisplay.Instance.StartDisplay();
+
+                if (useBoardGliderDisabler)
+                {
+                    if (!boardsHolder.activeSelf)
+                        boardsHolder.SetActive(true);
+                    if (!gliderHolder.activeSelf)
+                        gliderHolder.SetActive(true);
+                }
+            }
         }
 
         private void FixedUpdate()

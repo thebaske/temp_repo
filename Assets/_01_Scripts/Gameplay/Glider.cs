@@ -52,8 +52,6 @@ namespace _01_Scripts.Gameplay
             // Normalize velocity to 0–1
             float t = Mathf.InverseLerp(minVelocity, maxVelocity, speed);
 
-            Debug.LogWarning(t);
-            
             // Map to animation speed
             float animSpeed = Mathf.Lerp(minAnimSpeed, maxAnimSpeed, t);
             animator.SetFloat(GliderSpeed, animSpeed);
