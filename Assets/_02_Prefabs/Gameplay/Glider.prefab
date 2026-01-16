@@ -674,8 +674,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8420757628063733611}
+  - component: {fileID: 8114176441921572863}
   m_Layer: 6
-  m_Name: Holder
+  m_Name: Glider Holder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -699,6 +700,24 @@ Transform:
   - {fileID: 2871874373041014003}
   m_Father: {fileID: 1407133255286535936}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8114176441921572863
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2480655325178610650}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b34598c883e9db443ac53e1261678786, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rb: {fileID: 0}
+  animator: {fileID: 0}
+  minVelocity: 0
+  maxVelocity: 10
+  minAnimSpeed: 0.5
+  maxAnimSpeed: 2
 --- !u!1 &2980325276764908521
 GameObject:
   m_ObjectHideFlags: 0
@@ -841,8 +860,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3428665079704007073}
+  - component: {fileID: 7592821575406186428}
   m_Layer: 6
-  m_Name: Holder
+  m_Name: Glider Holder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -867,6 +887,24 @@ Transform:
   - {fileID: 7903959224519515956}
   m_Father: {fileID: 480048984888537603}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7592821575406186428
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3307591127879931649}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b34598c883e9db443ac53e1261678786, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rb: {fileID: 0}
+  animator: {fileID: 4274107211842946382}
+  minVelocity: 0
+  maxVelocity: 200
+  minAnimSpeed: 1
+  maxAnimSpeed: 10
 --- !u!1 &4114097068146577329
 GameObject:
   m_ObjectHideFlags: 0
@@ -1064,8 +1102,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5858000824127977625}
+  - component: {fileID: 1397208621743225017}
   m_Layer: 6
-  m_Name: Holder
+  m_Name: Glider Holder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1090,6 +1129,24 @@ Transform:
   - {fileID: 5917833483098514993}
   m_Father: {fileID: 54874079220409364}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1397208621743225017
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4730573722500972569}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b34598c883e9db443ac53e1261678786, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rb: {fileID: 0}
+  animator: {fileID: 342399905500904523}
+  minVelocity: 0
+  maxVelocity: 200
+  minAnimSpeed: 1
+  maxAnimSpeed: 10
 --- !u!1 &4856926187305861351
 GameObject:
   m_ObjectHideFlags: 0
@@ -1498,8 +1555,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7421559703844029096}
+  - component: {fileID: 1927402476259151582}
   m_Layer: 6
-  m_Name: Holder
+  m_Name: Glider Holder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1523,6 +1581,24 @@ Transform:
   - {fileID: 664010212979815687}
   m_Father: {fileID: 8181133164810877420}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1927402476259151582
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5746918531025539257}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b34598c883e9db443ac53e1261678786, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rb: {fileID: 0}
+  animator: {fileID: 0}
+  minVelocity: 0
+  maxVelocity: 10
+  minAnimSpeed: 0.5
+  maxAnimSpeed: 2
 --- !u!1 &5892698697479321393
 GameObject:
   m_ObjectHideFlags: 0
@@ -2395,6 +2471,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 4945369744016572488}
   m_SourcePrefab: {fileID: 100100000, guid: bc8573a86fdd37c4e86054200a1fd73c, type: 3}
+--- !u!95 &342399905500904523 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: bc8573a86fdd37c4e86054200a1fd73c, type: 3}
+  m_PrefabInstance: {fileID: 6173000568324391386}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2356497152719156067 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8437796144352457401, guid: bc8573a86fdd37c4e86054200a1fd73c, type: 3}
@@ -2532,6 +2613,11 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!95 &4274107211842946382 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: bc8573a86fdd37c4e86054200a1fd73c, type: 3}
+  m_PrefabInstance: {fileID: 7654492591128656095}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &7903959224519515956 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: bc8573a86fdd37c4e86054200a1fd73c, type: 3}

@@ -1,0 +1,60 @@
+using System;
+using UnityEngine;
+
+namespace _01_Scripts.Gameplay
+{
+    public class Glider : MonoBehaviour
+    {
+        private static readonly int GliderSpeed = Animator.StringToHash("GliderSpeed");
+
+        [Header("References")]
+        [SerializeField] private Animator animator;
+
+        [Header("Velocity Range")]
+        [SerializeField] private float minVelocity;
+        [SerializeField] private float maxVelocity;
+
+        [Header("Animation Speed Range")]
+        [SerializeField] private float minAnimSpeed;
+        [SerializeField] private float maxAnimSpeed;
+
+        private Projectile _projectile;
+        private bool _useAnimation;
+        
+        private void Start()
+        {
+            _useAnimation = true;
+            _projectile = Projectile.Instance;
+            _projectile.OnCrashed += OnCrashed;
+        }
+
+        private void OnDisable()
+        {
+            _projectile.OnCrashed -= OnCrashed;
+        }
+
+        private void OnCrashed()
+        {
+            _useAnimation = false;
+        }
+
+        private void Update()
+        {
+            UpdateGliderSpeedAnimation();
+        }
+
+        private void UpdateGliderSpeedAnimation()
+        {
+            if (!_useAnimation) return;
+            
+            float speed = _projectile.ProjectileVelocityMagnitude;
+
+            // Normalize velocity to 0–1
+            float t = Mathf.InverseLerp(minVelocity, maxVelocity, speed);
+
+            // Map to animation speed
+            float animSpeed = Mathf.Lerp(minAnimSpeed, maxAnimSpeed, t);
+            animator.SetFloat(GliderSpeed, animSpeed);
+        }
+    }
+}
