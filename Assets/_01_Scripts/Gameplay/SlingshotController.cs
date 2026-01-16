@@ -144,7 +144,7 @@ namespace _01_Scripts.Gameplay
             _projectileTrans.position = newPos;
             pullCapacity = BasicTools.BTools.RemapValues(limitStretchBack, limitStretchFront, 1f, 0f,
                 (_projectileStartPos - _projectileTrans.position).magnitude);
-            centerAnchor.position = newPos;
+            centerAnchor.position = newPos.WithY(transform.position.y);
             //UpdateRubberVisuals(newPos);
         }
 
