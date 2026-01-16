@@ -1,7 +1,7 @@
 using System;
 using System.Collections;
 using _01_Scripts.GameDataSystemScripts;
-using MoreMountains.Feedbacks;
+using MoreMountains.NiceVibrations;
 using UnityEngine;
 
 namespace _01_Scripts.Managers
@@ -9,11 +9,6 @@ namespace _01_Scripts.Managers
     public class HapticCaller : MonoBehaviour
     {
         [SerializeField] private BoolValue hapticOn;
-        [SerializeField] private MMF_Player lightHapticPlayer;
-        [SerializeField] private MMF_Player mediumHapticPlayer;
-        [SerializeField] private MMF_Player hardHapticPlayer;
-        [SerializeField] private MMF_Player rigidHapticPlayer;
-        [SerializeField] private MMF_Player softHapticPlayer;
 
         public static HapticCaller Instance { get; private set; }
 
@@ -37,31 +32,31 @@ namespace _01_Scripts.Managers
         public void PlayLightHaptic()
         {
             if (hapticOn.Value)
-                lightHapticPlayer.PlayFeedbacks();
+                MMVibrationManager.Haptic(HapticTypes.LightImpact);
         }
         
         public void PlayMediumHaptic()
         {
             if (hapticOn.Value)
-                mediumHapticPlayer.PlayFeedbacks();
+                MMVibrationManager.Haptic(HapticTypes.MediumImpact);
         }
         
-        public void PlayHardHaptic()
+        public void PlayHeavyHaptic()
         {
             if (hapticOn.Value)
-                hardHapticPlayer.PlayFeedbacks();
+                MMVibrationManager.Haptic(HapticTypes.HeavyImpact);
         }
         
         public void PlayRigidHaptic()
         {
             if (hapticOn.Value)
-                rigidHapticPlayer.PlayFeedbacks();
+                MMVibrationManager.Haptic(HapticTypes.RigidImpact);
         }
         
         public void PlaySoftHaptic()
         {
             if (hapticOn.Value)
-                softHapticPlayer.PlayFeedbacks();
+                MMVibrationManager.Haptic(HapticTypes.SoftImpact);
         }
 
         public void PlayMultipleHaptic(int noOfCalls, float delayBetweenCalls)

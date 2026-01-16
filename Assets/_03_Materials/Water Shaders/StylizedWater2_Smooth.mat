@@ -8,13 +8,14 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: StylizedWater2_Smooth
-  m_Shader: {fileID: -6465566751694194690, guid: d7b0192b9bf19c949900035fa781fdc4,
-    type: 3}
+  m_Shader: {fileID: -6465566751694194690, guid: d7b0192b9bf19c949900035fa781fdc4, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
-  - _ADVANCED_SHADING
-  - _CAUSTICS
   - _DISTANCE_NORMALS
+  - _ENVIRONMENTREFLECTIONS_OFF
   - _NORMALMAP
+  - _RECEIVE_SHADOWS_OFF
   - _REFRACTION
   - _SMOOTH_INTERSECTION
   - _WAVES
@@ -27,12 +28,14 @@ Material:
   - _VERTEXCOLORWAVEFLATTENING_ON
   - _WORLDSPACEUV_ON
   - _ZCLIP_ON
+  - _ZWRITE_ON
   m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
+  m_EnableInstancingVariants: 1
   m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
+  m_CustomRenderQueue: 3006
   stringTagMap: {}
   disabledShaderPasses: []
+  m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
@@ -142,7 +145,7 @@ Material:
     - _CausticsBrightness: 2
     - _CausticsChromance: 1
     - _CausticsDistortion: 0.118
-    - _CausticsOn: 1
+    - _CausticsOn: 0
     - _CausticsSpeed: 0.1
     - _CausticsTiling: 0.12000031
     - _ColorAbsorption: 0
@@ -161,7 +164,7 @@ Material:
     - _DstBlend: 0
     - _EdgeFade: 10
     - _EnvironmentReflections: 1
-    - _EnvironmentReflectionsOn: 1
+    - _EnvironmentReflectionsOn: 0
     - _FlatShadingOn: 0
     - _FlowSpeed: 1
     - _FoamBaseAmount: 0.824
@@ -205,7 +208,7 @@ Material:
     - _NormalMap: 1
     - _NormalMapOn: 1
     - _NormalSpeed: 1
-    - _NormalStrength: 0.225
+    - _NormalStrength: 0.543
     - _NormalSubSpeed: -0.8
     - _NormalSubTiling: 0.5
     - _NormalTiling: 0.29999995
@@ -218,7 +221,7 @@ Material:
     - _PointSpotLightReflectionStrength: 10
     - _QueueOffset: 0
     - _ReceiveDynamicEffects: 1
-    - _ReceiveShadows: 1
+    - _ReceiveShadows: 0
     - _ReflectionBlur: 0
     - _ReflectionDistortion: 0.1
     - _ReflectionFresnel: 5
@@ -234,8 +237,8 @@ Material:
     - _RimTiling: 0.025
     - _RiverModeOn: 0
     - _SHARP_INERSECTIONOn: 1
-    - _ShadingMode: 1
-    - _ShadowStrength: 0.554
+    - _ShadingMode: 0
+    - _ShadowStrength: 0.658
     - _ShoreLineLength: 0
     - _ShoreLineWaveDistance: 23
     - _ShoreLineWaveStr: 1
@@ -249,7 +252,7 @@ Material:
     - _Smoothness: 0.5
     - _SmoothnessTextureChannel: 0
     - _SparkleIntensity: 5
-    - _SparkleSize: 0.759
+    - _SparkleSize: 0.592
     - _SpecularHighlights: 1
     - _SpecularReflectionsOn: 1
     - _Speed: 1
@@ -285,13 +288,13 @@ Material:
     - _WorkflowMode: 1
     - _WorldSpaceUV: 1
     - _ZClip: 1
-    - _ZWrite: 0
+    - _ZWrite: 1
     m_Colors:
     - _BaseColor: {r: 0, g: 0.2523394, b: 0.6603774, a: 1}
     - _Color: {r: 0.5, g: 0.5, b: 0.5, a: 1}
     - _DepthMapBounds: {r: -402.3, g: -459.43, b: 0.0012693577, a: 0}
     - _Direction: {r: -1, g: -1, b: 0, a: 0}
-    - _DistanceNormalsFadeDist: {r: 0, g: 67.37639, b: 0, a: 0}
+    - _DistanceNormalsFadeDist: {r: 117.40891, g: 184.78522, b: 0, a: 0}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _FoamColor: {r: 1, g: 1, b: 1, a: 0.6862745}
     - _FoamTiling: {r: 0.1, g: 0.1, b: 0, a: 0}

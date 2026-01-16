@@ -73,6 +73,7 @@ namespace _01_Scripts.Gameplay
 
         public void CallUpgrade()
         {
+            HapticCaller.Instance.PlayLightHaptic();
             _upgradeReference.TryBuyUpgrade();
         }
         
