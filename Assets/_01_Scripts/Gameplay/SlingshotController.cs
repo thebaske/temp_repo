@@ -37,7 +37,8 @@ namespace _01_Scripts.Gameplay
         public float limitStretchBack;
         public float dragSensitivity;
         public float yOffsetForLaunch = 0f;
-
+        [SerializeField] private float hapticPlayIntervals;
+        
         // ---- Public ----
         public bool CanLaunch { get; set; }
 
@@ -50,6 +51,8 @@ namespace _01_Scripts.Gameplay
         private bool _isDragging;
         private bool _isProjectileLaunched;
         private InputManager _inputManager;
+        
+        private Coroutine _hapticCoroutine;
 
         private void Awake()
         {
@@ -79,7 +82,10 @@ namespace _01_Scripts.Gameplay
         private void OnPressEnd(Vector2 obj)
         {
             if (_isDragging)
+            {
                 Release();
+                StopCoroutine(_hapticCoroutine);
+            }
         }
 
         private void Start()
@@ -109,6 +115,8 @@ namespace _01_Scripts.Gameplay
                     _isDragging = true;
 
                     SoundManager.Instance.ActivateSlingshotStretchSfx(true);
+                    
+                    _hapticCoroutine = StartCoroutine(HapticFeedbackRoutine());
                 }
             }
         }
@@ -170,6 +178,14 @@ namespace _01_Scripts.Gameplay
             //UpdateRubberVisuals(_projectileStartPos);
         }
 
+        private IEnumerator HapticFeedbackRoutine()
+        {
+            while (true)
+            {
+                HapticCaller.Instance.PlayLightHaptic();
+                yield return new WaitForSeconds(hapticPlayIntervals);
+            }
+        }
 
         private float highestNumber = 0;
         [SerializeField] private float currentDistance;
