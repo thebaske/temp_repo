@@ -5,7 +5,7 @@ using _01_Scripts.Managers;
 using BasicTools.InjectorMaster;
 using UnityEngine;
 using UnityEngine.UI;
-
+using Sirenix.OdinInspector;
 namespace GameSystems.Onboard
 {
     public class OnboardHandler : MonoBehaviour
@@ -25,6 +25,12 @@ namespace GameSystems.Onboard
             }
         }
 
+        [Button("Delete onboard prefs")]
+        private void DeletePrefs()
+        {
+            PlayerPrefs.DeleteKey(onboardSlide);
+            PlayerPrefs.DeleteKey(onboardBooster);
+        }
         private void InjectPlayFlow(PlayFlowManagement obj)
         {
             playFlow = obj;
