@@ -12,7 +12,6 @@ Material:
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
-  - _ALPHATEST_ON
   - _BUILTIN_SURFACE_TYPE_TRANSPARENT
   - _SURFACE_TYPE_TRANSPARENT
   m_InvalidKeywords:
@@ -20,14 +19,14 @@ Material:
   - _GLOSSYREFLECTIONS_OFF
   - _SPECULARHIGHLIGHTS_OFF
   m_LightmapFlags: 1
-  m_EnableInstancingVariants: 0
+  m_EnableInstancingVariants: 1
   m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
+  m_CustomRenderQueue: 3050
   stringTagMap:
     RenderType: Transparent
   disabledShaderPasses:
-  - DepthOnly
   - SHADOWCASTER
+  - DepthOnly
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
@@ -50,7 +49,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _AlphaClip: 1
+    - _AlphaClip: 0
     - _AlphaToMask: 0
     - _Alpha_Clip_Threshold: 0
     - _BUILTIN_AlphaClip: 0
@@ -70,14 +69,14 @@ Material:
     - _Camera_Fade_Near: 0
     - _Camera_Fade_Smoothness: 1.5
     - _CastShadows: 0
-    - _Cull: 2
+    - _Cull: 0
     - _Cutoff: 0.13
     - _DetailNormalMapScale: 1
     - _DstBlend: 10
     - _Enable_Camera_Fade: 0
     - _Enable_Emission: 0
     - _Enable_Scene_Fog: 0
-    - _Enable_Soft_Particles: 1
+    - _Enable_Soft_Particles: 0
     - _GlossMapScale: 1
     - _Glossiness: 0
     - _GlossyReflections: 0
@@ -87,15 +86,17 @@ Material:
     - _OcclusionStrength: 1
     - _Parallax: 0.02
     - _QueueControl: 0
-    - _QueueOffset: 0
+    - _QueueOffset: 50
     - _SmoothnessTextureChannel: 0
-    - _Soft_Distance: 1
-    - _Soft_Power: 1.09
+    - _Soft_Distance: 0.996
+    - _Soft_Power: 9.2
     - _SpecularHighlights: 0
     - _SrcBlend: 5
     - _Surface: 1
     - _UVSec: 0
-    - _ZTest: 4
+    - _Use_View_Edge_Compensation: 1
+    - _ViewEdgePower: 1
+    - _ZTest: 3
     - _ZWrite: 0
     - _ZWriteControl: 0
     m_Colors:
