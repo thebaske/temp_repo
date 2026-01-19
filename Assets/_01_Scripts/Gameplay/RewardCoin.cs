@@ -15,7 +15,12 @@ namespace _01_Scripts.Gameplay
 
         public void MoveUpAndEnableCollider(float upDistance, float upDuration, Ease upEase)
         {
-            transform.DOMoveY(transform.position.y + upDistance, upDuration).SetEase(upEase).OnComplete(() =>  myCollider.enabled = true);
+            transform.DOMoveY(transform.position.y + upDistance, upDuration)
+                .SetEase(upEase)
+                .SetLink(gameObject)
+                .OnComplete(() =>  myCollider.enabled = true);
         }
+        
+        public void EnableCollider(bool state) => myCollider.enabled = state;
     }
 }

@@ -126,6 +126,8 @@ MonoBehaviour:
   spawnMoveUpDistance: 5
   spawnMoveUpDuration: 0.2
   spawnMoveUpEase: 6
+  moveToUiDuration: 0.5
+  movetoUiEase: 4
 --- !u!1 &1463529023863975757
 GameObject:
   m_ObjectHideFlags: 0
@@ -347,7 +349,7 @@ MonoBehaviour:
   slingshotController: {fileID: 0}
   rewardSpawner: {fileID: 4787538286285161586}
   rewardPerMeter: 1
-  rewardScreenShowDelay: 3
+  levelEndGemReward: 0
   launchControlsDelay: 1
   premiumCurrencyRewardChance: 30
   premiumCurrencyRewardAmountMin: 1
@@ -669,6 +671,7 @@ MonoBehaviour:
   upBoostPerLevel: 5
   baseUpBoostTime: 2
   upBoostTimePerLevel: 0.5
+  UsingBooster: 0
 --- !u!1 &7880423919588997784
 GameObject:
   m_ObjectHideFlags: 0

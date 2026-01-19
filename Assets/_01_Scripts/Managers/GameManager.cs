@@ -17,7 +17,7 @@ namespace _01_Scripts.Managers
 
         [Header("Settings")] 
         [SerializeField] private int rewardPerMeter;
-        [SerializeField] private float rewardScreenShowDelay;
+        [SerializeField] private int levelEndGemReward;
         [SerializeField] private float launchControlsDelay;
         [SerializeField] private float premiumCurrencyRewardChance;
         [SerializeField] private int premiumCurrencyRewardAmountMin;
@@ -25,6 +25,7 @@ namespace _01_Scripts.Managers
         
         private PlayFlowManagement playFlowManagement;
         public int TotalReward { get; private set; }
+        public int PremiumReward { get; private set; }
 
         private UpgradeProgress _multiplierUpgrade;
         
@@ -72,25 +73,21 @@ namespace _01_Scripts.Managers
             TotalReward = (int)((DistanceTracker.Instance.CurrentDistance * rewardPerMeter) * _multiplierUpgrade.GetValue());
             
             bool givePremiumReward = Random.Range(0f, 100f) < premiumCurrencyRewardChance;
-            int premiumReward = Random.Range(premiumCurrencyRewardAmountMin, premiumCurrencyRewardAmountMax);
-            
-            rewardSpawner.SpawnDefaultCoinReward(Projectile.Instance.GetRagdollRoot().transform.position);
+            PremiumReward = givePremiumReward ? Random.Range(premiumCurrencyRewardAmountMin, premiumCurrencyRewardAmountMax) : 0;
             
             if (givePremiumReward)
                 rewardSpawner.SpawnGemReward(Projectile.Instance.GetRagdollRoot().transform.position);
-            
-            DOVirtual.DelayedCall(rewardScreenShowDelay, () =>
+
+            rewardSpawner.SpawnDefaultCoinReward(Projectile.Instance.GetRagdollRoot().transform.position, () =>
             {
                 GameEndCanvas.Instance.OpenPanel();
                 GameEndCanvas.Instance.SetRewardText(TotalReward);
                 
                 if (givePremiumReward)
                 {
-                    GameEndCanvas.Instance.ShowPremiumCurrencyReward(premiumReward);
-                    Bank.Instance.AddPremiumGems(premiumReward);
+                    GameEndCanvas.Instance.ShowPremiumCurrencyReward(PremiumReward);
                 }
-                
-            }, false).SetLink(gameObject);
+            });
             
             CurrencyCanvas.Instance.OpenPanel();
             
