@@ -54,7 +54,10 @@ namespace _01_Scripts.Gameplay
 
             // Map to animation speed
             float animSpeed = Mathf.Lerp(minAnimSpeed, maxAnimSpeed, t);
-            animator.SetFloat(GliderSpeed, animSpeed);
+            if (animator != null)
+            {
+                animator.SetFloat(GliderSpeed, animSpeed);
+            }
         }
     }
 }

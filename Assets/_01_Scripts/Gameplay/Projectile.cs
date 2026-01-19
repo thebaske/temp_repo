@@ -13,7 +13,7 @@ namespace _01_Scripts.Gameplay
     {
         private static readonly int Bump = Animator.StringToHash("Bump");
         private static readonly int FlyIdle = Animator.StringToHash("FlyIdle");
-
+        public Action UsingBoosterEvent;
         [Header("References General")]
         public RagdollActivator ragdollActivator;
         [SerializeField] private SteerLean spineLean;
@@ -463,16 +463,22 @@ namespace _01_Scripts.Gameplay
             StartCoroutine(ApplyForceRoutine(force, duration, forceMode));
         }
 
+        public bool UsingBooster = false;
         private IEnumerator ApplyForceRoutine(Vector3 force, float duration, ForceMode forceMode)
         {
             float elapsed = 0f;
 
             while (elapsed < duration)
             {
+                UsingBooster = true;
                 _rb.AddForce(force, forceMode);
+                UsingBoosterEvent?.Invoke();
                 elapsed += Time.fixedDeltaTime;
                 yield return new WaitForFixedUpdate();
             }
+
+            UsingBooster = false;
+            UsingBoosterEvent?.Invoke();
         }
         
         private void SetToKinematic(bool state)
