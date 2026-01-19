@@ -46,7 +46,6 @@ namespace _01_Scripts.Gameplay
         [Tooltip("Pixels for full input")] [SerializeField] private float maxDragDistance;
 
         [Header("For Test")] 
-
         public bool disableReturnToDefault;
         
         public bool IsLaunched { get; set; }
@@ -70,6 +69,7 @@ namespace _01_Scripts.Gameplay
         private bool _rbYVelocityUp;
         [TrackValue]private float _horizontalInput;
         private Vector2 _startPressPos;
+        private bool _isInFinishLineState;
 
         private Vector3 _lookCorrectionVector;
         // Events
@@ -220,6 +220,8 @@ namespace _01_Scripts.Gameplay
                 Crash();
             }
 
+            ApplyCheatForce();
+            
             // Airborne boost from upgrade
             ApplyAirborneBoost();
 
@@ -230,6 +232,13 @@ namespace _01_Scripts.Gameplay
             ApplyBoardBoost();
 
             ControlFlying();
+        }
+
+        public float cheatForceAmount;
+        
+        private void ApplyCheatForce()
+        {
+            _rb.AddForce(Vector3.up * cheatForceAmount, ForceMode.Acceleration);
         }
 
         private void LateUpdate()
@@ -296,6 +305,8 @@ namespace _01_Scripts.Gameplay
 
         private void ApplyBoardDrag()
         {
+            if (_isInFinishLineState) return;
+            
             // Airborne (not on water / not grounded): use air drag
             if (!_isOnWater && !_isOnGround)
             {
@@ -449,6 +460,13 @@ namespace _01_Scripts.Gameplay
                 elapsed += Time.fixedDeltaTime;
                 yield return new WaitForFixedUpdate();
             }
+        }
+
+        public void SetToFinishLineState()
+        {
+            ragdollActivator.EnableCollider(false);
+            _isInFinishLineState = true;
+            _rb.drag = 0f;
         }
         
         private void SetToKinematic(bool state)
