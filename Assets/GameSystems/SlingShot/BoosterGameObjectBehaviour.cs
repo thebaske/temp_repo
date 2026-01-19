@@ -9,7 +9,8 @@ namespace GameSystems.SlingShot
     {
         [SerializeField] private UpgradeModel[] allUpgrades;
         [SerializeField] private int activeBoosterIndex = 0;
-        [SerializeField] private Projectile projectile;
+        
+        [SerializeField] private BoosterUpgrade boosterUpgrade;
         private void OnEnable()
         {
             StartCoroutine(AwaitInitialization());
@@ -57,7 +58,7 @@ namespace GameSystems.SlingShot
 
         private void UseBooster()
         {
-            if (projectile.UsingBooster)
+            if (boosterUpgrade.UsingBooster)
             {
                 if (!allUpgrades[activeBoosterIndex].IsModelActive)
                 {
@@ -69,6 +70,12 @@ namespace GameSystems.SlingShot
                 BoosterUsed();
             }
         }
+
+        private void OnDisable()
+        {
+            boosterUpgrade.UsingBoosterEvent -= UseBooster;
+        }
+
         private void Initialize()
         {
             for (int i = 0; i < allUpgrades.Length; i++)
@@ -79,7 +86,7 @@ namespace GameSystems.SlingShot
                 }
             }
 
-            projectile.UsingBoosterEvent += UseBooster;
+            boosterUpgrade.UsingBoosterEvent += UseBooster;
             DisableBoosters();
         }
     }

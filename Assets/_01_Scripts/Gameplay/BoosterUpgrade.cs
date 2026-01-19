@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using _01_Scripts.Ui;
 using UnityEngine;
@@ -6,12 +7,13 @@ namespace _01_Scripts.Gameplay
 {
     public class BoosterUpgrade : UpgradeProgress
     {
+        public Action UsingBoosterEvent;
         [Header("Airborne Up Boost Timed")]
         [SerializeField] private float baseUpBoost;
         [SerializeField] private float upBoostPerLevel;
         [SerializeField] private float baseUpBoostTime;
         [SerializeField] private float upBoostTimePerLevel;
-        
+        public bool UsingBooster = false;
         protected override void OnLevelChangedInternal()
         {
         }
@@ -41,6 +43,24 @@ namespace _01_Scripts.Gameplay
             float duration = baseUpBoostTime + upBoostTimePerLevel * GetTotalLevels();
             
             Projectile.Instance.ApplyOutsideTimedForce(force, duration, ForceMode.Acceleration);
+            UsingBooster = false;
+            UsingBoosterEvent?.Invoke();
+            StartCoroutine(UsingBoosterWorker(duration));
+
+        }
+
+        IEnumerator UsingBoosterWorker(float duration)
+        {
+            while (duration >= 0f)
+            {
+                duration -= Time.deltaTime;
+                UsingBooster = true;
+                UsingBoosterEvent?.Invoke();
+                yield return null;
+            }
+
+            UsingBooster = false;
+            UsingBoosterEvent?.Invoke();
         }
     }
 }
