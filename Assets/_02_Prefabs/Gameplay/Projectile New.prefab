@@ -11904,6 +11904,7 @@ GameObject:
   - component: {fileID: 3733295463375386442}
   - component: {fileID: 1430180480995323468}
   - component: {fileID: 5283034845071619406}
+  - component: {fileID: 4181431961470501817}
   m_Layer: 7
   m_Name: Projectile New
   m_TagString: Water
@@ -11997,10 +11998,7 @@ MonoBehaviour:
   returnForce: 15
   rotationReturnSpeed: 4
   maxDragDistance: 200
-  boardsHolder: {fileID: 3886782886163304590}
-  gliderHolder: {fileID: 6576583416338163052}
   disableReturnToDefault: 1
-  useBoardGliderDisabler: 1
   controlTaken: 0
 --- !u!114 &2197628766431934102
 MonoBehaviour:
@@ -12095,6 +12093,22 @@ MonoBehaviour:
   maxLeanAngle: 35
   leanSmoothing: 40
   steerInput: 0
+--- !u!114 &4181431961470501817
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7207151983021030093}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b712a06d1a5d01245a96b6d8e293799d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  groundRaycaster: {fileID: 1430180480995323468}
+  boardsHolder: {fileID: 3886782886163304590}
+  gliderHolder: {fileID: 6576583416338163052}
+  distanceFromGroundToEnableGlider: 5
 --- !u!1 &7462435957229994942
 GameObject:
   m_ObjectHideFlags: 0

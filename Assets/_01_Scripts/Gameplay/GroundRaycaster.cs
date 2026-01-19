@@ -1,4 +1,5 @@
 using System;
+using BasicCore.Helpers.TrackValue;
 using BasicTools;
 using UnityEngine;
 
@@ -14,7 +15,7 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private LayerMask environmentLayer, waterLayer, groundLayer, airLayer;
         [SerializeField] private float groundOffset = 2f;
         public bool IsGrounded => grounded;
-        public float GroundDistance => groundDistance;
+        [TrackValue]public float GroundDistance => groundDistance;
         public SurfaceTypes Surface { get; private set; }
         public LayerMask CurrentLayer => currentLayer;
         

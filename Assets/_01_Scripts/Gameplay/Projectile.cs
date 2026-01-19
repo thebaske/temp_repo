@@ -46,10 +46,8 @@ namespace _01_Scripts.Gameplay
         [Tooltip("Pixels for full input")] [SerializeField] private float maxDragDistance;
 
         [Header("For Test")] 
-        [SerializeField] private GameObject boardsHolder;
-        [SerializeField] private GameObject gliderHolder;
+
         public bool disableReturnToDefault;
-        public bool useBoardGliderDisabler;
         
         public bool IsLaunched { get; set; }
         public bool HasCrashed { get; private set; }
@@ -232,8 +230,6 @@ namespace _01_Scripts.Gameplay
             ApplyBoardBoost();
 
             ControlFlying();
-            
-            BoardGliderDisabler();
         }
 
         private void LateUpdate()
@@ -410,26 +406,6 @@ namespace _01_Scripts.Gameplay
                 modelVisual.forward = _rb.velocity;
             }
             
-        }
-
-        private void BoardGliderDisabler()
-        {
-            if (!useBoardGliderDisabler) return;
-
-            if (!_isOnWater && !_isOnGround)
-            {
-                if (!gliderHolder.activeSelf)
-                    gliderHolder.SetActive(true);
-                if (boardsHolder.activeSelf)
-                    boardsHolder.SetActive(false);
-            }
-            else
-            {
-                if (gliderHolder.activeSelf)
-                    gliderHolder.SetActive(false);
-                if (!boardsHolder.activeSelf)
-                    boardsHolder.SetActive(true);
-            }
         }
 
         [SerializeField]private bool controlTaken = false;
