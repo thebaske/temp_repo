@@ -1,4 +1,5 @@
 using System;
+using _01_Scripts.Managers;
 using Cinemachine;
 using UnityEngine;
 
@@ -31,6 +32,7 @@ namespace _01_Scripts.Gameplay
         {
             SwitchToFinishCamera();
             Projectile.Instance.SetToFinishLineState();
+            GameManager.Instance.CallLevelFinished();
         }
     }
 }

@@ -450,25 +450,21 @@ namespace _01_Scripts.Gameplay
             StartCoroutine(ApplyForceRoutine(force, duration, forceMode));
         }
 
-       
         private IEnumerator ApplyForceRoutine(Vector3 force, float duration, ForceMode forceMode)
         {
             float elapsed = 0f;
 
             while (elapsed < duration)
             {
-                
                 _rb.AddForce(force, forceMode);
                 elapsed += Time.fixedDeltaTime;
                 yield return new WaitForFixedUpdate();
             }
-
-            
         }
 
         public void SetToFinishLineState()
         {
-            ragdollActivator.EnableCollider(false);
+            projectileCollider.enabled = false;
             _isInFinishLineState = true;
             _rb.drag = 0f;
         }

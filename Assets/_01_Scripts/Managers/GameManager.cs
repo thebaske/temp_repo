@@ -13,6 +13,7 @@ namespace _01_Scripts.Managers
     {
         [Header("References")]
         [SerializeField] private SlingshotController slingshotController;
+        [SerializeField] private RewardSpawner rewardSpawner;
 
         [Header("Settings")] 
         [SerializeField] private int rewardPerMeter;
@@ -69,15 +70,21 @@ namespace _01_Scripts.Managers
         private void OnCrashStopped()
         {
             TotalReward = (int)((DistanceTracker.Instance.CurrentDistance * rewardPerMeter) * _multiplierUpgrade.GetValue());
-
+            
+            bool givePremiumReward = Random.Range(0f, 100f) < premiumCurrencyRewardChance;
             int premiumReward = Random.Range(premiumCurrencyRewardAmountMin, premiumCurrencyRewardAmountMax);
+            
+            rewardSpawner.SpawnDefaultCoinReward(Projectile.Instance.GetRagdollRoot().transform.position);
+            
+            if (givePremiumReward)
+                rewardSpawner.SpawnGemReward(Projectile.Instance.GetRagdollRoot().transform.position);
             
             DOVirtual.DelayedCall(rewardScreenShowDelay, () =>
             {
                 GameEndCanvas.Instance.OpenPanel();
                 GameEndCanvas.Instance.SetRewardText(TotalReward);
                 
-                if (Random.Range(0f, 100f) < premiumCurrencyRewardChance)
+                if (givePremiumReward)
                 {
                     GameEndCanvas.Instance.ShowPremiumCurrencyReward(premiumReward);
                     Bank.Instance.AddPremiumGems(premiumReward);
@@ -107,6 +114,11 @@ namespace _01_Scripts.Managers
             {
                 slingshotController.CanLaunch = true;
             }, false).SetLink(gameObject);
+        }
+
+        public void CallLevelFinished()
+        {
+            
         }
     }
 }
