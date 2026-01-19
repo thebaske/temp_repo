@@ -46,6 +46,17 @@ namespace _01_Scripts.Gameplay
         protected virtual void Start()
         {
             SaveCaller.Instance.AddSaver(this);
+            GameManager.Instance.OnLevelWon += OnLevelWon;
+        }
+
+        private void OnDisable()
+        {
+            GameManager.Instance.OnLevelWon -= OnLevelWon;
+        }
+
+        private void OnLevelWon()
+        {
+            ResetData();
         }
 
         public void RecalculatePrice()
@@ -127,6 +138,13 @@ namespace _01_Scripts.Gameplay
         {
             CurrentLevel = ES3.Load($"{name}_CurrentLevel", 0);
             CurrentTier = ES3.Load($"{name}_CurrentTier", 0);
+        }
+
+        public void ResetData()
+        {
+            CurrentLevel = 0;
+            CurrentTier = 0;
+            SaveData();
         }
     }
 }

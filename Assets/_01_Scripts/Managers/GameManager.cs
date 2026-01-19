@@ -122,6 +122,8 @@ namespace _01_Scripts.Managers
         {
             OnLevelWon?.Invoke();
             
+            Bank.Instance.ResetMoney();
+            
             PremiumReward = levelEndGemReward;
             
             Vector3 rewardSpawnPos = Projectile.Instance.GetRagdollRoot().transform.position;
