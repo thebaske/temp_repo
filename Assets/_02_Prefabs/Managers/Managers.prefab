@@ -484,6 +484,58 @@ MonoBehaviour:
     unlockTierText: 
   multiplierDefault: 1
   multiplierIncrement: 0.1
+--- !u!1 &6553417040452182541
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6503906982221491932}
+  - component: {fileID: 2744350041864886679}
+  m_Layer: 0
+  m_Name: Level Loader Manager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6503906982221491932
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6553417040452182541}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8490287968754561570}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2744350041864886679
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6553417040452182541}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec7caf07688fc8145a752e0a80b102f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  levelsToLoad:
+  - {fileID: 11400000, guid: ef8b4f358c1246742930fe3ac9e159ba, type: 2}
+  - {fileID: 11400000, guid: c2ab333ff5d07fd4cb2410ea4817d067, type: 2}
+  currentLevelSo: {fileID: 11400000, guid: f9eabeb6f7ddb8d439dfe69c8315b3e9, type: 2}
+  totalCompletedLevelsSo: {fileID: 11400000, guid: 4159950d6fe121144a485ff257490702, type: 2}
+  customLevel: {fileID: 11400000, guid: e4d1fe3890b72274ebbef247437e987d, type: 2}
+  loadCustomLevel: {fileID: 11400000, guid: e5f3bb60782e8ae41a390068c4fa3425, type: 2}
+  levelToLoopBackTo: 1
 --- !u!1 &7504536075189814276
 GameObject:
   m_ObjectHideFlags: 0
@@ -793,6 +845,7 @@ Transform:
   - {fileID: 9143935459547747386}
   - {fileID: 3531187855568471750}
   - {fileID: 6583235715471566010}
+  - {fileID: 6503906982221491932}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &9165069499133867443

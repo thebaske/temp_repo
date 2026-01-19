@@ -123,6 +123,7 @@ namespace _01_Scripts.Managers
             OnLevelWon?.Invoke();
             
             Bank.Instance.ResetMoney();
+            LevelLoaderManager.Instance.UnlockNextLevel();
             
             PremiumReward = levelEndGemReward;
             
