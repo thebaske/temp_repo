@@ -17,17 +17,22 @@ namespace _01_Scripts.Managers
 
         [Header("Settings")] 
         [SerializeField] private int rewardPerMeter;
-        [SerializeField] private int levelEndGemReward;
         [SerializeField] private float launchControlsDelay;
         [SerializeField] private float premiumCurrencyRewardChance;
         [SerializeField] private int premiumCurrencyRewardAmountMin;
         [SerializeField] private int premiumCurrencyRewardAmountMax;
+        
+        [Header("Level end settings")]
+        [SerializeField] private int levelEndGemReward;
+        [SerializeField] private float levelEndSpawnRewardDelay;
         
         private PlayFlowManagement playFlowManagement;
         public int TotalReward { get; private set; }
         public int PremiumReward { get; private set; }
 
         private UpgradeProgress _multiplierUpgrade;
+
+        public Action OnLevelWon;
         
         public static GameManager Instance { get; private set; }
         
@@ -115,7 +120,22 @@ namespace _01_Scripts.Managers
 
         public void CallLevelFinished()
         {
+            OnLevelWon?.Invoke();
             
+            PremiumReward = levelEndGemReward;
+            
+            Vector3 rewardSpawnPos = Projectile.Instance.GetRagdollRoot().transform.position;
+
+            DOVirtual.DelayedCall(levelEndSpawnRewardDelay, () =>
+            {
+                CurrencyCanvas.Instance.OpenPanel();
+                
+                rewardSpawner.SpawnGemReward(rewardSpawnPos, () =>
+                {
+                    GameFinishLineCanvas.Instance.OpenPanel();
+                    GameFinishLineCanvas.Instance.ShowPremiumCurrencyReward(PremiumReward);
+                });
+            }).SetLink(gameObject);
         }
     }
 }

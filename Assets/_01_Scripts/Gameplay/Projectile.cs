@@ -266,7 +266,7 @@ namespace _01_Scripts.Gameplay
 
         public void Crash()
         {
-            if (HasCrashed) return;
+            if (HasCrashed || _isInFinishLineState) return;
 
             spineLean.enabled = false;
 
@@ -464,7 +464,6 @@ namespace _01_Scripts.Gameplay
 
         public void SetToFinishLineState()
         {
-            projectileCollider.enabled = false;
             _isInFinishLineState = true;
             _rb.drag = 0f;
         }

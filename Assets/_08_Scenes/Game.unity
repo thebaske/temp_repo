@@ -2464,6 +2464,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 45e653bab7fb20e499bda25e1b646fea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1258886858 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8782216760974535514, guid: 5ddfc9281830ad14e9dc577d8212e5a0, type: 3}
+  m_PrefabInstance: {fileID: 9026350212741756912}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45e653bab7fb20e499bda25e1b646fea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1282704544
 GameObject:
   m_ObjectHideFlags: 0
@@ -3574,6 +3585,63 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!1001 &1448622520
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2041510823547561211, guid: 5ab2f07ab1ae7944bb88f02a8e447671, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -217
+      objectReference: {fileID: 0}
+    - target: {fileID: 2041510823547561211, guid: 5ab2f07ab1ae7944bb88f02a8e447671, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -201
+      objectReference: {fileID: 0}
+    - target: {fileID: 2041510823547561211, guid: 5ab2f07ab1ae7944bb88f02a8e447671, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 691
+      objectReference: {fileID: 0}
+    - target: {fileID: 2041510823547561211, guid: 5ab2f07ab1ae7944bb88f02a8e447671, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7070699
+      objectReference: {fileID: 0}
+    - target: {fileID: 2041510823547561211, guid: 5ab2f07ab1ae7944bb88f02a8e447671, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.70706916
+      objectReference: {fileID: 0}
+    - target: {fileID: 2041510823547561211, guid: 5ab2f07ab1ae7944bb88f02a8e447671, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.0072612083
+      objectReference: {fileID: 0}
+    - target: {fileID: 2041510823547561211, guid: 5ab2f07ab1ae7944bb88f02a8e447671, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.0072612017
+      objectReference: {fileID: 0}
+    - target: {fileID: 2041510823547561211, guid: 5ab2f07ab1ae7944bb88f02a8e447671, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 2041510823547561211, guid: 5ab2f07ab1ae7944bb88f02a8e447671, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2041510823547561211, guid: 5ab2f07ab1ae7944bb88f02a8e447671, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -1.177
+      objectReference: {fileID: 0}
+    - target: {fileID: 5457648187046827508, guid: 5ab2f07ab1ae7944bb88f02a8e447671, type: 3}
+      propertyPath: m_Name
+      value: Finish Line Test
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 5ab2f07ab1ae7944bb88f02a8e447671, type: 3}
 --- !u!1 &1519233658
 GameObject:
   m_ObjectHideFlags: 0
@@ -6299,6 +6367,7 @@ PrefabInstance:
     m_RemovedGameObjects:
     - {fileID: 2562904029226213250, guid: d73bc78acb1577e4fac79bc7bff4a4fe, type: 3}
     - {fileID: 6242331581474719241, guid: d73bc78acb1577e4fac79bc7bff4a4fe, type: 3}
+    - {fileID: 3973695742243249583, guid: d73bc78acb1577e4fac79bc7bff4a4fe, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 3505603526934263537, guid: d73bc78acb1577e4fac79bc7bff4a4fe, type: 3}
       insertIndex: 30
@@ -7856,6 +7925,10 @@ PrefabInstance:
       propertyPath: upgradesCam
       value: 
       objectReference: {fileID: 1990628067}
+    - target: {fileID: 7810843215862169025, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: finishLineCam
+      value: 
+      objectReference: {fileID: 1258886858}
     - target: {fileID: 7810843215862169025, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: flagReference
       value: 
@@ -16071,6 +16144,10 @@ PrefabInstance:
     - target: {fileID: 2958677875813928615, guid: f3fcc76c48f18bb4f9f0b32a144b87a4, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3118235496799527292, guid: f3fcc76c48f18bb4f9f0b32a144b87a4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 3218791784243577092, guid: f3fcc76c48f18bb4f9f0b32a144b87a4, type: 3}
       propertyPath: m_AnchorMax.y
@@ -37160,3 +37237,4 @@ SceneRoots:
   - {fileID: 505218974}
   - {fileID: 6405222612480100602}
   - {fileID: 1702652919}
+  - {fileID: 1448622520}

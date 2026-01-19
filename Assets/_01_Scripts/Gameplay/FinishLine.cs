@@ -7,6 +7,8 @@ namespace _01_Scripts.Gameplay
 {
     public class FinishLine : MonoBehaviour
     {
+        [SerializeField] private MeshRenderer finishLineMeshRenderer;
+        
         private CinemachineVirtualCamera _finishLineCam;
         private CinemachineBrain _brain;
 
@@ -30,6 +32,7 @@ namespace _01_Scripts.Gameplay
         
         private void OnTriggerEnter(Collider other)
         {
+            finishLineMeshRenderer.enabled = false;
             SwitchToFinishCamera();
             Projectile.Instance.SetToFinishLineState();
             GameManager.Instance.CallLevelFinished();

@@ -1,4 +1,5 @@
 using System;
+using _01_Scripts.Managers;
 using UnityEngine;
 
 namespace _01_Scripts.Gameplay
@@ -11,12 +12,14 @@ namespace _01_Scripts.Gameplay
         {
             Projectile.Instance.OnLaunched += OnLaunched;
             Projectile.Instance.OnCrashed += OnCrashed;
+            GameManager.Instance.OnLevelWon += OnLevelWon;
         }
 
         private void OnDisable()
         {
             Projectile.Instance.OnLaunched -= OnLaunched;
             Projectile.Instance.OnCrashed -= OnCrashed;
+            GameManager.Instance.OnLevelWon -= OnLevelWon;
         }
 
         private void OnCrashed()
@@ -27,6 +30,11 @@ namespace _01_Scripts.Gameplay
         private void OnLaunched()
         {
             speedParticle.Play();
+        }
+
+        private void OnLevelWon()
+        {
+            speedParticle.Stop();
         }
     }
 }
