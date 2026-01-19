@@ -11,6 +11,7 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private CinemachineVirtualCamera launchCam;
         [SerializeField] private CinemachineVirtualCamera flyCam;
         [SerializeField] private CinemachineVirtualCamera dieCam;
+        [SerializeField] private CinemachineVirtualCamera finishLineCam;
         [SerializeField] private CinemachineVirtualCamera boardUpgradeCam;
         [SerializeField] private CinemachineVirtualCamera gliderUpgradeCam;
         [SerializeField] private CinemachineVirtualCamera slingshotUpgradeCam;
@@ -135,6 +136,11 @@ namespace _01_Scripts.Gameplay
         {
             ChangeToCamera(dieCam);
         }
+        
+        public void UseFinishLineCam()
+        {
+            ChangeToCamera(finishLineCam);
+        }
 
         public void UseBoardUpgradeCam()
         {
@@ -167,5 +173,7 @@ namespace _01_Scripts.Gameplay
         {
             _followSource = source;
         }
+        
+        public CinemachineVirtualCamera GetFinishLineCam() => finishLineCam;
     }
 }
