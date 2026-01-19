@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using _01_Scripts.Gameplay;
 using UnityEngine;
 
@@ -11,13 +12,34 @@ namespace GameSystems.SlingShot
         [SerializeField] private Projectile projectile;
         private void OnEnable()
         {
+            StartCoroutine(AwaitInitialization());
+        }
+
+        private bool ModelsInitialized()
+        {
+            for (int i = 0; i < allUpgrades.Length; i++)
+            {
+                if (!allUpgrades[i].IsInitialized)
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+        IEnumerator AwaitInitialization()
+        {
+            
+            while (!ModelsInitialized())
+            {
+                yield return null;
+            }
             allUpgrades = GetComponentsInChildren<UpgradeModel>();
             if (allUpgrades != null && allUpgrades.Length > 0)
             {
                 Initialize();
             }
         }
-
         void DisableBoosters()
         {
             allUpgrades[activeBoosterIndex].ActivateModel(false);
@@ -37,7 +59,7 @@ namespace GameSystems.SlingShot
         {
             if (projectile.UsingBooster)
             {
-                if (!allUpgrades[activeBoosterIndex].IsActive)
+                if (!allUpgrades[activeBoosterIndex].IsModelActive)
                 {
                     EnableBooster();
                 }
@@ -51,7 +73,7 @@ namespace GameSystems.SlingShot
         {
             for (int i = 0; i < allUpgrades.Length; i++)
             {
-                if (allUpgrades[i].IsActive)
+                if (allUpgrades[i].IsModelActive)
                 {
                     activeBoosterIndex = i;
                 }
