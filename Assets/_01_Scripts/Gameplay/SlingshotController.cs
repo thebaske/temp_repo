@@ -266,15 +266,15 @@ namespace _01_Scripts.Gameplay
             return Mathf.Pow(2, -10 * t) * Mathf.Sin((t - p / 4) * (2 * Mathf.PI) / p) + 1;
         }
 
-        private void OnDrawGizmos()
-        {
-            // if (launcher == null || launchPoint == null) return;
-
-            Gizmos.color = Color.red;
-            Gizmos.DrawSphere(centerAnchor.position, 1.5f);
-            Gizmos.color = Color.yellow;
-            Gizmos.DrawSphere(centerAnchor.position, 3f);
-            currentDistance = Vector3.Distance(centerAnchor.position, centerAnchor.position);
-        }
+        // private void OnDrawGizmos()
+        // {
+        //     // if (launcher == null || launchPoint == null) return;
+        //
+        //     Gizmos.color = Color.red;
+        //     Gizmos.DrawSphere(centerAnchor.position, 1.5f);
+        //     Gizmos.color = Color.yellow;
+        //     Gizmos.DrawSphere(centerAnchor.position, 3f);
+        //     currentDistance = Vector3.Distance(centerAnchor.position, centerAnchor.position);
+        // }
     }
 }

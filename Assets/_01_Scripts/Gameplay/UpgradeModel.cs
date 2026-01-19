@@ -12,7 +12,7 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private List<Rigidbody> rigidBodiesToActivate;
         private List<Collider> _collidersToActivate = new List<Collider>();
         [SerializeField] private int unlockTier;
-
+        public bool IsActive => _isActive;
         private bool _isActive;
         private UpgradeProgress _upgradeToReactTo;
 
@@ -33,12 +33,12 @@ namespace _01_Scripts.Gameplay
             if (_upgradeToReactTo.CurrentTier == unlockTier)
             {
                 _isActive = true;
-                modelHolder.SetActive(true);
+                ActivateModel(true);
             }
             else
             {
                 _isActive = false;
-                modelHolder.SetActive(false);
+                ActivateModel(false);
             }
             
             Projectile.Instance.OnCrashed += OnCrashed;
@@ -55,16 +55,20 @@ namespace _01_Scripts.Gameplay
             if (_isActive && arg2 != unlockTier)
             {
                 _isActive = false;
-                modelHolder.SetActive(false);
+                ActivateModel(false);
             }
             else if (!_isActive && arg2 == unlockTier)
             {
                 _isActive = true;
-                modelHolder.SetActive(true);
+                ActivateModel(true);
             }
         }
 
-        private void OnCrashed()
+        public void ActivateModel(bool value)
+        {
+            modelHolder.SetActive(value);
+        }
+        public void OnCrashed()
         {
             if (_isActive)
             {
