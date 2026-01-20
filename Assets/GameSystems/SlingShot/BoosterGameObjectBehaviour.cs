@@ -1,7 +1,9 @@
 using System;
 using System.Collections;
 using _01_Scripts.Gameplay;
+using BasicTools;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace GameSystems.SlingShot
 {
@@ -9,7 +11,7 @@ namespace GameSystems.SlingShot
     {
         [SerializeField] private UpgradeModel[] allUpgrades;
         [SerializeField] private int activeBoosterIndex = 0;
-        
+        [SerializeField] private Projectile projectile;
         [SerializeField] private BoosterUpgrade boosterUpgrade;
         private void OnEnable()
         {
@@ -54,8 +56,34 @@ namespace GameSystems.SlingShot
         private void BoosterUsed()
         {
             allUpgrades[activeBoosterIndex].OnCrashed();
+            if (allUpgrades[activeBoosterIndex].TryGetRigidBodiesToActivate(out Rigidbody[] bodies))
+            {
+                for (int i = 0; i < bodies.Length; i++)
+                {
+                    bodies[i].velocity = (projectile.transform.right + projectile.ProjectileVelocity + Vector3.up);
+                }
+
+               // StartCoroutine(ReduceTheBoosterBodiesSize(bodies));
+            }
         }
 
+        IEnumerator ReduceTheBoosterBodiesSize(Rigidbody[] rigidbodies)
+        {
+            float counter = 0.7f;
+            yield return new WaitForSeconds(0.9f);
+            while (counter >= 0f)
+            {
+                float remapped = BTools.RemapValues(0.7f, 0f, 0f, 1f, counter);
+                for (int r = 0; r < rigidbodies.Length; r++)
+                {
+                    rigidbodies[r].transform.localScale =
+                        Vector3.Lerp(rigidbodies[r].transform.localScale, Vector3.zero, counter);
+                }
+
+                counter -= Time.deltaTime;
+                yield return null;
+            }
+        }
         private void UseBooster()
         {
             if (boosterUpgrade.UsingBooster)

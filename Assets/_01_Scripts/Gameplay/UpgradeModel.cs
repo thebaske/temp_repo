@@ -77,6 +77,18 @@ namespace _01_Scripts.Gameplay
         {
             modelHolder.SetActive(value);
         }
+
+        public bool TryGetRigidBodiesToActivate(out Rigidbody[] result)
+        {
+            if (rigidBodiesToActivate != null && rigidBodiesToActivate.Count > 0)
+            {
+                result = rigidBodiesToActivate.ToArray();
+                return true;
+            }
+
+            result = default;
+            return false;
+        }
         public void OnCrashed()
         {
             if (IsModelActive)
