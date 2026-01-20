@@ -72,11 +72,13 @@ namespace _01_Scripts.Gameplay
 
         private void OnPressEnd(Vector2 obj)
         {
-            if (_isDragging)
+            if (_isDragging && PullCapacity >= 0.11f)
             {
                 Release();
                 StopCoroutine(_hapticCoroutine);
             }
+
+            _isDragging = false;
         }
 
         private void Start()
