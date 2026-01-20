@@ -480,5 +480,10 @@ namespace _01_Scripts.Gameplay
         public float GetProjectileVelocity() => ProjectileVelocityMagnitude;
         
         public Transform GetModelVisual() => modelVisual;
+
+        public void ResetRotation()
+        {
+            GetModelVisual().localRotation = Quaternion.identity;
+        }
     }
 }

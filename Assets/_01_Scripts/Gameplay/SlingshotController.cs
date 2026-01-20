@@ -70,15 +70,15 @@ namespace _01_Scripts.Gameplay
             TryBeginDrag();
         }
 
+        private bool launchCriteriaAchieved = false;
         private void OnPressEnd(Vector2 obj)
         {
-            if (_isDragging && PullCapacity >= 0.11f)
+            launchCriteriaAchieved = PullCapacity >= 0.11f;
+            if (_isDragging)
             {
                 Release();
                 StopCoroutine(_hapticCoroutine);
             }
-
-            _isDragging = false;
         }
 
         private void Start()
@@ -145,6 +145,7 @@ namespace _01_Scripts.Gameplay
             _projectileTrans.position = newPos;
             pullCapacity = BasicTools.BTools.RemapValues(limitStretchBack, limitStretchFront, 1f, 0f,
                 (_projectileStartPos - _projectileTrans.position).magnitude);
+            pullCapacity = Mathf.Clamp(pullCapacity, 0f, 1f);
             centerAnchor.position = newPos.WithY(transform.position.y);
         }
 
@@ -153,7 +154,10 @@ namespace _01_Scripts.Gameplay
         private void Release()
         {
             _isDragging = false;
-            _isProjectileLaunched = true;
+            if (launchCriteriaAchieved)
+            {
+                _isProjectileLaunched = true;
+            }
 
             _launchDirection = new Vector3(
                 _projectileStartPos.x - _projectileTrans.position.x,
@@ -161,8 +165,12 @@ namespace _01_Scripts.Gameplay
                 _projectileStartPos.z - _projectileTrans.position.z);
 
             OnLaunchRequest();
+            if (launchCriteriaAchieved)
+            {
+                
+                SoundManager.Instance.PlaySlingshotReleaseSfx();
+            }
             SoundManager.Instance.ActivateSlingshotStretchSfx(false);
-            SoundManager.Instance.PlaySlingshotReleaseSfx();
         }
 
         private IEnumerator HapticFeedbackRoutine()
@@ -225,8 +233,16 @@ namespace _01_Scripts.Gameplay
                     // prevElasticT > 1.0f ensures we don't trigger during the initial pull-forward phase
                     if (prevElasticT > 1.0f && elasticT < prevElasticT)
                     {
-                        launcherBrain.Launch(pullCapacity, _launchDirection, upgradeReference.GetLaunchPower());
-                        launched = true;
+                        if (launchCriteriaAchieved)
+                        {
+                            launcherBrain.Launch(pullCapacity, _launchDirection, upgradeReference.GetLaunchPower());
+                            launched = true;
+                        }
+                        else
+                        {
+                            _projectile.ResetRotation();
+                            pullCapacity = 0;
+                        }
                     }
                     else
                     {
@@ -244,12 +260,19 @@ namespace _01_Scripts.Gameplay
             // Safety: If the frame rate was weird and we never caught the peak, launch at the end
             if (!launched)
             {
-                launcherBrain.Launch(pullCapacity, _launchDirection, upgradeReference.GetLaunchPower());
+                if (launchCriteriaAchieved)
+                {
+                    launcherBrain.Launch(pullCapacity, _launchDirection, upgradeReference.GetLaunchPower());
+                }
             }
 
-            launched = true;
+            if (launchCriteriaAchieved)
+            {
+                launched = true;
+            }
             centerAnchor.position = restTargetPos;
             _launchRoutine = null;
+            pullCapacity = 0f;
         }
 
         /// <summary>
