@@ -197,7 +197,7 @@ namespace _01_Scripts.Gameplay
             }
 
             _lastRbYUpVelocity = Mathf.Max(rbYVelocity, 0);
-
+            transform.rotation = Quaternion.identity;
             if (HasCrashed)
             {
                 if (!_hasStoppedAfterCrash && RagdollVelocity < ragdollStopVelocityThreshold)
@@ -232,6 +232,7 @@ namespace _01_Scripts.Gameplay
             ApplyBoardBoost();
 
             ControlFlying();
+            
         }
 
         public float cheatForceAmount;
@@ -244,6 +245,7 @@ namespace _01_Scripts.Gameplay
         private void LateUpdate()
         {
             SetCorrectionVector();
+            
         }
 
         private void ApplyAirborneBoost()
