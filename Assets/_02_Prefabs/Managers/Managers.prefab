@@ -74,6 +74,60 @@ MonoBehaviour:
   forwardBoostPerLevel: 0.5
   baseForwardBoostTime: 5
   forwardBoostTimePerLevel: 1
+--- !u!1 &772267281168872540
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6583235715471566010}
+  - component: {fileID: 4787538286285161586}
+  m_Layer: 0
+  m_Name: Reward Spawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6583235715471566010
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 772267281168872540}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8490287968754561570}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4787538286285161586
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 772267281168872540}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57163d90ddbff6d4a9c68e48f92652f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  coinToSpawn: {fileID: 6317770375138070230, guid: c0d9428ea61d99648b367884914967da, type: 3}
+  gemToSpawn: {fileID: 7245615401572836147, guid: db445473c8d16944484e065cc928a390, type: 3}
+  noOfCoinsToSpawn: 30
+  noOfGemsToSpawn: 10
+  delayBetweenSpawns: 0.1
+  spawnMoveUpDistance: 5
+  spawnMoveUpDuration: 0.2
+  spawnMoveUpEase: 6
+  moveToUiDuration: 0.5
+  movetoUiEase: 4
 --- !u!1 &1463529023863975757
 GameObject:
   m_ObjectHideFlags: 0
@@ -209,14 +263,14 @@ MonoBehaviour:
     basePrice: 5000
     priceIncreasePerLevel: 400
     unlockTierText: GOT TEST
-  airborneForwardBoost: 5
-  airborneBoostPerLevel: 0.5
+  airborneForwardBoost: 2
+  airborneBoostPerLevel: 0.2
   baseLift: 0
   liftPerLevel: 0.2
   baseUpBoost: 0
   upBoostPerLevel: 0.2
   baseUpBoostTime: 2
-  upBoostTimePerLevel: 0.5
+  upBoostTimePerLevel: 0.2
 --- !u!1 &2822604295631903457
 GameObject:
   m_ObjectHideFlags: 0
@@ -248,6 +302,50 @@ Transform:
   m_Children: []
   m_Father: {fileID: 9143935459547747386}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2904438434619424760
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1355700811697366672}
+  - component: {fileID: 5433367828622672235}
+  m_Layer: 0
+  m_Name: Coin Save
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1355700811697366672
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2904438434619424760}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8490287968754561570}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5433367828622672235
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2904438434619424760}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 844f6502d7942e24ba787909102f3792, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &3446374251376342352
 GameObject:
   m_ObjectHideFlags: 0
@@ -293,12 +391,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   slingshotController: {fileID: 0}
+  rewardSpawner: {fileID: 4787538286285161586}
   rewardPerMeter: 1
-  rewardScreenShowDelay: 3
   launchControlsDelay: 1
   premiumCurrencyRewardChance: 30
   premiumCurrencyRewardAmountMin: 1
   premiumCurrencyRewardAmountMax: 3
+  levelEndGemReward: 10
+  levelEndSpawnRewardDelay: 2
 --- !u!1 &4159270022562826810
 GameObject:
   m_ObjectHideFlags: 0
@@ -428,6 +528,58 @@ MonoBehaviour:
     unlockTierText: 
   multiplierDefault: 1
   multiplierIncrement: 0.1
+--- !u!1 &6553417040452182541
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6503906982221491932}
+  - component: {fileID: 2744350041864886679}
+  m_Layer: 0
+  m_Name: Level Loader Manager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6503906982221491932
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6553417040452182541}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8490287968754561570}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2744350041864886679
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6553417040452182541}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec7caf07688fc8145a752e0a80b102f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  levelsToLoad:
+  - {fileID: 11400000, guid: ef8b4f358c1246742930fe3ac9e159ba, type: 2}
+  - {fileID: 11400000, guid: c2ab333ff5d07fd4cb2410ea4817d067, type: 2}
+  currentLevelSo: {fileID: 11400000, guid: f9eabeb6f7ddb8d439dfe69c8315b3e9, type: 2}
+  totalCompletedLevelsSo: {fileID: 11400000, guid: 4159950d6fe121144a485ff257490702, type: 2}
+  customLevel: {fileID: 11400000, guid: e4d1fe3890b72274ebbef247437e987d, type: 2}
+  loadCustomLevel: {fileID: 11400000, guid: e5f3bb60782e8ae41a390068c4fa3425, type: 2}
+  levelToLoopBackTo: 1
 --- !u!1 &7504536075189814276
 GameObject:
   m_ObjectHideFlags: 0
@@ -481,6 +633,8 @@ MonoBehaviour:
   hudProgressSlider: {fileID: 0}
   startPoint: {fileID: 7707624028850305884}
   endPoint: {fileID: 3734587180549283772}
+  currentFlag: {fileID: 0}
+  bestFlag: {fileID: 0}
   distanceMultiplier: 0.2
   displayFormat: '{0:0}m'
   bestStripAnchorFromX: -78
@@ -533,12 +687,12 @@ MonoBehaviour:
   launchCam: {fileID: 0}
   flyCam: {fileID: 0}
   dieCam: {fileID: 0}
+  finishLineCam: {fileID: 0}
   boardUpgradeCam: {fileID: 0}
   gliderUpgradeCam: {fileID: 0}
   slingshotUpgradeCam: {fileID: 0}
   boosterUpgradeCam: {fileID: 0}
   cameraFollowTarget: {fileID: 0}
-  flagReference: {fileID: 0}
   camMaxDistanceSpeed: 200
   noiseStartSpeed: 100
   maxNoiseAmplitude: 0.6
@@ -614,6 +768,7 @@ MonoBehaviour:
   upBoostPerLevel: 5
   baseUpBoostTime: 2
   upBoostTimePerLevel: 0.5
+  UsingBooster: 0
 --- !u!1 &7880423919588997784
 GameObject:
   m_ObjectHideFlags: 0
@@ -733,6 +888,9 @@ Transform:
   - {fileID: 5899834110542317609}
   - {fileID: 9143935459547747386}
   - {fileID: 3531187855568471750}
+  - {fileID: 6583235715471566010}
+  - {fileID: 6503906982221491932}
+  - {fileID: 1355700811697366672}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &9165069499133867443

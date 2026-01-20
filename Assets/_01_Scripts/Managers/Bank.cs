@@ -68,6 +68,12 @@ namespace _01_Scripts.Managers
         public int GetMoneyAmount() => moneyValueSo.Value;
 
         public bool CanSpendMoney(int amount) => amount <= moneyValueSo.Value;
+        
+        public void ResetMoney()
+        {
+            moneyValueSo.Value = 0;
+            SaveData();
+        }
 
         #endregion
 

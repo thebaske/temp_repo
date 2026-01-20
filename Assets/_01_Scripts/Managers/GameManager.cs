@@ -13,19 +13,26 @@ namespace _01_Scripts.Managers
     {
         [Header("References")]
         [SerializeField] private SlingshotController slingshotController;
+        [SerializeField] private RewardSpawner rewardSpawner;
 
         [Header("Settings")] 
         [SerializeField] private int rewardPerMeter;
-        [SerializeField] private float rewardScreenShowDelay;
         [SerializeField] private float launchControlsDelay;
         [SerializeField] private float premiumCurrencyRewardChance;
         [SerializeField] private int premiumCurrencyRewardAmountMin;
         [SerializeField] private int premiumCurrencyRewardAmountMax;
         
+        [Header("Level end settings")]
+        [SerializeField] private int levelEndGemReward;
+        [SerializeField] private float levelEndSpawnRewardDelay;
+        
         private PlayFlowManagement playFlowManagement;
         public int TotalReward { get; private set; }
+        public int PremiumReward { get; private set; }
 
         private UpgradeProgress _multiplierUpgrade;
+
+        public Action OnLevelWon;
         
         public static GameManager Instance { get; private set; }
         
@@ -69,21 +76,23 @@ namespace _01_Scripts.Managers
         private void OnCrashStopped()
         {
             TotalReward = (int)((DistanceTracker.Instance.CurrentDistance * rewardPerMeter) * _multiplierUpgrade.GetValue());
-
-            int premiumReward = Random.Range(premiumCurrencyRewardAmountMin, premiumCurrencyRewardAmountMax);
             
-            DOVirtual.DelayedCall(rewardScreenShowDelay, () =>
+            bool givePremiumReward = Random.Range(0f, 100f) < premiumCurrencyRewardChance;
+            PremiumReward = givePremiumReward ? Random.Range(premiumCurrencyRewardAmountMin, premiumCurrencyRewardAmountMax) : 0;
+            
+            if (givePremiumReward)
+                rewardSpawner.SpawnGemReward(Projectile.Instance.GetRagdollRoot().transform.position);
+
+            rewardSpawner.SpawnDefaultCoinReward(Projectile.Instance.GetRagdollRoot().transform.position, () =>
             {
                 GameEndCanvas.Instance.OpenPanel();
                 GameEndCanvas.Instance.SetRewardText(TotalReward);
                 
-                if (Random.Range(0f, 100f) < premiumCurrencyRewardChance)
+                if (givePremiumReward)
                 {
-                    GameEndCanvas.Instance.ShowPremiumCurrencyReward(premiumReward);
-                    Bank.Instance.AddPremiumGems(premiumReward);
+                    GameEndCanvas.Instance.ShowPremiumCurrencyReward(PremiumReward);
                 }
-                
-            }, false).SetLink(gameObject);
+            });
             
             CurrencyCanvas.Instance.OpenPanel();
             
@@ -107,6 +116,30 @@ namespace _01_Scripts.Managers
             {
                 slingshotController.CanLaunch = true;
             }, false).SetLink(gameObject);
+        }
+
+        public void CallLevelFinished()
+        {
+            OnLevelWon?.Invoke();
+            
+            Bank.Instance.ResetMoney();
+            LevelLoaderManager.Instance.UnlockNextLevel();
+            CoinSave.Instance.Clear();
+            
+            PremiumReward = levelEndGemReward;
+            
+            Vector3 rewardSpawnPos = Projectile.Instance.GetRagdollRoot().transform.position;
+
+            DOVirtual.DelayedCall(levelEndSpawnRewardDelay, () =>
+            {
+                CurrencyCanvas.Instance.OpenPanel();
+                
+                rewardSpawner.SpawnGemReward(rewardSpawnPos, () =>
+                {
+                    GameFinishLineCanvas.Instance.OpenPanel();
+                    GameFinishLineCanvas.Instance.ShowPremiumCurrencyReward(PremiumReward);
+                });
+            }).SetLink(gameObject);
         }
     }
 }

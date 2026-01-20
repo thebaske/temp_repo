@@ -56,11 +56,5 @@ namespace _01_Scripts.Gameplay
             foreach (var col in _ragdollColliders)
                 col.enabled = enable;
         }
-
-        public void EnableCollider(bool value)
-        {
-            foreach (var col in _ragdollColliders)
-                col.enabled = value;
-        }
     }
 }

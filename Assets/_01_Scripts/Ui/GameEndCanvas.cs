@@ -1,6 +1,6 @@
 using System;
+using _01_Scripts.Gameplay;
 using _01_Scripts.Managers;
-using _01_Scripts.UI;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
@@ -15,9 +15,10 @@ namespace _01_Scripts.Ui
         [SerializeField] private TMP_Text airtimeRewardTxt;
         [SerializeField] private TMP_Text premiumCurrencyRewardTxt;
         [SerializeField] private GameObject premiumCurrencyRewardHolder;
+        [SerializeField] private RectTransform coinCurrencyIcon;
+        [SerializeField] private RectTransform gemCurrencyIcon;
         [SerializeField] private Image coinImage;
         [SerializeField] private float coinFillUpDuration;
-        [SerializeField] private float restartDelay;
 
         private bool _isCollected;
         
@@ -84,18 +85,44 @@ namespace _01_Scripts.Ui
             if (_isCollected) return;
 
             _isCollected = true;
-            
+
             SoundManager.Instance.PlayGameEndRewardCollectSfx();
+
+            Vector3 screenPosOfUI = coinCurrencyIcon.position;
+            screenPosOfUI.z = 10f;
+
+            int noOfFinished = 0;
             
-            CoinsParticlePlayer.Instance.PlayParticleInUiPos(coinImage.transform.position, () =>
+            RewardSpawner.Instance.MoveAllSpawnedCoins(Camera.main.ScreenToWorldPoint(screenPosOfUI), () =>
             {
                 Bank.Instance.AddMoney(GameManager.Instance.TotalReward + AirTimeDisplay.Instance.TotalReward);
+                noOfFinished++;
                 
+                if (noOfFinished == 2)
+                    SceneLoaderManager.Instance.LoadScene(SceneLoaderManager.SceneID.Game);
+            });
+
+            screenPosOfUI = gemCurrencyIcon.position;
+            screenPosOfUI.z = 10f;
+
+            RewardSpawner.Instance.MoveAllSpawnedGems(Camera.main.ScreenToWorldPoint(screenPosOfUI), () =>
+            {
+                Bank.Instance.AddPremiumGems(GameManager.Instance.PremiumReward);
+                noOfFinished++;
+                
+                if (noOfFinished == 2)
+                    SceneLoaderManager.Instance.LoadScene(SceneLoaderManager.SceneID.Game);
+            });
+
+            /*CoinsParticlePlayer.Instance.PlayParticleInUiPos(coinImage.transform.position, () =>
+            {
+                Bank.Instance.AddMoney(GameManager.Instance.TotalReward + AirTimeDisplay.Instance.TotalReward);
+
                 DOVirtual.DelayedCall(restartDelay, () =>
                 {
                     SceneLoaderManager.Instance.LoadScene(SceneLoaderManager.SceneID.Game);
                 }, false).SetLink(gameObject);
-            });
+            });*/
         }
     }
 }
