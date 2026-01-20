@@ -20,7 +20,7 @@ namespace GameSystems.ChestReward
         [SerializeField] private GameObject tapToOpen;
         [SerializeField] private GameObject hideUI;
         [SerializeField] private GameObject trippleIt;
-
+        [SerializeField] private Animator chestAnimation;
         [SerializeField] private GameObject enableNotifications;
         [SerializeField] private DataCenter dataCenter;
         [SerializeField] private bool useAds;
@@ -136,6 +136,8 @@ namespace GameSystems.ChestReward
             Invoke(nameof(ShowTrippleIt), 2f);
             // Hide the button again and restart the cycle
             if(chestButtonUI != null) chestButtonUI.SetActive(false);
+
+            chestAnimation.SetBool("Open", true);
             StartChestCycle(); 
         }
 
