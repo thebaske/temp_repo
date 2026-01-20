@@ -1,4 +1,5 @@
 using System;
+using BasicTools;
 using UnityEngine;
 
 namespace GameSystems.LevelBoundingBox
@@ -7,12 +8,23 @@ namespace GameSystems.LevelBoundingBox
     {
         [SerializeField] private LayerMask layerToHit;
         [SerializeField] private bool levelLegal;
+        [SerializeField] private Vector3 lastKnownLegalLocation;
         private void FixedUpdate()
         {
             RaycastHit[] allHit = new RaycastHit[30];
             int hitCount = Physics.RaycastNonAlloc(transform.position, Vector3.down, allHit, Mathf.Infinity, layerToHit,
                 QueryTriggerInteraction.Ignore);
             levelLegal = hitCount > 0;
+            if (levelLegal)
+            {
+                for (int i = 0; i < hitCount; i++)
+                {
+                    if (BTools.IsInLayerMask(allHit[i].transform.gameObject.layer, layerToHit))
+                    {
+                        lastKnownLegalLocation = allHit[i].point;
+                    }
+                }
+            }
         }
     }
 }

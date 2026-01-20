@@ -213,6 +213,13 @@ namespace BasicTools
             LayerMask mask = 1 << layer;
             return mask;
         }
+        public static bool IsInLayerMask(int layer, LayerMask mask)
+        {
+            // Shift 1 to the left by 'layer' bits to get the bitmask for this specific layer.
+            // Then combine with the mask using bitwise AND (&).
+            // If the result is not zero, the layer is in the mask.
+            return (mask.value & (1 << layer)) != 0;
+        }
         public static void GetWorldHitPointWithFilter(Vector2 screenPosition, out HitInfo hitInfo)
         {
             hitInfo = new HitInfo();
