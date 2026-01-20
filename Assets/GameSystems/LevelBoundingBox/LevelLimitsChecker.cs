@@ -9,6 +9,7 @@ namespace GameSystems.LevelBoundingBox
         [SerializeField] private LayerMask layerToHit;
         [SerializeField] private bool levelLegal;
         [SerializeField] private Vector3 lastKnownLegalLocation;
+        [SerializeField] private bool drawGizmos;
         private void FixedUpdate()
         {
             RaycastHit[] allHit = new RaycastHit[30];
@@ -24,6 +25,15 @@ namespace GameSystems.LevelBoundingBox
                         lastKnownLegalLocation = allHit[i].point;
                     }
                 }
+            }
+        }
+
+        private void OnDrawGizmos()
+        {
+            if (drawGizmos)
+            {
+                Gizmos.color = Color.black;
+                Gizmos.DrawCube(lastKnownLegalLocation, new Vector3(2, 200, 2));
             }
         }
     }
