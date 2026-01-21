@@ -23,7 +23,10 @@ namespace _01_Scripts.Managers
 
             LoadData();
         }
-
+        public void ResetData()
+        {
+            ES3.DeleteKey(SaveKey);
+        }
         public bool IsCollected(string coinId)
         {
             return _collectedCoins.Contains(coinId);

@@ -53,22 +53,26 @@ namespace _01_Scripts.Gameplay
 
         private void UpdateUi()
         {
-            upgradeIcon.sprite = _upgradeReference.GetIcon();
 
-            for (int i = 0; i < upgradeBars.Count; i++)
+            if (upgradeIcon != null && _upgradeReference != null)
             {
-                if (i >= _upgradeReference.CurrentLevel)
-                    upgradeBars[i].color = upgradeBarDefaultColor;
-                else
-                    upgradeBars[i].color = upgradeBarUpgradedColor;
-            }
+                upgradeIcon.sprite = _upgradeReference.GetIcon();
 
-            if (upgradeLevelText != null)
-                upgradeLevelText.text = _upgradeReference.GetTotalLevels().ToString();
-            if (upgradeCostText != null)
-                upgradeCostText.text = _upgradeReference.CurrentPrice.ToString();
-            if (valueDisplayText != null)
-                valueDisplayText.text = $"{valuetextPrefix}{_upgradeReference.GetValue()}";
+                for (int i = 0; i < upgradeBars.Count; i++)
+                {
+                    if (i >= _upgradeReference.CurrentLevel)
+                        upgradeBars[i].color = upgradeBarDefaultColor;
+                    else
+                        upgradeBars[i].color = upgradeBarUpgradedColor;
+                }
+
+                if (upgradeLevelText != null)
+                    upgradeLevelText.text = _upgradeReference.GetTotalLevels().ToString();
+                if (upgradeCostText != null)
+                    upgradeCostText.text = _upgradeReference.CurrentPrice.ToString();
+                if (valueDisplayText != null)
+                    valueDisplayText.text = $"{valuetextPrefix}{_upgradeReference.GetValue()}";
+            }
         }
 
         public void CallUpgrade()

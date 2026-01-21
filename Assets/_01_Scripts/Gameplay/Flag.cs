@@ -17,7 +17,10 @@ namespace _01_Scripts.Gameplay
         {
             LoadData();
         }
-
+        public void ResetData()
+        {
+            ES3.DeleteKey($"{transform.name}_lastSavedPos");
+        }
         private void Start()
         {
             SaveCaller.Instance.AddSaver(this);

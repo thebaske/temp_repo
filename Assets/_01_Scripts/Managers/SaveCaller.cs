@@ -34,6 +34,20 @@ namespace _01_Scripts.Managers
             DontDestroyOnLoad(gameObject);
         }
 
+        public void ResetAll()
+        {
+            for (int i = 0; i < _dataSavers.Count; i++)
+            {
+                _dataSavers[i].ResetData();
+            }
+
+            for (int i = 0; i < _persistantDataSavers.Count; i++)
+            {
+                _persistantDataSavers[i].ResetData();
+            }
+            PlayerPrefs.DeleteAll();
+            ES3.DeleteFile();
+        }
         private void Start()
         {
             SceneLoaderManager.Instance.OnSceneToBeLoaded += OnSceneToBeLoaded;

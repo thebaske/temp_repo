@@ -49,7 +49,11 @@ namespace _01_Scripts.Gameplay
             if (BestDistance > 0f)
                 SetBestDistanceStrip();
         }
-
+        public void ResetData()
+        {
+            ES3.DeleteKey($"{transform.name}_BestDistance");
+            ES3.DeleteKey($"{transform.name}_bestSliderProgress");
+        }
         private void Start()
         {
             SaveCaller.Instance.AddSaver(this);

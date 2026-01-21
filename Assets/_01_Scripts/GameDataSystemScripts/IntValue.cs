@@ -34,6 +34,10 @@ namespace _01_Scripts.GameDataSystemScripts
             Value++;
         }
 
+        public void ResetValue()
+        {
+            value = defaultValue;
+        }
         public void AddAmount(int amount)
         {
             Value += amount;

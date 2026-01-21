@@ -26,7 +26,8 @@ namespace GameSystems.Cheats
 
         public void ResetStats()
         {
-            PlayerPrefs.DeleteAll();
+            
+            SaveCaller.Instance.ResetAll();
             SceneLoaderManager.Instance.LoadScene(sceneToLoad);
         }
         public void OnPointerDown(PointerEventData eventData)

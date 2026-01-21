@@ -1,3 +1,4 @@
+using System;
 using _01_Scripts.Interfaces;
 using _01_Scripts.Managers;
 using Sirenix.OdinInspector;
@@ -26,6 +27,11 @@ namespace _01_Scripts.Gameplay
             _mesh = new Mesh();
             _mesh.name = "Best Distance Strip";
             GetComponent<MeshFilter>().mesh = _mesh;
+        }
+
+        public void ResetData()
+        {
+            ES3.DeleteKey($"{transform.name}_lastZ");
         }
 
         private void Start()
