@@ -1,4 +1,5 @@
 using System;
+using _01_Scripts.Gameplay;
 using BasicTools;
 using UnityEngine;
 
@@ -10,6 +11,8 @@ namespace GameSystems.LevelBoundingBox
         [SerializeField] private bool levelLegal;
         [SerializeField] private Vector3 lastKnownLegalLocation;
         [SerializeField] private bool drawGizmos;
+        [SerializeField] private Projectile projectile;
+        [SerializeField] bool crashed = false;
         private void FixedUpdate()
         {
             RaycastHit[] allHit = new RaycastHit[30];
@@ -24,6 +27,14 @@ namespace GameSystems.LevelBoundingBox
                     {
                         lastKnownLegalLocation = allHit[i].point;
                     }
+                }
+            }
+            else
+            {
+                if (!crashed)
+                {
+                    crashed = true;
+                    projectile.Crash();
                 }
             }
         }
