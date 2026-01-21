@@ -242,6 +242,9 @@ namespace _01_Scripts.Gameplay
                         {
                             _projectile.ResetRotation();
                             pullCapacity = 0;
+                            centerAnchor.localPosition = centerAnchor.localPosition.WithZ(3.68f);
+                            _projectileTrans.position = _projectileStartPos;
+                            elapsed = 50f;
                         }
                     }
                     else
@@ -270,7 +273,16 @@ namespace _01_Scripts.Gameplay
             {
                 launched = true;
             }
-            centerAnchor.position = restTargetPos;
+
+            if (launched)
+            {
+                centerAnchor.position = restTargetPos;
+            }
+            else
+            {
+                centerAnchor.localPosition = centerAnchor.localPosition.WithZ(3.68f);
+                _projectileTrans.position = _projectileStartPos;
+            }
             _launchRoutine = null;
             pullCapacity = 0f;
         }
