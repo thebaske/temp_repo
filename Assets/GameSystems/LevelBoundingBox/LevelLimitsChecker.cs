@@ -13,6 +13,7 @@ namespace GameSystems.LevelBoundingBox
         [SerializeField] private bool drawGizmos;
         [SerializeField] private Projectile projectile;
         [SerializeField] bool crashed = false;
+        [SerializeField] private RagDollClamper ragdollClamper;
         private void FixedUpdate()
         {
             RaycastHit[] allHit = new RaycastHit[30];
@@ -31,10 +32,11 @@ namespace GameSystems.LevelBoundingBox
             }
             else
             {
-                if (!crashed)
+                if (projectile.HasCrashed)
                 {
                     crashed = true;
                     projectile.Crash();
+                    ragdollClamper.TrackPelvis();
                 }
             }
         }

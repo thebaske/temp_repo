@@ -56,5 +56,14 @@ namespace _01_Scripts.Gameplay
             foreach (var col in _ragdollColliders)
                 col.enabled = enable;
         }
+
+        public void DeactivateRagdoll()
+        {
+            SetRagdollState(false);
+        }
+        public Transform GetPelvis()
+        {
+            return characterRoot;
+        }
     }
 }
