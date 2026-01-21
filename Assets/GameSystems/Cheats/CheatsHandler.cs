@@ -7,6 +7,7 @@ namespace GameSystems.Cheats
 {
     public class CheatsHandler : MonoBehaviour, IPointerDownHandler
     {
+        [SerializeField] private SceneLoaderManager.SceneID sceneToLoad;
         [SerializeField]private float lastTimeStamp = 0f;
         [SerializeField] private int counter;
 
@@ -26,7 +27,7 @@ namespace GameSystems.Cheats
         public void ResetStats()
         {
             PlayerPrefs.DeleteAll();
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            SceneLoaderManager.Instance.LoadScene(sceneToLoad);
         }
         public void OnPointerDown(PointerEventData eventData)
         {
@@ -42,7 +43,7 @@ namespace GameSystems.Cheats
                 
             }
 
-            if (counter == 5)
+            if (counter == 4)
             {
                 cheatPanel.SetActive(true);
             }
