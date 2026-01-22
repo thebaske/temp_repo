@@ -8,6 +8,7 @@ namespace GameSystems.PlayFlowStateManagement
     public class PlayFlowReactor : MonoBehaviour
     {
         public UnityEvent OnPlayStateEventTrigger, OnWrongPlaystateEventTrigger;
+        
         [SerializeField] private PlayState ValidPlayStates;
         
         [SerializeField] private PlayFlowManagement playFlow;
