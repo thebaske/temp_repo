@@ -459,7 +459,6 @@ GameObject:
   - component: {fileID: 4789105320652414016}
   - component: {fileID: 1785561848529439617}
   - component: {fileID: 1319006069857092312}
-  - component: {fileID: 3283638177775779527}
   m_Layer: 0
   m_Name: UI
   m_TagString: Untagged
@@ -536,7 +535,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  TargetPlayState: 1
+  TargetPlayState: 01000000
   playFlow: {fileID: 0}
 --- !u!114 &1785561848529439617
 MonoBehaviour:
@@ -580,7 +579,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  TargetPlayState: 0
+  TargetPlayState: 00000000
   playFlow: {fileID: 0}
 --- !u!114 &1319006069857092312
 MonoBehaviour:
@@ -624,51 +623,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  TargetPlayState: 0
-  playFlow: {fileID: 0}
---- !u!114 &3283638177775779527
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 833784335683524395}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 79f6133fe6442a64093d353a760542a2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  OnPlayStateEventTrigger:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 8020772392420133753}
-        m_TargetAssemblyTypeName: _01_Scripts.Ui.CurrencyCanvas, Assembly-CSharp
-        m_MethodName: OpenPanel
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
-  OnWrongPlaystateEventTrigger:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 8020772392420133753}
-        m_TargetAssemblyTypeName: _01_Scripts.Ui.CurrencyCanvas, Assembly-CSharp
-        m_MethodName: ClosePanel
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  TargetPlayState: 3
+  TargetPlayState: 0000000003000000
   playFlow: {fileID: 0}
 --- !u!1 &921498953273941701
 GameObject:
@@ -894,7 +849,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  TargetPlayState: 2
+  TargetPlayState: 02000000
   playFlow: {fileID: 0}
 --- !u!114 &5983353303982856254
 MonoBehaviour:
@@ -1292,7 +1247,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  TargetPlayState: 1
+  TargetPlayState: 01000000
   playFlow: {fileID: 0}
 --- !u!114 &412405819930108728
 MonoBehaviour:
@@ -3417,6 +3372,14 @@ PrefabInstance:
       propertyPath: m_SizeDelta.y
       value: 100
       objectReference: {fileID: 0}
+    - target: {fileID: 2820298406049243491, guid: 4a5dcdc690244f344820bee558987e4b, type: 3}
+      propertyPath: TargetPlayState.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2820298406049243491, guid: 4a5dcdc690244f344820bee558987e4b, type: 3}
+      propertyPath: TargetPlayState.Array.data[0]
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 2999888104848509937, guid: 4a5dcdc690244f344820bee558987e4b, type: 3}
       propertyPath: m_Color.a
       value: 1
@@ -4026,42 +3989,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2002167343738589634}
     m_Modifications:
-    - target: {fileID: 1798828479577794353, guid: b7512cab43f50cc4eadee3c326dd1dcb, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1798828479577794353, guid: b7512cab43f50cc4eadee3c326dd1dcb, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1798828479577794353, guid: b7512cab43f50cc4eadee3c326dd1dcb, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1798828479577794353, guid: b7512cab43f50cc4eadee3c326dd1dcb, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1990028695980154831, guid: b7512cab43f50cc4eadee3c326dd1dcb, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1990028695980154831, guid: b7512cab43f50cc4eadee3c326dd1dcb, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1990028695980154831, guid: b7512cab43f50cc4eadee3c326dd1dcb, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1990028695980154831, guid: b7512cab43f50cc4eadee3c326dd1dcb, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3801894251117565639, guid: b7512cab43f50cc4eadee3c326dd1dcb, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 6988674642900937249, guid: b7512cab43f50cc4eadee3c326dd1dcb, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -4140,22 +4067,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6988674642900937249, guid: b7512cab43f50cc4eadee3c326dd1dcb, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8542785038351776192, guid: b7512cab43f50cc4eadee3c326dd1dcb, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8542785038351776192, guid: b7512cab43f50cc4eadee3c326dd1dcb, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8542785038351776192, guid: b7512cab43f50cc4eadee3c326dd1dcb, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8542785038351776192, guid: b7512cab43f50cc4eadee3c326dd1dcb, type: 3}
-      propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9125617970026345092, guid: b7512cab43f50cc4eadee3c326dd1dcb, type: 3}
