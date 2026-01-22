@@ -8,7 +8,7 @@ namespace GameSystems.PlayFlowStateManagement
     public class PlayFlowReactor : MonoBehaviour
     {
         public UnityEvent OnPlayStateEventTrigger, OnWrongPlaystateEventTrigger;
-        [SerializeField] private PlayState TargetPlayState;
+        [SerializeField] private PlayState[] TargetPlayState;
         
         [SerializeField] private PlayFlowManagement playFlow;
         
@@ -26,7 +26,15 @@ namespace GameSystems.PlayFlowStateManagement
 
         private void HandlePlayStateChanged(PlayState ps)
         {
-            if (ps == TargetPlayState)
+            bool matched = false;
+            for (int i = 0; i < TargetPlayState.Length; i++)
+            {
+                if (ps == TargetPlayState[i])
+                {
+                    matched = true;
+                }
+            }
+            if (matched)
             {
                 OnPlayStateEventTrigger?.Invoke();
             }
