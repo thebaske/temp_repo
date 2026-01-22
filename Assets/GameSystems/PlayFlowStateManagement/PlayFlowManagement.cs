@@ -9,12 +9,14 @@ using UnityEngine.Timeline;
 
 namespace GameSystems
 {
+    [Flags]
     public enum PlayState
     {
-        PrePlay,
-        Launch,
-        Play,
-        Finish
+        None    = 0,
+        PrePlay = 1 << 0,
+        Launch  = 1 << 1,
+        Play    = 1 << 2,
+        Finish  = 1 << 3
     }
     public class PlayFlowManagement : MonoBehaviour
     {
