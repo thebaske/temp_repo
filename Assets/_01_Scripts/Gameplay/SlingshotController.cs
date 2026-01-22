@@ -6,6 +6,7 @@ using BasicTools;
 using GameSystems.SlingShot;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.EventSystems;
 
 namespace _01_Scripts.Gameplay
 {
@@ -66,8 +67,7 @@ namespace _01_Scripts.Gameplay
         {
             if (!CanLaunch || _isProjectileLaunched) return;
 
-            _pressStartPos = value;
-            TryBeginDrag();
+            OnInputTap(value);
         }
 
         private bool launchCriteriaAchieved = false;
@@ -95,6 +95,28 @@ namespace _01_Scripts.Gameplay
                 DragProjectileXZ();
         }
 
+        private void OnInputTap(Vector2 screenPosition)
+        {
+            if (!IsPointerOverUIObject(screenPosition))
+            {
+                _pressStartPos = screenPosition;
+                TryBeginDrag();
+            }
+            else
+            {
+                // Ui
+            }
+        }
+        
+        private static bool IsPointerOverUIObject(Vector2 screenPosition)
+        {
+            PointerEventData eventDataCurrentPosition = new PointerEventData(EventSystem.current);
+            eventDataCurrentPosition.position = screenPosition;
+            List<RaycastResult> results = new List<RaycastResult>();
+            EventSystem.current.RaycastAll(eventDataCurrentPosition, results);
+            return results.Count > 0;
+        }
+        
         private void TryBeginDrag()
         {
             if (_isDragging) return;

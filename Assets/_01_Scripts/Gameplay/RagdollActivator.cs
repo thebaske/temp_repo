@@ -7,7 +7,7 @@ namespace _01_Scripts.Gameplay
     {
         [Header("Ragdoll root")]
         public Transform characterRoot;
-        [SerializeField] private float minimumRagdollForwardVelocity;
+        [SerializeField] private float ragdollLaunchForce;
         
         // ----- Private -----
         private Rigidbody[] _ragdollBodies;
@@ -22,12 +22,10 @@ namespace _01_Scripts.Gameplay
             SetRagdollState(false);
         }
         
-        public void ActivateRagdoll(Vector3 inheritedVelocity)
+        public void ActivateRagdoll()
         {
             if (_activated) return;
 
-            if (inheritedVelocity.z < minimumRagdollForwardVelocity) inheritedVelocity.z = minimumRagdollForwardVelocity;
-            
             // detach character
             characterRoot.SetParent(null);
 
@@ -36,11 +34,13 @@ namespace _01_Scripts.Gameplay
             {
                 rb.isKinematic = false;
                 rb.useGravity = true;
-                rb.velocity = inheritedVelocity;
+                //rb.velocity = inheritedVelocity;
             }
 
             foreach (var col in _ragdollColliders)
                 col.enabled = true;
+            
+            characterRoot.GetComponent<Rigidbody>().AddForce(characterRoot.forward * ragdollLaunchForce, ForceMode.Impulse);
 
             _activated = true;
         }

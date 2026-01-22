@@ -272,8 +272,6 @@ namespace _01_Scripts.Gameplay
 
             spineLean.enabled = false;
 
-            Vector3 lastVelocity = _rb.velocity;
-
             _rb.velocity = Vector3.zero;
             _rb.angularVelocity = Vector3.zero;
             _rb.isKinematic = true;
@@ -282,7 +280,7 @@ namespace _01_Scripts.Gameplay
 
             animator.enabled = false;
 
-            ragdollActivator.ActivateRagdoll(lastVelocity);
+            ragdollActivator.ActivateRagdoll();
 
             CamController.Instance.ChangeFollowSource(GetRagdollRoot());
 
