@@ -1,7 +1,7 @@
 using System;
 using System.Collections;
 using DG.Tweening;
-using Tabtale.TTPlugins;
+//using Tabtale.TTPlugins;
 using UnityEngine;
 
 namespace _01_Scripts.Managers
@@ -28,7 +28,6 @@ namespace _01_Scripts.Managers
             
             inGameConsole.SetActive(useInGameConsole);
             
-            //TinySauce.SubscribeOnInitFinishedEvent(OnInitFinished);
         }
 
         private void Start()

@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using Tabtale.TTPlugins;
+//using Tabtale.TTPlugins;
 using UnityEngine;
 
 namespace _01_Scripts.Managers
@@ -18,7 +18,7 @@ namespace _01_Scripts.Managers
 
             Instance = this;
             DontDestroyOnLoad(gameObject);
-            TTPCore.Setup();
+           // TTPCore.Setup();
         }
         public Dictionary<string, object> parameters;
 
@@ -36,7 +36,7 @@ namespace _01_Scripts.Managers
             parameters.Add("missionName", $"Level_{level}");
 
             // First level must be 1, not 0
-           TTPGameProgression.FirebaseEvents.MissionStarted(level, parameters);
+          // TTPGameProgression.FirebaseEvents.MissionStarted(level, parameters);
         }
 
         /// <summary>
@@ -51,7 +51,7 @@ namespace _01_Scripts.Managers
             var parameters = new Dictionary<string, object>();
             parameters.Add("missionName", $"Level_{level}");
 
-           TTPGameProgression.FirebaseEvents.MissionComplete(parameters);
+          // TTPGameProgression.FirebaseEvents.MissionComplete(parameters);
         }
 
         /// <summary>
@@ -66,7 +66,7 @@ namespace _01_Scripts.Managers
              var parameters = new Dictionary<string, object>();
              parameters.Add("missionName", $"Level_{level}");
 
-            TTPGameProgression.FirebaseEvents.MissionFailed(parameters);
+          //  TTPGameProgression.FirebaseEvents.MissionFailed(parameters);
         }
 
         public void CallGameStart()
