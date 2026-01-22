@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using _01_Scripts.GameDataSystemScripts;
+using MoreMountains.Feedbacks;
 using UnityEngine;
 
 namespace _01_Scripts.Managers
@@ -8,7 +9,12 @@ namespace _01_Scripts.Managers
     public class HapticCaller : MonoBehaviour
     {
         [SerializeField] private BoolValue hapticOn;
-
+        [SerializeField] private MMF_Player lightHapticPlayer;
+        [SerializeField] private MMF_Player mediumHapticPlayer;
+        [SerializeField] private MMF_Player hardHapticPlayer;
+        [SerializeField] private MMF_Player rigidHapticPlayer;
+        [SerializeField] private MMF_Player softHapticPlayer;
+        
         public static HapticCaller Instance { get; private set; }
 
         private void Awake()
@@ -30,32 +36,32 @@ namespace _01_Scripts.Managers
 
         public void PlayLightHaptic()
         {
-           // if (hapticOn.Value)
-                //MMVibrationManager.Haptic(HapticTypes.LightImpact);
+            if (hapticOn.Value)
+                lightHapticPlayer.PlayFeedbacks();
         }
         
         public void PlayMediumHaptic()
         {
-            //if (hapticOn.Value)
-             //   MMVibrationManager.Haptic(HapticTypes.MediumImpact);
+            if (hapticOn.Value)
+                mediumHapticPlayer.PlayFeedbacks();
         }
         
-        public void PlayHeavyHaptic()
+        public void PlayHardHaptic()
         {
-           // if (hapticOn.Value)
-             //   MMVibrationManager.Haptic(HapticTypes.HeavyImpact);
+            if (hapticOn.Value)
+                hardHapticPlayer.PlayFeedbacks();
         }
         
         public void PlayRigidHaptic()
         {
-            //if (hapticOn.Value)
-               // MMVibrationManager.Haptic(HapticTypes.RigidImpact);
+            if (hapticOn.Value)
+                rigidHapticPlayer.PlayFeedbacks();
         }
         
         public void PlaySoftHaptic()
         {
-           // if (hapticOn.Value)
-              //  MMVibrationManager.Haptic(HapticTypes.SoftImpact);
+            if (hapticOn.Value)
+                softHapticPlayer.PlayFeedbacks();
         }
 
         public void PlayMultipleHaptic(int noOfCalls, float delayBetweenCalls)
