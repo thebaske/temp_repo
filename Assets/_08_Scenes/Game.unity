@@ -830,11 +830,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 337653504}
   m_Mesh: {fileID: -2754963237936750319, guid: cdd9b08222af6ec409ba53644035be3b, type: 3}
---- !u!1 &386502321 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 593096778761618011, guid: 5ddfc9281830ad14e9dc577d8212e5a0, type: 3}
-  m_PrefabInstance: {fileID: 9026350212741756912}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &459944823
 GameObject:
   m_ObjectHideFlags: 0
@@ -2290,7 +2285,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2582725562127036428, guid: 5ddfc9281830ad14e9dc577d8212e5a0, type: 3}
   m_PrefabInstance: {fileID: 9026350212741756912}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 386502321}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 45e653bab7fb20e499bda25e1b646fea, type: 3}
@@ -4683,7 +4678,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3488985545741428158, guid: 5ddfc9281830ad14e9dc577d8212e5a0, type: 3}
   m_PrefabInstance: {fileID: 9026350212741756912}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2127433867}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 45e653bab7fb20e499bda25e1b646fea, type: 3}
@@ -5173,104 +5168,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2127433867 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 632367798418214587, guid: 5ddfc9281830ad14e9dc577d8212e5a0, type: 3}
-  m_PrefabInstance: {fileID: 9026350212741756912}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &2127433868 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3643219467351212865, guid: 5ddfc9281830ad14e9dc577d8212e5a0, type: 3}
-  m_PrefabInstance: {fileID: 9026350212741756912}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &2127433869
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2127433868}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 79f6133fe6442a64093d353a760542a2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  OnPlayStateEventTrigger:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2127433867}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
-  OnWrongPlaystateEventTrigger:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2127433867}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  ValidPlayStates: 1
-  playFlow: {fileID: 0}
---- !u!114 &2127433870
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2127433868}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 79f6133fe6442a64093d353a760542a2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  OnPlayStateEventTrigger:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 386502321}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
-  OnWrongPlaystateEventTrigger:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 386502321}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  ValidPlayStates: 2
-  playFlow: {fileID: 0}
 --- !u!1001 &1997054799422359
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -31920,13 +31817,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 3643219467351212865, guid: 5ddfc9281830ad14e9dc577d8212e5a0, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2127433869}
-    - targetCorrespondingSourceObject: {fileID: 3643219467351212865, guid: 5ddfc9281830ad14e9dc577d8212e5a0, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2127433870}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5ddfc9281830ad14e9dc577d8212e5a0, type: 3}
 --- !u!114 &9026350212741756913 stripped
 MonoBehaviour:
