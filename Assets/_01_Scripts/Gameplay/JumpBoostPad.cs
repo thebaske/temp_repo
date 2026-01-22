@@ -1,4 +1,5 @@
 using System;
+using _01_Scripts.Managers;
 using UnityEngine;
 
 namespace _01_Scripts.Gameplay
@@ -15,6 +16,8 @@ namespace _01_Scripts.Gameplay
         
         private void OnTriggerEnter(Collider other)
         {
+            HapticCaller.Instance.PlayLightHaptic();
+            
             Vector3 worldDirection = transform.TransformDirection(localForceDirection.normalized);
             Projectile.Instance.ApplyOutsideForce(worldDirection * forceStrength);
         }

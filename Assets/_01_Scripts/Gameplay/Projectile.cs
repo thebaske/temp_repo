@@ -128,6 +128,8 @@ namespace _01_Scripts.Gameplay
             if (!HasCrashed && collision.gameObject.layer.IsInMask(environmentLayer))
             {
                 HapticCaller.Instance.PlayMediumHaptic();
+                SoundManager.Instance.PlayGroundHitSfx();
+                
                 Crash();
             }
             else if (collision.gameObject.layer.IsInMask(waterLayer))

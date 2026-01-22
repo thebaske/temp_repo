@@ -11,6 +11,7 @@ namespace _01_Scripts.Gameplay
         
         // ----- Private -----
         private Rigidbody[] _ragdollBodies;
+        private Rigidbody _rootRb;
         private Collider[] _ragdollColliders;
         private bool _activated;
 
@@ -18,6 +19,8 @@ namespace _01_Scripts.Gameplay
         {
             _ragdollBodies = characterRoot.GetComponentsInChildren<Rigidbody>().Where(rb => !rb.CompareTag("Ignore")).ToArray();
             _ragdollColliders = characterRoot.GetComponentsInChildren<Collider>().Where(rb => !rb.CompareTag("Ignore")).ToArray();;
+            
+            _rootRb = characterRoot.GetComponent<Rigidbody>();
             
             SetRagdollState(false);
         }
@@ -40,7 +43,7 @@ namespace _01_Scripts.Gameplay
             foreach (var col in _ragdollColliders)
                 col.enabled = true;
             
-            characterRoot.GetComponent<Rigidbody>().AddForce(characterRoot.forward * ragdollLaunchForce, ForceMode.Impulse);
+            _rootRb.velocity = transform.forward * ragdollLaunchForce;
 
             _activated = true;
         }
