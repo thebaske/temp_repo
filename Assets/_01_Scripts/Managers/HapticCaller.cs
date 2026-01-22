@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using _01_Scripts.GameDataSystemScripts;
-using MoreMountains.NiceVibrations;
 using UnityEngine;
 
 namespace _01_Scripts.Managers
@@ -31,32 +30,32 @@ namespace _01_Scripts.Managers
 
         public void PlayLightHaptic()
         {
-            if (hapticOn.Value)
-                MMVibrationManager.Haptic(HapticTypes.LightImpact);
+           // if (hapticOn.Value)
+                //MMVibrationManager.Haptic(HapticTypes.LightImpact);
         }
         
         public void PlayMediumHaptic()
         {
-            if (hapticOn.Value)
-                MMVibrationManager.Haptic(HapticTypes.MediumImpact);
+            //if (hapticOn.Value)
+             //   MMVibrationManager.Haptic(HapticTypes.MediumImpact);
         }
         
         public void PlayHeavyHaptic()
         {
-            if (hapticOn.Value)
-                MMVibrationManager.Haptic(HapticTypes.HeavyImpact);
+           // if (hapticOn.Value)
+             //   MMVibrationManager.Haptic(HapticTypes.HeavyImpact);
         }
         
         public void PlayRigidHaptic()
         {
-            if (hapticOn.Value)
-                MMVibrationManager.Haptic(HapticTypes.RigidImpact);
+            //if (hapticOn.Value)
+               // MMVibrationManager.Haptic(HapticTypes.RigidImpact);
         }
         
         public void PlaySoftHaptic()
         {
-            if (hapticOn.Value)
-                MMVibrationManager.Haptic(HapticTypes.SoftImpact);
+           // if (hapticOn.Value)
+              //  MMVibrationManager.Haptic(HapticTypes.SoftImpact);
         }
 
         public void PlayMultipleHaptic(int noOfCalls, float delayBetweenCalls)
