@@ -3,6 +3,8 @@ using System.Collections;
 using System.Collections.Generic;
 using _01_Scripts.Managers;
 using BasicTools;
+using BasicTools.InjectorMaster;
+using GameSystems;
 using GameSystems.SlingShot;
 using UnityEngine;
 using UnityEngine.Events;
@@ -54,6 +56,12 @@ namespace _01_Scripts.Gameplay
         {
             _inputManager.OnPressStart += OnPressStart;
             _inputManager.OnPressEnd += OnPressEnd;
+            InjectorMaster.GetDependency<PlayFlowManagement>(InjectPlayFlowManagement);
+        }
+
+        private void InjectPlayFlowManagement(PlayFlowManagement obj)
+        {
+            obj.OnPlayStateChanged += SetActiveState;
         }
 
         private void OnDisable()
@@ -61,9 +69,14 @@ namespace _01_Scripts.Gameplay
             _inputManager.OnPressStart -= OnPressStart;
             _inputManager.OnPressEnd -= OnPressEnd;
         }
-
+        [SerializeField] private PlayState playState;
+        private void SetActiveState(PlayState state)
+        {
+            playState = state;
+        }
         private void OnPressStart(Vector2 value)
         {
+            if (playState != PlayState.Launch) return;
             if (!CanLaunch || _isProjectileLaunched) return;
 
             _pressStartPos = value;
