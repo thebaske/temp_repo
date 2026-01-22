@@ -6,6 +6,7 @@ using BasicCore.Helpers.TrackValue;
 using BasicTools.Switchers.TextSwitchers;
 using DG.Tweening;
 using GameSystems;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace _01_Scripts.Gameplay
@@ -47,13 +48,15 @@ namespace _01_Scripts.Gameplay
         [Tooltip("Pixels for full input")] [SerializeField] private float maxDragDistance;
 
         [Header("For Test")] 
-        public bool disableReturnToDefault;
+        public bool useModelReturnOnNoControl;
+        public float modelReturnRotationSpeed;
         
         public bool IsLaunched { get; set; }
         public bool HasCrashed { get; private set; }
         [TrackValue] public Vector3 ProjectileVelocity { get; private set; }
         [TrackValue] public float ProjectileVelocityMagnitude { get; private set; }
         [TrackValue] public float RagdollVelocity { get; private set; }
+        public bool IsControlTaken => _controlTaken;
 
         // Private
         private InputManager _inputManager;
@@ -71,8 +74,8 @@ namespace _01_Scripts.Gameplay
         [TrackValue]private float _horizontalInput;
         private Vector2 _startPressPos;
         private bool _isInFinishLineState;
-
-        private Vector3 _lookCorrectionVector;
+        [ShowInInspector, ReadOnly] private bool _controlTaken;
+        
         // Events
         public Action OnCrashed;
         public Action OnCrashStopped;
@@ -224,8 +227,6 @@ namespace _01_Scripts.Gameplay
                 Crash();
             }
 
-            ApplyCheatForce();
-            
             // Airborne boost from upgrade
             ApplyAirborneBoost();
 
@@ -236,19 +237,6 @@ namespace _01_Scripts.Gameplay
             ApplyBoardBoost();
 
             ControlFlying();
-            
-        }
-
-        public float cheatForceAmount;
-        
-        private void ApplyCheatForce()
-        {
-            _rb.AddForce(Vector3.up * cheatForceAmount, ForceMode.Acceleration);
-        }
-
-        private void LateUpdate()
-        {
-            SetCorrectionVector();
             
         }
 
@@ -330,28 +318,18 @@ namespace _01_Scripts.Gameplay
             // If player is controlling
             if (_isDragging)
             {
+                _controlTaken = true;
                 PlayerControlFlying();
-                controlTaken = true;
             }
             // If player is not controlling move straight
             else
             {
+                _controlTaken = false;
                 NonPlayerControlFlying();
             }
             spineLean.steerInput = _horizontalInput;
         }
-
-        private void SetCorrectionVector()
-        {
-            if (!controlTaken)
-            {
-                _lookCorrectionVector = _rb.velocity.FlattenedXZ();
-            }
-            else
-            {
-                _lookCorrectionVector = Vector3.forward;
-            }
-        }
+        
         private void PlayerControlFlying()
         {
             // 1) Read input left/right
@@ -391,40 +369,16 @@ namespace _01_Scripts.Gameplay
         {
             // Adjust steer lean towards 0 
             _horizontalInput = Mathf.MoveTowards(_horizontalInput, 0f, rotationReturnSpeed * Time.fixedDeltaTime);
-            // Rotate transform back to (0,0,0)
-            if (!controlTaken)
-            {
-                Debug.DrawRay(modelVisual.position, _rb.velocity * 50, Color.blue, 1f);
-                modelVisual.forward = _rb.velocity;
-            }
-           
-            if (disableReturnToDefault)
-                return;
             
-            // Move X velocity toward 0
-            Vector3 v = _rb.velocity;
-            v.x = Mathf.MoveTowards(v.x, 0f, returnForce * Time.fixedDeltaTime);
-            _rb.velocity = v;
-
             // Rotate transform back to (0,0,0)
-            if (controlTaken)
+            if (useModelReturnOnNoControl)
             {
-                modelVisual.localRotation = Quaternion.Lerp(
-                    modelVisual.localRotation,
-                    Quaternion.identity,
-                    rotationReturnSpeed * Time.deltaTime
-                );
+                Quaternion target = Quaternion.LookRotation(_rb.velocity.normalized, Vector3.up);
+                modelVisual.rotation = Quaternion.Slerp(modelVisual.rotation, target, modelReturnRotationSpeed * Time.fixedDeltaTime);
             }
-            else
-            {
-                Debug.DrawRay(modelVisual.position, _rb.velocity * 50, Color.blue, 1f);
-                modelVisual.forward = _rb.velocity;
-            }
-            
+                //modelVisual.forward = _rb.velocity;
         }
 
-        [SerializeField]private bool controlTaken = false;
-        public bool IsControlTaken => controlTaken;
         public void LaunchProjectile(Vector3 force)
         {
             if (IsLaunched) return;
@@ -437,7 +391,7 @@ namespace _01_Scripts.Gameplay
             animator.SetTrigger(FlyIdle);
 
             _rb.AddForce(force, ForceMode.Impulse);
-            controlTaken = false;
+            _controlTaken = false;
             DOVirtual.DelayedCall(flyCamActivateDelayAfterLaunch, () =>
             {
                 CamController.Instance.UseFlyCam();

@@ -43,7 +43,7 @@ namespace _01_Scripts.Gameplay
             foreach (var col in _ragdollColliders)
                 col.enabled = true;
             
-            _rootRb.velocity = transform.forward * ragdollLaunchForce;
+            _rootRb.velocity = characterRoot.forward * ragdollLaunchForce;
 
             _activated = true;
         }
