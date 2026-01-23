@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using _01_Scripts.Managers;
 using UnityEngine;
 
@@ -6,22 +7,77 @@ namespace _01_Scripts.Gameplay
 {
     public class JumpBoostPad : MonoBehaviour
     {
-        [Header("Settings")]
+        [Header("Force Settings")] 
         public Vector3 localForceDirection = Vector3.forward;
         public float forceStrength = 10f;
-        
-        [Header("Gizmo Settings")]
+
+        [Header("Force Gizmo Settings")] 
         public float gizmoArrowLength = 1.5f;
         public Color gizmoColor = Color.red;
-        
+
+        [Header("Animation Settings")] 
+        [SerializeField] private Renderer targetRenderer;
+
+        [SerializeField] private Color defaultColor = Color.black;
+        [SerializeField] private Color activeColor = Color.green;
+
+        [SerializeField] private float fadeTime;
+        [SerializeField] private float holdTime;
+        [SerializeField] private float loopDelay;
+
+        private readonly int[] _arrowMaterialIndices = { 1, 2, 3 };
+        private Material[] _mats;
+
+        private void Awake()
+        {
+            _mats = targetRenderer.materials;
+
+            foreach (int i in _arrowMaterialIndices)
+                _mats[i].color = defaultColor;
+
+            targetRenderer.materials = _mats;
+        }
+
+        private void Start()
+        {
+            StartCoroutine(ArrowLoop());
+        }
+
+        private IEnumerator ArrowLoop()
+        {
+            while (true)
+            {
+                for (int i = 0; i < _arrowMaterialIndices.Length; i++)
+                {
+                    int matIndex = _arrowMaterialIndices[i];
+                    yield return AnimateColor(_mats[matIndex], defaultColor, activeColor, fadeTime);
+                    yield return new WaitForSeconds(holdTime);
+                    yield return AnimateColor(_mats[matIndex], activeColor, defaultColor, fadeTime);
+                }
+
+                yield return new WaitForSeconds(loopDelay);
+            }
+        }
+
+        private IEnumerator AnimateColor(Material mat, Color from, Color to, float time)
+        {
+            float t = 0f;
+            while (t < 1f)
+            {
+                t += Time.deltaTime / time;
+                mat.color = Color.Lerp(from, to, t);
+                yield return null;
+            }
+        }
+
         private void OnTriggerEnter(Collider other)
         {
             HapticCaller.Instance.PlayLightHaptic();
-            
+
             Vector3 worldDirection = transform.TransformDirection(localForceDirection.normalized);
             Projectile.Instance.ApplyOutsideForce(worldDirection * forceStrength);
         }
-        
+
         private void OnDrawGizmos()
         {
             Gizmos.color = gizmoColor;

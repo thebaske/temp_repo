@@ -9,7 +9,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 397805878543849542}
-  - component: {fileID: 2975603266396832959}
   m_Layer: 0
   m_Name: Jumpad01 (1)
   m_TagString: Untagged
@@ -34,27 +33,6 @@ Transform:
   - {fileID: 1552783042921747283}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!95 &2975603266396832959
-Animator:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3781808016626029024}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 8b65a50f111f6014eb9926f1d298f2e6, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &4225839807243264563
 GameObject:
   m_ObjectHideFlags: 0
@@ -125,6 +103,12 @@ MonoBehaviour:
   forceStrength: 3000
   gizmoArrowLength: 8
   gizmoColor: {r: 1, g: 0, b: 0, a: 1}
+  targetRenderer: {fileID: 740972255831850169}
+  defaultColor: {r: 0, g: 0, b: 0, a: 1}
+  activeColor: {r: 0, g: 1, b: 0, a: 1}
+  fadeTime: 0.2
+  holdTime: 0.2
+  loopDelay: 0.3
 --- !u!1 &7596290342997638546
 GameObject:
   m_ObjectHideFlags: 0
@@ -188,9 +172,9 @@ MeshRenderer:
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: 9341f870e823c904db50fd8dd57e6034, type: 2}
-  - {fileID: 2100000, guid: d1059816e45af1144826de818a668ceb, type: 2}
-  - {fileID: 2100000, guid: d1059816e45af1144826de818a668ceb, type: 2}
-  - {fileID: 2100000, guid: ee5440721ccd80e4989114ef4f94dc6b, type: 2}
+  - {fileID: 2100000, guid: 693e1393029e9d34bb259e6acba0652b, type: 2}
+  - {fileID: 2100000, guid: 693e1393029e9d34bb259e6acba0652b, type: 2}
+  - {fileID: 2100000, guid: 693e1393029e9d34bb259e6acba0652b, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
