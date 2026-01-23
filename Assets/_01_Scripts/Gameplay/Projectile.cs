@@ -3,6 +3,7 @@ using System.Collections;
 using _01_Scripts.Managers;
 using BasicCore.BasicTools.DataCenter;
 using BasicCore.Helpers.TrackValue;
+using BasicTools.InjectorMaster;
 using BasicTools.Switchers.TextSwitchers;
 using DG.Tweening;
 using GameSystems;
@@ -89,6 +90,7 @@ namespace _01_Scripts.Gameplay
 
             _inputManager = InputManager.Instance;
             _rb = GetComponent<Rigidbody>();
+            InjectorMaster.CreateDependency(this);
         }
 
         private void Start()
