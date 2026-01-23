@@ -11,7 +11,7 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private int moneyAmountToAdd;
         [SerializeField] private Vector2 minMaxDistance;
         [SerializeField] private Vector2 minMaxScale;
-        [SerializeField] private Projectile player;
+        private Projectile player;
         private bool _collected;
 
         private void Start()
