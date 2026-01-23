@@ -19,6 +19,11 @@ namespace GameSystems.Cheats
             bank.AddMoney(moneyAmountToGive);
         }
 
+        public void ResetWorldCoins()
+        {
+            CoinSave.Instance.ResetData();
+        }
+        
         public void ResetMoney()
         {
             bank.ResetMoney();
