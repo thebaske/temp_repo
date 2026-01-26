@@ -122634,10 +122634,10 @@ PrefabInstance:
       addedObject: {fileID: 8329220384282943479}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 4460202367256858925}
+      addedObject: {fileID: 4018224726960600113}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 4018224726960600113}
+      addedObject: {fileID: 3990332253702616557}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!4 &552557086265902277 stripped
 Transform:
@@ -122663,27 +122663,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &4460202367256858925
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 927956007860133503}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &4018224726960600113
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -122697,8 +122676,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &3990332253702616557
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 927956007860133503}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019995, z: 0.000000016763805}
 --- !u!1001 &34467447205548435
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -123026,10 +123026,10 @@ PrefabInstance:
       addedObject: {fileID: 3033773523752062548}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 8693503468551200239}
+      addedObject: {fileID: 5438227109134502187}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 5438227109134502187}
+      addedObject: {fileID: 3843042133566583931}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!4 &481889953385697906 stripped
 Transform:
@@ -123055,27 +123055,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &8693503468551200239
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1007633071569242312}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &5438227109134502187
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -123089,8 +123068,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &3843042133566583931
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1007633071569242312}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: -0.0000009536743, y: 0.20019995, z: 0.000000016763805}
 --- !u!1001 &95962304473367603
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -124902,10 +124902,10 @@ PrefabInstance:
       addedObject: {fileID: 2198664255758740570}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1435504756361723677}
+      addedObject: {fileID: 7178010186797756910}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7178010186797756910}
+      addedObject: {fileID: 2104703764636551535}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!4 &385388217829495614 stripped
 Transform:
@@ -124931,27 +124931,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &1435504756361723677
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1014150107507542404}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &7178010186797756910
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -124965,8 +124944,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &2104703764636551535
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1014150107507542404}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019947, z: -0.0000076126307}
 --- !u!1001 &204147848548572777
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -127486,10 +127486,10 @@ PrefabInstance:
       addedObject: {fileID: 8685989774639558825}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 6939488920638447141}
+      addedObject: {fileID: 3161628656878642414}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 3161628656878642414}
+      addedObject: {fileID: 7210144184040325787}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!4 &155555203099481732 stripped
 Transform:
@@ -127515,27 +127515,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &6939488920638447141
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 676511975014206526}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &3161628656878642414
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -127549,8 +127528,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &7210144184040325787
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 676511975014206526}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.19999999
+  m_Center: {x: -0.00000047683716, y: 0.20019974, z: 0.000000016763806}
 --- !u!1001 &408731702467185429
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -129404,10 +129404,10 @@ PrefabInstance:
       addedObject: {fileID: 8180990202165748367}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 2335172914531667427}
+      addedObject: {fileID: 1099842452521576863}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1099842452521576863}
+      addedObject: {fileID: 9212793716628950110}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &344598368897943166 stripped
 GameObject:
@@ -129428,27 +129428,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &2335172914531667427
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 344598368897943166}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &1099842452521576863
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -129462,8 +129441,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &9212793716628950110
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 344598368897943166}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019995, z: -0.000015242025}
 --- !u!4 &1117898522673749188 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
@@ -130316,10 +130316,10 @@ PrefabInstance:
       addedObject: {fileID: 1676028249256812372}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 8850075412876204605}
+      addedObject: {fileID: 5167779844955394494}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 5167779844955394494}
+      addedObject: {fileID: 7100737261746128940}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &335597516236288806 stripped
 GameObject:
@@ -130340,27 +130340,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &8850075412876204605
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 335597516236288806}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &5167779844955394494
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -130374,8 +130353,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &7100737261746128940
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 335597516236288806}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0.0000019073486, y: 0.20019995, z: 0.000000016763805}
 --- !u!4 &1144926428026120604 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
@@ -130462,10 +130462,10 @@ PrefabInstance:
       addedObject: {fileID: 6340852790329130756}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1176088476481837447}
+      addedObject: {fileID: 6273590951712498882}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 6273590951712498882}
+      addedObject: {fileID: 3787346190903487590}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &313937670079315422 stripped
 GameObject:
@@ -130486,27 +130486,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &1176088476481837447
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 313937670079315422}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &6273590951712498882
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -130520,8 +130499,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &3787346190903487590
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 313937670079315422}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019977, z: -0.0000018905848}
 --- !u!4 &1085512685728081764 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
@@ -130938,10 +130938,10 @@ PrefabInstance:
       addedObject: {fileID: 5179160508171712687}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 3085845420370876398}
+      addedObject: {fileID: 3983401677214154751}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 3983401677214154751}
+      addedObject: {fileID: 1550750724611066739}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &299218802512771383 stripped
 GameObject:
@@ -130962,27 +130962,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &3085845420370876398
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 299218802512771383}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &3983401677214154751
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -130996,8 +130975,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &1550750724611066739
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 299218802512771383}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0.00000023841858, y: 0.20019995, z: -0.0000076126307}
 --- !u!4 &1111502106941219725 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
@@ -131579,10 +131579,10 @@ PrefabInstance:
       addedObject: {fileID: 8907430306296154007}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 9095863606572949786}
+      addedObject: {fileID: 882720923047299168}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 882720923047299168}
+      addedObject: {fileID: 2716446079728456189}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &378172821936910843 stripped
 GameObject:
@@ -131603,27 +131603,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &9095863606572949786
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 378172821936910843}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &882720923047299168
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -131637,8 +131616,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &2716446079728456189
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 378172821936910843}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: -0.00000047683716, y: 0.2002009, z: 0.000007646158}
 --- !u!4 &1041556924227775297 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
@@ -132387,10 +132387,10 @@ PrefabInstance:
       addedObject: {fileID: 7372952057843056535}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 5736259796802801542}
+      addedObject: {fileID: 5663268829674959484}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 5663268829674959484}
+      addedObject: {fileID: 1385853806157026327}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &547039607312148051 stripped
 GameObject:
@@ -132411,27 +132411,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &5736259796802801542
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 547039607312148051}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &5663268829674959484
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -132445,8 +132424,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &1385853806157026327
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 547039607312148051}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.19999999
+  m_Center: {x: 0, y: 0.20019974, z: 0.000000016763806}
 --- !u!4 &926801661003349225 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
@@ -133981,10 +133981,10 @@ PrefabInstance:
       addedObject: {fileID: 6052436765567404813}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 5715327308874707459}
+      addedObject: {fileID: 2580666428729035173}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 2580666428729035173}
+      addedObject: {fileID: 2721155788326207526}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &165985938717744714 stripped
 GameObject:
@@ -134005,27 +134005,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &5715327308874707459
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 165985938717744714}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &2580666428729035173
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -134039,8 +134018,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &2721155788326207526
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 165985938717744714}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019983, z: -0.0000018905848}
 --- !u!4 &650317114754417904 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
@@ -137004,10 +137004,10 @@ PrefabInstance:
       addedObject: {fileID: 5745628750286796305}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 8680103165279565518}
+      addedObject: {fileID: 6898267179819141547}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 6898267179819141547}
+      addedObject: {fileID: 7889957730448888448}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!4 &1558787182637002829 stripped
 Transform:
@@ -137033,27 +137033,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &8680103165279565518
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2227658951807396599}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &6898267179819141547
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -137067,8 +137046,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &7889957730448888448
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2227658951807396599}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019995, z: 0.000000016763805}
 --- !u!1001 &1315424667345511143
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -137232,10 +137232,10 @@ PrefabInstance:
       addedObject: {fileID: 7335022867003345822}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 3815355948924758398}
+      addedObject: {fileID: 7440243726905032626}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7440243726905032626}
+      addedObject: {fileID: 3376311413834394150}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!4 &1572788817602234347 stripped
 Transform:
@@ -137261,27 +137261,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &3815355948924758398
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2204648031181282641}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &7440243726905032626
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -137295,8 +137274,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &3376311413834394150
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2204648031181282641}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: -0.000000029802322, y: 0.20019995, z: 0.000000016763805}
 --- !u!1001 &1332516262320001601
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -138682,10 +138682,10 @@ PrefabInstance:
       addedObject: {fileID: 1520543093751549208}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 3735734843273591736}
+      addedObject: {fileID: 5868007544435460669}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 5868007544435460669}
+      addedObject: {fileID: 3127174129233640417}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!4 &1423998464042349132 stripped
 Transform:
@@ -138711,27 +138711,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &3735734843273591736
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1767908742420130038}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &5868007544435460669
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -138745,8 +138724,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &3127174129233640417
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1767908742420130038}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: -0.00000047683716, y: 0.20019613, z: 0.000000016763805}
 --- !u!1001 &1463777031787885658
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -140396,10 +140396,10 @@ PrefabInstance:
       addedObject: {fileID: 7972653415178196435}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 8447904512377826767}
+      addedObject: {fileID: 7975069606413360454}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7975069606413360454}
+      addedObject: {fileID: 5348785647138384828}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!4 &1249524037327791426 stripped
 Transform:
@@ -140425,27 +140425,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &8447904512377826767
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1881629232288530424}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &7975069606413360454
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -140459,8 +140438,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &5348785647138384828
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1881629232288530424}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019613, z: -0.000015242025}
 --- !u!1001 &1661413442850517981
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -141449,10 +141449,10 @@ PrefabInstance:
       addedObject: {fileID: 3964648020785876004}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 960154777765210415}
+      addedObject: {fileID: 8582824605758826410}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 8582824605758826410}
+      addedObject: {fileID: 1432606927936235280}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &1474322868829234108 stripped
 GameObject:
@@ -141473,27 +141473,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &960154777765210415
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1474322868829234108}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &8582824605758826410
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -141507,8 +141486,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &1432606927936235280
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1474322868829234108}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019995, z: 0.000000016763805}
 --- !u!4 &2251246184255289606 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
@@ -141929,10 +141929,10 @@ PrefabInstance:
       addedObject: {fileID: 5576466047837957710}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 2892463877375088939}
+      addedObject: {fileID: 78685881664636950}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 78685881664636950}
+      addedObject: {fileID: 7075437548573546225}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &1531921899398126461 stripped
 GameObject:
@@ -141953,27 +141953,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &2892463877375088939
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1531921899398126461}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &78685881664636950
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -141987,8 +141966,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &7075437548573546225
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1531921899398126461}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019995, z: -0.0000076126307}
 --- !u!4 &2164448516623303111 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
@@ -142281,10 +142281,10 @@ PrefabInstance:
       addedObject: {fileID: 7609130685309695964}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 9205756624465971495}
+      addedObject: {fileID: 1208686927500189128}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1208686927500189128}
+      addedObject: {fileID: 1429506462040476619}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &1651203334994688330 stripped
 GameObject:
@@ -142305,27 +142305,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &9205756624465971495
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1651203334994688330}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &1208686927500189128
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -142339,8 +142318,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &1429506462040476619
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1651203334994688330}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.2002009, z: 0.000000016763805}
 --- !u!4 &2135146044415812592 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
@@ -142513,10 +142513,10 @@ PrefabInstance:
       addedObject: {fileID: 980629660432668660}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 3998057989173017655}
+      addedObject: {fileID: 3383169738269998702}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 3383169738269998702}
+      addedObject: {fileID: 8174288289856582297}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &1617806265998085023 stripped
 GameObject:
@@ -142537,27 +142537,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &3998057989173017655
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1617806265998085023}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &3383169738269998702
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -142571,8 +142550,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &8174288289856582297
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1617806265998085023}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.2002, z: -0.0000018905848}
 --- !u!4 &2105514836628066597 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
@@ -143111,10 +143111,10 @@ PrefabInstance:
       addedObject: {fileID: 3070130230670676370}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7895191517408157370}
+      addedObject: {fileID: 3780955701100391665}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 3780955701100391665}
+      addedObject: {fileID: 6809060656673035739}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &1683749068785260871 stripped
 GameObject:
@@ -143135,27 +143135,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &7895191517408157370
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1683749068785260871}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &3780955701100391665
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -143169,8 +143148,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &6809060656673035739
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1683749068785260871}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.2002009, z: 0.000000016763805}
 --- !u!4 &2023858374326043645 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
@@ -144368,10 +144368,10 @@ PrefabInstance:
       addedObject: {fileID: 5795457444591727850}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 4616002483621544564}
+      addedObject: {fileID: 7100711310025923791}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7100711310025923791}
+      addedObject: {fileID: 544449687051563908}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &1293061532530914700 stripped
 GameObject:
@@ -144392,27 +144392,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &4616002483621544564
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1293061532530914700}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &7100711310025923791
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -144426,8 +144405,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &544449687051563908
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1293061532530914700}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019971, z: -0.0000031422824}
 --- !u!4 &1925904775477096246 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
@@ -144514,10 +144514,10 @@ PrefabInstance:
       addedObject: {fileID: 6801557304533855357}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 5628783281890992558}
+      addedObject: {fileID: 4865546726018350910}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 4865546726018350910}
+      addedObject: {fileID: 5241063355067221438}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &1261411208917293381 stripped
 GameObject:
@@ -144538,27 +144538,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &5628783281890992558
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1261411208917293381}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &4865546726018350910
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -144572,8 +144551,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &5241063355067221438
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1261411208917293381}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: -0.00000047683716, y: 0.20019977, z: -0.0000018905848}
 --- !u!4 &1930564723590710271 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
@@ -146066,10 +146066,10 @@ PrefabInstance:
       addedObject: {fileID: 5135955309990527602}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1135356678476595015}
+      addedObject: {fileID: 5396064322672473877}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 5396064322672473877}
+      addedObject: {fileID: 4423568909220071847}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &1330387280460096987 stripped
 GameObject:
@@ -146090,27 +146090,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &1135356678476595015
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1330387280460096987}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &5396064322672473877
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -146124,8 +146103,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &4423568909220071847
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1330387280460096987}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019995, z: 0.000000016763805}
 --- !u!4 &1818799500135104353 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
@@ -147363,10 +147363,10 @@ PrefabInstance:
       addedObject: {fileID: 7014232445496793714}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 2064971628781855543}
+      addedObject: {fileID: 3007899767677891369}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 3007899767677891369}
+      addedObject: {fileID: 5156432046336025814}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!4 &2814945347210732363 stripped
 Transform:
@@ -147392,27 +147392,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &2064971628781855543
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3196255346306988529}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &3007899767677891369
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -147426,8 +147405,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &5156432046336025814
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3196255346306988529}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: -0.0000009536743, y: 0.2002009, z: -0.0000076126307}
 --- !u!1001 &2363290496425755395
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -150492,10 +150492,10 @@ PrefabInstance:
       addedObject: {fileID: 6947990874411224583}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 4786543402214746260}
+      addedObject: {fileID: 4023233479773198979}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 4023233479773198979}
+      addedObject: {fileID: 7957431594785000231}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!4 &2414447737701447568 stripped
 Transform:
@@ -150521,27 +150521,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &4786543402214746260
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3083285417391353130}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &4023233479773198979
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -150555,8 +150534,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &7957431594785000231
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3083285417391353130}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019995, z: -0.0000018905848}
 --- !u!1001 &2752112995897830615
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -152393,10 +152393,10 @@ PrefabInstance:
       addedObject: {fileID: 1533642893226428776}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 6676611468744027545}
+      addedObject: {fileID: 6958276400650296822}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 6958276400650296822}
+      addedObject: {fileID: 1810554516036416846}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!4 &2355860552740693669 stripped
 Transform:
@@ -152422,27 +152422,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &6676611468744027545
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3168953161293937695}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &6958276400650296822
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -152456,8 +152435,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &1810554516036416846
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3168953161293937695}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019995, z: -0.000015242025}
 --- !u!1001 &2836585456074901213
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -152787,10 +152787,10 @@ PrefabInstance:
       addedObject: {fileID: 3506614453719471708}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 887215525207049672}
+      addedObject: {fileID: 3783322989887906060}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 3783322989887906060}
+      addedObject: {fileID: 8481240182367108771}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!4 &2313014609534452659 stripped
 Transform:
@@ -152816,27 +152816,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &887215525207049672
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3121744566725073161}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &3783322989887906060
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -152850,8 +152829,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &8481240182367108771
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3121744566725073161}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: -0.0000009536743, y: 0.20019613, z: 0.000000016763805}
 --- !u!1001 &2869434682982037324
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -153587,10 +153587,10 @@ PrefabInstance:
       addedObject: {fileID: 1459807690525893469}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 4312819260921451743}
+      addedObject: {fileID: 9030073845225842605}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 9030073845225842605}
+      addedObject: {fileID: 4290474653625555373}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &2601133041352368464 stripped
 GameObject:
@@ -153611,27 +153611,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &4312819260921451743
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2601133041352368464}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &9030073845225842605
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -153645,8 +153624,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &4290474653625555373
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2601133041352368464}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019995, z: 0.000000016763805}
 --- !u!4 &3410003460834638826 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
@@ -153857,10 +153857,10 @@ PrefabInstance:
       addedObject: {fileID: 4535006624270925480}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 5004143049094314134}
+      addedObject: {fileID: 5480767862701341954}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 5480767862701341954}
+      addedObject: {fileID: 3721007042569947794}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &2703532111836738919 stripped
 GameObject:
@@ -153881,27 +153881,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &5004143049094314134
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2703532111836738919}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &5480767862701341954
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -153915,8 +153894,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &3721007042569947794
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2703532111836738919}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019947, z: 0.000000016763805}
 --- !u!4 &3372968028715331549 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
@@ -154127,10 +154127,10 @@ PrefabInstance:
       addedObject: {fileID: 701611147008384661}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1552026117709863405}
+      addedObject: {fileID: 1843283535309081098}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1843283535309081098}
+      addedObject: {fileID: 7284525415494107415}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &2697719363775614716 stripped
 GameObject:
@@ -154151,27 +154151,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &1552026117709863405
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2697719363775614716}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &1843283535309081098
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -154185,8 +154164,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &7284525415494107415
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2697719363775614716}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019995, z: 0.0000019241124}
 --- !u!4 &3331513477372679238 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
@@ -155663,10 +155663,10 @@ PrefabInstance:
       addedObject: {fileID: 7046173757976528079}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 4692366127877345747}
+      addedObject: {fileID: 8726110171485050279}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 8726110171485050279}
+      addedObject: {fileID: 1841825221157893332}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &2857246416516241888 stripped
 GameObject:
@@ -155687,27 +155687,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &4692366127877345747
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2857246416516241888}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &8726110171485050279
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -155721,8 +155700,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &1841825221157893332
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2857246416516241888}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019995, z: 0.000000016763805}
 --- !u!4 &3237290808554357594 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
@@ -155809,10 +155809,10 @@ PrefabInstance:
       addedObject: {fileID: 4198559096150132259}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7511115294617325142}
+      addedObject: {fileID: 165898733251545328}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 165898733251545328}
+      addedObject: {fileID: 5285673913356713239}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &2836784448083105954 stripped
 GameObject:
@@ -155833,27 +155833,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &7511115294617325142
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2836784448083105954}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &165898733251545328
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -155867,8 +155846,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &5285673913356713239
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2836784448083105954}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0.00000023841858, y: 0.20019971, z: -0.00000046007335}
 --- !u!4 &3176613064441643544 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
@@ -157257,10 +157257,10 @@ PrefabInstance:
       addedObject: {fileID: 4402767461570389694}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7952675665978546619}
+      addedObject: {fileID: 7443537771415908523}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7443537771415908523}
+      addedObject: {fileID: 8253447757433433224}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &2407983217453003592 stripped
 GameObject:
@@ -157281,27 +157281,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &7952675665978546619
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2407983217453003592}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &7443537771415908523
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -157315,8 +157294,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &8253447757433433224
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2407983217453003592}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019995, z: 0.000000016763805}
 --- !u!4 &3035724490023840242 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
@@ -157905,10 +157905,10 @@ PrefabInstance:
       addedObject: {fileID: 533455057486798987}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7610751459867070074}
+      addedObject: {fileID: 3009540644483928654}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 3009540644483928654}
+      addedObject: {fileID: 333179075153447757}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &2497931589657588295 stripped
 GameObject:
@@ -157929,27 +157929,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &7610751459867070074
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2497931589657588295}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &3009540644483928654
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -157963,8 +157942,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &333179075153447757
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2497931589657588295}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019995, z: 0.000000016763805}
 --- !u!4 &3017903400755144957 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
@@ -158385,10 +158385,10 @@ PrefabInstance:
       addedObject: {fileID: 3000732008060435587}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 841312527306992534}
+      addedObject: {fileID: 3710469046528076600}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 3710469046528076600}
+      addedObject: {fileID: 6887745487002468272}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &2459964068214899714 stripped
 GameObject:
@@ -158409,27 +158409,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &841312527306992534
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2459964068214899714}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &3710469046528076600
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -158443,8 +158422,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &6887745487002468272
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2459964068214899714}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019613, z: 0.000000016763805}
 --- !u!4 &2983736895048834744 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
@@ -161469,10 +161469,10 @@ PrefabInstance:
       addedObject: {fileID: 876538269479232506}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 5493538234012097862}
+      addedObject: {fileID: 3031063542559961392}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 3031063542559961392}
+      addedObject: {fileID: 2309400130053294956}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!4 &3819989952104618933 stripped
 Transform:
@@ -161498,27 +161498,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &5493538234012097862
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4487982386850660623}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &3031063542559961392
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -161532,8 +161511,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &2309400130053294956
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4487982386850660623}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019971, z: -0.0000014137477}
 --- !u!1001 &3647384911486881099
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -162008,10 +162008,10 @@ PrefabInstance:
       addedObject: {fileID: 378561314025341545}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 4874407556505978675}
+      addedObject: {fileID: 5952133948211644090}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 5952133948211644090}
+      addedObject: {fileID: 2399696143850822109}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!4 &3851418863287473549 stripped
 Transform:
@@ -162037,27 +162037,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &4874407556505978675
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4483665071151337271}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &5952133948211644090
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -162071,8 +162050,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &2399696143850822109
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4483665071151337271}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: -0.00000047683716, y: 0.20019971, z: -0.0000018905848}
 --- !u!1001 &3684044957111757499
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -162360,10 +162360,10 @@ PrefabInstance:
       addedObject: {fileID: 5497805036137395682}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7654450506685898783}
+      addedObject: {fileID: 7221356939620396321}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7221356939620396321}
+      addedObject: {fileID: 5290966316003869170}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!4 &3770343899318236337 stripped
 Transform:
@@ -162389,27 +162389,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &7654450506685898783
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4546704195194777099}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &7221356939620396321
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -162423,8 +162402,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &5290966316003869170
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4546704195194777099}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20020185, z: -0.000015242025}
 --- !u!1001 &3756809640415440741
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -162836,10 +162836,10 @@ PrefabInstance:
       addedObject: {fileID: 634450425984870592}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 9142510154847254717}
+      addedObject: {fileID: 1085067890598325302}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1085067890598325302}
+      addedObject: {fileID: 3326949946896225601}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!4 &3706054268159405385 stripped
 Transform:
@@ -162865,27 +162865,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &9142510154847254717
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4045741082058061811}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &1085067890598325302
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -162899,8 +162878,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &3326949946896225601
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4045741082058061811}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019995, z: 0.000000016763805}
 --- !u!1001 &3815242702534881556
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -164385,10 +164385,10 @@ PrefabInstance:
       addedObject: {fileID: 4299926272388269697}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 8724138082274650830}
+      addedObject: {fileID: 6721032460892460238}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 6721032460892460238}
+      addedObject: {fileID: 4810267983214148872}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!4 &3625795533050474263 stripped
 Transform:
@@ -164414,27 +164414,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &8724138082274650830
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4114805165425145261}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &6721032460892460238
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -164448,8 +164427,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &4810267983214148872
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4114805165425145261}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.200199, z: 0.000000016763805}
 --- !u!1001 &3896109018875304143
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -168388,10 +168388,10 @@ PrefabInstance:
       addedObject: {fileID: 142596387695290785}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 6432904772798464963}
+      addedObject: {fileID: 426624408353752158}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 426624408353752158}
+      addedObject: {fileID: 8561371364924549452}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &3923066598846036808 stripped
 GameObject:
@@ -168412,27 +168412,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &6432904772798464963
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3923066598846036808}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &426624408353752158
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -168446,8 +168425,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &8561371364924549452
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3923066598846036808}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019995, z: -0.000015242025}
 --- !u!4 &4411936529104675314 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
@@ -170041,10 +170041,10 @@ PrefabInstance:
       addedObject: {fileID: 1260180320541101310}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 4005730703995794157}
+      addedObject: {fileID: 7274968816309566532}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7274968816309566532}
+      addedObject: {fileID: 6420537201297967214}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &3483006438230729505 stripped
 GameObject:
@@ -170065,27 +170065,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &4005730703995794157
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3483006438230729505}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &7274968816309566532
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -170099,8 +170078,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &6420537201297967214
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3483006438230729505}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0.0000009536743, y: 0.20019947, z: 0.000000016763805}
 --- !u!4 &4259788740497799579 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
@@ -170973,10 +170973,10 @@ PrefabInstance:
       addedObject: {fileID: 1987323651798020107}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 516310352627854152}
+      addedObject: {fileID: 194515286124319146}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 194515286124319146}
+      addedObject: {fileID: 4920109229066684795}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &3656861136455712015 stripped
 GameObject:
@@ -170997,27 +170997,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &516310352627854152
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3656861136455712015}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &194515286124319146
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -171031,8 +171010,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &4920109229066684795
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3656861136455712015}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019804, z: 0.000007646158}
 --- !u!4 &4175988561829423029 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
@@ -171119,10 +171119,10 @@ PrefabInstance:
       addedObject: {fileID: 4545621386384697994}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 443985995037761060}
+      addedObject: {fileID: 7650985303815803373}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7650985303815803373}
+      addedObject: {fileID: 687748536019923730}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &3716586151438307348 stripped
 GameObject:
@@ -171143,27 +171143,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &443985995037761060
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3716586151438307348}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &7650985303815803373
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -171177,8 +171156,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &687748536019923730
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3716586151438307348}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019995, z: -0.0000037979335}
 --- !u!4 &4096067589483891374 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
@@ -172582,10 +172582,10 @@ PrefabInstance:
       addedObject: {fileID: 1451690590931878211}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 3042163041234335109}
+      addedObject: {fileID: 4793457902466242074}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 4793457902466242074}
+      addedObject: {fileID: 1028225956530521974}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!4 &5173583659910278131 stripped
 Transform:
@@ -172611,27 +172611,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &3042163041234335109
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5514537076911501641}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &4793457902466242074
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -172645,8 +172624,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &1028225956530521974
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5514537076911501641}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019947, z: 0.000000016763805}
 --- !u!1001 &4635536323877708536
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -173666,10 +173666,10 @@ PrefabInstance:
       addedObject: {fileID: 85291091718172722}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 6104688207996759682}
+      addedObject: {fileID: 4567174315666732905}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 4567174315666732905}
+      addedObject: {fileID: 3871472538060858083}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!4 &5149820441506415873 stripped
 Transform:
@@ -173695,27 +173695,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &6104688207996759682
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5493273086578483131}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &4567174315666732905
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -173729,8 +173708,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &3871472538060858083
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5493273086578483131}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019983, z: -0.0000009369105}
 --- !u!1001 &4684170511447615700
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -174352,10 +174352,10 @@ PrefabInstance:
       addedObject: {fileID: 6292673801346383321}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7611425567003479021}
+      addedObject: {fileID: 1493366782524944598}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1493366782524944598}
+      addedObject: {fileID: 7194671879582318879}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!4 &5072930958048848186 stripped
 Transform:
@@ -174381,27 +174381,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &7611425567003479021
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5561236873254613888}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &1493366782524944598
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -174415,8 +174394,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &7194671879582318879
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5561236873254613888}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.200199, z: 0.000000016763805}
 --- !u!1001 &4751719905617654020
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -175625,10 +175625,10 @@ PrefabInstance:
       addedObject: {fileID: 68722627919571647}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 642149779681410870}
+      addedObject: {fileID: 2837940621224746292}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 2837940621224746292}
+      addedObject: {fileID: 4622156027136520148}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!4 &5007568136824200221 stripped
 Transform:
@@ -175654,27 +175654,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &642149779681410870
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5635590953005270695}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &2837940621224746292
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -175688,8 +175667,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &4622156027136520148
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5635590953005270695}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019995, z: 0.000000016763805}
 --- !u!1001 &4825800256631640856
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -177137,10 +177137,10 @@ PrefabInstance:
       addedObject: {fileID: 7381868617500575153}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 2874667892262113601}
+      addedObject: {fileID: 5676968846691820851}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 5676968846691820851}
+      addedObject: {fileID: 5090927230139953779}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!4 &4833941060455096476 stripped
 Transform:
@@ -177166,27 +177166,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &2874667892262113601
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5214688315288697382}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &5676968846691820851
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -177200,8 +177179,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &5090927230139953779
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5214688315288697382}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019995, z: 0.000000016763805}
 --- !u!1001 &4944910750141818391
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -177411,10 +177411,10 @@ PrefabInstance:
       addedObject: {fileID: 6054542080252255433}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 6942539050533446877}
+      addedObject: {fileID: 6800189026289951157}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 6800189026289951157}
+      addedObject: {fileID: 4374073199756831576}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!4 &4839724599463874763 stripped
 Transform:
@@ -177440,27 +177440,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &6942539050533446877
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5215721753614207601}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &6800189026289951157
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -177474,8 +177453,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &4374073199756831576
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5215721753614207601}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019995, z: -0.000015242025}
 --- !u!1001 &4965788806579144698
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -178179,10 +178179,10 @@ PrefabInstance:
       addedObject: {fileID: 3207687320959314963}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 2891696278302866853}
+      addedObject: {fileID: 669870234862977827}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 669870234862977827}
+      addedObject: {fileID: 3018365412869414190}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!4 &4725484708481908132 stripped
 Transform:
@@ -178208,27 +178208,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &2891696278302866853
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5395202277238302494}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &669870234862977827
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -178242,8 +178221,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &3018365412869414190
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5395202277238302494}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019995, z: -0.00000057928264}
 --- !u!1001 &5055270474064504988
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -178777,10 +178777,10 @@ PrefabInstance:
       addedObject: {fileID: 7447111495636165895}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 6082900612457378498}
+      addedObject: {fileID: 5571287423586599892}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 5571287423586599892}
+      addedObject: {fileID: 8457663435437300320}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!4 &4685480345674343362 stripped
 Transform:
@@ -178806,27 +178806,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &6082900612457378498
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5354211647664568696}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &5571287423586599892
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -178840,8 +178819,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &8457663435437300320
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5354211647664568696}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019947, z: 0.000000016763805}
 --- !u!1001 &5091274505468132049
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -180152,10 +180152,10 @@ PrefabInstance:
       addedObject: {fileID: 4936029609708830835}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1587216398962855563}
+      addedObject: {fileID: 1115631583234936391}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1115631583234936391}
+      addedObject: {fileID: 3897490504222502320}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &4906604591337536013 stripped
 GameObject:
@@ -180176,27 +180176,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &1587216398962855563
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4906604591337536013}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &1115631583234936391
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -180210,8 +180189,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &3897490504222502320
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4906604591337536013}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019995, z: -0.0000076126307}
 --- !u!4 &5718465751951155383 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
@@ -180702,10 +180702,10 @@ PrefabInstance:
       addedObject: {fileID: 9218936938925476399}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 2613457186656752339}
+      addedObject: {fileID: 1198620520649808650}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1198620520649808650}
+      addedObject: {fileID: 4287162534425161119}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &5016547673463260936 stripped
 GameObject:
@@ -180726,27 +180726,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &2613457186656752339
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5016547673463260936}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &1198620520649808650
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -180760,8 +180739,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &4287162534425161119
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5016547673463260936}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019965, z: -0.0000009369105}
 --- !u!4 &5680599522353831346 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
@@ -180848,10 +180848,10 @@ PrefabInstance:
       addedObject: {fileID: 2494374407636592987}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7370851472006771673}
+      addedObject: {fileID: 5553958754389136135}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 5553958754389136135}
+      addedObject: {fileID: 951128102620282365}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &5025194762376155637 stripped
 GameObject:
@@ -180872,27 +180872,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &7370851472006771673
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5025194762376155637}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &5553958754389136135
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -180906,8 +180885,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &951128102620282365
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5025194762376155637}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019995, z: 0.000000016763805}
 --- !u!4 &5689951437680134991 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
@@ -181569,10 +181569,10 @@ PrefabInstance:
       addedObject: {fileID: 4783822837091739964}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 6733295456121839402}
+      addedObject: {fileID: 3113521906066503486}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 3113521906066503486}
+      addedObject: {fileID: 4917610822716780204}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &5090750275700143081 stripped
 GameObject:
@@ -181593,27 +181593,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &6733295456121839402
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5090750275700143081}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &3113521906066503486
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -181627,8 +181606,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &4917610822716780204
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5090750275700143081}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019995, z: 0.000000016763805}
 --- !u!4 &5615472840064395603 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
@@ -181797,10 +181797,10 @@ PrefabInstance:
       addedObject: {fileID: 1282697988388397563}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 2149844706501303907}
+      addedObject: {fileID: 4363720799593272033}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 4363720799593272033}
+      addedObject: {fileID: 3856950668042679586}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &5070199645386785847 stripped
 GameObject:
@@ -181821,27 +181821,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &2149844706501303907
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5070199645386785847}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &4363720799593272033
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -181855,8 +181834,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &3856950668042679586
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5070199645386785847}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019995, z: 0.000000016763805}
 --- !u!4 &5554951660040035981 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
@@ -183553,10 +183553,10 @@ PrefabInstance:
       addedObject: {fileID: 3422746900247047607}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 6521305437782396482}
+      addedObject: {fileID: 2677773025793653670}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 2677773025793653670}
+      addedObject: {fileID: 4312502238478019910}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &4621499513469210500 stripped
 GameObject:
@@ -183577,27 +183577,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &6521305437782396482
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4621499513469210500}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &2677773025793653670
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -183611,8 +183590,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &4312502238478019910
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4621499513469210500}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0.000000059604645, y: 0.20019804, z: -0.000015242025}
 --- !u!4 &5433889813315540286 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
@@ -184033,10 +184033,10 @@ PrefabInstance:
       addedObject: {fileID: 4668940010119864962}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1249066974597407414}
+      addedObject: {fileID: 3647226600255512615}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 3647226600255512615}
+      addedObject: {fileID: 5684603356268869395}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &4715466327494523092 stripped
 GameObject:
@@ -184057,27 +184057,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &1249066974597407414
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4715466327494523092}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &3647226600255512615
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -184091,8 +184070,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &5684603356268869395
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4715466327494523092}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0.00000011920929, y: 0.20019983, z: -0.0000014137477}
 --- !u!4 &5348977871430885998 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
@@ -184179,10 +184179,10 @@ PrefabInstance:
       addedObject: {fileID: 2169983050774935789}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 5765997601232805373}
+      addedObject: {fileID: 4176276839534515179}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 4176276839534515179}
+      addedObject: {fileID: 3214177899958296313}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &4688488577910630549 stripped
 GameObject:
@@ -184203,27 +184203,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &5765997601232805373
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4688488577910630549}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &4176276839534515179
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -184237,8 +184216,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &3214177899958296313
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4688488577910630549}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.200199, z: 0.000000016763805}
 --- !u!4 &5357888455653634607 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
@@ -184325,10 +184325,10 @@ PrefabInstance:
       addedObject: {fileID: 5943856462894069849}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 5630409359789847752}
+      addedObject: {fileID: 8253249386270369710}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 8253249386270369710}
+      addedObject: {fileID: 6151982090086921337}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &4795620471154470254 stripped
 GameObject:
@@ -184349,27 +184349,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &5630409359789847752
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4795620471154470254}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &8253249386270369710
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -184383,8 +184362,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &6151982090086921337
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4795620471154470254}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019995, z: -0.0000076126307}
 --- !u!4 &5316120877366032340 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
@@ -185644,10 +185644,10 @@ PrefabInstance:
       addedObject: {fileID: 8314915576752458077}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 8207641531206340906}
+      addedObject: {fileID: 4675494669876650817}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 4675494669876650817}
+      addedObject: {fileID: 7701705550957841404}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &4898556788178044700 stripped
 GameObject:
@@ -185668,27 +185668,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &8207641531206340906
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4898556788178044700}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &4675494669876650817
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -185702,8 +185681,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &7701705550957841404
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4898556788178044700}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019995, z: -0.000015242025}
 --- !u!4 &5237963295081504166 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
@@ -188988,10 +188988,10 @@ PrefabInstance:
       addedObject: {fileID: 5019098498269050881}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7617517966299109111}
+      addedObject: {fileID: 6730749919778849592}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 6730749919778849592}
+      addedObject: {fileID: 8025686422687507533}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!4 &6191679070335815618 stripped
 Transform:
@@ -189017,27 +189017,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &7617517966299109111
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6820301291620013432}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &6730749919778849592
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -189051,8 +189030,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &8025686422687507533
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6820301291620013432}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.200199, z: 0.000000016763805}
 --- !u!1001 &5947442518519507424
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -189733,10 +189733,10 @@ PrefabInstance:
       addedObject: {fileID: 5992099214689129672}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 6410853050002929216}
+      addedObject: {fileID: 1346079304597760631}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1346079304597760631}
+      addedObject: {fileID: 2983339892167337979}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!4 &6087864633167291349 stripped
 Transform:
@@ -189762,27 +189762,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &6410853050002929216
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6861128537670809967}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &1346079304597760631
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -189796,8 +189775,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &2983339892167337979
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6861128537670809967}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0.00000011920929, y: 0.20019995, z: 0.000000016763805}
 --- !u!1001 &6058489595618271136
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -191111,10 +191111,10 @@ PrefabInstance:
       addedObject: {fileID: 1413618916238023363}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 2494683706535734170}
+      addedObject: {fileID: 8723471854402197326}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 8723471854402197326}
+      addedObject: {fileID: 4115424822641683562}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!4 &5973019273834490084 stripped
 Transform:
@@ -191140,27 +191140,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &2494683706535734170
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6462592685173060190}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &8723471854402197326
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -191174,8 +191153,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &4115424822641683562
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6462592685173060190}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019947, z: 0.000000016763805}
 --- !u!1001 &6173054800390433723
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -191421,10 +191421,10 @@ PrefabInstance:
       addedObject: {fileID: 8186962629540560443}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 2801368259406888036}
+      addedObject: {fileID: 7888751673352702507}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7888751673352702507}
+      addedObject: {fileID: 7789417186728575819}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!4 &5931197769018938477 stripped
 Transform:
@@ -191450,27 +191450,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &2801368259406888036
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6414260971925589719}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &7888751673352702507
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -191484,8 +191463,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &7789417186728575819
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6414260971925589719}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019995, z: -0.0000076126307}
 --- !u!1001 &6189969998424764206
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -191567,10 +191567,10 @@ PrefabInstance:
       addedObject: {fileID: 6310105780596628652}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 519136646648325181}
+      addedObject: {fileID: 5614817342731198258}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 5614817342731198258}
+      addedObject: {fileID: 1872519855864560394}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!4 &5939554767634401477 stripped
 Transform:
@@ -191596,27 +191596,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &519136646648325181
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6423920028602847871}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &5614817342731198258
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -191630,8 +191609,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &1872519855864560394
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6423920028602847871}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019947, z: 0.000000016763805}
 --- !u!1001 &6202314192490472214
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -192125,10 +192125,10 @@ PrefabInstance:
       addedObject: {fileID: 1243533094304593033}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 6533207855118899344}
+      addedObject: {fileID: 1634442369552124172}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1634442369552124172}
+      addedObject: {fileID: 6153842942899338109}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!4 &5838765809863878190 stripped
 Transform:
@@ -192154,27 +192154,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &6533207855118899344
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6506758343591312532}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &1634442369552124172
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -192188,8 +192167,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &6153842942899338109
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6506758343591312532}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019995, z: 0.000000016763805}
 --- !u!1001 &6239271228459987997
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -192893,10 +192893,10 @@ PrefabInstance:
       addedObject: {fileID: 3369570670974045846}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 8662744656473056629}
+      addedObject: {fileID: 1908726039904160479}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1908726039904160479}
+      addedObject: {fileID: 1867210987954411644}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!4 &5766524455264557963 stripped
 Transform:
@@ -192922,27 +192922,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &8662744656473056629
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6578949660580626737}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &1908726039904160479
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -192956,8 +192935,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &1867210987954411644
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6578949660580626737}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019995, z: -0.000015242025}
 --- !u!1001 &6311021385899471726
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -197587,10 +197587,10 @@ PrefabInstance:
       addedObject: {fileID: 7137860590835735864}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 3232114626482789880}
+      addedObject: {fileID: 5580282502435773973}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 5580282502435773973}
+      addedObject: {fileID: 3720285929704034691}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &6027458714454026911 stripped
 GameObject:
@@ -197611,27 +197611,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &3232114626482789880
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6027458714454026911}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &5580282502435773973
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -197645,8 +197624,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &3720285929704034691
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6027458714454026911}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0.00000047683716, y: 0.2002009, z: 0.000000016763805}
 --- !u!4 &6408065266444218405 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
@@ -204368,10 +204368,10 @@ PrefabInstance:
       addedObject: {fileID: 8779696060513198199}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 5168918791091344113}
+      addedObject: {fileID: 6610336305528567872}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 6610336305528567872}
+      addedObject: {fileID: 6785489488206622915}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!4 &6942616560304577886 stripped
 Transform:
@@ -204397,27 +204397,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &5168918791091344113
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7715493367991404516}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &6610336305528567872
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -204431,8 +204410,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &6785489488206622915
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7715493367991404516}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.19999999
+  m_Center: {x: 0, y: 0.20019974, z: -0.0000037979335}
 --- !u!1001 &7501081142162033788
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -205143,10 +205143,10 @@ PrefabInstance:
       addedObject: {fileID: 4858252228778656397}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 9025350700667703412}
+      addedObject: {fileID: 5385468137948244748}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 5385468137948244748}
+      addedObject: {fileID: 3723726511828638524}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &7274335197050233501 stripped
 GameObject:
@@ -205167,27 +205167,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &9025350700667703412
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7274335197050233501}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &5385468137948244748
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -205201,8 +205180,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &3723726511828638524
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7274335197050233501}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019995, z: -0.0000076126307}
 --- !u!4 &8050309672076097575 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
@@ -205371,10 +205371,10 @@ PrefabInstance:
       addedObject: {fileID: 5707999714278138760}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 5008169635069732864}
+      addedObject: {fileID: 5904090758561344213}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 5904090758561344213}
+      addedObject: {fileID: 946826470513466718}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &7243554809738774782 stripped
 GameObject:
@@ -205395,27 +205395,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &5008169635069732864
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7243554809738774782}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &5904090758561344213
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -205429,8 +205408,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &946826470513466718
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7243554809738774782}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019971, z: -0.0000018905848}
 --- !u!4 &8056260321804620356 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
@@ -208715,10 +208715,10 @@ PrefabInstance:
       addedObject: {fileID: 6209201868358461790}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 9166675548198807302}
+      addedObject: {fileID: 551181455349059950}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 551181455349059950}
+      addedObject: {fileID: 2412864450630537735}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &6994043180115713564 stripped
 GameObject:
@@ -208739,27 +208739,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &9166675548198807302
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6994043180115713564}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &551181455349059950
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -208773,8 +208752,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &2412864450630537735
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6994043180115713564}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019971, z: -0.0000018905848}
 --- !u!4 &7657251433006892198 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
@@ -209977,10 +209977,10 @@ PrefabInstance:
       addedObject: {fileID: 5348321394725187852}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 4193932312478403027}
+      addedObject: {fileID: 4835259405904903345}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 4835259405904903345}
+      addedObject: {fileID: 6956496800800980113}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &7073990351333246915 stripped
 GameObject:
@@ -210001,27 +210001,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &4193932312478403027
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7073990351333246915}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &4835259405904903345
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -210035,8 +210014,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &6956496800800980113
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7073990351333246915}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019995, z: -0.0000037979335}
 --- !u!4 &7593082243890945401 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
@@ -211243,10 +211243,10 @@ PrefabInstance:
       addedObject: {fileID: 4191840301420689816}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 6434592933639762450}
+      addedObject: {fileID: 4208445433331031166}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 4208445433331031166}
+      addedObject: {fileID: 4271188992667300811}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!4 &8587931709443765670 stripped
 Transform:
@@ -211272,27 +211272,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &6434592933639762450
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8963754041507393308}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &4208445433331031166
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -211306,8 +211285,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &4271188992667300811
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8963754041507393308}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.200199, z: 0.000000016763805}
 --- !u!1001 &8133739517801077099
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -214270,10 +214270,10 @@ PrefabInstance:
       addedObject: {fileID: 8390748857293191592}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 8169158012852277185}
+      addedObject: {fileID: 5007845858908583096}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 5007845858908583096}
+      addedObject: {fileID: 3020942575007947267}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &8410545184811321584 stripped
 GameObject:
@@ -214294,27 +214294,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &8169158012852277185
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8410545184811321584}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &5007845858908583096
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -214328,8 +214307,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &3020942575007947267
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8410545184811321584}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0.00000023841858, y: 0.20020185, z: 0.000000016763805}
 --- !u!4 &9219874371294548554 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
@@ -214973,10 +214973,10 @@ PrefabInstance:
       addedObject: {fileID: 5555526937007361302}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 5790621928467517830}
+      addedObject: {fileID: 5110442326881688910}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 5110442326881688910}
+      addedObject: {fileID: 5565238730792949827}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &8454301137063898582 stripped
 GameObject:
@@ -214997,27 +214997,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &5790621928467517830
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8454301137063898582}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &5110442326881688910
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -215031,8 +215010,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &5565238730792949827
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8454301137063898582}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0.00000023841858, y: 0.20019995, z: 0.000000016763805}
 --- !u!4 &9086125205732964204 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
@@ -215531,10 +215531,10 @@ PrefabInstance:
       addedObject: {fileID: 4404001412104626933}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7996172583608943167}
+      addedObject: {fileID: 2654609630041987073}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 2654609630041987073}
+      addedObject: {fileID: 4253673698741228274}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &8506639115662228673 stripped
 GameObject:
@@ -215555,27 +215555,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &7996172583608943167
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8506639115662228673}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &2654609630041987073
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -215589,8 +215568,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &4253673698741228274
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8506639115662228673}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0, y: 0.20019613, z: 0.000000016763805}
 --- !u!4 &9027033998832772731 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
@@ -216452,10 +216452,10 @@ PrefabInstance:
       addedObject: {fileID: 7220239782727306337}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 264125579215805552}
+      addedObject: {fileID: 7062448930568530439}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7062448930568530439}
+      addedObject: {fileID: 7114244623450226015}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &8625918071003881346 stripped
 GameObject:
@@ -216476,27 +216476,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &264125579215805552
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8625918071003881346}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &7062448930568530439
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -216510,8 +216489,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &7114244623450226015
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8625918071003881346}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: -0.0000009536743, y: 0.20019995, z: 0.000000016763805}
 --- !u!4 &9006841243606402360 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
@@ -217636,10 +217636,10 @@ PrefabInstance:
       addedObject: {fileID: 4800933209024940258}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 6706150540227203421}
+      addedObject: {fileID: 8670418577873853938}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 8670418577873853938}
+      addedObject: {fileID: 5443543540945736925}
   m_SourcePrefab: {fileID: 100100000, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!1 &8166446938874903655 stripped
 GameObject:
@@ -217660,27 +217660,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axis: {x: 0, y: 180, z: 0}
   Speed: 150
---- !u!65 &6706150540227203421
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8166446938874903655}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &8670418577873853938
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -217694,8 +217673,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 100}
-  minMaxScale: {x: 18, y: 80.58685}
+  minMaxDistance: {x: 50, y: 300}
+  minMaxScale: {x: 18, y: 30}
+--- !u!135 &5443543540945736925
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8166446938874903655}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.20000002
+  m_Center: {x: 0.00000023841858, y: 0.20019995, z: 0.000000016763805}
 --- !u!4 &8799713257624872669 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
