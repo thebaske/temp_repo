@@ -22,6 +22,7 @@ namespace GameSystems.Cheats
         public void ResetWorldCoins()
         {
             CoinSave.Instance.ResetData();
+            SceneLoaderManager.Instance.LoadScene(sceneToLoad);
         }
         
         public void ResetMoney()
@@ -31,10 +32,10 @@ namespace GameSystems.Cheats
 
         public void ResetStats()
         {
-            
             SaveCaller.Instance.ResetAll();
             SceneLoaderManager.Instance.LoadScene(sceneToLoad);
         }
+        
         public void OnPointerDown(PointerEventData eventData)
         {
             if (Time.time - lastTimeStamp < 2f)

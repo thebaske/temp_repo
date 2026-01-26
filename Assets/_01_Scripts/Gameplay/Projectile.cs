@@ -146,6 +146,7 @@ namespace _01_Scripts.Gameplay
                 {
                     _rbYVelocityMinBeforeCollision = 0f;
                     animator.SetTrigger(Bump);
+                    HapticCaller.Instance.PlayLightHaptic();
                 }
 
                 _rbYVelocityUp = false;
@@ -160,6 +161,7 @@ namespace _01_Scripts.Gameplay
                 {
                     _rbYVelocityMinBeforeCollision = 0f;
                     animator.SetTrigger(Bump);
+                    HapticCaller.Instance.PlayLightHaptic();
                 }
 
                 _rbYVelocityUp = false;
