@@ -24,8 +24,8 @@ namespace _01_Scripts.Gameplay
         [Header("Settings")]
         [SerializeField] private float distanceMultiplier = 0.2f;
         [SerializeField] private string displayFormat = "{0:0}m";
-        [SerializeField] private float bestStripAnchorFromX;
-        [SerializeField] private float bestStripAnchorToX;
+        [SerializeField] private float bestStripAnchorFromY;
+        [SerializeField] private float bestStripAnchorToY;
 
         private Transform _projectileTrans;
         private Vector3 _startPos;
@@ -127,7 +127,7 @@ namespace _01_Scripts.Gameplay
         {
             bestDistanceStrip.gameObject.SetActive(true);
             Vector3 pos = bestDistanceStrip.anchoredPosition;
-            pos.x = Utility.Remap(_bestSliderProgress, 0f, 1f, bestStripAnchorFromX, bestStripAnchorToX);
+            pos.y = Utility.Remap(_bestSliderProgress, 0f, 1f, bestStripAnchorFromY, bestStripAnchorToY);
             bestDistanceStrip.anchoredPosition = pos;
         }
 
