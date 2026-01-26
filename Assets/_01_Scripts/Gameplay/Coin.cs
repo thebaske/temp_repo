@@ -12,6 +12,8 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private Vector2 minMaxDistance;
         [SerializeField] private Vector2 minMaxScale;
         [SerializeField] private float autoPickupDistance = 30f;
+        
+        [SerializeField] private MeshRenderer mRenderer;
         private Projectile player;
         private bool _collected;
 
@@ -25,7 +27,9 @@ namespace _01_Scripts.Gameplay
 
         private void InjectProjectile(Projectile obj)
         {
+            mRenderer = GetComponent<MeshRenderer>();
             player = obj;
+            
         }
 
         private void LateUpdate()
@@ -33,19 +37,34 @@ namespace _01_Scripts.Gameplay
             if (player != null)
             {
                 float distance = Vector3.Distance(player.transform.position, transform.position);
+                if (distance < 1500)
+                {
+                    mRenderer.enabled = true;
+                }
+                else
+                {
+                    mRenderer.enabled = false;
+                }
                 if (distance < minMaxDistance.y)
                 {
+                    
                     float remapped = BTools.RemapValues(minMaxDistance.y, minMaxDistance.x, 0f, 1f,
                         Mathf.Clamp(distance, minMaxDistance.x, minMaxDistance.y));
                     transform.localScale = Vector3.Lerp(new Vector3(minMaxScale.y, minMaxScale.y, minMaxScale.y),
                         new Vector3(minMaxScale.x, minMaxScale.x, minMaxScale.x), remapped);
+                    if (distance <= autoPickupDistance)
+                    {
+                        transform.position =
+                            Vector3.Lerp(transform.position, player.transform.position, 12 * Time.deltaTime);
+                    }
                 }
+                
 
-                if (distance <= 30)
+                if (player.transform.position.z > transform.position.z)
                 {
-                    transform.position =
-                        Vector3.Lerp(transform.position, player.transform.position, 12 * Time.deltaTime);
+                    gameObject.SetActive(false);
                 }
+                
             }
         }
 
