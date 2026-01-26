@@ -11,6 +11,7 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private int moneyAmountToAdd;
         [SerializeField] private Vector2 minMaxDistance;
         [SerializeField] private Vector2 minMaxScale;
+        [SerializeField] private float autoPickupDistance = 30f;
         private Projectile player;
         private bool _collected;
 
@@ -38,6 +39,12 @@ namespace _01_Scripts.Gameplay
                         Mathf.Clamp(distance, minMaxDistance.x, minMaxDistance.y));
                     transform.localScale = Vector3.Lerp(new Vector3(minMaxScale.y, minMaxScale.y, minMaxScale.y),
                         new Vector3(minMaxScale.x, minMaxScale.x, minMaxScale.x), remapped);
+                }
+
+                if (distance <= 30)
+                {
+                    transform.position =
+                        Vector3.Lerp(transform.position, player.transform.position, 12 * Time.deltaTime);
                 }
             }
         }
