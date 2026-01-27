@@ -36,13 +36,10 @@ namespace _01_Scripts.Gameplay
             enabled = false;
         }
 
-        private void FixedUpdate()
-        {
-            steerInput = _projectile.HorizontalInput;
-        }
-
         private void LateUpdate()
         {
+            steerInput = _projectile.HorizontalInput;
+            
             float lean = -steerInput * maxLeanAngle;
 
             Quaternion target = _baseRot * Quaternion.Euler(0f, 0f, lean); // Lean on Z axis
