@@ -10,7 +10,8 @@ namespace _01_Scripts.Gameplay
     {
         [SerializeField] private int moneyAmountToAdd;
         [SerializeField] private Vector2 minMaxDistance;
-        [SerializeField] private Vector2 minMaxScale;
+        
+        [SerializeField] private Vector3 minScale, maxScale; 
         [SerializeField] private float autoPickupDistance = 30f;
         
         [SerializeField] private MeshRenderer mRenderer;
@@ -48,10 +49,9 @@ namespace _01_Scripts.Gameplay
                 if (distance < minMaxDistance.y)
                 {
                     
-                    float remapped = BTools.RemapValues(minMaxDistance.y, minMaxDistance.x, 0f, 1f,
+                    float remapped = BTools.RemapValues(minMaxDistance.x, minMaxDistance.y, 0f, 1f,
                         Mathf.Clamp(distance, minMaxDistance.x, minMaxDistance.y));
-                    transform.localScale = Vector3.Lerp(new Vector3(minMaxScale.y, minMaxScale.y, minMaxScale.y),
-                        new Vector3(minMaxScale.x, minMaxScale.x, minMaxScale.x), remapped);
+                    transform.localScale = Vector3.Lerp(minScale,maxScale, remapped);
                     if (distance <= autoPickupDistance)
                     {
                         transform.position =
