@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace _01_Scripts.Gameplay
@@ -14,10 +15,30 @@ namespace _01_Scripts.Gameplay
         private Quaternion _baseRot;
         private Quaternion _newValue;
 
+        private Projectile _projectile;
+
         private void Start()
         {
             _baseRot = spineBone.localRotation;
             _newValue = _baseRot;
+            
+            _projectile = Projectile.Instance;
+            _projectile.OnCrashed += OnCrashed;
+        }
+
+        private void OnDisable()
+        {
+            _projectile.OnCrashed -= OnCrashed;
+        }
+
+        private void OnCrashed()
+        {
+            enabled = false;
+        }
+
+        private void FixedUpdate()
+        {
+            steerInput = _projectile.HorizontalInput;
         }
 
         private void LateUpdate()

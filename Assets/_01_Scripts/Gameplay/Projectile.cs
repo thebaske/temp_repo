@@ -19,7 +19,6 @@ namespace _01_Scripts.Gameplay
         
         [Header("References General")]
         public RagdollActivator ragdollActivator;
-        [SerializeField] private SteerLean spineLean;
         [SerializeField] private Transform modelVisual;
         [SerializeField] private Animator animator;
         [Header("Reference physics")]
@@ -57,6 +56,7 @@ namespace _01_Scripts.Gameplay
         [TrackValue] public Vector3 ProjectileVelocity { get; private set; }
         [TrackValue] public float ProjectileVelocityMagnitude { get; private set; }
         [TrackValue] public float RagdollVelocity { get; private set; }
+        public float HorizontalInput { get; private set; }
         public bool IsControlTaken => _controlTaken;
 
         // Private
@@ -72,7 +72,6 @@ namespace _01_Scripts.Gameplay
         private float _rbYVelocityMinBeforeCollision;
         private float _lastRbYUpVelocity;
         private bool _rbYVelocityUp;
-        [TrackValue]private float _horizontalInput;
         private Vector2 _startPressPos;
         private bool _isInFinishLineState;
         [ShowInInspector, ReadOnly] private bool _controlTaken;
@@ -266,8 +265,6 @@ namespace _01_Scripts.Gameplay
         {
             if (HasCrashed || _isInFinishLineState) return;
 
-            spineLean.enabled = false;
-
             _rb.velocity = Vector3.zero;
             _rb.angularVelocity = Vector3.zero;
             _rb.isKinematic = true;
@@ -331,7 +328,6 @@ namespace _01_Scripts.Gameplay
                 _controlTaken = false;
                 NonPlayerControlFlying();
             }
-            spineLean.steerInput = _horizontalInput;
         }
         
         private void PlayerControlFlying()
@@ -340,19 +336,19 @@ namespace _01_Scripts.Gameplay
             Vector2 currentPressPos = _inputManager.ScreenPosition;
             float deltaX = currentPressPos.x - _startPressPos.x;
             
-            _horizontalInput = deltaX / maxDragDistance;
-            _horizontalInput = Mathf.Clamp(_horizontalInput, -1f, 1f);
+            HorizontalInput = deltaX / maxDragDistance;
+            HorizontalInput = Mathf.Clamp(HorizontalInput, -1f, 1f);
 
-            Vector3 force = new Vector3(_horizontalInput * ProjectileVelocity.z * moveHorizontalStrength, 0f, 0f);
+            Vector3 force = new Vector3(HorizontalInput * ProjectileVelocity.z * moveHorizontalStrength, 0f, 0f);
             
             _rb.AddForce(force, ForceMode.Acceleration);
             
             // 2) Turn around Y only (like a plane)
-            float turnAmount = _horizontalInput * turnStrength * Time.fixedDeltaTime;
+            float turnAmount = HorizontalInput * turnStrength * Time.fixedDeltaTime;
             modelVisual.Rotate(0f, turnAmount, 0f, Space.World);
 
             // 3) Tilt (lean) visually, but don't let X tilt go wild
-            float targetTiltZ = -_horizontalInput * tiltAmount;
+            float targetTiltZ = -HorizontalInput * tiltAmount;
 
             // keep yaw (Y), force pitch (X) to 0 to avoid nose-up/nose-down madness
             float currentYaw = modelVisual.eulerAngles.y;
@@ -372,7 +368,7 @@ namespace _01_Scripts.Gameplay
         private void NonPlayerControlFlying()
         {
             // Adjust steer lean towards 0 
-            _horizontalInput = Mathf.MoveTowards(_horizontalInput, 0f, rotationReturnSpeed * Time.fixedDeltaTime);
+            HorizontalInput = Mathf.MoveTowards(HorizontalInput, 0f, rotationReturnSpeed * Time.fixedDeltaTime);
             
             // Rotate transform back to (0,0,0)
             if (useModelReturnOnNoControl)
