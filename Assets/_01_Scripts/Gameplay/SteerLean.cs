@@ -5,7 +5,8 @@ namespace _01_Scripts.Gameplay
 {
     public class SteerLean : MonoBehaviour
     {
-        public Transform spineBone;
+        [SerializeField] private Transform modelRoot;
+        [SerializeField] private Transform boardAndGliderRoot;
         public float maxLeanAngle = 25f;
         public float leanSmoothing = 8f;
 
@@ -19,7 +20,7 @@ namespace _01_Scripts.Gameplay
 
         private void Start()
         {
-            _baseRot = spineBone.localRotation;
+            _baseRot = modelRoot.localRotation;
             _newValue = _baseRot;
             
             _projectile = Projectile.Instance;
@@ -46,7 +47,8 @@ namespace _01_Scripts.Gameplay
 
             _newValue = Quaternion.Slerp(_newValue, target, Time.deltaTime * leanSmoothing);
 
-            spineBone.localRotation = _newValue;
+            modelRoot.localRotation = _newValue;
+            boardAndGliderRoot.localRotation = _newValue;
         }
     }
 }

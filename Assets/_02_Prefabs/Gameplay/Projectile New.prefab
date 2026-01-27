@@ -97,7 +97,7 @@ CharacterJoint:
   m_Anchor: {x: 0, y: 0, z: 0}
   m_Axis: {x: -1, y: 0, z: 0}
   m_AutoConfigureConnectedAnchor: 1
-  m_ConnectedAnchor: {x: -0.002485753, y: 0.0011034094, z: 0.000000002910383}
+  m_ConnectedAnchor: {x: -0.0024857528, y: 0.0011034043, z: 4.656613e-10}
   serializedVersion: 2
   m_SwingAxis: {x: 0, y: 0, z: 1}
   m_TwistLimitSpring:
@@ -375,7 +375,7 @@ CharacterJoint:
   m_Anchor: {x: 0, y: 0, z: 0}
   m_Axis: {x: -1, y: 0, z: 0}
   m_AutoConfigureConnectedAnchor: 1
-  m_ConnectedAnchor: {x: 0.002485753, y: 0.0011034094, z: 0.000000002910383}
+  m_ConnectedAnchor: {x: 0.0024857528, y: 0.0011034043, z: 4.656613e-10}
   serializedVersion: 2
   m_SwingAxis: {x: 0, y: 0, z: 1}
   m_TwistLimitSpring:
@@ -506,7 +506,7 @@ CharacterJoint:
   m_Anchor: {x: 0, y: 0, z: 0}
   m_Axis: {x: 0, y: -1, z: 0}
   m_AutoConfigureConnectedAnchor: 1
-  m_ConnectedAnchor: {x: 0.004410023, y: 0.004505652, z: -0.00094462745}
+  m_ConnectedAnchor: {x: 0.004209924, y: 0.0034452947, z: -0.001949993}
   serializedVersion: 2
   m_SwingAxis: {x: 0, y: 0, z: 1}
   m_TwistLimitSpring:
@@ -641,7 +641,7 @@ CharacterJoint:
   m_Anchor: {x: 0, y: 0, z: 0}
   m_Axis: {x: -1, y: 0, z: 0}
   m_AutoConfigureConnectedAnchor: 1
-  m_ConnectedAnchor: {x: 9.651515e-11, y: 0.0056633493, z: 0.0000000037252903}
+  m_ConnectedAnchor: {x: 0, y: 0.005663342, z: 0.0000000018626451}
   serializedVersion: 2
   m_SwingAxis: {x: 0, y: 0, z: 1}
   m_TwistLimitSpring:
@@ -834,7 +834,7 @@ CharacterJoint:
   m_Anchor: {x: 0, y: 0, z: 0}
   m_Axis: {x: 1, y: 0, z: 0}
   m_AutoConfigureConnectedAnchor: 1
-  m_ConnectedAnchor: {x: 9.651515e-11, y: 0.0059247683, z: 0.0000000027939677}
+  m_ConnectedAnchor: {x: 0, y: 0.0059247646, z: 4.656613e-10}
   serializedVersion: 2
   m_SwingAxis: {x: 0, y: 0, z: 1}
   m_TwistLimitSpring:
@@ -1398,7 +1398,7 @@ CharacterJoint:
   m_Anchor: {x: 0, y: 0, z: 0}
   m_Axis: {x: 0, y: 0, z: 1}
   m_AutoConfigureConnectedAnchor: 1
-  m_ConnectedAnchor: {x: -1.1641534e-10, y: 0.004007367, z: 0.0000000024447218}
+  m_ConnectedAnchor: {x: -0.00016446564, y: 0.0039190063, z: -0.0003760335}
   serializedVersion: 2
   m_SwingAxis: {x: 0, y: -1, z: 0}
   m_TwistLimitSpring:
@@ -6492,7 +6492,7 @@ GameObject:
   - component: {fileID: 1710800797684117374}
   - component: {fileID: 7559774044205145255}
   m_Layer: 0
-  m_Name: Caveman_Animations_03
+  m_Name: Root
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6511,8 +6511,7 @@ Transform:
   m_LocalScale: {x: 1.5439193, y: 1.5439193, z: 1.5439193}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 7713866885816745952}
-  - {fileID: 1390256987035082656}
+  - {fileID: 5236775011468973325}
   - {fileID: 2719977979355536764}
   m_Father: {fileID: 1515250494620569731}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -6644,6 +6643,39 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1515250494620569731}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2428932224957616340
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5236775011468973325}
+  m_Layer: 0
+  m_Name: Caveman Model Root
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5236775011468973325
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2428932224957616340}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.07383703, y: 1.4443731, z: -0.6778656}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1390256987035082656}
+  - {fileID: 7713866885816745952}
+  m_Father: {fileID: 1710800797684117374}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2469382382863298383
 GameObject:
   m_ObjectHideFlags: 0
@@ -6741,7 +6773,7 @@ CharacterJoint:
   m_Anchor: {x: 0, y: 0, z: 0}
   m_Axis: {x: -1, y: 0, z: 0}
   m_AutoConfigureConnectedAnchor: 1
-  m_ConnectedAnchor: {x: -0.002485753, y: 0.0011034094, z: 0.000000002910383}
+  m_ConnectedAnchor: {x: -0.002485753, y: 0.0011034062, z: 4.656613e-10}
   serializedVersion: 2
   m_SwingAxis: {x: 0, y: 0, z: 1}
   m_TwistLimitSpring:
@@ -6937,7 +6969,7 @@ CharacterJoint:
   m_Anchor: {x: 0, y: 0, z: 0}
   m_Axis: {x: 0, y: -1, z: 0}
   m_AutoConfigureConnectedAnchor: 1
-  m_ConnectedAnchor: {x: -0.004410023, y: 0.004505652, z: -0.00094462745}
+  m_ConnectedAnchor: {x: -0.00457, y: 0.0026699994, z: -0.0002614092}
   serializedVersion: 2
   m_SwingAxis: {x: 0, y: 0, z: 1}
   m_TwistLimitSpring:
@@ -7068,7 +7100,7 @@ CharacterJoint:
   m_Anchor: {x: 0, y: 0, z: 0}
   m_Axis: {x: 0, y: -1, z: 0}
   m_AutoConfigureConnectedAnchor: 1
-  m_ConnectedAnchor: {x: -0.004410023, y: 0.004505652, z: -0.00094462745}
+  m_ConnectedAnchor: {x: -0.0045699994, y: 0.0026699975, z: -0.0002614092}
   serializedVersion: 2
   m_SwingAxis: {x: 0, y: 0, z: 1}
   m_TwistLimitSpring:
@@ -7409,7 +7441,7 @@ CharacterJoint:
   m_Anchor: {x: 0, y: 0, z: 0}
   m_Axis: {x: 0, y: 0, z: 1}
   m_AutoConfigureConnectedAnchor: 1
-  m_ConnectedAnchor: {x: 1.1641534e-10, y: 0.004007367, z: 0.000000002561137}
+  m_ConnectedAnchor: {x: -0.000070734015, y: 0.0039246473, z: -0.000108481705}
   serializedVersion: 2
   m_SwingAxis: {x: 0, y: -1, z: 0}
   m_TwistLimitSpring:
@@ -7735,7 +7767,7 @@ CharacterJoint:
   m_Anchor: {x: 0, y: 0, z: 0}
   m_Axis: {x: 0, y: 0, z: 1}
   m_AutoConfigureConnectedAnchor: 1
-  m_ConnectedAnchor: {x: 1.1641534e-10, y: 0.004007367, z: 0.000000002561137}
+  m_ConnectedAnchor: {x: -0.0000707357, y: 0.0039246473, z: -0.00010848246}
   serializedVersion: 2
   m_SwingAxis: {x: 0, y: -1, z: 0}
   m_TwistLimitSpring:
@@ -7867,7 +7899,7 @@ CharacterJoint:
   m_Anchor: {x: 0, y: 0, z: 0}
   m_Axis: {x: -1, y: 0, z: 0}
   m_AutoConfigureConnectedAnchor: 1
-  m_ConnectedAnchor: {x: 0.0000000016043487, y: 0.004862191, z: 0.000000008047175}
+  m_ConnectedAnchor: {x: 0.000000001207809, y: 0.0048621944, z: 0.000000005835293}
   serializedVersion: 2
   m_SwingAxis: {x: 0, y: 0, z: 1}
   m_TwistLimitSpring:
@@ -8254,7 +8286,7 @@ CharacterJoint:
   m_Anchor: {x: 0, y: 0, z: 0}
   m_Axis: {x: -1, y: 0, z: 0}
   m_AutoConfigureConnectedAnchor: 1
-  m_ConnectedAnchor: {x: 0.0000000016043487, y: 0.004862191, z: 0.000000008047175}
+  m_ConnectedAnchor: {x: 0.0000000016661943, y: 0.0048621963, z: 0.000000005660671}
   serializedVersion: 2
   m_SwingAxis: {x: 0, y: 0, z: 1}
   m_TwistLimitSpring:
@@ -8676,7 +8708,7 @@ CharacterJoint:
   m_Anchor: {x: 0, y: 0, z: 0}
   m_Axis: {x: 1, y: 0, z: 0}
   m_AutoConfigureConnectedAnchor: 1
-  m_ConnectedAnchor: {x: 9.651515e-11, y: 0.0059247683, z: 0.0000000027939677}
+  m_ConnectedAnchor: {x: 0, y: 0.005924775, z: 4.656613e-10}
   serializedVersion: 2
   m_SwingAxis: {x: 0, y: 0, z: 1}
   m_TwistLimitSpring:
@@ -8932,7 +8964,7 @@ CharacterJoint:
   m_Anchor: {x: 0, y: 0, z: 0}
   m_Axis: {x: 0, y: -1, z: 0}
   m_AutoConfigureConnectedAnchor: 1
-  m_ConnectedAnchor: {x: 0.004410023, y: 0.004505652, z: -0.00094462745}
+  m_ConnectedAnchor: {x: 0.0042099245, y: 0.0034452965, z: -0.001949993}
   serializedVersion: 2
   m_SwingAxis: {x: 0, y: 0, z: 1}
   m_TwistLimitSpring:
@@ -18924,7 +18956,7 @@ CharacterJoint:
   m_Anchor: {x: 0, y: 0, z: 0}
   m_Axis: {x: -1, y: 0, z: 0}
   m_AutoConfigureConnectedAnchor: 1
-  m_ConnectedAnchor: {x: 0.002485753, y: 0.0011034094, z: 0.000000002910383}
+  m_ConnectedAnchor: {x: 0.002485753, y: 0.0011034062, z: 4.656613e-10}
   serializedVersion: 2
   m_SwingAxis: {x: 0, y: 0, z: 1}
   m_TwistLimitSpring:
@@ -19088,7 +19120,7 @@ CharacterJoint:
   m_Anchor: {x: 0, y: 0, z: 0}
   m_Axis: {x: 0, y: 0, z: 1}
   m_AutoConfigureConnectedAnchor: 1
-  m_ConnectedAnchor: {x: -1.1641534e-10, y: 0.004007367, z: 0.0000000024447218}
+  m_ConnectedAnchor: {x: -0.00016446262, y: 0.0039190063, z: -0.00037603398}
   serializedVersion: 2
   m_SwingAxis: {x: 0, y: -1, z: 0}
   m_TwistLimitSpring:
@@ -19355,7 +19387,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d94dd4bf47201fa41a11915a47b4ec31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  spineBone: {fileID: 2719977979355536764}
+  modelRoot: {fileID: 5236775011468973325}
+  boardAndGliderRoot: {fileID: 2719977979355536764}
   maxLeanAngle: 35
   leanSmoothing: 40
   steerInput: 0
@@ -19391,7 +19424,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &8856508930514022536
 Transform:
   m_ObjectHideFlags: 0
@@ -24494,7 +24527,7 @@ CharacterJoint:
   m_Anchor: {x: 0, y: 0, z: 0}
   m_Axis: {x: -1, y: 0, z: 0}
   m_AutoConfigureConnectedAnchor: 1
-  m_ConnectedAnchor: {x: -0.0000000016043487, y: 0.004862191, z: 0.000000008018071}
+  m_ConnectedAnchor: {x: -0.0000000012114469, y: 0.0048621944, z: 0.000000005806189}
   serializedVersion: 2
   m_SwingAxis: {x: 0, y: 0, z: 1}
   m_TwistLimitSpring:
@@ -24552,8 +24585,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8183853348390581674}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
-  m_LocalPosition: {x: -0, y: 0, z: 0}
+  m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071067}
+  m_LocalPosition: {x: 0.07383703, y: -1.4443731, z: 0.6778656}
   m_LocalScale: {x: 100, y: 100, z: 100}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -24566,7 +24599,7 @@ Transform:
   - {fileID: 8735026918016793943}
   - {fileID: 3856983448714048389}
   - {fileID: 4894022821113333683}
-  m_Father: {fileID: 1710800797684117374}
+  m_Father: {fileID: 5236775011468973325}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8351028750254828711
 GameObject:
@@ -24692,7 +24725,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2719977979355536764}
   m_Layer: 6
-  m_Name: Upgrades_Pivot_Point
+  m_Name: Board And Glider Root
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -24857,7 +24890,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1390256987035082656
 Transform:
   m_ObjectHideFlags: 0
@@ -24866,12 +24899,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8543318386201364356}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
-  m_LocalPosition: {x: -0, y: 0, z: 0}
+  m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071067}
+  m_LocalPosition: {x: 0.07383703, y: -1.4443731, z: 0.6778656}
   m_LocalScale: {x: 100, y: 100, z: 100}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1710800797684117374}
+  m_Father: {fileID: 5236775011468973325}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!137 &8605905544573043130
 SkinnedMeshRenderer:
@@ -25247,7 +25280,7 @@ CharacterJoint:
   m_Anchor: {x: 0, y: 0, z: 0}
   m_Axis: {x: -1, y: 0, z: 0}
   m_AutoConfigureConnectedAnchor: 1
-  m_ConnectedAnchor: {x: -0.0000000016043487, y: 0.004862191, z: 0.000000008018071}
+  m_ConnectedAnchor: {x: -0.0000000016698323, y: 0.0048621963, z: 0.0000000056315668}
   serializedVersion: 2
   m_SwingAxis: {x: 0, y: 0, z: 1}
   m_TwistLimitSpring:
@@ -25382,7 +25415,7 @@ CharacterJoint:
   m_Anchor: {x: 0, y: 0, z: 0}
   m_Axis: {x: -1, y: 0, z: 0}
   m_AutoConfigureConnectedAnchor: 1
-  m_ConnectedAnchor: {x: 9.651515e-11, y: 0.0056633493, z: 0.0000000037252903}
+  m_ConnectedAnchor: {x: 0, y: 0.0056633456, z: 0.0000000018626451}
   serializedVersion: 2
   m_SwingAxis: {x: 0, y: 0, z: 1}
   m_TwistLimitSpring:
