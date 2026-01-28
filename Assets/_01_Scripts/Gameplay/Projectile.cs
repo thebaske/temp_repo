@@ -56,7 +56,7 @@ namespace _01_Scripts.Gameplay
         [TrackValue] public Vector3 ProjectileVelocity { get; private set; }
         [TrackValue] public float ProjectileVelocityMagnitude { get; private set; }
         [TrackValue] public float RagdollVelocity { get; private set; }
-        public float HorizontalInput { get; private set; }
+        [TrackValue] public float HorizontalInput { get; private set; }
         public bool IsControlTaken => _controlTaken;
 
         // Private
@@ -133,6 +133,8 @@ namespace _01_Scripts.Gameplay
             {
                 HapticCaller.Instance.PlayMediumHaptic();
                 SoundManager.Instance.PlayGroundHitSfx();
+                
+                Debug.LogWarning($"Crash into: {collision.gameObject.name}");
                 
                 Crash();
             }
@@ -222,11 +224,14 @@ namespace _01_Scripts.Gameplay
             // trigger ragdoll once when we slow down enough
             if (_canCheckCrash && !HasCrashed && _rb.velocity.magnitude < velocityThresholdToActivateRagdoll)
             {
+                Debug.LogWarning("Crash, slowed down");
                 Crash();
             }
 
             if (ProjectileVelocityMagnitude > 0 && ProjectileVelocity.z <= 0 && !HasCrashed)
             {
+                Debug.LogWarning("Crash, span around");
+                
                 Crash();
             }
 
