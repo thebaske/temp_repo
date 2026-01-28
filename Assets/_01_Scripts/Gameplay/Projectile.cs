@@ -14,13 +14,9 @@ namespace _01_Scripts.Gameplay
 {
     public class Projectile : MonoBehaviour
     {
-        private static readonly int Bump = Animator.StringToHash("Bump");
-        private static readonly int FlyIdle = Animator.StringToHash("FlyIdle");
-        
         [Header("References General")]
         public RagdollActivator ragdollActivator;
         [SerializeField] private Transform modelVisual;
-        [SerializeField] private Animator animator;
         [Header("Reference physics")]
         [SerializeField] private Collider projectileCollider;
         [SerializeField] private Rigidbody ragdollRootRb;
@@ -146,7 +142,6 @@ namespace _01_Scripts.Gameplay
                 if (_rbYVelocityMinBeforeCollision <= downVelocityAmountForBumpAnim)
                 {
                     _rbYVelocityMinBeforeCollision = 0f;
-                    animator.SetTrigger(Bump);
                     HapticCaller.Instance.PlayLightHaptic();
                 }
 
@@ -161,7 +156,6 @@ namespace _01_Scripts.Gameplay
                 if (_rbYVelocityMinBeforeCollision <= downVelocityAmountForBumpAnim)
                 {
                     _rbYVelocityMinBeforeCollision = 0f;
-                    animator.SetTrigger(Bump);
                     HapticCaller.Instance.PlayLightHaptic();
                 }
 
@@ -205,7 +199,6 @@ namespace _01_Scripts.Gameplay
             {
                 _rbYVelocityUp = true;
                 _rbYVelocityMinBeforeCollision = 0f;
-                animator.SetTrigger(Bump);
             }
 
             _lastRbYUpVelocity = Mathf.Max(rbYVelocity, 0);
@@ -275,8 +268,6 @@ namespace _01_Scripts.Gameplay
             _rb.isKinematic = true;
 
             projectileCollider.enabled = false;
-
-            animator.enabled = false;
 
             ragdollActivator.ActivateRagdoll();
 
@@ -392,8 +383,6 @@ namespace _01_Scripts.Gameplay
             SetToKinematic(false);
 
             OnLaunched?.Invoke();
-
-            animator.SetTrigger(FlyIdle);
 
             _rb.AddForce(force, ForceMode.Impulse);
             _controlTaken = false;
