@@ -9,20 +9,21 @@ namespace _01_Scripts.Gameplay
         private static readonly int ShouldClose = Animator.StringToHash("ShouldClose");
         private static readonly int UseGliding = Animator.StringToHash("UseGliding");
         private static readonly int FlyIdle = Animator.StringToHash("FlyIdle");
+        
+        private const float LaunchAnimationDelay = 1f;
 
         [Header("References")]
         [SerializeField] private GroundRaycaster groundRaycaster;
         [SerializeField] private Animator characterAnimator;
         [SerializeField] private Animator boardAnimator;
         [SerializeField] private Animator gliderAnimator;
+
         [Header("Settings")]
         [SerializeField] private float distanceFromGroundToEnableGlider;
 
         private bool _useAnimationSwitcher;
-        
-        private bool _gliderIsClosed;
-        private bool _boardIsClosed;
-        
+        private bool? _isGliding;
+
         private void Start()
         {
             Projectile.Instance.OnLaunched += OnLaunched;
@@ -38,8 +39,8 @@ namespace _01_Scripts.Gameplay
         private void OnLaunched()
         {
             characterAnimator.SetTrigger(FlyIdle);
-            
-            DOVirtual.DelayedCall(1f, () =>
+
+            DOVirtual.DelayedCall(LaunchAnimationDelay, () =>
             {
                 _useAnimationSwitcher = true;
             }, false);
@@ -48,51 +49,34 @@ namespace _01_Scripts.Gameplay
         private void OnCrashed()
         {
             characterAnimator.enabled = false;
+            _useAnimationSwitcher = false;
         }
 
         private void FixedUpdate()
         {
-            BoardGliderDisabler();
+            UpdateAnimationStates();
         }
 
-        private void BoardGliderDisabler()
+        private void UpdateAnimationStates()
         {
             if (!_useAnimationSwitcher) return;
-            
-            // Fly
-            if (groundRaycaster.GroundDistance > distanceFromGroundToEnableGlider)
-            {
-                if (_gliderIsClosed)
-                {
-                    _gliderIsClosed = false;
-                    gliderAnimator.SetBool(ShouldClose, false);
-                }
-                
-                if (!_boardIsClosed)
-                {
-                    _boardIsClosed = true;
-                    boardAnimator.SetBool(ShouldClose, true);
-                }
-                
-                characterAnimator.SetBool(UseGliding, true);
-            }
-            // Slide
-            else
-            {
-                if (!_gliderIsClosed)
-                {
-                    _gliderIsClosed = true;
-                    gliderAnimator.SetBool(ShouldClose, true);
-                }
-                
-                if (_boardIsClosed)
-                {
-                    _boardIsClosed = false;
-                    boardAnimator.SetBool(ShouldClose, false);
-                }
-                
-                characterAnimator.SetBool(UseGliding, false);
-            }
+
+            bool shouldGlide = groundRaycaster.GroundDistance > distanceFromGroundToEnableGlider;
+
+            // Only update animators if the state has actually changed
+            if (_isGliding == shouldGlide) return;
+
+            _isGliding = shouldGlide;
+            ApplyAnimationStates(shouldGlide);
+        }
+
+        private void ApplyAnimationStates(bool isGliding)
+        {
+            // When gliding: Glider is open (ShouldClose: false), Board is closed (ShouldClose: true)
+            // When sliding: Glider is closed (ShouldClose: true), Board is open (ShouldClose: false)
+            gliderAnimator.SetBool(ShouldClose, !isGliding);
+            boardAnimator.SetBool(ShouldClose, isGliding);
+            characterAnimator.SetBool(UseGliding, isGliding);
         }
     }
 }

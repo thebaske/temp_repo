@@ -1,3 +1,4 @@
+using _01_Scripts.GameDataSystemScripts;
 using _01_Scripts.Managers;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -10,10 +11,12 @@ namespace GameSystems.Cheats
         [SerializeField] private SceneLoaderManager.SceneID sceneToLoad;
         [SerializeField]private float lastTimeStamp = 0f;
         [SerializeField] private int counter;
+        [SerializeField] private IntValue currentLevelSo;
 
         [SerializeField] private GameObject cheatPanel;
         [SerializeField] private Bank bank;
         [SerializeField] private int moneyAmountToGive;
+        
         public void AddMoney()
         {
             bank.AddMoney(moneyAmountToGive);
@@ -33,6 +36,14 @@ namespace GameSystems.Cheats
         public void ResetStats()
         {
             SaveCaller.Instance.ResetAll();
+            SceneLoaderManager.Instance.LoadScene(sceneToLoad);
+        }
+
+        public void LoadLevel(int level)
+        {
+            currentLevelSo.Value = level;
+            currentLevelSo.SaveData();
+            
             SceneLoaderManager.Instance.LoadScene(sceneToLoad);
         }
         
