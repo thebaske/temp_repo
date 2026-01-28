@@ -6,12 +6,14 @@ using BasicCore.BasicTools.DataCenter;
 using BasicTools.InjectorMaster; // Needed for Coroutines
 using Cinemachine;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.UI; // Assuming you are using standard UI
 
 namespace GameSystems.ChestReward
 {
     public class ChestTimer : MonoBehaviour
     {
+        public UnityEvent OnChestOppened;
         [Header("Settings")]
         [SerializeField] private float chestIntervalDuration = 900f; // 15 minutes in seconds
         [SerializeField] private CinemachineVirtualCamera chestCamera;
@@ -138,7 +140,8 @@ namespace GameSystems.ChestReward
             if(chestButtonUI != null) chestButtonUI.SetActive(false);
 
             chestAnimation.SetBool("Open", true);
-            StartChestCycle(); 
+            StartChestCycle();
+            RewardSpawner.Instance.SpawnDefaultCoinReward(transform.position);
         }
 
         private void ShowTrippleIt()
