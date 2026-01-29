@@ -39,7 +39,8 @@ namespace _01_Scripts.Gameplay
         private void OnLaunched()
         {
             characterAnimator.SetTrigger(FlyIdle);
-
+            ApplyAnimationStates(true);
+            
             DOVirtual.DelayedCall(LaunchAnimationDelay, () =>
             {
                 _useAnimationSwitcher = true;
