@@ -9,9 +9,11 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private GroundRaycaster groundRaycaster;
         [SerializeField] private ParticleSystem waterSurfaceParticleLeft;
         [SerializeField] private ParticleSystem waterSurfaceParticleRight;
+        [SerializeField] private ParticleSystem sandDustParticle;
         
         private ParticleSystem.EmissionModule _emission1;
         private ParticleSystem.EmissionModule _emission2;
+        private ParticleSystem.EmissionModule _sandDustEmission;
         
         private void Start()
         {
@@ -21,6 +23,10 @@ namespace _01_Scripts.Gameplay
             waterSurfaceParticleRight.Play();
             _emission1.enabled = false;
             _emission2.enabled = false;
+            
+            _sandDustEmission = sandDustParticle.emission;
+            sandDustParticle.Play();
+            _sandDustEmission.enabled = false;
             
             Projectile.Instance.OnCrashed += OnCrashed;
             groundRaycaster.OnSurfaceChanged += OnSurfaceChanged;
@@ -35,14 +41,26 @@ namespace _01_Scripts.Gameplay
         private void OnCrashed()
         {
             PlaySideWaterParticles(false);
+            PlaySandDustParticles(false);
         }
 
         private void OnSurfaceChanged(SurfaceTypes surfaceType)
         {
             if (surfaceType == SurfaceTypes.Water)
+            {
                 HandleWaterEnter();
-            else
+                HandleSandDustExit();
+            }
+            else if (surfaceType == SurfaceTypes.Sand)
+            {
+                HandleSandDustEnter();
                 HandleWaterExit();
+            }
+            else
+            {
+                HandleWaterExit();
+                HandleSandDustExit();
+            }
         }
 
         private void HandleWaterEnter()
@@ -59,6 +77,21 @@ namespace _01_Scripts.Gameplay
         {
             _emission1.enabled = active;
             _emission2.enabled = active;
+        }
+
+        private void HandleSandDustEnter()
+        {
+            PlaySandDustParticles(true);
+        }
+        
+        private void HandleSandDustExit()
+        {
+            PlaySandDustParticles(false);
+        }
+
+        private void PlaySandDustParticles(bool active)
+        {
+            _sandDustEmission.enabled = active;
         }
     }
 }

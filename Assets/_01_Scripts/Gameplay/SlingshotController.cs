@@ -134,19 +134,11 @@ namespace _01_Scripts.Gameplay
         {
             if (_isDragging) return;
 
-            Ray ray = _mainCamera.ScreenPointToRay(_pressStartPos);
+            _isDragging = true;
 
-            if (Physics.Raycast(ray, out RaycastHit hit, 1000f))
-            {
-                if (hit.rigidbody == _projectile.GetRigidbody())
-                {
-                    _isDragging = true;
-
-                    SoundManager.Instance.ActivateSlingshotStretchSfx(true);
+            SoundManager.Instance.ActivateSlingshotStretchSfx(true);
                     
-                    _hapticCoroutine = StartCoroutine(HapticFeedbackRoutine());
-                }
-            }
+            _hapticCoroutine = StartCoroutine(HapticFeedbackRoutine());
         }
 
         private void DragProjectileXZ()
