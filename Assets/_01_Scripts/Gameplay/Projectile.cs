@@ -221,12 +221,12 @@ namespace _01_Scripts.Gameplay
                 Crash();
             }
 
-            if (ProjectileVelocityMagnitude > 0 && ProjectileVelocity.z <= 0 && !HasCrashed)
+            /*if (ProjectileVelocityMagnitude > 0 && ProjectileVelocity.z <= 0 && !HasCrashed)
             {
                 Debug.LogWarning("Crash, span around");
                 
                 Crash();
-            }
+            }*/
 
             // Airborne boost from upgrade
             ApplyAirborneBoost();

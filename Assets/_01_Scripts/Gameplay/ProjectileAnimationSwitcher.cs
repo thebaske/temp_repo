@@ -8,7 +8,7 @@ namespace _01_Scripts.Gameplay
     {
         private static readonly int ShouldClose = Animator.StringToHash("ShouldClose");
         private static readonly int UseGliding = Animator.StringToHash("UseGliding");
-        private static readonly int FlyIdle = Animator.StringToHash("FlyIdle");
+        private static readonly int StopIdle = Animator.StringToHash("StopIdle");
         
         private const float LaunchAnimationDelay = 1f;
 
@@ -38,7 +38,10 @@ namespace _01_Scripts.Gameplay
 
         private void OnLaunched()
         {
-            characterAnimator.SetTrigger(FlyIdle);
+            characterAnimator.SetTrigger(StopIdle);
+            boardAnimator.SetTrigger(StopIdle);
+            gliderAnimator.SetTrigger(StopIdle);
+            
             ApplyAnimationStates(true);
             
             DOVirtual.DelayedCall(LaunchAnimationDelay, () =>
