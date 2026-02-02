@@ -220,6 +220,7 @@ namespace _01_Scripts.Gameplay
             ControlFlying();
             
             DisplayDebugStats.Instance.ShowText($"Forward boost: {_gliderUpgrade.GetAirborneForwardBoost()}, up boost amount: {_gliderUpgrade.GetUplift()}, up timed boost amount: {_gliderUpgrade.GetAirborneTimedBoost()}", "Glider");
+            DisplayDebugStats.Instance.ShowText($"Forward boost reduction threshold: {_gliderUpgrade.GetForwardBoostReductionThreshold()}, forward boost reduction percent: {_gliderUpgrade.GetForwardBoostReductionPercent()}", "Glider");
             DisplayDebugStats.Instance.ShowText($"Grounded: {groundRaycaster.IsGrounded}", "Projectile");
             DisplayDebugStats.Instance.ShowText($"Drag: {_rb.drag}", "Projectile");
             DisplayDebugStats.Instance.ShowText($"Velocity: {ProjectileVelocity}", "Projectile");
@@ -241,7 +242,12 @@ namespace _01_Scripts.Gameplay
             flatForward.y = 0f;
             flatForward.Normalize();
 
-            _rb.AddForce(flatForward * _gliderUpgrade.GetAirborneForwardBoost(), ForceMode.Acceleration);
+            float forwardBoostAmount = _gliderUpgrade.GetAirborneForwardBoost();
+
+            if (ProjectileVelocity.z < _gliderUpgrade.GetForwardBoostReductionThreshold())
+                forwardBoostAmount *= _gliderUpgrade.GetForwardBoostReductionPercent();
+            
+            _rb.AddForce(flatForward * forwardBoostAmount, ForceMode.Acceleration);
         }
 
         public void Crash()
