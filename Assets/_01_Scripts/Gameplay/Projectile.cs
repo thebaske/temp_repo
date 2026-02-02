@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections;
 using _01_Scripts.Managers;
+using _01_Scripts.Ui;
+using BasicCore.BasicDebug;
 using BasicCore.BasicTools.DataCenter;
 using BasicCore.Helpers.TrackValue;
 using BasicTools.InjectorMaster;
@@ -16,6 +18,7 @@ namespace _01_Scripts.Gameplay
     {
         [Header("References General")]
         public RagdollActivator ragdollActivator;
+        public GroundRaycaster groundRaycaster;
         [SerializeField] private Transform modelVisual;
         [Header("Reference physics")]
         [SerializeField] private Collider projectileCollider;
@@ -62,8 +65,6 @@ namespace _01_Scripts.Gameplay
         private BoardUpgrade _boardUpgrade;
         private bool _isDragging;
         private bool _canCheckCrash;
-        private bool _isOnWater;
-        private bool _isOnGround;
         private bool _hasStoppedAfterCrash;
         private float _rbYVelocityMinBeforeCollision;
         private float _lastRbYUpVelocity;
@@ -136,7 +137,6 @@ namespace _01_Scripts.Gameplay
             }
             else if (collision.gameObject.layer.IsInMask(waterLayer))
             {
-                _isOnWater = true;
                 _canCheckCrash = true;
 
                 if (_rbYVelocityMinBeforeCollision <= downVelocityAmountForBumpAnim)
@@ -146,11 +146,9 @@ namespace _01_Scripts.Gameplay
                 }
 
                 _rbYVelocityUp = false;
-                AirTimeDisplay.Instance.StopDisplay();
             }
             else if (collision.gameObject.layer.IsInMask(groundLayer))
             {
-                _isOnGround = true;
                 _canCheckCrash = true;
                 
                 if (_rbYVelocityMinBeforeCollision <= downVelocityAmountForBumpAnim)
@@ -160,24 +158,6 @@ namespace _01_Scripts.Gameplay
                 }
 
                 _rbYVelocityUp = false;
-                AirTimeDisplay.Instance.StopDisplay();
-            }
-        }
-
-        private void OnCollisionExit(Collision collision)
-        {
-            if (collision.gameObject.layer.IsInMask(waterLayer))
-            {
-                _isOnWater = false;
-            }
-            else if (collision.gameObject.layer.IsInMask(groundLayer))
-            {
-                _isOnGround = false;
-            }
-
-            if (!_isOnWater && !_isOnGround)
-            {
-                AirTimeDisplay.Instance.StartDisplay();
             }
         }
 
@@ -239,11 +219,16 @@ namespace _01_Scripts.Gameplay
 
             ControlFlying();
             
+            DisplayDebugStats.Instance.ShowText($"Forward boost: {_gliderUpgrade.GetAirborneForwardBoost()}, up boost amount: {_gliderUpgrade.GetUplift()}, up timed boost amount: {_gliderUpgrade.GetAirborneTimedBoost()}", "Glider");
+            DisplayDebugStats.Instance.ShowText($"Grounded: {groundRaycaster.IsGrounded}", "Projectile");
+            DisplayDebugStats.Instance.ShowText($"Drag: {_rb.drag}", "Projectile");
+            DisplayDebugStats.Instance.ShowText($"Velocity: {ProjectileVelocity}", "Projectile");
+            DisplayDebugStats.Instance.ShowText($"Velocity magnitude: {ProjectileVelocityMagnitude}", "Projectile");
         }
 
         private void ApplyAirborneBoost()
         {
-            if (_isOnGround || _isOnWater) return;
+            if (groundRaycaster.IsGrounded) return;
 
             // Up boost
             _rb.AddForce(Vector3.up * _gliderUpgrade.GetUplift(), ForceMode.Acceleration);
@@ -275,8 +260,6 @@ namespace _01_Scripts.Gameplay
 
             _rb.drag = _boardUpgrade.GetBaseSurfaceDrag();
 
-            AirTimeDisplay.Instance.StopDisplay();
-
             HasCrashed = true;
 
             OnCrashed?.Invoke();
@@ -297,7 +280,7 @@ namespace _01_Scripts.Gameplay
             if (_isInFinishLineState) return;
             
             // Airborne (not on water / not grounded): use air drag
-            if (!_isOnWater && !_isOnGround)
+            if (!groundRaycaster.IsGrounded)
             {
                 _rb.drag = _boardUpgrade.GetBaseAirDrag();
             }
@@ -339,6 +322,8 @@ namespace _01_Scripts.Gameplay
             
             _rb.AddForce(force, ForceMode.Acceleration);
             
+            DisplayDebugStats.Instance.ShowText($"Horizontal input: {HorizontalInput}, Input force: {force}", "Input");
+            
             // 2) Turn around Y only (like a plane)
             float turnAmount = HorizontalInput * turnStrength * Time.fixedDeltaTime;
             modelVisual.Rotate(0f, turnAmount, 0f, Space.World);
@@ -379,6 +364,8 @@ namespace _01_Scripts.Gameplay
         {
             if (IsLaunched) return;
 
+            force.y = 0f;
+            
             IsLaunched = true;
             SetToKinematic(false);
 
@@ -390,6 +377,8 @@ namespace _01_Scripts.Gameplay
             {
                 CamController.Instance.UseFlyCam();
             }, false).SetLink(gameObject);
+            
+            Debug.LogWarning($"Launched with force: {force}");
         }
 
         public void ApplyOutsideForce(Vector3 force, ForceMode forceMode = ForceMode.Impulse)

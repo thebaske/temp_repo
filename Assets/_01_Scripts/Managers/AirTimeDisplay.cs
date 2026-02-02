@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using _01_Scripts.Gameplay;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
@@ -36,6 +37,18 @@ namespace _01_Scripts.Managers
             FadeOut(0f);
         }
 
+        private void Start()
+        {
+            Projectile.Instance.groundRaycaster.OnSurfaceChanged += OnSurfaceChanged;
+            Projectile.Instance.OnCrashed += OnCrashed;
+        }
+
+        private void OnDisable()
+        {
+            Projectile.Instance.groundRaycaster.OnSurfaceChanged -= OnSurfaceChanged;
+            Projectile.Instance.OnCrashed -= OnCrashed;
+        }
+
         private void OnDestroy()
         {
             airTimeText.DOKill();
@@ -51,7 +64,20 @@ namespace _01_Scripts.Managers
             airTimeText.text = $"Air time: {_airTime * rewardMultiplier:0}";
         }
 
-        public void StartDisplay()
+        private void OnSurfaceChanged(SurfaceTypes surfaceTypes)
+        {
+            if (surfaceTypes == SurfaceTypes.Air)
+                StartDisplay();
+            else
+                StopDisplay();
+        }
+
+        private void OnCrashed()
+        {
+            StopDisplay();
+        }
+
+        private void StartDisplay()
         {
             _isAirborne = true;
             _isDisplaying = false;
