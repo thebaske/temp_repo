@@ -4,11 +4,11 @@ using UnityEngine;
 
 namespace GameSystems.LevelBoundingBox
 {
-    public class FinishLine : MonoBehaviour
+    public class FinishLine_Depreciated : MonoBehaviour
     {
         private void OnEnable()
         {
-            InjectorMaster.CreateDependency(this);
+            
         }
     }
 }

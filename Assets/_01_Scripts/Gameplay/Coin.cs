@@ -35,7 +35,7 @@ namespace _01_Scripts.Gameplay
 
         private void LateUpdate()
         {
-            if (player != null)
+            if (player != null && player.ProjectileVelocity.magnitude > 1)
             {
                 float distance = Vector3.Distance(player.transform.position, transform.position);
                 if (distance < 1500)

@@ -1,5 +1,6 @@
 using System;
 using _01_Scripts.Managers;
+using BasicTools.InjectorMaster;
 using Cinemachine;
 using UnityEngine;
 
@@ -16,6 +17,7 @@ namespace _01_Scripts.Gameplay
         {
             _brain = Camera.main.GetComponent<CinemachineBrain>();
             _finishLineCam = CamController.Instance.GetFinishLineCam();
+            InjectorMaster.CreateDependency(this);
         }
 
         public void SwitchToFinishCamera()
