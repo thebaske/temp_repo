@@ -226,13 +226,13 @@ namespace _01_Scripts.Gameplay
 
 
             // Airborne boost from upgrade
-            ApplyAirborneBoost();
+            //ApplyAirborneBoost();
 
             // Board drag from upgrade
-            ApplyBoardDrag();
+            //ApplyBoardDrag();
 
             // Board forward boost
-            ApplyBoardBoost();
+            //ApplyBoardBoost();
 
             ControlFlying();
             ProjectileDriver();
