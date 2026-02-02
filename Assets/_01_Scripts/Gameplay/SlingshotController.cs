@@ -19,7 +19,7 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private float pullCapacity;
         public float PullCapacity => pullCapacity;
         [SerializeField] private Transform projectile_Player;
-
+        [SerializeField] private ProjectileController projectileController;
         public Transform GetPlayer => projectile_Player;
         [Header("References")] 
         public Transform centerAnchor; // The pocket red part that must follow rubber midpoint
@@ -262,7 +262,7 @@ namespace _01_Scripts.Gameplay
                     {
                         if (launchCriteriaAchieved)
                         {
-                            launcherBrain.Launch(pullCapacity, _launchDirection, upgradeReference.GetLaunchPower());
+                            launcherBrain.Launch(pullCapacity, _launchDirection, projectileController.GetLaunchPower());
                             launched = true;
                         }
                         else
@@ -292,7 +292,7 @@ namespace _01_Scripts.Gameplay
             {
                 if (launchCriteriaAchieved)
                 {
-                    launcherBrain.Launch(pullCapacity, _launchDirection, upgradeReference.GetLaunchPower());
+                    launcherBrain.Launch(pullCapacity, _launchDirection, projectileController.GetLaunchPower());
                 }
             }
 

@@ -1179,14 +1179,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d4cb48dbe25debc498a7de8ff45559a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  slingshot: {fileID: 2081938432}
-  board: {fileID: 2350088485860619331}
+  slingShotUpgrade: {fileID: 2081938432}
+  boardUpgrade: {fileID: 2350088485860619331}
   glider: {fileID: 2350088485860619330}
   finishLine: {fileID: 0}
   startLine: {fileID: 0}
   startObject: {fileID: 2350088485860619333}
   finishObject: {fileID: 2350088485860619332}
   projectile: {fileID: 8673490106760627527}
+  launchPowerMultiplier: 10
+  dragBoardMultiplier: 2
+  airborneDropMultiplier: 5
 --- !u!1001 &1124050226553184236
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1811,6 +1814,10 @@ PrefabInstance:
       propertyPath: projectile_Player
       value: 
       objectReference: {fileID: 8673490106760627526}
+    - target: {fileID: 5481627475929674774, guid: 796976d2e41de4841b043c83ca9457bf, type: 3}
+      propertyPath: projectileController
+      value: 
+      objectReference: {fileID: 1116800799660331896}
     - target: {fileID: 6828436661401003937, guid: 796976d2e41de4841b043c83ca9457bf, type: 3}
       propertyPath: m_LocalPosition.x
       value: -87.57
@@ -2457,6 +2464,18 @@ PrefabInstance:
       propertyPath: m_CollisionDetection
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 4923224097371705914, guid: 880ea1418decdd74eafada64144ec690, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4923224097371705914, guid: 880ea1418decdd74eafada64144ec690, type: 3}
+      propertyPath: velocityClamp
+      value: 250
+      objectReference: {fileID: 0}
+    - target: {fileID: 4923224097371705914, guid: 880ea1418decdd74eafada64144ec690, type: 3}
+      propertyPath: projectileController
+      value: 
+      objectReference: {fileID: 1116800799660331896}
     - target: {fileID: 7207151983021030093, guid: 880ea1418decdd74eafada64144ec690, type: 3}
       propertyPath: m_Name
       value: Projectile New

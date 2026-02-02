@@ -17,17 +17,19 @@ namespace GameSystems.SlingShot
     /// </summary>
     public class ProjectileController : MonoBehaviour
     {
-        [SerializeField] private UpgradeProgress slingshot, board, glider;
+        
+        [SerializeField] private SlingshotUpgrade slingShotUpgrade;
+        [SerializeField] private BoardUpgrade boardUpgrade;
+        [SerializeField] private GliderUpgrade glider;
         [SerializeField] private FinishLine finishLine;
         [SerializeField] private StartLine startLine;
         [SerializeField] private Transform startObject, finishObject;
         [SerializeField] private Projectile projectile;
+        [SerializeField] private float launchPowerMultiplier, dragBoardMultiplier, airborneDropMultiplier;
         private void OnEnable()
         {
             InjectorMaster.GetDependency<FinishLine>(InjectFinishLine);
-            
         }
-
         private void InjectStartLine(StartLine obj)
         {
             startLine = obj;
@@ -40,6 +42,22 @@ namespace GameSystems.SlingShot
             finishLine = obj;
             finishObject.transform.position = finishLine.transform.position.FlattenedXZ();
             InjectorMaster.GetDependency<StartLine>(InjectStartLine);
+        }
+
+        public float GetLaunchPower()
+        {
+            return slingShotUpgrade.GetLaunchPower();
+        }
+
+        public float GetBoardDrag()
+        {
+            return boardUpgrade.CurrentLevel * dragBoardMultiplier;
+
+        }
+
+        public float GetGliderDrop()
+        {
+            return glider.CurrentLevel * airborneDropMultiplier;
         }
     }
 }

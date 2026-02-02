@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using _01_Scripts.Managers;
 using BasicCore.BasicTools.DataCenter;
@@ -7,6 +7,7 @@ using BasicTools.InjectorMaster;
 using BasicTools.Switchers.TextSwitchers;
 using DG.Tweening;
 using GameSystems;
+using GameSystems.SlingShot;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -42,7 +43,7 @@ namespace _01_Scripts.Gameplay
         [Tooltip("How quickly to return to straight movement if no input")] [SerializeField] private float returnForce;
         [Tooltip("How quickly to return model rotation to zero if no input")] [SerializeField] private float rotationReturnSpeed;
         [Tooltip("Pixels for full input")] [SerializeField] private float maxDragDistance;
-
+        [SerializeField] private ProjectileController projectileController;
         [Header("For Test")] 
         public bool useModelReturnOnNoControl;
         public float modelReturnRotationSpeed;
@@ -53,6 +54,7 @@ namespace _01_Scripts.Gameplay
         [TrackValue] public float ProjectileVelocityMagnitude { get; private set; }
         [TrackValue] public float RagdollVelocity { get; private set; }
         [TrackValue] public float HorizontalInput { get; private set; }
+        [TrackValue] public Vector3 CurrentMovementForce { get; private set; }
         public bool IsControlTaken => _controlTaken;
 
         // Private
@@ -71,6 +73,7 @@ namespace _01_Scripts.Gameplay
         private Vector2 _startPressPos;
         private bool _isInFinishLineState;
         [ShowInInspector, ReadOnly] private bool _controlTaken;
+        [SerializeField] private Vector3 launchForce;
         
         // Events
         public Action OnCrashed;
@@ -221,12 +224,6 @@ namespace _01_Scripts.Gameplay
                 Crash();
             }
 
-            /*if (ProjectileVelocityMagnitude > 0 && ProjectileVelocity.z <= 0 && !HasCrashed)
-            {
-                Debug.LogWarning("Crash, span around");
-                
-                Crash();
-            }*/
 
             // Airborne boost from upgrade
             ApplyAirborneBoost();
@@ -238,7 +235,7 @@ namespace _01_Scripts.Gameplay
             ApplyBoardBoost();
 
             ControlFlying();
-            
+            ProjectileDriver();
         }
 
         private void ApplyAirborneBoost()
@@ -312,69 +309,108 @@ namespace _01_Scripts.Gameplay
             if (!IsLaunched) return;
             if (_rb.isKinematic) return;
 
-            // If player is controlling
+            // Calculate horizontal input based on dragging state
+            CalculateHorizontalInput();
+            
+            // Calculate movement force and store in CurrentMovementForce
+            CalculateMovementForce();
+            
+            // Apply the calculated force to rigidbody
+            _rb.AddForce(CurrentMovementForce, ForceMode.Acceleration);
+            
+            // Apply visual rotation/tilt
+            ApplyVisualRotation();
+        }
+        
+        /// <summary>
+        /// Calculates horizontal input (-1 to 1) based on whether player is dragging or not.
+        /// Updates _controlTaken flag and HorizontalInput property.
+        /// </summary>
+        private void CalculateHorizontalInput()
+        {
             if (_isDragging)
             {
                 _controlTaken = true;
-                PlayerControlFlying();
+                
+                // Read input left/right from drag
+                Vector2 currentPressPos = _inputManager.ScreenPosition;
+                float deltaX = currentPressPos.x - _startPressPos.x;
+                
+                HorizontalInput = deltaX / maxDragDistance;
+                HorizontalInput = Mathf.Clamp(HorizontalInput, -1f, 1f);
             }
-            // If player is not controlling move straight
             else
             {
                 _controlTaken = false;
-                NonPlayerControlFlying();
+                
+                // Return to neutral when not controlling
+                HorizontalInput = Mathf.MoveTowards(HorizontalInput, 0f, rotationReturnSpeed * Time.fixedDeltaTime);
             }
         }
         
-        private void PlayerControlFlying()
+        /// <summary>
+        /// Calculates the movement force vector based on current horizontal input.
+        /// Stores the result in CurrentMovementForce property which can be accessed from any method.
+        /// </summary>
+        private void CalculateMovementForce()
         {
-            // 1) Read input left/right
-            Vector2 currentPressPos = _inputManager.ScreenPosition;
-            float deltaX = currentPressPos.x - _startPressPos.x;
-            
-            HorizontalInput = deltaX / maxDragDistance;
-            HorizontalInput = Mathf.Clamp(HorizontalInput, -1f, 1f);
-
+            // Base horizontal force from input
             Vector3 force = new Vector3(HorizontalInput * ProjectileVelocity.z * moveHorizontalStrength, 0f, 0f);
             
-            _rb.AddForce(force, ForceMode.Acceleration);
-            
-            // 2) Turn around Y only (like a plane)
-            float turnAmount = HorizontalInput * turnStrength * Time.fixedDeltaTime;
-            modelVisual.Rotate(0f, turnAmount, 0f, Space.World);
-
-            // 3) Tilt (lean) visually, but don't let X tilt go wild
-            float targetTiltZ = -HorizontalInput * tiltAmount;
-
-            // keep yaw (Y), force pitch (X) to 0 to avoid nose-up/nose-down madness
-            float currentYaw = modelVisual.eulerAngles.y;
-            Quaternion targetRotation = Quaternion.Euler(
-                0f,              // force flat pitch in world space
-                currentYaw,
-                targetTiltZ
-            );
-
-            modelVisual.rotation = Quaternion.Lerp(
-                modelVisual.rotation,
-                targetRotation,
-                tiltSpeed * Time.fixedDeltaTime
-            );
-        }
-
-        private void NonPlayerControlFlying()
-        {
-            // Adjust steer lean towards 0 
-            HorizontalInput = Mathf.MoveTowards(HorizontalInput, 0f, rotationReturnSpeed * Time.fixedDeltaTime);
-            
-            // Rotate transform back to (0,0,0)
-            if (useModelReturnOnNoControl)
+            // Add return-to-center force when not dragging (helps stabilize flight)
+            if (!_isDragging)
             {
+                float returnForceX = -_rb.velocity.x * returnForce;
+                force.x += returnForceX;
+            }
+            
+            CurrentMovementForce = force;
+        }
+        
+        /// <summary>
+        /// Applies visual rotation and tilt to the model based on horizontal input.
+        /// </summary>
+        private void ApplyVisualRotation()
+        {
+            if (_isDragging)
+            {
+                // Turn around Y only (like a plane)
+                float turnAmount = HorizontalInput * turnStrength * Time.fixedDeltaTime;
+                modelVisual.Rotate(0f, turnAmount, 0f, Space.World);
+
+                // Tilt (lean) visually
+                float targetTiltZ = -HorizontalInput * tiltAmount;
+
+                // keep yaw (Y), force pitch (X) to 0
+                float currentYaw = modelVisual.eulerAngles.y;
+                Quaternion targetRotation = Quaternion.Euler(
+                    0f,              // force flat pitch in world space
+                    currentYaw,
+                    targetTiltZ
+                );
+
+                modelVisual.rotation = Quaternion.Lerp(
+                    modelVisual.rotation,
+                    targetRotation,
+                    tiltSpeed * Time.fixedDeltaTime
+                );
+            }
+            else if (useModelReturnOnNoControl)
+            {
+                // Rotate transform back to velocity direction when not controlling
                 Quaternion target = Quaternion.LookRotation(_rb.velocity.normalized, Vector3.up);
                 modelVisual.rotation = Quaternion.Slerp(modelVisual.rotation, target, modelReturnRotationSpeed * Time.fixedDeltaTime);
             }
-                //modelVisual.forward = _rb.velocity;
         }
 
+        [SerializeField] private float velocityClamp = 50;
+        private void ProjectileDriver()
+        {
+            _rb.velocity = Vector3.ClampMagnitude(_rb.velocity, velocityClamp);
+            _rb.AddForce(CurrentMovementForce, ForceMode.Force);
+            
+            _rb.velocity = Vector3.ClampMagnitude(_rb.velocity, velocityClamp);
+        }
         public void LaunchProjectile(Vector3 force)
         {
             if (IsLaunched) return;
@@ -383,7 +419,7 @@ namespace _01_Scripts.Gameplay
             SetToKinematic(false);
 
             OnLaunched?.Invoke();
-
+            launchForce = force;
             _rb.AddForce(force, ForceMode.Impulse);
             _controlTaken = false;
             DOVirtual.DelayedCall(flyCamActivateDelayAfterLaunch, () =>
