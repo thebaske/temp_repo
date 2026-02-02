@@ -1497,6 +1497,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2900078398276710205, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: launchPowerMax
+      value: 40000
+      objectReference: {fileID: 0}
+    - target: {fileID: 2900078398276710205, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: launchPowerIncrement
+      value: 3500
+      objectReference: {fileID: 0}
     - target: {fileID: 5812329141918195642, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: bestFlag
       value: 
@@ -1542,12 +1550,52 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 7516818440468551139}
     - target: {fileID: 5950936895715493922, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: airDrag
+      value: 0.03
+      objectReference: {fileID: 0}
+    - target: {fileID: 5950936895715493922, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: minSurfaceDrag
+      value: 0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 5950936895715493922, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: baseSurfaceDrag
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5950936895715493922, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: baseForwardBoost
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5950936895715493922, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: baseForwardBoostTime
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5950936895715493922, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: forwardBoostPerLevel
-      value: 0.15
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5950936895715493922, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: dragReductionPerLevel
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5950936895715493922, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: forwardBoostTimePerLevel
-      value: 0.3
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: baseLift
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: baseUpBoost
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: baseUpBoostTime
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: airborneForwardBoost
+      value: 3.5
       objectReference: {fileID: 0}
     - target: {fileID: 7810843215862169025, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: dieCam
@@ -2325,6 +2373,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3912277950723579399, guid: 880ea1418decdd74eafada64144ec690, type: 3}
+      propertyPath: m_CollisionDetection
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 7207151983021030093, guid: 880ea1418decdd74eafada64144ec690, type: 3}
       propertyPath: m_Name
       value: Projectile New
@@ -2390,9 +2442,9 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 273
-  useVelocityHeightPredictor: 0
+  useVelocityHeightPredictor: 1
   alignmentSmoothness: 10
-  maxSlopeAngle: 45
+  maxSlopeAngle: 1
   hoverHeight: 5
 --- !u!1001 &9026350212741756912
 PrefabInstance:
