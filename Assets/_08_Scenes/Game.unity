@@ -1604,11 +1604,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2900078398276710205, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: launchPowerMax
-      value: 40000
+      value: 38500
       objectReference: {fileID: 0}
     - target: {fileID: 2900078398276710205, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: launchPowerIncrement
-      value: 3500
+      value: 2200
       objectReference: {fileID: 0}
     - target: {fileID: 5812329141918195642, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: bestFlag
@@ -1695,8 +1695,16 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
-      propertyPath: baseUpBoostTime
-      value: 10
+      propertyPath: liftPerLevel
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: upBoostPerLevel
+      value: 0.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: upBoostTimePerLevel
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: airborneForwardBoost
@@ -1704,7 +1712,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: airborneBoostPerLevel
-      value: 0.4
+      value: 0.65
       objectReference: {fileID: 0}
     - target: {fileID: 7810843215862169025, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: dieCam
