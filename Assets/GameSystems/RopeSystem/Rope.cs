@@ -7,6 +7,7 @@ using BasicTools;
 using BasicTools.BasicBezier;
 using DG.Tweening;
 using UnityEngine.Events;
+using UnityEngine.PlayerLoop;
 using UnityEngine.Serialization;
 
 namespace GameSystems.RopeSystem
@@ -20,7 +21,7 @@ namespace GameSystems.RopeSystem
         [SerializeField] private RopeCell ropeCellPrefab;
 
         [SerializeField] private bool ignoreRaycast = false;
-        [SerializeField] private RopeRenderer renderer;
+        [SerializeField] private List<RopeRenderer> renderers;
         [SerializeField] private BezierSpline ropeSPline;
 
         [Tooltip("How far the rope is extended (0 = fully retracted, 1 = fully extended)")]
@@ -58,7 +59,7 @@ namespace GameSystems.RopeSystem
             ropeExtrusion = 1f;
             retracted = false;
             InitializeRope();
-            renderer.RenderRope(ropeCheckPoints);
+            RenderRopes(ropeCheckPoints);
         }
         [SerializeField] private float extrusionDuration = 0.8f;
         
@@ -69,9 +70,28 @@ namespace GameSystems.RopeSystem
            
         }
 
+        private void AddRopeRenderer(RopeRenderer renderer)
+        {
+            renderers.Add(renderer);
+        }
+
+        private void RemoveRenderer(RopeRenderer renderer)
+        {
+            if (renderers.Contains(renderer))
+            {
+                renderers.Remove(renderer);
+            }
+        }
+        private void RenderRopes(Vector3[] checkPointsArray)
+        {
+            for (int i = 0; i < renderers.Count; i++)
+            {
+                renderers[i].RenderRope(checkPointsArray);
+            }
+        }
         private void LateUpdate()
         {
-            renderer.RenderRope(ropeCheckPoints);
+            RenderRopes(ropeCheckPoints);
         }
 
         private void ReadSpline()
@@ -91,7 +111,7 @@ namespace GameSystems.RopeSystem
             int pointCount = Mathf.Max(2, segmentCount + 1);
             
             ropeCheckPoints = ropeSPline.GetUniformPoints(pointCount);
-            renderer.RenderRope(ropeCheckPoints);
+            RenderRopes(ropeCheckPoints);
         }
 
         
@@ -101,14 +121,14 @@ namespace GameSystems.RopeSystem
             // Clear existing cells
            
             if (ropeSPline == null) return;
-            if (!TryGetComponent(out renderer))
-            {
-                Debug.LogError($"Rope {gameObject.name} don't have renderer object");
-            }
+            // if (!TryGetComponent(out renderer))
+            // {
+            //     Debug.LogError($"Rope {gameObject.name} don't have renderer object");
+            // }
             ReadSpline();
             
             
-            renderer.RenderRope(ropeCheckPoints);
+            RenderRopes(ropeCheckPoints);
         }
 
       

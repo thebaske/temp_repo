@@ -13,19 +13,8 @@ namespace GameSystems.RopeSystem
         [SerializeField] private MeshRenderer mRenderer;
         [SerializeField] private LineRenderer3D lineRenderer3D;
         // No longer needs a reference to the Rope script
-        
-        
-        // private void Update()
-        // {
-        //     // Call the render function every frame
-        //     
-        //     RenderRope();
-        // }
-        //
-        public void Retracted()
-        {
-            mRenderer.enabled = false;
-        }
+        [SerializeField] private Transform childrenHolder;
+       
         /// <summary>
         /// Updates the LineRenderer positions to match the child transforms.
         /// Assumes LIFO (Last-In, First-Out) child order.
@@ -34,7 +23,7 @@ namespace GameSystems.RopeSystem
         /// </summary>
         public void RenderRope(Vector3[] points)
         {
-            int childCount = transform.childCount;
+            int childCount = childrenHolder.childCount;
 
             if (childCount == 0)
             {
