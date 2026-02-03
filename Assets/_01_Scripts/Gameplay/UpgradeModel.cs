@@ -26,7 +26,7 @@ namespace _01_Scripts.Gameplay
             _upgradeToReactTo = UpgradesFetcher.Instance.FetchUpgrade(upgradeTypeToReactTo);
             _upgradeToReactTo.OnCameraShowcaseReached += OnCameraShowcaseReached;
             
-            _rigidBodiesToActivate = GetComponentsInChildren<Rigidbody>().ToList();
+            _rigidBodiesToActivate = GetComponentsInChildren<Rigidbody>(true).ToList();
             
             foreach (Rigidbody rb in _rigidBodiesToActivate)
             {
