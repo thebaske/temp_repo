@@ -9,6 +9,7 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private GroundRaycaster groundRaycaster;
         [SerializeField] private ParticleSystem waterSurfaceParticleLeft;
         [SerializeField] private ParticleSystem waterSurfaceParticleRight;
+        [SerializeField] private TrailRenderer waterSurfaceTrail;
         [SerializeField] private ParticleSystem sandDustParticle;
         
         private ParticleSystem.EmissionModule _emission1;
@@ -23,6 +24,8 @@ namespace _01_Scripts.Gameplay
             waterSurfaceParticleRight.Play();
             _emission1.enabled = false;
             _emission2.enabled = false;
+            
+            waterSurfaceTrail.emitting = false;
             
             _sandDustEmission = sandDustParticle.emission;
             sandDustParticle.Play();
@@ -77,6 +80,7 @@ namespace _01_Scripts.Gameplay
         {
             _emission1.enabled = active;
             _emission2.enabled = active;
+            waterSurfaceTrail.emitting = active;
         }
 
         private void HandleSandDustEnter()
