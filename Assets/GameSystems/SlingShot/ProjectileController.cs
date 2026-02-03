@@ -92,5 +92,51 @@ namespace GameSystems.SlingShot
             float upgradeReduction = glider.CurrentLevel * 0.4f;
             return Mathf.Max(0.5f, baseDrop - upgradeReduction);
         }
+
+        /// <summary>
+        /// Gets the base velocity spend rate for ground surfaces.
+        /// Higher board upgrade = slower velocity spending (longer rides).
+        /// </summary>
+        public float GetBaseVelocitySpendRate()
+        {
+            float baseRate = 3f;
+            float upgradeReduction = boardUpgrade.CurrentLevel * 0.4f;
+            return Mathf.Max(0.5f, baseRate - upgradeReduction);
+        }
+
+        /// <summary>
+        /// Gets the water surface velocity spend multiplier.
+        /// Water slows velocity spending compared to ground.
+        /// Higher board upgrade = even slower spending in water.
+        /// </summary>
+        public float GetWaterSpendMultiplier()
+        {
+            float baseMultiplier = 0.6f;
+            float upgradeReduction = boardUpgrade.CurrentLevel * 0.05f;
+            return Mathf.Max(0.3f, baseMultiplier - upgradeReduction);
+        }
+
+        /// <summary>
+        /// Gets the sand surface velocity spend multiplier.
+        /// Sand speeds up velocity spending compared to ground.
+        /// Higher board upgrade = less punishing sand penalty.
+        /// </summary>
+        public float GetSandSpendMultiplier()
+        {
+            float baseMultiplier = 1.8f;
+            float upgradeReduction = boardUpgrade.CurrentLevel * 0.15f;
+            return Mathf.Max(1.1f, baseMultiplier - upgradeReduction);
+        }
+
+        /// <summary>
+        /// Gets the uphill slope penalty multiplier.
+        /// Higher board upgrade = less penalty on uphill slopes.
+        /// </summary>
+        public float GetUphillSlopeMultiplier()
+        {
+            float baseMultiplier = 1.5f;
+            float upgradeReduction = boardUpgrade.CurrentLevel * 0.1f;
+            return Mathf.Max(1.1f, baseMultiplier - upgradeReduction);
+        }
     }
 }

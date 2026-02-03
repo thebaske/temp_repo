@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using _01_Scripts.Gameplay;
 using UnityEngine;
 
@@ -8,23 +7,38 @@ namespace GameSystems.SlingShot
     [RequireComponent(typeof(Rigidbody))]
     public class VelocityHeightPredictor: MonoBehaviour
     {
-        [Header("Detection")]
-        public float lookAheadDistance = 5f;
-        public int rayCount = 5;
-        public float raySpacing = 1.2f;
+        [Header("Surface Layers")]
         public LayerMask groundLayer;
-        [SerializeField] private bool useVelocityHeightPredictor = false;
-        [Header("Alignment Settings")]
-        [Tooltip("How fast the velocity aligns to the slope")]
-        public float alignmentSmoothness = 10f; 
+        public LayerMask waterLayer;
+        public LayerMask sandLayer;
+        
+        [Header("Slope Settings")]
+        [Tooltip("Maximum slope angle for velocity bonus/penalty")]
         public float maxSlopeAngle = 45f;
-        public float hoverHeight = 1.2f;
-
-        private Rigidbody rb;
-        private Vector3 visualSlopeVec;
-        private string lastState = "";
+        [Tooltip("Percentage bonus when going downhill (0.05 = 5%)")]
+        public float downhillBoostPercent = 0.05f;
+        [Tooltip("Percentage penalty when going uphill (0.10 = 10%)")]
+        public float uphillPenaltyPercent = 0.10f;
+        [Tooltip("Slope detection distance")]
+        public float slopeDetectionDistance = 3f;
+        
+        [Header("References")]
         [SerializeField] private Projectile myProjectile;
-        [SerializeField] private float velocityCapacity;
+        [SerializeField] private ProjectileController projectileController;
+        
+        // Private
+        private Rigidbody rb;
+        private float velocityCapacity;
+        private float currentSlopeAngle;
+        private string lastState = "";
+        private bool isOnWater;
+        private bool isOnSand;
+        private bool isOnGround;
+        
+        private void Awake()
+        {
+            rb = GetComponent<Rigidbody>();
+        }
 
         private void OnEnable()
         {
@@ -34,7 +48,7 @@ namespace GameSystems.SlingShot
             };
         }
 
-        public float VeolocityCapacity()
+        public float VelocityCapacity()
         {
             return velocityCapacity;
         }
@@ -43,79 +57,178 @@ namespace GameSystems.SlingShot
         {
             velocityCapacity = magnitude;
         }
-        void Start()
-        {
-            if (!useVelocityHeightPredictor) return;
-            rb = GetComponent<Rigidbody>();
-            rb.useGravity = true; // Keep gravity for the "natural" feel
-        }
 
         void FixedUpdate()
         {
-            if (!useVelocityHeightPredictor) return;
-            AlignVelocityToTerrain();
+            if (!myProjectile.IsLaunched || myProjectile.HasCrashed) return;
+            
+            DetectSurface();
+            CalculateSlope();
+            SpendVelocityCapacity();
+            ApplySlopeVelocityBonus();
         }
-
-        void AlignVelocityToTerrain()
+        
+        /// <summary>
+        /// Detects what surface the projectile is currently on
+        /// </summary>
+        private void DetectSurface()
         {
-            Vector3 currentVel = rb.velocity;
-            if (currentVel.magnitude < 0.5f) return; // Don't align if nearly stationary
-
-            Vector3 flatDir = new Vector3(currentVel.x, 0, currentVel.z).normalized;
+            RaycastHit hit;
+            Vector3 rayOrigin = transform.position + Vector3.up * 0.5f;
             
-            // 1. Raycast for terrain "story"
-            RaycastHit centerHit;
-            bool centerGrounded = Physics.Raycast(transform.position + Vector3.up * 2f, Vector3.down, out centerHit, 10f, groundLayer);
+            isOnWater = false;
+            isOnSand = false;
+            isOnGround = false;
             
-            Vector3 lookAheadPoint = transform.position + (flatDir * raySpacing * 2f);
-            RaycastHit aheadHit;
-            bool aheadGrounded = Physics.Raycast(lookAheadPoint + Vector3.up * 2f, Vector3.down, out aheadHit, 10f, groundLayer);
-
-            if (centerGrounded && aheadGrounded)
+            if (Physics.Raycast(rayOrigin, Vector3.down, out hit, 9f, waterLayer))
             {
-                // 2. Define the Slope Vector
-                Vector3 terrainSlopeVec = (aheadHit.point - centerHit.point).normalized;
-                visualSlopeVec = terrainSlopeVec;
-
-                float terrainAngle = Vector3.SignedAngle(flatDir, terrainSlopeVec, transform.right);
-
-                // 3. Logic Gate
-                if (Mathf.Abs(terrainAngle) <= maxSlopeAngle)
-                {
-                    UpdateState("Aligning Velocity to Slope");
-
-                    // 4. THE PROJECTED VECTOR
-                    // Project the current velocity onto the slope to get the 'correct' direction
-                    Vector3 projectedVel = Vector3.ProjectOnPlane(currentVel, centerHit.normal);
-                    
-                    // Maintain original speed (magnitude)
-                    projectedVel = projectedVel.normalized * currentVel.magnitude;
-
-                    // 5. Smoothly LERP the velocity
-                    rb.velocity = Vector3.Lerp(rb.velocity, projectedVel, Time.fixedDeltaTime * alignmentSmoothness);
-
-                    // 6. Height Correction (Gentle)
-                    // We still use a tiny bit of MovePosition just to keep the 'hoverHeight' consistent
-                    float targetY = centerHit.point.y + hoverHeight;
-                    Vector3 targetPos = new Vector3(rb.position.x, Mathf.Lerp(rb.position.y, targetY, Time.fixedDeltaTime * 5f), rb.position.z);
-                    rb.MovePosition(targetPos);
-                }
-                else
-                {
-                    UpdateState("Steep Slope: Normal Physics");
-                }
+                isOnWater = true;
+                UpdateState("On Water");
+            }
+            else if (Physics.Raycast(rayOrigin, Vector3.down, out hit, 9f, sandLayer))
+            {
+                isOnSand = true;
+                UpdateState("On Sand");
+            }
+            else if (Physics.Raycast(rayOrigin, Vector3.down, out hit, 9f, groundLayer))
+            {
+                isOnGround = true;
+                UpdateState("On Ground");
             }
             else
             {
                 UpdateState("Airborne");
             }
         }
+        
+        /// <summary>
+        /// Calculates the slope angle based on terrain ahead
+        /// </summary>
+        private void CalculateSlope()
+        {
+            if (!isOnGround && !isOnSand) 
+            {
+                currentSlopeAngle = 0f;
+                return;
+            }
+            
+            Vector3 flatDir = new Vector3(rb.velocity.x, 0, rb.velocity.z).normalized;
+            Vector3 aheadPoint = transform.position + flatDir * slopeDetectionDistance;
+            
+            RaycastHit currentHit, aheadHit;
+            bool currentGrounded = Physics.Raycast(transform.position + Vector3.up, Vector3.down, out currentHit, 5f, groundLayer | sandLayer);
+            bool aheadGrounded = Physics.Raycast(aheadPoint + Vector3.up, Vector3.down, out aheadHit, 5f, groundLayer | sandLayer);
+            
+            if (currentGrounded && aheadGrounded)
+            {
+                Vector3 slopeVec = (aheadHit.point - currentHit.point).normalized;
+                currentSlopeAngle = Vector3.SignedAngle(flatDir, slopeVec, transform.right);
+            }
+            else
+            {
+                currentSlopeAngle = 0f;
+            }
+        }
+        
+        /// <summary>
+        /// Spends velocity capacity based on surface type and upgrades
+        /// </summary>
+        private void SpendVelocityCapacity()
+        {
+            if (velocityCapacity <= 0) return;
+            
+            float baseSpendRate;
+            float multiplier = 1f;
+            
+            if (isOnWater)
+            {
+                // Water: slower spending based on board upgrade
+                baseSpendRate = projectileController.GetBaseVelocitySpendRate();
+                multiplier = projectileController.GetWaterSpendMultiplier();
+            }
+            else if (isOnSand)
+            {
+                // Sand: faster spending, but board upgrade reduces penalty
+                baseSpendRate = projectileController.GetBaseVelocitySpendRate();
+                multiplier = projectileController.GetSandSpendMultiplier();
+            }
+            else if (isOnGround)
+            {
+                // Ground: normal spending from board upgrade
+                baseSpendRate = projectileController.GetBaseVelocitySpendRate();
+            }
+            else
+            {
+                // Airborne: preserve velocity (no spending), drop is handled by ProjectileDriver
+                return;
+            }
+            
+            // Uphill slopes spend velocity faster
+            if (currentSlopeAngle > 5f)
+            {
+                float uphillMultiplier = projectileController.GetUphillSlopeMultiplier();
+                multiplier *= uphillMultiplier;
+            }
+            
+            float spendAmount = baseSpendRate * multiplier * Time.fixedDeltaTime;
+            velocityCapacity = Mathf.Max(0, velocityCapacity - spendAmount);
+        }
+        
+        /// <summary>
+        /// Applies velocity bonus/penalty based on slope (percentage based)
+        /// </summary>
+        private void ApplySlopeVelocityBonus()
+        {
+            if (!isOnGround && !isOnSand) return;
+            if (Mathf.Abs(currentSlopeAngle) < 2f) return;
+            
+            Vector3 flatDir = new Vector3(rb.velocity.x, 0, rb.velocity.z).normalized;
+            
+            if (currentSlopeAngle < -5f)
+            {
+                // Downhill - add percentage bonus to current speed
+                float boostPercent = downhillBoostPercent * (Mathf.Abs(currentSlopeAngle) / maxSlopeAngle);
+                float boostAmount = rb.velocity.magnitude * boostPercent * Time.fixedDeltaTime;
+                rb.velocity += flatDir * boostAmount;
+                
+                UpdateState($"Downhill Boost: +{boostPercent:P0}");
+            }
+            else if (currentSlopeAngle > 5f)
+            {
+                // Uphill - penalty is already handled by faster velocity spending
+                // But we can also reduce velocity slightly here
+                float penaltyPercent = uphillPenaltyPercent * (currentSlopeAngle / maxSlopeAngle);
+                float penaltyAmount = rb.velocity.magnitude * penaltyPercent * Time.fixedDeltaTime;
+                rb.velocity -= flatDir * penaltyAmount;
+                
+                UpdateState($"Uphill Penalty: -{penaltyPercent:P0}");
+            }
+        }
+        
+        /// <summary>
+        /// Gets the current slope angle (negative = downhill, positive = uphill)
+        /// </summary>
+        public float GetCurrentSlopeAngle()
+        {
+            return currentSlopeAngle;
+        }
+        
+        /// <summary>
+        /// Gets what surface the projectile is currently on
+        /// </summary>
+        public SurfaceType GetCurrentSurface()
+        {
+            if (isOnWater) return SurfaceType.Water;
+            if (isOnSand) return SurfaceType.Sand;
+            if (isOnGround) return SurfaceType.Ground;
+            return SurfaceType.Air;
+        }
 
         private void UpdateState(string newState)
         {
             if (newState != lastState)
             {
-                Debug.Log($"[SlopeLogic] {newState}");
+                Debug.Log($"[VelocityPredictor] {newState} | Capacity: {velocityCapacity:F1} | Slope: {currentSlopeAngle:F1}°");
                 lastState = newState;
             }
         }
@@ -124,12 +237,25 @@ namespace GameSystems.SlingShot
         {
             if (!Application.isPlaying || rb == null) return;
 
-            // Visualize the velocity alignment intent
-            Gizmos.color = Color.yellow;
+            // Visualize velocity capacity
+            Gizmos.color = Color.cyan;
             Gizmos.DrawRay(transform.position, rb.velocity.normalized * 3f);
-
-            Gizmos.color = Color.red;
-            Gizmos.DrawRay(transform.position, visualSlopeVec * 3f);
+            
+            // Draw slope direction
+            if (Mathf.Abs(currentSlopeAngle) > 2f)
+            {
+                Gizmos.color = currentSlopeAngle < 0 ? Color.green : Color.red;
+                Vector3 slopeDir = Quaternion.Euler(0, 0, currentSlopeAngle) * transform.forward;
+                Gizmos.DrawRay(transform.position, slopeDir * 2f);
+            }
         }
+    }
+    
+    public enum SurfaceType
+    {
+        Air,
+        Ground,
+        Water,
+        Sand
     }
 }

@@ -434,21 +434,17 @@ namespace _01_Scripts.Gameplay
             // Apply horizontal steering force (from CalculateMovementForce)
             _rb.AddForce(CurrentMovementForce, ForceMode.Acceleration);
             
-            // Apply velocity deterioration over time (board upgrade reduces this)
-            float deteriorationRate = projectileController.GetVelocityDeteriorationRate();
-            Vector3 velocityDeterioration = -_rb.velocity.normalized * deteriorationRate;
-            _rb.AddForce(velocityDeterioration, ForceMode.Acceleration);
-            
             // Apply airborne drop force when not on ground/water (glider upgrade reduces this)
+            // Note: velocity capacity spending is handled by VelocityHeightPredictor
             if (!_isOnGround && !_isOnWater)
             {
                 float airDropForce = projectileController.GetAirborneDropForce();
                 _rb.AddForce(Vector3.down * airDropForce, ForceMode.Acceleration);
             }
             
-            // Clamp velocity using upgrade-based clamp (slingshot upgrade increases this)
-            float velocityClamp = projectileController.GetVelocityClamp();
-            _rb.velocity = Vector3.ClampMagnitude(_rb.velocity, velocityHeightPredictor.VeolocityCapacity());
+            // Clamp velocity using velocity capacity from VelocityHeightPredictor
+            // This capacity is spent based on terrain (sand/water/slope) and board upgrade level
+            _rb.velocity = Vector3.ClampMagnitude(_rb.velocity, velocityHeightPredictor.VelocityCapacity());
         }
         public void LaunchProjectile(Vector3 force)
         {

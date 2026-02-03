@@ -1187,9 +1187,9 @@ MonoBehaviour:
   startObject: {fileID: 2350088485860619333}
   finishObject: {fileID: 2350088485860619332}
   projectile: {fileID: 8673490106760627527}
-  launchPowerMultiplier: 10
-  dragBoardMultiplier: 2
-  airborneDropMultiplier: 5
+  launchPowerMultiplier: 100
+  dragBoardMultiplier: 20
+  airborneDropMultiplier: 15
 --- !u!1001 &1124050226553184236
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2539,18 +2539,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8fb69ef3cff50dc45ba4fe7bb60430c2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  lookAheadDistance: 15
-  rayCount: 15
-  raySpacing: 1
   groundLayer:
     serializedVersion: 2
     m_Bits: 273
-  useVelocityHeightPredictor: 1
-  alignmentSmoothness: 10
-  maxSlopeAngle: 1
-  hoverHeight: 5
+  waterLayer:
+    serializedVersion: 2
+    m_Bits: 16
+  sandLayer:
+    serializedVersion: 2
+    m_Bits: 256
+  maxSlopeAngle: 15
+  downhillBoostPercent: 2
+  uphillPenaltyPercent: 10
+  slopeDetectionDistance: 10
   myProjectile: {fileID: 8673490106760627527}
-  velocityCapacity: 0
+  projectileController: {fileID: 1116800799660331896}
 --- !u!1001 &9026350212741756912
 PrefabInstance:
   m_ObjectHideFlags: 0
