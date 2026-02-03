@@ -1,6 +1,7 @@
 using System;
 using _01_Scripts.Interfaces;
 using _01_Scripts.Managers;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace _01_Scripts.Gameplay
@@ -21,6 +22,8 @@ namespace _01_Scripts.Gameplay
             public int basePrice;
             public int priceIncreasePerLevel;
             public string unlockTierText;
+            [ShowInInspector, ReadOnly]
+            public int totalPriceForThisTierDebugView;
         }
 
         [Header("Tier Setup")]
@@ -37,6 +40,20 @@ namespace _01_Scripts.Gameplay
         public event Action<UpgradeProgress, int> OnTierChanged;
         public event Action<UpgradeProgress, int> OnLevelChanged;
 
+        private void OnValidate()
+        {
+            if (tiers == null) return;
+
+            foreach (var tier in tiers)
+            {
+                if (tier == null) continue;
+
+                tier.totalPriceForThisTierDebugView =
+                    tier.basePrice +
+                    tier.priceIncreasePerLevel * maxLevelsPerTier;
+            }
+        }
+        
         private void Awake()
         {
             LoadData();
