@@ -614,8 +614,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 8358818127758123968}
-  - {fileID: 1736808760200308425}
+  - {fileID: 8984712933384182100}
   m_Father: {fileID: 2687925651155173408}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5877184390860054663
@@ -631,7 +630,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   upgradeTypeToReactTo: 1
-  modelHolder: {fileID: 8033270774932126452}
+  modelHolder: {fileID: 7834224434861139800}
   unlockTier: 9
   enableOnlyWhenUsed: 0
 --- !u!1 &1666720363055730315
@@ -851,7 +850,7 @@ Transform:
   m_LocalScale: {x: 141.10854, y: 141.10854, z: 141.10854}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2664946548169796607}
+  m_Father: {fileID: 8115891766327038706}
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: -180}
 --- !u!33 &6217887869274804777
 MeshFilter:
@@ -968,6 +967,7 @@ GameObject:
   - component: {fileID: 6588961341857086710}
   - component: {fileID: 8144750604513954276}
   - component: {fileID: 661680875769194363}
+  - component: {fileID: 6566701379031936259}
   m_Layer: 0
   m_Name: Board_Upgrade_Propeler_Right_11
   m_TagString: Untagged
@@ -988,7 +988,7 @@ Transform:
   m_LocalScale: {x: 144.73563, y: 144.73563, z: 144.73563}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1677151964861059097}
+  m_Father: {fileID: 8013873089286226483}
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: -180}
 --- !u!33 &7755273159691305129
 MeshFilter:
@@ -1018,8 +1018,8 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -2813467912831258332, guid: 2f0e6b3a7bc9d344fa0b6162ab6bd76d, type: 3}
-  - {fileID: -6629797300637803691, guid: 2f0e6b3a7bc9d344fa0b6162ab6bd76d, type: 3}
+  - {fileID: 2100000, guid: 033eafcf87f868c4496f08695a466ca7, type: 2}
+  - {fileID: 2100000, guid: 6164f43cc2426a24f865595c0a622ca9, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1089,6 +1089,37 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &6566701379031936259
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1799551936166075456}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f009572b4d918346b24337ef83f88c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Rotating: 1
+  RotationSpace: 1
+  UpdateMode: 0
+  RotationSpeed: {x: 0, y: 1200, z: 0}
+  Orbiting: 0
+  AdditiveOrbitRotation: 0
+  OrbitCenterTransform: {fileID: 0}
+  OrbitCenterOffset: {x: 0, y: 0, z: 0}
+  OrbitRotationAxis: {x: 0, y: 1, z: 0}
+  OrbitRotationSpeed: 10
+  OrbitRadius: 3
+  OrbitCorrectionSpeed: 10
+  DrawGizmos: 1
+  OrbitPlaneColor: {r: 54, g: 169, b: 225, a: 0.02}
+  OrbitLineColor: {r: 225, g: 225, b: 225, a: 0.1}
+  _orbitCenter: {x: 0, y: 0, z: 0}
+  _worldRotationAxis: {x: 0, y: 0, z: 0}
+  _snappedPosition: {x: 0, y: 0, z: 0}
+  _radius: {x: 0, y: 0, z: 0}
 --- !u!1 &2355486151689578306
 GameObject:
   m_ObjectHideFlags: 0
@@ -1122,7 +1153,7 @@ Transform:
   m_LocalScale: {x: 141.10854, y: 141.10854, z: 141.10854}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1677151964861059097}
+  m_Father: {fileID: 8013873089286226483}
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: -180}
 --- !u!33 &8253557938775682666
 MeshFilter:
@@ -1352,9 +1383,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 6873447524905539745}
-  - {fileID: 2980852500377584283}
-  - {fileID: 8206500951591640388}
+  - {fileID: 8115891766327038706}
   m_Father: {fileID: 2687925651155173408}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &6692589869619515514
@@ -1370,7 +1399,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   upgradeTypeToReactTo: 1
-  modelHolder: {fileID: 1775773871510820263}
+  modelHolder: {fileID: 7604224044018678915}
   unlockTier: 12
   enableOnlyWhenUsed: 0
 --- !u!1 &3217148935033180219
@@ -1387,6 +1416,7 @@ GameObject:
   - component: {fileID: 8737871172274001702}
   - component: {fileID: 5843792650444912738}
   - component: {fileID: 550726300810034921}
+  - component: {fileID: 1793324607230138953}
   m_Layer: 0
   m_Name: Board_Upgrade_Propeler_Right_12
   m_TagString: Untagged
@@ -1403,11 +1433,11 @@ Transform:
   m_GameObject: {fileID: 3217148935033180219}
   serializedVersion: 2
   m_LocalRotation: {x: -0.0000020787118, y: -0.7071067, z: -0.7071069, w: 0.0000020712612}
-  m_LocalPosition: {x: 0.95173115, y: 0.009, z: -0.6772}
+  m_LocalPosition: {x: 0.9517311, y: 0.009, z: -0.6772}
   m_LocalScale: {x: 145.37, y: 145.37, z: 145.37}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2664946548169796607}
+  m_Father: {fileID: 8115891766327038706}
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: -180}
 --- !u!33 &6076934235204982890
 MeshFilter:
@@ -1437,8 +1467,8 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -2813467912831258332, guid: 2f0e6b3a7bc9d344fa0b6162ab6bd76d, type: 3}
-  - {fileID: -6629797300637803691, guid: 2f0e6b3a7bc9d344fa0b6162ab6bd76d, type: 3}
+  - {fileID: 2100000, guid: 033eafcf87f868c4496f08695a466ca7, type: 2}
+  - {fileID: 2100000, guid: 6164f43cc2426a24f865595c0a622ca9, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1529,6 +1559,37 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &1793324607230138953
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3217148935033180219}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f009572b4d918346b24337ef83f88c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Rotating: 1
+  RotationSpace: 1
+  UpdateMode: 0
+  RotationSpeed: {x: 0, y: 1200, z: 0}
+  Orbiting: 0
+  AdditiveOrbitRotation: 0
+  OrbitCenterTransform: {fileID: 0}
+  OrbitCenterOffset: {x: 0, y: 0, z: 0}
+  OrbitRotationAxis: {x: 0, y: 1, z: 0}
+  OrbitRotationSpeed: 10
+  OrbitRadius: 3
+  OrbitCorrectionSpeed: 10
+  DrawGizmos: 1
+  OrbitPlaneColor: {r: 54, g: 169, b: 225, a: 0.02}
+  OrbitLineColor: {r: 225, g: 225, b: 225, a: 0.1}
+  _orbitCenter: {x: 0, y: 0, z: 0}
+  _worldRotationAxis: {x: 0, y: 0, z: 0}
+  _snappedPosition: {x: 0, y: 0, z: 0}
+  _radius: {x: 0, y: 0, z: 0}
 --- !u!1 &3644401844932602461
 GameObject:
   m_ObjectHideFlags: 0
@@ -1559,8 +1620,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 742108342719592314}
-  - {fileID: 8310595242286887783}
+  - {fileID: 2034070009447055183}
   m_Father: {fileID: 2687925651155173408}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &373253549290429025
@@ -1576,7 +1636,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   upgradeTypeToReactTo: 1
-  modelHolder: {fileID: 6314499001510796454}
+  modelHolder: {fileID: 8765780068062480716}
   unlockTier: 10
   enableOnlyWhenUsed: 0
 --- !u!1 &3698271482330808355
@@ -1592,6 +1652,7 @@ GameObject:
   - component: {fileID: 7461224826289115749}
   - component: {fileID: 3883293132377722637}
   - component: {fileID: 3794378576217769820}
+  - component: {fileID: 2464682262918344201}
   m_Layer: 0
   m_Name: Board_Upgrade_Propeler_Middle_11
   m_TagString: Untagged
@@ -1608,11 +1669,11 @@ Transform:
   m_GameObject: {fileID: 3698271482330808355}
   serializedVersion: 2
   m_LocalRotation: {x: -0.0000020787118, y: -0.7071067, z: -0.7071069, w: 0.0000020712612}
-  m_LocalPosition: {x: -0.006150542, y: 0.06995264, z: -1.6279078}
+  m_LocalPosition: {x: -0.0061505437, y: 0.06995264, z: -1.6279078}
   m_LocalScale: {x: 144.73563, y: 144.73563, z: 144.73563}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1677151964861059097}
+  m_Father: {fileID: 8013873089286226483}
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: -180}
 --- !u!33 &4544229760880547431
 MeshFilter:
@@ -1642,8 +1703,8 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -2813467912831258332, guid: 2f0e6b3a7bc9d344fa0b6162ab6bd76d, type: 3}
-  - {fileID: -6629797300637803691, guid: 2f0e6b3a7bc9d344fa0b6162ab6bd76d, type: 3}
+  - {fileID: 2100000, guid: 033eafcf87f868c4496f08695a466ca7, type: 2}
+  - {fileID: 2100000, guid: 6164f43cc2426a24f865595c0a622ca9, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1713,6 +1774,37 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &2464682262918344201
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3698271482330808355}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f009572b4d918346b24337ef83f88c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Rotating: 1
+  RotationSpace: 1
+  UpdateMode: 0
+  RotationSpeed: {x: 0, y: 1200, z: 0}
+  Orbiting: 0
+  AdditiveOrbitRotation: 0
+  OrbitCenterTransform: {fileID: 0}
+  OrbitCenterOffset: {x: 0, y: 0, z: 0}
+  OrbitRotationAxis: {x: 0, y: 1, z: 0}
+  OrbitRotationSpeed: 10
+  OrbitRadius: 3
+  OrbitCorrectionSpeed: 10
+  DrawGizmos: 1
+  OrbitPlaneColor: {r: 54, g: 169, b: 225, a: 0.02}
+  OrbitLineColor: {r: 225, g: 225, b: 225, a: 0.1}
+  _orbitCenter: {x: 0, y: 0, z: 0}
+  _worldRotationAxis: {x: 0, y: 0, z: 0}
+  _snappedPosition: {x: 0, y: 0, z: 0}
+  _radius: {x: 0, y: 0, z: 0}
 --- !u!1 &4162768522909584517
 GameObject:
   m_ObjectHideFlags: 0
@@ -1897,6 +1989,41 @@ MonoBehaviour:
   modelHolder: {fileID: 129297949023693136}
   unlockTier: 0
   enableOnlyWhenUsed: 0
+--- !u!1 &4811052306294120872
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8013873089286226483}
+  m_Layer: 0
+  m_Name: Board11
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8013873089286226483
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4811052306294120872}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 7324265029837329792}
+  - {fileID: 630404840572585969}
+  - {fileID: 8639727535318902589}
+  - {fileID: 5766816552924441729}
+  m_Father: {fileID: 1677151964861059097}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5376838681070531108
 GameObject:
   m_ObjectHideFlags: 0
@@ -2045,6 +2172,7 @@ GameObject:
   - component: {fileID: 2766396886086176192}
   - component: {fileID: 7429019374689247456}
   - component: {fileID: 1790660800676629765}
+  - component: {fileID: 6984426977570891580}
   m_Layer: 0
   m_Name: Board_Upgrade_Propeler_09
   m_TagString: Untagged
@@ -2065,7 +2193,7 @@ Transform:
   m_LocalScale: {x: 141.10854, y: 141.10854, z: 141.10854}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2772223782260167164}
+  m_Father: {fileID: 8984712933384182100}
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: -180}
 --- !u!33 &4543520811740506831
 MeshFilter:
@@ -2095,8 +2223,8 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -2813467912831258332, guid: 2f0e6b3a7bc9d344fa0b6162ab6bd76d, type: 3}
-  - {fileID: -6629797300637803691, guid: 2f0e6b3a7bc9d344fa0b6162ab6bd76d, type: 3}
+  - {fileID: 2100000, guid: 033eafcf87f868c4496f08695a466ca7, type: 2}
+  - {fileID: 2100000, guid: 6164f43cc2426a24f865595c0a622ca9, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2166,6 +2294,37 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &6984426977570891580
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5407526102591251664}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f009572b4d918346b24337ef83f88c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Rotating: 1
+  RotationSpace: 1
+  UpdateMode: 0
+  RotationSpeed: {x: 0, y: 1200, z: 0}
+  Orbiting: 0
+  AdditiveOrbitRotation: 0
+  OrbitCenterTransform: {fileID: 0}
+  OrbitCenterOffset: {x: 0, y: 0, z: 0}
+  OrbitRotationAxis: {x: 0, y: 1, z: 0}
+  OrbitRotationSpeed: 10
+  OrbitRadius: 3
+  OrbitCorrectionSpeed: 10
+  DrawGizmos: 1
+  OrbitPlaneColor: {r: 54, g: 169, b: 225, a: 0.02}
+  OrbitLineColor: {r: 225, g: 225, b: 225, a: 0.1}
+  _orbitCenter: {x: 0, y: 0, z: 0}
+  _worldRotationAxis: {x: 0, y: 0, z: 0}
+  _snappedPosition: {x: 0, y: 0, z: 0}
+  _radius: {x: 0, y: 0, z: 0}
 --- !u!1 &5876303930335594490
 GameObject:
   m_ObjectHideFlags: 0
@@ -2248,7 +2407,7 @@ Transform:
   m_LocalScale: {x: 141.10854, y: 141.10854, z: 141.10854}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 3006282750849670517}
+  m_Father: {fileID: 2034070009447055183}
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: -180}
 --- !u!33 &8004479205713000221
 MeshFilter:
@@ -2546,6 +2705,7 @@ GameObject:
   - component: {fileID: 5358010951834267688}
   - component: {fileID: 8420683503401947447}
   - component: {fileID: 4803239623006698507}
+  - component: {fileID: 8849892869293796530}
   m_Layer: 0
   m_Name: Board_Upgrade_Propeler_Left_12
   m_TagString: Untagged
@@ -2566,7 +2726,7 @@ Transform:
   m_LocalScale: {x: 145.37, y: 145.37, z: 145.37}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2664946548169796607}
+  m_Father: {fileID: 8115891766327038706}
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: -180}
 --- !u!33 &3978922610726737912
 MeshFilter:
@@ -2596,8 +2756,8 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -2813467912831258332, guid: 2f0e6b3a7bc9d344fa0b6162ab6bd76d, type: 3}
-  - {fileID: -6629797300637803691, guid: 2f0e6b3a7bc9d344fa0b6162ab6bd76d, type: 3}
+  - {fileID: 2100000, guid: 033eafcf87f868c4496f08695a466ca7, type: 2}
+  - {fileID: 2100000, guid: 6164f43cc2426a24f865595c0a622ca9, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2688,6 +2848,37 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &8849892869293796530
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7155028137953662041}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f009572b4d918346b24337ef83f88c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Rotating: 1
+  RotationSpace: 1
+  UpdateMode: 0
+  RotationSpeed: {x: 0, y: 1200, z: 0}
+  Orbiting: 0
+  AdditiveOrbitRotation: 0
+  OrbitCenterTransform: {fileID: 0}
+  OrbitCenterOffset: {x: 0, y: 0, z: 0}
+  OrbitRotationAxis: {x: 0, y: 1, z: 0}
+  OrbitRotationSpeed: 10
+  OrbitRadius: 3
+  OrbitCorrectionSpeed: 10
+  DrawGizmos: 1
+  OrbitPlaneColor: {r: 54, g: 169, b: 225, a: 0.02}
+  OrbitLineColor: {r: 225, g: 225, b: 225, a: 0.1}
+  _orbitCenter: {x: 0, y: 0, z: 0}
+  _worldRotationAxis: {x: 0, y: 0, z: 0}
+  _snappedPosition: {x: 0, y: 0, z: 0}
+  _radius: {x: 0, y: 0, z: 0}
 --- !u!1 &7459358241118149839
 GameObject:
   m_ObjectHideFlags: 0
@@ -2701,6 +2892,7 @@ GameObject:
   - component: {fileID: 5451895266142885936}
   - component: {fileID: 135279591738310342}
   - component: {fileID: 3811313800482763775}
+  - component: {fileID: 1409138454412602000}
   m_Layer: 0
   m_Name: Board_Upgrade_Propeler_10
   m_TagString: Untagged
@@ -2721,7 +2913,7 @@ Transform:
   m_LocalScale: {x: 141.10854, y: 141.10854, z: 141.10854}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 3006282750849670517}
+  m_Father: {fileID: 2034070009447055183}
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: -180}
 --- !u!33 &826469401795558392
 MeshFilter:
@@ -2751,8 +2943,8 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -2813467912831258332, guid: 2f0e6b3a7bc9d344fa0b6162ab6bd76d, type: 3}
-  - {fileID: -6629797300637803691, guid: 2f0e6b3a7bc9d344fa0b6162ab6bd76d, type: 3}
+  - {fileID: 2100000, guid: 033eafcf87f868c4496f08695a466ca7, type: 2}
+  - {fileID: 2100000, guid: 6164f43cc2426a24f865595c0a622ca9, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2822,6 +3014,71 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &1409138454412602000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7459358241118149839}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f009572b4d918346b24337ef83f88c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Rotating: 1
+  RotationSpace: 1
+  UpdateMode: 0
+  RotationSpeed: {x: 0, y: 1200, z: 0}
+  Orbiting: 0
+  AdditiveOrbitRotation: 0
+  OrbitCenterTransform: {fileID: 0}
+  OrbitCenterOffset: {x: 0, y: 0, z: 0}
+  OrbitRotationAxis: {x: 0, y: 1, z: 0}
+  OrbitRotationSpeed: 10
+  OrbitRadius: 3
+  OrbitCorrectionSpeed: 10
+  DrawGizmos: 1
+  OrbitPlaneColor: {r: 54, g: 169, b: 225, a: 0.02}
+  OrbitLineColor: {r: 225, g: 225, b: 225, a: 0.1}
+  _orbitCenter: {x: 0, y: 0, z: 0}
+  _worldRotationAxis: {x: 0, y: 0, z: 0}
+  _snappedPosition: {x: 0, y: 0, z: 0}
+  _radius: {x: 0, y: 0, z: 0}
+--- !u!1 &7604224044018678915
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8115891766327038706}
+  m_Layer: 0
+  m_Name: Board12
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8115891766327038706
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7604224044018678915}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 6873447524905539745}
+  - {fileID: 2980852500377584283}
+  - {fileID: 8206500951591640388}
+  m_Father: {fileID: 2664946548169796607}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7625473196667776602
 GameObject:
   m_ObjectHideFlags: 0
@@ -2835,6 +3092,7 @@ GameObject:
   - component: {fileID: 5093022805159955466}
   - component: {fileID: 8575152181327408712}
   - component: {fileID: 8213860651312569089}
+  - component: {fileID: 8854788007026000045}
   m_Layer: 0
   m_Name: Board_Upgrade_Propeler_Left_11
   m_TagString: Untagged
@@ -2855,7 +3113,7 @@ Transform:
   m_LocalScale: {x: 144.73563, y: 144.73563, z: 144.73563}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1677151964861059097}
+  m_Father: {fileID: 8013873089286226483}
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: -180}
 --- !u!33 &5245812457688513957
 MeshFilter:
@@ -2885,8 +3143,8 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -2813467912831258332, guid: 2f0e6b3a7bc9d344fa0b6162ab6bd76d, type: 3}
-  - {fileID: -6629797300637803691, guid: 2f0e6b3a7bc9d344fa0b6162ab6bd76d, type: 3}
+  - {fileID: 2100000, guid: 033eafcf87f868c4496f08695a466ca7, type: 2}
+  - {fileID: 2100000, guid: 6164f43cc2426a24f865595c0a622ca9, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2956,6 +3214,70 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &8854788007026000045
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7625473196667776602}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f009572b4d918346b24337ef83f88c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Rotating: 1
+  RotationSpace: 1
+  UpdateMode: 0
+  RotationSpeed: {x: 0, y: 1200, z: 0}
+  Orbiting: 0
+  AdditiveOrbitRotation: 0
+  OrbitCenterTransform: {fileID: 0}
+  OrbitCenterOffset: {x: 0, y: 0, z: 0}
+  OrbitRotationAxis: {x: 0, y: 1, z: 0}
+  OrbitRotationSpeed: 10
+  OrbitRadius: 3
+  OrbitCorrectionSpeed: 10
+  DrawGizmos: 1
+  OrbitPlaneColor: {r: 54, g: 169, b: 225, a: 0.02}
+  OrbitLineColor: {r: 225, g: 225, b: 225, a: 0.1}
+  _orbitCenter: {x: 0, y: 0, z: 0}
+  _worldRotationAxis: {x: 0, y: 0, z: 0}
+  _snappedPosition: {x: 0, y: 0, z: 0}
+  _radius: {x: 0, y: 0, z: 0}
+--- !u!1 &7834224434861139800
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8984712933384182100}
+  m_Layer: 0
+  m_Name: Board09
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8984712933384182100
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7834224434861139800}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 8358818127758123968}
+  - {fileID: 1736808760200308425}
+  m_Father: {fileID: 2772223782260167164}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8033270774932126452
 GameObject:
   m_ObjectHideFlags: 0
@@ -2989,7 +3311,7 @@ Transform:
   m_LocalScale: {x: 141.10854, y: 141.10854, z: 141.10854}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2772223782260167164}
+  m_Father: {fileID: 8984712933384182100}
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: -180}
 --- !u!33 &3817509478735431106
 MeshFilter:
@@ -3140,6 +3462,39 @@ MonoBehaviour:
   modelHolder: {fileID: 5376838681070531108}
   unlockTier: 5
   enableOnlyWhenUsed: 0
+--- !u!1 &8765780068062480716
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2034070009447055183}
+  m_Layer: 0
+  m_Name: Board10
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2034070009447055183
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8765780068062480716}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 742108342719592314}
+  - {fileID: 8310595242286887783}
+  m_Father: {fileID: 3006282750849670517}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8800682295145822000
 GameObject:
   m_ObjectHideFlags: 0
@@ -3170,10 +3525,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 7324265029837329792}
-  - {fileID: 630404840572585969}
-  - {fileID: 8639727535318902589}
-  - {fileID: 5766816552924441729}
+  - {fileID: 8013873089286226483}
   m_Father: {fileID: 2687925651155173408}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &6499882153239341019
@@ -3189,7 +3541,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   upgradeTypeToReactTo: 1
-  modelHolder: {fileID: 2355486151689578306}
+  modelHolder: {fileID: 4811052306294120872}
   unlockTier: 11
   enableOnlyWhenUsed: 0
 --- !u!1 &8903632180672269274
