@@ -33,8 +33,16 @@ namespace _01_Scripts.Gameplay
         private IEnumerator CamShowcase()
         {
             UpgradesCanvas.Instance.ClosePanel();
-            CamController.Instance.UseBoardUpgradeCam();
-            yield return new WaitForSeconds(showcaseTextDelay);
+            bool finished = false;
+            
+            CamController.Instance.UseBoardUpgradeCam(() =>
+            {
+                finished = true;
+                OnCameraShowcaseReached?.Invoke();
+            });
+            
+            yield return new WaitUntil(() => finished);
+            
             UpgradeTextCanvas.Instance.OpenPanel();
             UpgradeTextCanvas.Instance.ShowText(tiers[CurrentTier].unlockTierText);
             yield return new WaitForSeconds(showcaseCamDuration);

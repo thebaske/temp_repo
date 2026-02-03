@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using Cinemachine;
 using UnityEngine;
 
@@ -35,6 +36,7 @@ namespace _01_Scripts.Gameplay
         public CinemachineVirtualCamera CurrentCam { get; private set; }
 
         // Private
+        private Camera _mainCam;
         private Projectile _projectile;
         private Transform _followSource;
         
@@ -65,6 +67,7 @@ namespace _01_Scripts.Gameplay
 
         private void Start()
         {
+            _mainCam = Camera.main;
             _projectile = Projectile.Instance;
             _followSource = _projectile.transform;
             
@@ -117,61 +120,72 @@ namespace _01_Scripts.Gameplay
             _noise.m_AmplitudeGain = _currentNoiseAmplitude;
         }
 
-        public void UseUpgradeCam()
+        public void UseUpgradeCam(Action onDone = null)
         {
-            ChangeToCamera(upgradesCam);
+            ChangeToCamera(upgradesCam, onDone);
         }
         
-        public void UseFlyCam()
+        public void UseFlyCam(Action onDone = null)
         {
-            ChangeToCamera(flyCam);
+            ChangeToCamera(flyCam, onDone);
         }
 
-        public void UseLaunchCam()
+        public void UseLaunchCam(Action onDone = null)
         {
-            ChangeToCamera(launchCam);
+            ChangeToCamera(launchCam, onDone);
         }
 
-        public void UseDieCam()
+        public void UseDieCam(Action onDone = null)
         {
-            ChangeToCamera(dieCam);
+            ChangeToCamera(dieCam, onDone);
         }
         
-        public void UseFinishLineCam()
+        public void UseFinishLineCam(Action onDone = null)
         {
-            ChangeToCamera(finishLineCam);
+            ChangeToCamera(finishLineCam, onDone);
         }
 
-        public void UseBoardUpgradeCam()
+        public void UseBoardUpgradeCam(Action onDone = null)
         {
-            ChangeToCamera(boardUpgradeCam);
+            ChangeToCamera(boardUpgradeCam, onDone);
         }
         
-        public void UseGliderUpgradeCam()
+        public void UseGliderUpgradeCam(Action onDone = null)
         {
-            ChangeToCamera(gliderUpgradeCam);
+            ChangeToCamera(gliderUpgradeCam, onDone);
         }
 
-        public void UseSlingshotUpgradeCam()
+        public void UseSlingshotUpgradeCam(Action onDone = null)
         {
-            ChangeToCamera(slingshotUpgradeCam);
+            ChangeToCamera(slingshotUpgradeCam, onDone);
         }
         
-        public void UseBoosterUpgradeCam()
+        public void UseBoosterUpgradeCam(Action onDone = null)
         {
-            ChangeToCamera(boosterUpgradeCam);
+            ChangeToCamera(boosterUpgradeCam, onDone);
         }
 
-        private void ChangeToCamera(CinemachineVirtualCamera cam)
+        private void ChangeToCamera(CinemachineVirtualCamera cam, Action onDone)
         {
             CurrentCam.gameObject.SetActive(false);
             cam.gameObject.SetActive(true);
             CurrentCam = cam;
+            StartCoroutine(TrackMainCamTransition(cam, onDone));
         }
 
         public void ChangeFollowSource(Transform source)
         {
             _followSource = source;
+        }
+        
+        private IEnumerator TrackMainCamTransition(CinemachineVirtualCamera virtualCamera, Action onDone)
+        {
+            while (Vector3.Distance(_mainCam.transform.position, virtualCamera.transform.position) > 1f)
+            {
+                yield return null;
+            }
+            
+            onDone?.Invoke();
         }
         
         public CinemachineVirtualCamera GetFinishLineCam() => finishLineCam;
