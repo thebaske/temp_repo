@@ -796,132 +796,6 @@ MonoBehaviour:
     m_MipBias: 0
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
---- !u!1 &1156616799
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1156616800}
-  - component: {fileID: 1156616804}
-  - component: {fileID: 1156616803}
-  - component: {fileID: 1156616802}
-  - component: {fileID: 1156616801}
-  m_Layer: 7
-  m_Name: RopeRenderer
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1156616800
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1156616799}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 4053438192140034765}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!23 &1156616801
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1156616799}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 88d8a384981b96d4fb7dadd39444fea5, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &1156616802
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1156616799}
-  m_Mesh: {fileID: 0}
---- !u!114 &1156616803
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1156616799}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 50239398f11fb43e5ae022bb2d9875e8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Dalak.LineRenderer3D.LineRenderer3D
-  meshFilter: {fileID: 1156616802}
-  pathData:
-    positions: []
-  pipeMeshSettings:
-    radius: 0.25
-    nVertexPerLoop: 10
-    nCornerLoops: 5
-    lengthToUV: 0.01
-    angleOffset: 0
-  pipeType: 0
-  capType: 0
-  colliderType: 0
-  generateOnAwake: 1
-  markDynamic: 1
---- !u!114 &1156616804
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1156616799}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9f2b747f6ca2caf47be9e9db00c8268c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  mRenderer: {fileID: 1156616801}
-  lineRenderer3D: {fileID: 1156616803}
-  childrenHolder: {fileID: 4053438192140034766}
 --- !u!114 &1178744450 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3930118392641764154, guid: 5ddfc9281830ad14e9dc577d8212e5a0, type: 3}
@@ -1179,7 +1053,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5481627475929674774, guid: 796976d2e41de4841b043c83ca9457bf, type: 3}
   m_PrefabInstance: {fileID: 4053438192140034764}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4053438192140034768}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 098318d72a06c5846b7d96b6ffd9fd96, type: 3}
@@ -1888,38 +1762,6 @@ PrefabInstance:
       propertyPath: projectile
       value: 
       objectReference: {fileID: 8673490106760627527}
-    - target: {fileID: 4549175160461875242, guid: 796976d2e41de4841b043c83ca9457bf, type: 3}
-      propertyPath: ropeRenderer
-      value: 
-      objectReference: {fileID: 1156616804}
-    - target: {fileID: 5052400252557239610, guid: 796976d2e41de4841b043c83ca9457bf, type: 3}
-      propertyPath: renderer
-      value: 
-      objectReference: {fileID: 1156616804}
-    - target: {fileID: 5052400252557239610, guid: 796976d2e41de4841b043c83ca9457bf, type: 3}
-      propertyPath: ropeSegments
-      value: 100
-      objectReference: {fileID: 0}
-    - target: {fileID: 5052400252557239610, guid: 796976d2e41de4841b043c83ca9457bf, type: 3}
-      propertyPath: verticalOffset
-      value: 0.3
-      objectReference: {fileID: 0}
-    - target: {fileID: 5052400252557239610, guid: 796976d2e41de4841b043c83ca9457bf, type: 3}
-      propertyPath: ropeSegmentSpacing
-      value: 0.1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5052400252557239610, guid: 796976d2e41de4841b043c83ca9457bf, type: 3}
-      propertyPath: renderers.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5052400252557239610, guid: 796976d2e41de4841b043c83ca9457bf, type: 3}
-      propertyPath: renderers.Array.data[0]
-      value: 
-      objectReference: {fileID: 1156616804}
-    - target: {fileID: 5481627475929674774, guid: 796976d2e41de4841b043c83ca9457bf, type: 3}
-      propertyPath: limitStretchSide
-      value: 3
-      objectReference: {fileID: 0}
     - target: {fileID: 5481627475929674774, guid: 796976d2e41de4841b043c83ca9457bf, type: 3}
       propertyPath: upgradeReference
       value: 
@@ -1968,62 +1810,11 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 5121541530564312457, guid: 796976d2e41de4841b043c83ca9457bf, type: 3}
-    - {fileID: 8476770924192073458, guid: 796976d2e41de4841b043c83ca9457bf, type: 3}
-    - {fileID: 7930964999187685036, guid: 796976d2e41de4841b043c83ca9457bf, type: 3}
-    - {fileID: 3946593172277650463, guid: 796976d2e41de4841b043c83ca9457bf, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 6120884620772328874, guid: 796976d2e41de4841b043c83ca9457bf, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1156616800}
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 3778457496329014983, guid: 796976d2e41de4841b043c83ca9457bf, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 4053438192140034769}
+    m_AddedGameObjects: []
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 796976d2e41de4841b043c83ca9457bf, type: 3}
---- !u!4 &4053438192140034765 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 6120884620772328874, guid: 796976d2e41de4841b043c83ca9457bf, type: 3}
-  m_PrefabInstance: {fileID: 4053438192140034764}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &4053438192140034766 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1403224677535216307, guid: 796976d2e41de4841b043c83ca9457bf, type: 3}
-  m_PrefabInstance: {fileID: 4053438192140034764}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &4053438192140034767 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5052400252557239610, guid: 796976d2e41de4841b043c83ca9457bf, type: 3}
-  m_PrefabInstance: {fileID: 4053438192140034764}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8f3690aa712cb334e8e380cfc353ac8b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RopeChain
---- !u!1 &4053438192140034768 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3778457496329014983, guid: 796976d2e41de4841b043c83ca9457bf, type: 3}
-  m_PrefabInstance: {fileID: 4053438192140034764}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &4053438192140034769
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4053438192140034768}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 12f12499dcb56ad41841a887e64120cc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  defaultRopeRenderer: {fileID: 1156616804}
-  defaultRope: {fileID: 4053438192140034767}
-  ropeRendererParent: {fileID: 4053438192140034765}
 --- !u!1001 &5155209828914433385
 PrefabInstance:
   m_ObjectHideFlags: 0

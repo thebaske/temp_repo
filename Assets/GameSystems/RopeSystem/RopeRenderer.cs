@@ -14,6 +14,9 @@ namespace GameSystems.RopeSystem
         [SerializeField] private LineRenderer3D lineRenderer3D;
         // No longer needs a reference to the Rope script
         [SerializeField] private Transform childrenHolder;
+
+        [SerializeField] private MeshRenderer ropeTieAnchor1;
+        [SerializeField] private MeshRenderer ropeTieAnchor2;
        
         /// <summary>
         /// Updates the LineRenderer positions to match the child transforms.
@@ -42,10 +45,31 @@ namespace GameSystems.RopeSystem
             lineRenderer3D.UpdateMesh();
         }
 
+        private IEnumerator Start()
+        {
+            yield return new WaitForSeconds(0.25f);
+            PositionRopeTieAnchors();
+        }
+
         public void Color(Material mRendererMaterial)
         {
             mRenderer.sharedMaterial = mRendererMaterial;
             
         }
+        
+        public void PositionRopeTieAnchors()
+        {
+            ropeTieAnchor1.transform.localPosition = lineRenderer3D.pathData.positions[0];
+            ropeTieAnchor2.transform.localPosition = lineRenderer3D.pathData.positions[^1];
+        }
+
+        public void ChangeMaterialInuse(Material newMat)
+        {
+            mRenderer.material = newMat;
+            ropeTieAnchor1.material = newMat;
+            ropeTieAnchor2.material = newMat;
+        }
+        
+        public Material GetDefaultMat() => mRenderer.material;
     }
 }

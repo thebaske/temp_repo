@@ -9,12 +9,14 @@ namespace GameSystems.RopeSystem
         [SerializeField] private Rope defaultRope;
         [SerializeField] private Transform ropeRendererParent;
         [Button("Add rope")] 
-        public void AddRopeRenderer()
+        public RopeRenderer AddRopeRenderer()
         {
 
             RopeRenderer newRopeRenderer = Instantiate(defaultRopeRenderer, defaultRope.transform.position.WithAddY(5f),
                 Quaternion.identity, ropeRendererParent);
             defaultRope.AddRopeRenderer(newRopeRenderer);
+
+            return newRopeRenderer;
         }
 
         [Button("Remove rope")]
@@ -31,5 +33,7 @@ namespace GameSystems.RopeSystem
                 }
             }
         }
+        
+        public RopeRenderer GetDefaultRenderer() => defaultRopeRenderer;
     }
 }
