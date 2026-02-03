@@ -21,7 +21,7 @@ namespace GameSystems.RopeSystem
         /// Child 0 is the "tail" (furthest).
         /// Child [N-1] is the "head" (closest to anchor).
         /// </summary>
-        public void RenderRope(Vector3[] points)
+        public void RenderRope(Vector3[] points, float verticalOffset)
         {
             int childCount = childrenHolder.childCount;
 
@@ -36,7 +36,7 @@ namespace GameSystems.RopeSystem
             for (int i = points.Length - 1; i > 0; i--)
             {
                 
-                lineRenderer3D.pathData.positions.Add(transform.InverseTransformPoint(points[i]));
+                lineRenderer3D.pathData.positions.Add(transform.InverseTransformPoint(points[i].WithAddY(verticalOffset)));
                 lineIndex++;
             }
             lineRenderer3D.UpdateMesh();

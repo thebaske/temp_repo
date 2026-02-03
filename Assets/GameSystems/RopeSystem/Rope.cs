@@ -22,6 +22,7 @@ namespace GameSystems.RopeSystem
 
         [SerializeField] private bool ignoreRaycast = false;
         [SerializeField] private List<RopeRenderer> renderers;
+        [SerializeField] private float verticalOffset;
         [SerializeField] private BezierSpline ropeSPline;
 
         [Tooltip("How far the rope is extended (0 = fully retracted, 1 = fully extended)")]
@@ -86,7 +87,7 @@ namespace GameSystems.RopeSystem
         {
             for (int i = 0; i < renderers.Count; i++)
             {
-                renderers[i].RenderRope(checkPointsArray);
+                renderers[i].RenderRope(checkPointsArray, i * verticalOffset);
             }
         }
         private void LateUpdate()
