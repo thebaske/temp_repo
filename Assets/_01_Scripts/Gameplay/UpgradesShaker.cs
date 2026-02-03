@@ -110,6 +110,10 @@ namespace _01_Scripts.Gameplay
             List<int> result = new List<int>();
             for (int i = 0; i < upgrades.Count; i++)
             {
+                // Maxed
+                if (!upgrades[i].GetUpgradeReference().HasNextTier && upgrades[i].GetUpgradeReference().IsMaxLevelOfTier)
+                    continue;
+                
                 if (money >= upgrades[i].GetUpgradeReference().CurrentPrice)
                     result.Add(i);
             }
