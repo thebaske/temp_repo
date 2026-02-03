@@ -76,6 +76,7 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private Vector3 launchForce;
         private float _launchForceMagnitude;
         [SerializeField] private VelocityHeightPredictor velocityHeightPredictor;
+        private float _currentSteeringAngle;
         public float GetLaunchForceMagnitude => _launchForceMagnitude;
         // Events
         public Action OnCrashed;
@@ -207,7 +208,6 @@ namespace _01_Scripts.Gameplay
             }
 
             _lastRbYUpVelocity = Mathf.Max(rbYVelocity, 0);
-            transform.rotation = Quaternion.identity;
             if (HasCrashed)
             {
                 if (!_hasStoppedAfterCrash && RagdollVelocity < ragdollStopVelocityThreshold)
@@ -371,38 +371,55 @@ namespace _01_Scripts.Gameplay
         
         /// <summary>
         /// Applies visual rotation and tilt to the model based on horizontal input.
+        /// Model Y rotation always follows velocity direction. When user lets go, 
+        /// smoothly returns to facing forward.
         /// </summary>
         private void ApplyVisualRotation()
         {
+            // Calculate base forward direction (from transform, flattened)
+            Vector3 baseForward = transform.forward;
+            baseForward.y = 0f;
+            baseForward.Normalize();
+            
+            // Calculate target Y rotation based on steering angle (same as velocity direction)
+            // This ensures visual always matches actual movement direction
+            Quaternion targetYawRotation = Quaternion.LookRotation(
+                Quaternion.Euler(0f, _currentSteeringAngle, 0f) * baseForward, 
+                Vector3.up
+            );
+            
+            // Calculate tilt based on steering
+            float targetTiltZ = 0f;
+            float turnVisualOffset = 0f;
+            
             if (_isDragging)
             {
-                // Turn around Y only (like a plane)
-                float turnAmount = HorizontalInput * turnStrength * Time.fixedDeltaTime;
-                modelVisual.Rotate(0f, turnAmount, 0f, Space.World);
-
-                // Tilt (lean) visually
-                float targetTiltZ = -HorizontalInput * tiltAmount;
-
-                // keep yaw (Y), force pitch (X) to 0
-                float currentYaw = modelVisual.eulerAngles.y;
-                Quaternion targetRotation = Quaternion.Euler(
-                    0f,              // force flat pitch in world space
-                    currentYaw,
-                    targetTiltZ
-                );
-
-                modelVisual.rotation = Quaternion.Lerp(
-                    modelVisual.rotation,
-                    targetRotation,
-                    tiltSpeed * Time.fixedDeltaTime
-                );
+                // When controlling: apply visual tilt and turn based on input
+                targetTiltZ = -HorizontalInput * tiltAmount;
+                turnVisualOffset = HorizontalInput * turnStrength * Time.fixedDeltaTime * Mathf.Rad2Deg;
             }
-            else if (useModelReturnOnNoControl)
+            else
             {
-                // Rotate transform back to velocity direction when not controlling
-                Quaternion target = Quaternion.LookRotation(_rb.velocity.normalized, Vector3.up);
-                modelVisual.rotation = Quaternion.Slerp(modelVisual.rotation, target, modelReturnRotationSpeed * Time.fixedDeltaTime);
+                // When not controlling: tilt returns to 0 smoothly
+                float currentTiltZ = modelVisual.rotation.eulerAngles.z;
+                if (currentTiltZ > 180f) currentTiltZ -= 360f;
+                targetTiltZ = Mathf.Lerp(currentTiltZ, 0f, rotationReturnSpeed * Time.fixedDeltaTime);
             }
+            
+            // Combine: base direction + steering angle + visual turn offset + tilt
+            Quaternion targetRotation = Quaternion.Euler(
+                0f,
+                targetYawRotation.eulerAngles.y + turnVisualOffset,
+                targetTiltZ
+            );
+            
+            // Smoothly interpolate to target rotation
+            float lerpSpeed = _isDragging ? tiltSpeed : modelReturnRotationSpeed;
+            modelVisual.rotation = Quaternion.Slerp(
+                modelVisual.rotation,
+                targetRotation,
+                lerpSpeed * Time.fixedDeltaTime
+            );
         }
 
         private void ProjectileDriver()
@@ -412,19 +429,20 @@ namespace _01_Scripts.Gameplay
             baseForward.y = 0f;
             baseForward.Normalize();
             
-            // Calculate horizontal steering direction based on input
-            Vector3 horizontalDirection;
+            // Calculate target steering angle based on input
+            float targetSteeringAngle = 0f;
             if (_controlTaken && Mathf.Abs(HorizontalInput) > 0.01f)
             {
-                // When controlling, steer based on horizontal input
-                float steeringAngle = HorizontalInput * 30f; // Max 30 degree turn
-                horizontalDirection = Quaternion.Euler(0f, steeringAngle, 0f) * baseForward;
+                // When controlling, target angle based on horizontal input (max 30 degrees)
+                targetSteeringAngle = HorizontalInput * 30f;
             }
-            else
-            {
-                // When not controlling, go straight
-                horizontalDirection = baseForward;
-            }
+            
+            // Smoothly interpolate current steering angle to target
+            // This ensures velocity direction doesn't snap when letting go of controls
+            _currentSteeringAngle = Mathf.Lerp(_currentSteeringAngle, targetSteeringAngle, rotationReturnSpeed * Time.fixedDeltaTime);
+            
+            // Calculate horizontal steering direction with smoothed angle
+            Vector3 horizontalDirection = Quaternion.Euler(0f, _currentSteeringAngle, 0f) * baseForward;
             
             // Apply forward force with magnitude equal to launch force magnitude
             // This ensures constant forward momentum from the get-go
