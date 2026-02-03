@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using _01_Scripts.Managers;
 using UnityEngine;
 
@@ -9,9 +10,9 @@ namespace _01_Scripts.Gameplay
     {
         [SerializeField] private UpgradeTypes upgradeTypeToReactTo;
         [SerializeField] private GameObject modelHolder;
-        [SerializeField] private List<Rigidbody> rigidBodiesToActivate;
         [SerializeField] private int unlockTier;
         
+        private List<Rigidbody> _rigidBodiesToActivate;
         private List<Collider> _collidersToActivate = new List<Collider>();
         private UpgradeProgress _upgradeToReactTo;
         private bool _initialized;
@@ -25,7 +26,9 @@ namespace _01_Scripts.Gameplay
             _upgradeToReactTo = UpgradesFetcher.Instance.FetchUpgrade(upgradeTypeToReactTo);
             _upgradeToReactTo.OnCameraShowcaseReached += OnCameraShowcaseReached;
             
-            foreach (Rigidbody rb in rigidBodiesToActivate)
+            _rigidBodiesToActivate = GetComponentsInChildren<Rigidbody>().ToList();
+            
+            foreach (Rigidbody rb in _rigidBodiesToActivate)
             {
                 Collider col = rb.GetComponent<Collider>();
                 if (col != null)
@@ -78,9 +81,9 @@ namespace _01_Scripts.Gameplay
 
         public bool TryGetRigidBodiesToActivate(out Rigidbody[] result)
         {
-            if (rigidBodiesToActivate != null && rigidBodiesToActivate.Count > 0)
+            if (_rigidBodiesToActivate != null && _rigidBodiesToActivate.Count > 0)
             {
-                result = rigidBodiesToActivate.ToArray();
+                result = _rigidBodiesToActivate.ToArray();
                 return true;
             }
 
@@ -92,10 +95,10 @@ namespace _01_Scripts.Gameplay
         {
             if (IsModelActive)
             {
-                for (var i = 0; i < rigidBodiesToActivate.Count; i++)
+                for (var i = 0; i < _rigidBodiesToActivate.Count; i++)
                 {
-                    rigidBodiesToActivate[i].transform.parent = null;
-                    rigidBodiesToActivate[i].isKinematic = false;
+                    _rigidBodiesToActivate[i].transform.parent = null;
+                    _rigidBodiesToActivate[i].isKinematic = false;
                     if (_collidersToActivate != null && _collidersToActivate.Count < i)
                     {
                         _collidersToActivate[i].enabled = true;
