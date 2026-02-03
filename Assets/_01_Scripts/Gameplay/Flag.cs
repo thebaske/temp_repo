@@ -9,7 +9,6 @@ namespace _01_Scripts.Gameplay
     {
         [Header("Flag Settings")]
         [SerializeField] private Vector3 flagOffset = Vector3.zero;
-        [SerializeField] private ParticleSystem coinBurstParticle;
 
         private Vector3 _lastSavedPos;
 
@@ -37,7 +36,6 @@ namespace _01_Scripts.Gameplay
             transform.position = flagPos;
             _lastSavedPos = flagPos;
             
-            coinBurstParticle.Play();
             SoundManager.Instance.PlayCoinsDropSfx();
         }
 
