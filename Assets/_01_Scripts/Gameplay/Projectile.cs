@@ -74,7 +74,9 @@ namespace _01_Scripts.Gameplay
         private bool _isInFinishLineState;
         [ShowInInspector, ReadOnly] private bool _controlTaken;
         [SerializeField] private Vector3 launchForce;
-        
+        private float _launchForceMagnitude;
+        [SerializeField] private VelocityHeightPredictor velocityHeightPredictor;
+        public float GetLaunchForceMagnitude => _launchForceMagnitude;
         // Events
         public Action OnCrashed;
         public Action OnCrashStopped;
@@ -403,13 +405,50 @@ namespace _01_Scripts.Gameplay
             }
         }
 
-        [SerializeField] private float velocityClamp = 50;
         private void ProjectileDriver()
         {
-            _rb.velocity = Vector3.ClampMagnitude(_rb.velocity, velocityClamp);
-            _rb.AddForce(CurrentMovementForce, ForceMode.Force);
+            // Calculate base forward direction (flat, no vertical component)
+            Vector3 baseForward = transform.forward;
+            baseForward.y = 0f;
+            baseForward.Normalize();
             
-            _rb.velocity = Vector3.ClampMagnitude(_rb.velocity, velocityClamp);
+            // Calculate horizontal steering direction based on input
+            Vector3 horizontalDirection;
+            if (_controlTaken && Mathf.Abs(HorizontalInput) > 0.01f)
+            {
+                // When controlling, steer based on horizontal input
+                float steeringAngle = HorizontalInput * 30f; // Max 30 degree turn
+                horizontalDirection = Quaternion.Euler(0f, steeringAngle, 0f) * baseForward;
+            }
+            else
+            {
+                // When not controlling, go straight
+                horizontalDirection = baseForward;
+            }
+            
+            // Apply forward force with magnitude equal to launch force magnitude
+            // This ensures constant forward momentum from the get-go
+            Vector3 driveForce = horizontalDirection * _launchForceMagnitude;
+            _rb.AddForce(driveForce, ForceMode.Acceleration);
+            
+            // Apply horizontal steering force (from CalculateMovementForce)
+            _rb.AddForce(CurrentMovementForce, ForceMode.Acceleration);
+            
+            // Apply velocity deterioration over time (board upgrade reduces this)
+            float deteriorationRate = projectileController.GetVelocityDeteriorationRate();
+            Vector3 velocityDeterioration = -_rb.velocity.normalized * deteriorationRate;
+            _rb.AddForce(velocityDeterioration, ForceMode.Acceleration);
+            
+            // Apply airborne drop force when not on ground/water (glider upgrade reduces this)
+            if (!_isOnGround && !_isOnWater)
+            {
+                float airDropForce = projectileController.GetAirborneDropForce();
+                _rb.AddForce(Vector3.down * airDropForce, ForceMode.Acceleration);
+            }
+            
+            // Clamp velocity using upgrade-based clamp (slingshot upgrade increases this)
+            float velocityClamp = projectileController.GetVelocityClamp();
+            _rb.velocity = Vector3.ClampMagnitude(_rb.velocity, velocityHeightPredictor.VeolocityCapacity());
         }
         public void LaunchProjectile(Vector3 force)
         {
@@ -418,10 +457,12 @@ namespace _01_Scripts.Gameplay
             IsLaunched = true;
             SetToKinematic(false);
 
-            OnLaunched?.Invoke();
+            
             launchForce = force;
+            _launchForceMagnitude = force.magnitude; // Store magnitude for constant drive force
             _rb.AddForce(force, ForceMode.Impulse);
             _controlTaken = false;
+            OnLaunched?.Invoke();
             DOVirtual.DelayedCall(flyCamActivateDelayAfterLaunch, () =>
             {
                 CamController.Instance.UseFlyCam();

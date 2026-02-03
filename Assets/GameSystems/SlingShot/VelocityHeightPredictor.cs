@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using _01_Scripts.Gameplay;
 using UnityEngine;
 
 namespace GameSystems.SlingShot
@@ -21,7 +23,26 @@ namespace GameSystems.SlingShot
         private Rigidbody rb;
         private Vector3 visualSlopeVec;
         private string lastState = "";
+        [SerializeField] private Projectile myProjectile;
+        [SerializeField] private float velocityCapacity;
 
+        private void OnEnable()
+        {
+            myProjectile.OnLaunched += () =>
+            {
+                velocityCapacity = myProjectile.GetLaunchForceMagnitude;
+            };
+        }
+
+        public float VeolocityCapacity()
+        {
+            return velocityCapacity;
+        }
+
+        public void SetLaunchSpeed(float magnitude)
+        {
+            velocityCapacity = magnitude;
+        }
         void Start()
         {
             if (!useVelocityHeightPredictor) return;

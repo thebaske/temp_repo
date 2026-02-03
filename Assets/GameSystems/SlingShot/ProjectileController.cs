@@ -46,9 +46,9 @@ namespace GameSystems.SlingShot
 
         public float GetLaunchPower()
         {
-            return slingShotUpgrade.GetLaunchPower();
+            return slingShotUpgrade.CurrentLevel * launchPowerMultiplier;
         }
-
+        
         public float GetBoardDrag()
         {
             return boardUpgrade.CurrentLevel * dragBoardMultiplier;
@@ -58,6 +58,39 @@ namespace GameSystems.SlingShot
         public float GetGliderDrop()
         {
             return glider.CurrentLevel * airborneDropMultiplier;
+        }
+
+        /// <summary>
+        /// Gets the maximum velocity clamp based on slingshot upgrade level.
+        /// Higher upgrade = higher max velocity cap.
+        /// </summary>
+        public float GetVelocityClamp()
+        {
+            float baseClamp = 30f;
+            float upgradeBonus = slingShotUpgrade.CurrentLevel * 5f;
+            return baseClamp + upgradeBonus;
+        }
+
+        /// <summary>
+        /// Gets the velocity deterioration rate per second.
+        /// Higher board upgrade = less velocity loss over time.
+        /// </summary>
+        public float GetVelocityDeteriorationRate()
+        {
+            float baseDeterioration = 2f;
+            float upgradeReduction = boardUpgrade.CurrentLevel * 0.3f;
+            return Mathf.Max(0.1f, baseDeterioration - upgradeReduction);
+        }
+
+        /// <summary>
+        /// Gets the downward force applied when airborne.
+        /// Higher glider upgrade = less downward force (stays in air longer).
+        /// </summary>
+        public float GetAirborneDropForce()
+        {
+            float baseDrop = 5f;
+            float upgradeReduction = glider.CurrentLevel * 0.4f;
+            return Mathf.Max(0.5f, baseDrop - upgradeReduction);
         }
     }
 }
