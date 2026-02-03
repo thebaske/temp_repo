@@ -74,7 +74,7 @@ namespace _01_Scripts.Gameplay
         private bool _isInFinishLineState;
         [ShowInInspector, ReadOnly] private bool _controlTaken;
         [SerializeField] private Vector3 launchForce;
-        private float _launchForceMagnitude;
+        public float _launchForceMagnitude;
         [SerializeField] private VelocityHeightPredictor velocityHeightPredictor;
         private float _currentSteeringAngle;
         public float GetLaunchForceMagnitude => _launchForceMagnitude;
