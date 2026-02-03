@@ -1179,7 +1179,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5481627475929674774, guid: 796976d2e41de4841b043c83ca9457bf, type: 3}
   m_PrefabInstance: {fileID: 4053438192140034764}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 4053438192140034768}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 098318d72a06c5846b7d96b6ffd9fd96, type: 3}
@@ -1966,7 +1966,10 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6120884620772328874, guid: 796976d2e41de4841b043c83ca9457bf, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1156616800}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3778457496329014983, guid: 796976d2e41de4841b043c83ca9457bf, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4053438192140034769}
   m_SourcePrefab: {fileID: 100100000, guid: 796976d2e41de4841b043c83ca9457bf, type: 3}
 --- !u!4 &4053438192140034765 stripped
 Transform:
@@ -1978,6 +1981,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1403224677535216307, guid: 796976d2e41de4841b043c83ca9457bf, type: 3}
   m_PrefabInstance: {fileID: 4053438192140034764}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &4053438192140034767 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5052400252557239610, guid: 796976d2e41de4841b043c83ca9457bf, type: 3}
+  m_PrefabInstance: {fileID: 4053438192140034764}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f3690aa712cb334e8e380cfc353ac8b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RopeChain
+--- !u!1 &4053438192140034768 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3778457496329014983, guid: 796976d2e41de4841b043c83ca9457bf, type: 3}
+  m_PrefabInstance: {fileID: 4053438192140034764}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4053438192140034769
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4053438192140034768}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12f12499dcb56ad41841a887e64120cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  defaultRopeRenderer: {fileID: 1156616804}
+  defaultRope: {fileID: 4053438192140034767}
+  ropeRendererParent: {fileID: 4053438192140034765}
 --- !u!1001 &5155209828914433385
 PrefabInstance:
   m_ObjectHideFlags: 0

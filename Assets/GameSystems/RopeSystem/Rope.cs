@@ -70,12 +70,12 @@ namespace GameSystems.RopeSystem
            
         }
 
-        private void AddRopeRenderer(RopeRenderer renderer)
+        public void AddRopeRenderer(RopeRenderer renderer)
         {
             renderers.Add(renderer);
         }
 
-        private void RemoveRenderer(RopeRenderer renderer)
+        public void RemoveRenderer(RopeRenderer renderer)
         {
             if (renderers.Contains(renderer))
             {
