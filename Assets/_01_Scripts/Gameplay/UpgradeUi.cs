@@ -16,6 +16,7 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private TMP_Text valueDisplayText;
         [SerializeField] private TMP_Text upgradeCostText;
         [SerializeField] private TMP_Text upgradeLevelText;
+        [SerializeField] private GameObject maxedCover;
 
         [Header("Settings")] [SerializeField] private Color upgradeBarDefaultColor;
         [SerializeField] private Color upgradeBarUpgradedColor;
@@ -72,6 +73,11 @@ namespace _01_Scripts.Gameplay
                 upgradeCostText.text = _upgradeReference.CurrentPrice.ToString();
             if (valueDisplayText != null)
                 valueDisplayText.text = $"{valuetextPrefix}{_upgradeReference.GetValue()}";
+            
+            if (!_upgradeReference.HasNextTier && _upgradeReference.IsMaxLevelOfTier)
+                maxedCover.SetActive(true);
+            else
+                maxedCover.SetActive(false);
         }
 
         public void CallUpgrade()
