@@ -21,6 +21,7 @@ namespace _01_Scripts.Gameplay
             public int basePrice;
             public int priceIncreasePerLevel;
             public string unlockTierText;
+            public string unlockTierLvl2Text;
             [ShowInInspector, ReadOnly]
             public int totalPriceForThisTierDebugView;
         }
@@ -128,6 +129,16 @@ namespace _01_Scripts.Gameplay
         protected abstract void OnLevelChangedInternal();
         protected abstract void OnTierChangedInternal();
 
+        protected string GetUnlockTierText()
+        {
+            return LevelLoaderManager.Instance.CurrentLevel switch
+            {
+                1 => tiers[CurrentTier].unlockTierText,
+                2 => tiers[CurrentTier].unlockTierLvl2Text,
+                _ => tiers[CurrentTier].unlockTierText
+            };
+        }
+        
         public int GetTotalLevels()
         {
             if (maxLevelsPerTier == 0)

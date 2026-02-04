@@ -37,7 +37,7 @@ namespace _01_Scripts.Gameplay
             yield return new WaitUntil(() => finished);
             
             UpgradeTextCanvas.Instance.OpenPanel();
-            UpgradeTextCanvas.Instance.ShowText(tiers[CurrentTier].unlockTierText);
+            UpgradeTextCanvas.Instance.ShowText(GetUnlockTierText());
             yield return new WaitForSeconds(showcaseCamDuration);
             CamController.Instance.UseUpgradeCam();
             yield return new WaitForSeconds(showcaseCamDoneDelay);
