@@ -22,7 +22,7 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private float distanceFromGroundToEnableGlider;
 
         private bool _useAnimationSwitcher;
-        private bool? _isGliding;
+        [SerializeField]private bool? _isGliding;
 
         private void Start()
         {
