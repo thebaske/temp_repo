@@ -1,5 +1,6 @@
 using System;
 using _01_Scripts.Gameplay;
+using BasicCore.Helpers.TrackValue;
 using UnityEngine;
 
 namespace GameSystems.SlingShot
@@ -21,15 +22,11 @@ namespace GameSystems.SlingShot
         public float uphillPenaltyPercent = 0.10f;
         [Tooltip("Slope detection distance")]
         public float slopeDetectionDistance = 3f;
-        
+
         [Header("Velocity Preservation Curve")]
-        [Tooltip("Curve defining how velocity preservation changes based on current speed.\nX: Velocity ratio (0-1, where 1 = initial launch speed)\nY: Preservation coefficient (1 = normal spend, 0 = max spend)\nExample: At high speed (X=1), Y should be ~1 (preserve well). At low speed (X=0.1), Y should be ~0.2 (spend fast)")]
-        public AnimationCurve velocityPreservationCurve = new AnimationCurve(
-            new Keyframe(0f, 0.1f),    // At 0% velocity: spend 10x faster (very fragile)
-            new Keyframe(0.2f, 0.3f),  // At 20% velocity: spend 3.3x faster
-            new Keyframe(0.5f, 0.7f),  // At 50% velocity: spend 1.4x faster
-            new Keyframe(1f, 1f)       // At 100% velocity: normal spend rate
-        );
+        [Tooltip(
+            "Curve defining how velocity preservation changes based on current speed.\nX: Velocity ratio (0-1, where 1 = initial launch speed)\nY: Preservation coefficient (1 = normal spend, 0 = max spend)\nExample: At high speed (X=1), Y should be ~1 (preserve well). At low speed (X=0.1), Y should be ~0.2 (spend fast)")]
+        public AnimationCurve velocityPreservationCurve;
         
         [Header("References")]
         [SerializeField] private Projectile myProjectile;
@@ -37,7 +34,7 @@ namespace GameSystems.SlingShot
         
         // Private
         private Rigidbody rb;
-        private float velocityCapacity;
+        [TrackValue][SerializeField]private float velocityCapacity;
         private float currentSlopeAngle;
         private string lastState = "";
         private bool isOnWater;

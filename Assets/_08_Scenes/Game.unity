@@ -1187,11 +1187,23 @@ MonoBehaviour:
   startObject: {fileID: 2350088485860619333}
   finishObject: {fileID: 2350088485860619332}
   projectile: {fileID: 8673490106760627527}
-  launchPowerMultiplier: 15
-  baseVelocitySpendRate: 3.5
-  sandVelocitySpendRate: 9
-  waterVelocitySpendRate: 1
-  baseAirDropRate: 15
+  launchPowerBase: 100
+  launchPowerMultiplier: 2.5
+  airDropBase: 15
+  airDropMultiplier: 1.1
+  airDropMin: 10
+  velocitySpendBase: 5
+  velocitySpendMultiplier: 1.1
+  velocitySpendMin: 1
+  waterSpendBase: 2
+  waterSpendMultiplier: 1.1
+  waterSpendMin: 0.5
+  sandSpendBase: 6
+  sandSpendMultiplier: 1.1
+  sandSpendMin: 1
+  uphillSpendBase: 20
+  uphillSpendMultiplier: 1.1
+  uphillSpendMin: 3
 --- !u!1001 &1124050226553184236
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2600,6 +2612,7 @@ MonoBehaviour:
     m_RotationOrder: 4
   myProjectile: {fileID: 8673490106760627527}
   projectileController: {fileID: 1116800799660331896}
+  velocityCapacity: 0
 --- !u!1001 &9026350212741756912
 PrefabInstance:
   m_ObjectHideFlags: 0
