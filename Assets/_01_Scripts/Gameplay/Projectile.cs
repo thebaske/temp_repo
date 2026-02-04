@@ -225,39 +225,11 @@ namespace _01_Scripts.Gameplay
                 Debug.LogWarning("Crash, slowed down");
                 Crash();
             }
-
-
-            // Airborne boost from upgrade
-            //ApplyAirborneBoost();
-
-            // Board drag from upgrade
-            //ApplyBoardDrag();
-
-            // Board forward boost
-            //ApplyBoardBoost();
-
             ControlFlying();
             ProjectileDriver();
         }
 
-        private void ApplyAirborneBoost()
-        {
-            if (_isOnGround || _isOnWater) return;
-
-            // Up boost
-            _rb.AddForce(Vector3.up * _gliderUpgrade.GetUplift(), ForceMode.Acceleration);
-
-            // Temp Up boost
-            _rb.AddForce(Vector3.up * _gliderUpgrade.GetAirborneTimedBoost(), ForceMode.Acceleration);
-
-            // Forward boost
-            Vector3 flatForward = transform.forward;
-            flatForward.y = 0f;
-            flatForward.Normalize();
-
-            _rb.AddForce(flatForward * _gliderUpgrade.GetAirborneForwardBoost(), ForceMode.Acceleration);
-        }
-
+       
         public void Crash()
         {
             if (HasCrashed || _isInFinishLineState) return;
@@ -281,146 +253,75 @@ namespace _01_Scripts.Gameplay
             OnCrashed?.Invoke();
         }
 
-        private void ApplyBoardBoost()
-        {
-            // Forward boost
-            Vector3 flatForward = transform.forward;
-            flatForward.y = 0f;
-            flatForward.Normalize();
-
-            _rb.AddForce(flatForward * _boardUpgrade.GetForwardTimedBoost(), ForceMode.Acceleration);
-        }
-
-        private void ApplyBoardDrag()
-        {
-            if (_isInFinishLineState) return;
-            
-            // Airborne (not on water / not grounded): use air drag
-            if (!_isOnWater && !_isOnGround)
-            {
-                _rb.drag = _boardUpgrade.GetBaseAirDrag();
-            }
-            else
-            {
-                _rb.drag = _boardUpgrade.GetCalculatedSurfaceDrag();
-            }
-        }
+      
         
         private void ControlFlying()
         {
             if (!IsLaunched) return;
             if (_rb.isKinematic) return;
 
-            // Calculate horizontal input based on dragging state
-            CalculateHorizontalInput();
-            
-            // Calculate movement force and store in CurrentMovementForce
-            CalculateMovementForce();
-            
-            // Apply the calculated force to rigidbody
-            _rb.AddForce(CurrentMovementForce, ForceMode.Acceleration);
-            
-            // Apply visual rotation/tilt
-            ApplyVisualRotation();
-        }
-        
-        /// <summary>
-        /// Calculates horizontal input (-1 to 1) based on whether player is dragging or not.
-        /// Updates _controlTaken flag and HorizontalInput property.
-        /// </summary>
-        private void CalculateHorizontalInput()
-        {
+            // Branched control: either player-controlled or automatic
             if (_isDragging)
             {
                 _controlTaken = true;
-                
-                // Read input left/right from drag
-                Vector2 currentPressPos = _inputManager.ScreenPosition;
-                float deltaX = currentPressPos.x - _startPressPos.x;
-                
-                HorizontalInput = deltaX / maxDragDistance;
-                HorizontalInput = Mathf.Clamp(HorizontalInput, -1f, 1f);
+                PlayerControlFlying();
             }
             else
             {
                 _controlTaken = false;
-                
-                // Return to neutral when not controlling
-                HorizontalInput = Mathf.MoveTowards(HorizontalInput, 0f, rotationReturnSpeed * Time.fixedDeltaTime);
+                NonPlayerControlFlying();
             }
         }
-        
-        /// <summary>
-        /// Calculates the movement force vector based on current horizontal input.
-        /// Stores the result in CurrentMovementForce property which can be accessed from any method.
-        /// </summary>
-        private void CalculateMovementForce()
+
+        // Player-controlled flight: turn and tilt visually based on drag input
+        private void PlayerControlFlying()
         {
-            // Base horizontal force from input
+            // 1) Read input left/right
+            Vector2 currentPressPos = _inputManager.ScreenPosition;
+            float deltaX = currentPressPos.x - _startPressPos.x;
+
+            HorizontalInput = deltaX / maxDragDistance;
+            HorizontalInput = Mathf.Clamp(HorizontalInput, -1f, 1f);
+
             Vector3 force = new Vector3(HorizontalInput * ProjectileVelocity.z * moveHorizontalStrength, 0f, 0f);
+            _rb.AddForce(force, ForceMode.Acceleration);
             
-            // Add return-to-center force when not dragging (helps stabilize flight)
-            if (!_isDragging)
-            {
-                float returnForceX = -_rb.velocity.x * returnForce;
-                force.x += returnForceX;
-            }
-            
-            CurrentMovementForce = force;
-        }
-        
-        /// <summary>
-        /// Applies visual rotation and tilt to the model based on horizontal input.
-        /// Model Y rotation always follows velocity direction. When user lets go, 
-        /// smoothly returns to facing forward.
-        /// </summary>
-        private void ApplyVisualRotation()
-        {
-            // Calculate base forward direction (from transform, flattened)
-            Vector3 baseForward = transform.forward;
-            baseForward.y = 0f;
-            baseForward.Normalize();
-            
-            // Calculate target Y rotation based on steering angle (same as velocity direction)
-            // This ensures visual always matches actual movement direction
-            Quaternion targetYawRotation = Quaternion.LookRotation(
-                Quaternion.Euler(0f, _currentSteeringAngle, 0f) * baseForward, 
-                Vector3.up
-            );
-            
-            // Calculate tilt based on steering
-            float targetTiltZ = 0f;
-            float turnVisualOffset = 0f;
-            
-            if (_isDragging)
-            {
-                // When controlling: apply visual tilt and turn based on input
-                targetTiltZ = -HorizontalInput * tiltAmount;
-                turnVisualOffset = HorizontalInput * turnStrength * Time.fixedDeltaTime * Mathf.Rad2Deg;
-            }
-            else
-            {
-                // When not controlling: tilt returns to 0 smoothly
-                float currentTiltZ = modelVisual.rotation.eulerAngles.z;
-                if (currentTiltZ > 180f) currentTiltZ -= 360f;
-                targetTiltZ = Mathf.Lerp(currentTiltZ, 0f, rotationReturnSpeed * Time.fixedDeltaTime);
-            }
-            
-            // Combine: base direction + steering angle + visual turn offset + tilt
+            // 2) Turn around Y only (like a plane)
+            float turnAmount = HorizontalInput * turnStrength * Time.fixedDeltaTime;
+            modelVisual.Rotate(0f, turnAmount, 0f, Space.World);
+
+            // 3) Tilt (lean) visually
+            float targetTiltZ = -HorizontalInput * tiltAmount;
+
+            // keep yaw (Y), apply tilt (Z)
+            float currentYaw = modelVisual.eulerAngles.y;
             Quaternion targetRotation = Quaternion.Euler(
                 0f,
-                targetYawRotation.eulerAngles.y + turnVisualOffset,
+                currentYaw,
                 targetTiltZ
             );
-            
-            // Smoothly interpolate to target rotation
-            float lerpSpeed = _isDragging ? tiltSpeed : modelReturnRotationSpeed;
-            modelVisual.rotation = Quaternion.Slerp(
+
+            modelVisual.rotation = Quaternion.Lerp(
                 modelVisual.rotation,
                 targetRotation,
-                lerpSpeed * Time.fixedDeltaTime
+                tiltSpeed * Time.fixedDeltaTime
             );
         }
+
+        // Non-player-controlled flight: return to neutral or align with velocity if configured
+        private void NonPlayerControlFlying()
+        {
+            // Return steer toward neutral
+            HorizontalInput = Mathf.MoveTowards(HorizontalInput, 0f, rotationReturnSpeed * Time.fixedDeltaTime);
+            
+            // Rotate model back to velocity direction when not controlling, if enabled
+            if (useModelReturnOnNoControl)
+            {
+                Quaternion target = Quaternion.LookRotation(_rb.velocity.normalized, Vector3.up);
+                modelVisual.rotation = Quaternion.Slerp(modelVisual.rotation, target, modelReturnRotationSpeed * Time.fixedDeltaTime);
+            }
+        }
+     
 
         private void ProjectileDriver()
         {
@@ -430,16 +331,19 @@ namespace _01_Scripts.Gameplay
             baseForward.Normalize();
             
             // Calculate target steering angle based on input
-            float targetSteeringAngle = 0f;
+            float targetSteeringAngle = _currentSteeringAngle; // Default to current angle (freeze when not controlling)
             if (_controlTaken && Mathf.Abs(HorizontalInput) > 0.01f)
             {
                 // When controlling, target angle based on horizontal input (max 30 degrees)
                 targetSteeringAngle = HorizontalInput * 30f;
             }
             
-            // Smoothly interpolate current steering angle to target
-            // This ensures velocity direction doesn't snap when letting go of controls
-            _currentSteeringAngle = Mathf.Lerp(_currentSteeringAngle, targetSteeringAngle, rotationReturnSpeed * Time.fixedDeltaTime);
+            // Smoothly interpolate current steering angle to target only when controlling
+            // When user lets go, steering angle is frozen (maintains current direction)
+            if (_controlTaken)
+            {
+                _currentSteeringAngle = Mathf.Lerp(_currentSteeringAngle, targetSteeringAngle, rotationReturnSpeed * Time.fixedDeltaTime);
+            }
             
             // Calculate horizontal steering direction with smoothed angle
             Vector3 horizontalDirection = Quaternion.Euler(0f, _currentSteeringAngle, 0f) * baseForward;
