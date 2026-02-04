@@ -57,6 +57,7 @@ namespace _01_Scripts.Gameplay
         [TrackValue] public Vector3 CurrentMovementForce { get; private set; }
         public bool IsControlTaken => _controlTaken;
 
+        public GroundRaycaster groundRaycaster;
         // Private
         private InputManager _inputManager;
         private Rigidbody _rb;

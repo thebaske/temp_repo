@@ -77,7 +77,7 @@ namespace _01_Scripts.Managers
             StopDisplay();
         }
 
-        private void StartDisplay()
+        public void StartDisplay()
         {
             _isAirborne = true;
             _isDisplaying = false;
