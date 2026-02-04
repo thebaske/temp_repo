@@ -15,39 +15,45 @@ namespace _01_Scripts.Gameplay
 {
     public class Projectile : MonoBehaviour
     {
-        [Header("References General")]
-        public RagdollActivator ragdollActivator;
+        [Header("References General")] public RagdollActivator ragdollActivator;
         [SerializeField] private Transform modelVisual;
-        [Header("Reference physics")]
-        [SerializeField] private Collider projectileCollider;
+
+        [Header("Reference physics")] [SerializeField]
+        private Collider projectileCollider;
+
         [SerializeField] private Rigidbody ragdollRootRb;
 
-        [Header("Layers")]
-        [SerializeField] private LayerMask environmentLayer;
+        [Header("Layers")] [SerializeField] private LayerMask environmentLayer;
         [SerializeField] private LayerMask waterLayer;
         [SerializeField] private LayerMask groundLayer;
 
-        [Header("Settings")]
-        [SerializeField] private float flyCamActivateDelayAfterLaunch = 0.2f;
+        [Header("Settings")] [SerializeField] private float flyCamActivateDelayAfterLaunch = 0.2f;
         [SerializeField] private float velocityThresholdToActivateRagdoll = 3f;
 
         [SerializeField] private float ragdollStopVelocityThreshold;
         [SerializeField] private float upVelocityChangeForBumpAnim;
         [SerializeField] private float downVelocityAmountForBumpAnim;
 
-        [Header("Fly Settings")]
-        [SerializeField] private float turnStrength;
+        [Header("Fly Settings")] [SerializeField]
+        private float turnStrength;
+
         [SerializeField] private float tiltAmount;
         [SerializeField] private float tiltSpeed;
         [SerializeField] private float moveHorizontalStrength;
-        [Tooltip("How quickly to return to straight movement if no input")] [SerializeField] private float returnForce;
-        [Tooltip("How quickly to return model rotation to zero if no input")] [SerializeField] private float rotationReturnSpeed;
-        [Tooltip("Pixels for full input")] [SerializeField] private float maxDragDistance;
+
+        [Tooltip("How quickly to return to straight movement if no input")] [SerializeField]
+        private float returnForce;
+
+        [Tooltip("How quickly to return model rotation to zero if no input")] [SerializeField]
+        private float rotationReturnSpeed;
+
+        [Tooltip("Pixels for full input")] [SerializeField]
+        private float maxDragDistance;
+
         [SerializeField] private ProjectileController projectileController;
-        [Header("For Test")] 
-        public bool useModelReturnOnNoControl;
+        [Header("For Test")] public bool useModelReturnOnNoControl;
         public float modelReturnRotationSpeed;
-        
+
         public bool IsLaunched { get; set; }
         public bool HasCrashed { get; private set; }
         [TrackValue] public Vector3 ProjectileVelocity { get; private set; }
@@ -58,6 +64,7 @@ namespace _01_Scripts.Gameplay
         public bool IsControlTaken => _controlTaken;
 
         public GroundRaycaster groundRaycaster;
+
         // Private
         private InputManager _inputManager;
         private Rigidbody _rb;
@@ -78,7 +85,9 @@ namespace _01_Scripts.Gameplay
         public float _launchForceMagnitude;
         [SerializeField] private VelocityHeightPredictor velocityHeightPredictor;
         private float _currentSteeringAngle;
+
         public float GetLaunchForceMagnitude => _launchForceMagnitude;
+
         // Events
         public Action OnCrashed;
         public Action OnCrashStopped;
@@ -99,11 +108,11 @@ namespace _01_Scripts.Gameplay
         {
             SetToKinematic(true);
 
-            _gliderUpgrade = (GliderUpgrade)UpgradesFetcher.Instance.FetchUpgrade(UpgradeTypes.Glider);
-            _boardUpgrade = (BoardUpgrade)UpgradesFetcher.Instance.FetchUpgrade(UpgradeTypes.Board);
+            _gliderUpgrade = (GliderUpgrade) UpgradesFetcher.Instance.FetchUpgrade(UpgradeTypes.Glider);
+            _boardUpgrade = (BoardUpgrade) UpgradesFetcher.Instance.FetchUpgrade(UpgradeTypes.Board);
         }
 
-        
+
         private void OnEnable()
         {
             _inputManager.OnPressStart += OnPressStart;
@@ -115,6 +124,7 @@ namespace _01_Scripts.Gameplay
         {
             projectileController = obj;
         }
+
         private void OnDisable()
         {
             _inputManager.OnPressStart -= OnPressStart;
@@ -124,7 +134,7 @@ namespace _01_Scripts.Gameplay
         private void OnPressStart(Vector2 value)
         {
             if (!IsLaunched) return;
-            
+
             _startPressPos = value;
             _isDragging = true;
         }
@@ -141,9 +151,9 @@ namespace _01_Scripts.Gameplay
             {
                 HapticCaller.Instance.PlayMediumHaptic();
                 SoundManager.Instance.PlayGroundHitSfx();
-                
+
                 Debug.LogWarning($"Crash into: {collision.gameObject.name}");
-                
+
                 Crash();
             }
             else if (collision.gameObject.layer.IsInMask(waterLayer))
@@ -164,7 +174,7 @@ namespace _01_Scripts.Gameplay
             {
                 _isOnGround = true;
                 _canCheckCrash = true;
-                
+
                 if (_rbYVelocityMinBeforeCollision <= downVelocityAmountForBumpAnim)
                 {
                     _rbYVelocityMinBeforeCollision = 0f;
@@ -231,11 +241,12 @@ namespace _01_Scripts.Gameplay
                 Debug.LogWarning("Crash, slowed down");
                 Crash();
             }
+
             ControlFlying();
             ProjectileDriver();
         }
 
-       
+
         public void Crash()
         {
             if (HasCrashed || _isInFinishLineState) return;
@@ -259,8 +270,7 @@ namespace _01_Scripts.Gameplay
             OnCrashed?.Invoke();
         }
 
-      
-        
+
         private void ControlFlying()
         {
             if (!IsLaunched) return;
@@ -291,7 +301,7 @@ namespace _01_Scripts.Gameplay
 
             Vector3 force = new Vector3(HorizontalInput * ProjectileVelocity.z * moveHorizontalStrength, 0f, 0f);
             _rb.AddForce(force, ForceMode.Acceleration);
-            
+
             // 2) Turn around Y only (like a plane)
             float turnAmount = HorizontalInput * turnStrength * Time.fixedDeltaTime;
             modelVisual.Rotate(0f, turnAmount, 0f, Space.World);
@@ -319,15 +329,16 @@ namespace _01_Scripts.Gameplay
         {
             // Return steer toward neutral
             HorizontalInput = Mathf.MoveTowards(HorizontalInput, 0f, rotationReturnSpeed * Time.fixedDeltaTime);
-            
+
             // Rotate model back to velocity direction when not controlling, if enabled
             if (useModelReturnOnNoControl)
             {
                 Quaternion target = Quaternion.LookRotation(_rb.velocity.normalized, Vector3.up);
-                modelVisual.rotation = Quaternion.Slerp(modelVisual.rotation, target, modelReturnRotationSpeed * Time.fixedDeltaTime);
+                modelVisual.rotation = Quaternion.Slerp(modelVisual.rotation, target,
+                    modelReturnRotationSpeed * Time.fixedDeltaTime);
             }
         }
-     
+
 
         private void ProjectileDriver()
         {
@@ -335,7 +346,7 @@ namespace _01_Scripts.Gameplay
             Vector3 baseForward = transform.forward;
             baseForward.y = 0f;
             baseForward.Normalize();
-            
+
             // Calculate target steering angle based on input
             float targetSteeringAngle = _currentSteeringAngle; // Default to current angle (freeze when not controlling)
             if (_controlTaken && Mathf.Abs(HorizontalInput) > 0.01f)
@@ -343,25 +354,26 @@ namespace _01_Scripts.Gameplay
                 // When controlling, target angle based on horizontal input (max 30 degrees)
                 targetSteeringAngle = HorizontalInput * 30f;
             }
-            
+
             // Smoothly interpolate current steering angle to target only when controlling
             // When user lets go, steering angle is frozen (maintains current direction)
             if (_controlTaken)
             {
-                _currentSteeringAngle = Mathf.Lerp(_currentSteeringAngle, targetSteeringAngle, rotationReturnSpeed * Time.fixedDeltaTime);
+                _currentSteeringAngle = Mathf.Lerp(_currentSteeringAngle, targetSteeringAngle,
+                    rotationReturnSpeed * Time.fixedDeltaTime);
             }
-            
+
             // Calculate horizontal steering direction with smoothed angle
             Vector3 horizontalDirection = Quaternion.Euler(0f, _currentSteeringAngle, 0f) * baseForward;
-            
+
             // Apply forward force with magnitude equal to launch force magnitude
             // This ensures constant forward momentum from the get-go
             Vector3 driveForce = horizontalDirection * _launchForceMagnitude;
             _rb.AddForce(driveForce, ForceMode.Acceleration);
-            
+
             // Apply horizontal steering force (from CalculateMovementForce)
             _rb.AddForce(CurrentMovementForce, ForceMode.Acceleration);
-            
+
             // Apply airborne drop force when not on ground/water (glider upgrade reduces this)
             // Note: velocity capacity spending is handled by VelocityHeightPredictor
             if (!_isOnGround && !_isOnWater)
@@ -369,11 +381,12 @@ namespace _01_Scripts.Gameplay
                 float airDropForce = projectileController.GetAirborneDropForce();
                 _rb.AddForce(Vector3.down * airDropForce, ForceMode.Acceleration);
             }
-            
+
             // Clamp velocity using velocity capacity from VelocityHeightPredictor
             // This capacity is spent based on terrain (sand/water/slope) and board upgrade level
             _rb.velocity = Vector3.ClampMagnitude(_rb.velocity, velocityHeightPredictor.VelocityCapacity());
         }
+
         public void LaunchProjectile(Vector3 force)
         {
             if (IsLaunched) return;
@@ -381,23 +394,21 @@ namespace _01_Scripts.Gameplay
             IsLaunched = true;
             SetToKinematic(false);
 
-            
+
             launchForce = force;
             _launchForceMagnitude = force.magnitude; // Store magnitude for constant drive force
             _rb.AddForce(force, ForceMode.Impulse);
             _controlTaken = false;
             OnLaunched?.Invoke();
-            DOVirtual.DelayedCall(flyCamActivateDelayAfterLaunch, () =>
-            {
-                CamController.Instance.UseFlyCam();
-            }, false).SetLink(gameObject);
+            DOVirtual.DelayedCall(flyCamActivateDelayAfterLaunch, () => { CamController.Instance.UseFlyCam(); }, false)
+                .SetLink(gameObject);
         }
 
         public void ApplyOutsideForce(Vector3 force, ForceMode forceMode = ForceMode.Impulse)
         {
             _rb.AddForce(force, forceMode);
         }
-        
+
         public void ApplyOutsideTimedForce(Vector3 force, float duration, ForceMode forceMode = ForceMode.Acceleration)
         {
             StartCoroutine(ApplyForceRoutine(force, duration, forceMode));
@@ -420,7 +431,7 @@ namespace _01_Scripts.Gameplay
             _isInFinishLineState = true;
             _rb.drag = 0f;
         }
-        
+
         private void SetToKinematic(bool state)
         {
             _rb.isKinematic = state;
@@ -431,12 +442,53 @@ namespace _01_Scripts.Gameplay
         public Transform GetRagdollRoot() => ragdollRootRb.transform;
 
         public float GetProjectileVelocity() => ProjectileVelocityMagnitude;
-        
+
         public Transform GetModelVisual() => modelVisual;
 
         public void ResetRotation()
         {
             GetModelVisual().localRotation = Quaternion.identity;
+        }
+
+        private bool uplifting = false;
+
+        public void UpliftCoroutine()
+        {
+            if (!uplifting)
+            {
+                uplifting = true;
+                StartCoroutine(UpliftRoutine());
+            }
+        }
+
+        private IEnumerator UpliftRoutine()
+        {
+            Vector3 initialVelocity = _rb.velocity;
+            float initialMagnitude = initialVelocity.magnitude;
+
+            // Calculate target direction (15-20 degrees above horizon)
+            Vector3 targetDirection = Quaternion.Euler(15f, 0f, 0f) * initialVelocity.normalized;
+
+            float duration = 1f;
+            float elapsed = 0f;
+
+            while (elapsed < duration)
+            {
+                elapsed += Time.fixedDeltaTime;
+                float t = elapsed / duration;
+
+                // Lerp direction
+                Vector3 currentDirection = Vector3.Lerp(initialVelocity.normalized, targetDirection, t);
+
+                // Maintain original magnitude
+                _rb.velocity = currentDirection * initialMagnitude;
+
+                yield return new WaitForFixedUpdate();
+            }
+
+            uplifting = false;
+            // Ensure final velocity has correct magnitude and direction
+            _rb.velocity = targetDirection * initialMagnitude;
         }
     }
 }
