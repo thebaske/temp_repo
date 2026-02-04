@@ -19,6 +19,7 @@ namespace _01_Scripts.Gameplay
         [Header("References General")]
         public RagdollActivator ragdollActivator;
         public GroundRaycaster groundRaycaster;
+        public ProjectileAnimationSwitcher projectileAnimationSwitcher;
         [SerializeField] private Transform modelVisual;
         [Header("Reference physics")]
         [SerializeField] private Collider projectileCollider;

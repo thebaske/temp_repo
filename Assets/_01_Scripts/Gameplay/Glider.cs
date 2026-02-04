@@ -9,6 +9,7 @@ namespace _01_Scripts.Gameplay
 
         [Header("References")]
         [SerializeField] private Animator animator;
+        [SerializeField] private UpgradeModel upgradeModel;
 
         [Header("Velocity Range")]
         [SerializeField] private float minVelocity;
@@ -28,9 +29,15 @@ namespace _01_Scripts.Gameplay
             _projectile.OnCrashed += OnCrashed;
         }
 
+        private void OnEnable()
+        {
+            upgradeModel.OnModelActivated += OnModelActivated;
+        }
+
         private void OnDisable()
         {
             _projectile.OnCrashed -= OnCrashed;
+            upgradeModel.OnModelActivated -= OnModelActivated;
         }
 
         private void OnCrashed()
@@ -38,9 +45,14 @@ namespace _01_Scripts.Gameplay
             _useAnimation = false;
         }
 
+        private void OnModelActivated()
+        {
+            Projectile.Instance.projectileAnimationSwitcher.SetGliderAnimator(animator);
+        }
+
         private void Update()
         {
-            UpdateGliderSpeedAnimation();
+            //UpdateGliderSpeedAnimation();
         }
 
         private void UpdateGliderSpeedAnimation()

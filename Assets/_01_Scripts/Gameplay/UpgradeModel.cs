@@ -20,6 +20,8 @@ namespace _01_Scripts.Gameplay
         
         public bool IsModelActive => modelHolder.activeInHierarchy;
         public bool IsInitialized => _initialized;
+        
+        public Action OnModelActivated;
 
         private void Start()
         {
@@ -77,6 +79,8 @@ namespace _01_Scripts.Gameplay
         public void ActivateModel(bool value)
         {
             modelHolder.SetActive(value);
+            
+            if (value) OnModelActivated?.Invoke();
         }
 
         public bool TryGetRigidBodiesToActivate(out Rigidbody[] result)
