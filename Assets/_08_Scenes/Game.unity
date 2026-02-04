@@ -2106,11 +2106,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: liftPerLevel
-      value: 0.2
+      value: 0.06
       objectReference: {fileID: 0}
     - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: upBoostPerLevel
-      value: 0.7
+      value: 0.21
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.size
+      value: 13
       objectReference: {fileID: 0}
     - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: showcaseCamDuration
@@ -2118,7 +2122,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: upBoostTimePerLevel
-      value: 0.2
+      value: 0.06
       objectReference: {fileID: 0}
     - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: airborneForwardBoost
@@ -2130,7 +2134,283 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: airborneBoostPerLevel
-      value: 0.65
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[4].icon
+      value: 
+      objectReference: {fileID: 21300000, guid: 0385c29b2960ba646b37b31ad11802e2, type: 3}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[5].icon
+      value: 
+      objectReference: {fileID: 21300000, guid: 0385c29b2960ba646b37b31ad11802e2, type: 3}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[6].icon
+      value: 
+      objectReference: {fileID: 21300000, guid: 0385c29b2960ba646b37b31ad11802e2, type: 3}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[7].icon
+      value: 
+      objectReference: {fileID: 21300000, guid: 0385c29b2960ba646b37b31ad11802e2, type: 3}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[8].icon
+      value: 
+      objectReference: {fileID: 21300000, guid: 0385c29b2960ba646b37b31ad11802e2, type: 3}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[9].icon
+      value: 
+      objectReference: {fileID: 21300000, guid: 0385c29b2960ba646b37b31ad11802e2, type: 3}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[10].icon
+      value: 
+      objectReference: {fileID: 21300000, guid: 0385c29b2960ba646b37b31ad11802e2, type: 3}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[11].icon
+      value: 
+      objectReference: {fileID: 21300000, guid: 0385c29b2960ba646b37b31ad11802e2, type: 3}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[12].icon
+      value: 
+      objectReference: {fileID: 21300000, guid: 0385c29b2960ba646b37b31ad11802e2, type: 3}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[1].basePrice
+      value: 500
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[2].basePrice
+      value: 1000
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[3].basePrice
+      value: 2000
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[4].basePrice
+      value: 3000
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[5].basePrice
+      value: 4000
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[6].basePrice
+      value: 5000
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[7].basePrice
+      value: 6000
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[8].basePrice
+      value: 7000
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[9].basePrice
+      value: 8000
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[10].basePrice
+      value: 9000
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[11].basePrice
+      value: 10000
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[12].basePrice
+      value: 11000
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[0].unlockTierText
+      value: SOFT WOOD FRAME
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[1].unlockTierText
+      value: SOFT WOOD FRAME
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[2].unlockTierText
+      value: STRECHED SKIN
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[3].unlockTierText
+      value: LIGHTWOOD SEPARATORS
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[4].unlockTierText
+      value: BRASS REINFORCERS
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[5].unlockTierText
+      value: HARDWOOD FRAME
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[6].unlockTierText
+      value: WIND CIPPERS
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[7].unlockTierText
+      value: FLIMSY PROPELERS
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[8].unlockTierText
+      value: WIND SLIDERS
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[9].unlockTierText
+      value: SIDE RAILS
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[10].unlockTierText
+      value: REAINFORCED GRIP
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[11].unlockTierText
+      value: SUPER THIN SAIL
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[12].unlockTierText
+      value: MICROFIBER PLUGS
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[0].unlockTierLvl2Text
+      value: SOFT WOOD FRAME
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[1].unlockTierLvl2Text
+      value: SOFT WOOD FRAME
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[2].unlockTierLvl2Text
+      value: STRECHED SKIN
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[3].unlockTierLvl2Text
+      value: LIGHTWOOD SEPARATORS
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[4].unlockTierLvl2Text
+      value: BRASS REINFORCERS
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[5].unlockTierLvl2Text
+      value: HARDWOOD FRAME
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[6].unlockTierLvl2Text
+      value: WIND CIPPERS
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[7].unlockTierLvl2Text
+      value: FLIMSY PROPELERS
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[8].unlockTierLvl2Text
+      value: WIND SLIDERS
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[9].unlockTierLvl2Text
+      value: SIDE RAILS
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[10].unlockTierLvl2Text
+      value: REAINFORCED GRIP
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[11].unlockTierLvl2Text
+      value: SUPER THIN SAIL
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[12].unlockTierLvl2Text
+      value: MICROFIBER PLUGS
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[4].priceIncreasePerLevel
+      value: 500
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[5].priceIncreasePerLevel
+      value: 600
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[6].priceIncreasePerLevel
+      value: 700
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[7].priceIncreasePerLevel
+      value: 800
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[8].priceIncreasePerLevel
+      value: 900
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[9].priceIncreasePerLevel
+      value: 1000
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[10].priceIncreasePerLevel
+      value: 1100
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[11].priceIncreasePerLevel
+      value: 1200
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[12].priceIncreasePerLevel
+      value: 1300
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: forwardBoostReductionPercentThresholdPerLevel
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[1].totalPriceForThisTierDebugView
+      value: 1500
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[2].totalPriceForThisTierDebugView
+      value: 2500
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[3].totalPriceForThisTierDebugView
+      value: 4000
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[4].totalPriceForThisTierDebugView
+      value: 5500
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[5].totalPriceForThisTierDebugView
+      value: 7000
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[6].totalPriceForThisTierDebugView
+      value: 8500
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[7].totalPriceForThisTierDebugView
+      value: 10000
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[8].totalPriceForThisTierDebugView
+      value: 11500
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[9].totalPriceForThisTierDebugView
+      value: 13000
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[10].totalPriceForThisTierDebugView
+      value: 14500
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[11].totalPriceForThisTierDebugView
+      value: 16000
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[12].totalPriceForThisTierDebugView
+      value: 17500
       objectReference: {fileID: 0}
     - target: {fileID: 7810843215862169025, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: dieCam
