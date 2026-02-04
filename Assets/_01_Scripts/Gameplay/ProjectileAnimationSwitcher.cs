@@ -82,5 +82,7 @@ namespace _01_Scripts.Gameplay
             boardAnimator.SetBool(ShouldClose, isGliding);
             characterAnimator.SetBool(UseGliding, isGliding);
         }
+        
+        public void SetGliderAnimator(Animator animator) => gliderAnimator = animator;
     }
 }
