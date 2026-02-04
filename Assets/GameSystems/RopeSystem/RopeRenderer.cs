@@ -17,7 +17,7 @@ namespace GameSystems.RopeSystem
 
         [SerializeField] private MeshRenderer ropeTieAnchor1;
         [SerializeField] private MeshRenderer ropeTieAnchor2;
-       
+        private bool anchorsPositioned = false;
         /// <summary>
         /// Updates the LineRenderer positions to match the child transforms.
         /// Assumes LIFO (Last-In, First-Out) child order.
@@ -43,13 +43,18 @@ namespace GameSystems.RopeSystem
                 lineIndex++;
             }
             lineRenderer3D.UpdateMesh();
+            if (!anchorsPositioned)
+            {
+                anchorsPositioned = true;
+                PositionRopeTieAnchors();
+            }
         }
 
-        private IEnumerator Start()
-        {
-            yield return new WaitForSeconds(0.25f);
-            PositionRopeTieAnchors();
-        }
+        // private IEnumerator Start()
+        // {
+        //     yield return new WaitForSeconds(0.25f);
+        //     PositionRopeTieAnchors();
+        // }
 
         public void Color(Material mRendererMaterial)
         {
