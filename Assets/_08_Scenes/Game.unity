@@ -1409,6 +1409,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 164911704564311777, guid: d938b522067ee0041b04debe7388331b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1672272436408815635, guid: d938b522067ee0041b04debe7388331b, type: 3}
       propertyPath: hideUI
       value: 
@@ -1453,9 +1457,29 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3021503240198734020, guid: d938b522067ee0041b04debe7388331b, type: 3}
+      propertyPath: m_text
+      value: COLLECT
+      objectReference: {fileID: 0}
+    - target: {fileID: 3021503240198734020, guid: d938b522067ee0041b04debe7388331b, type: 3}
+      propertyPath: m_fontSize
+      value: 59.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3059993287164674049, guid: d938b522067ee0041b04debe7388331b, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7438775146605020393, guid: d938b522067ee0041b04debe7388331b, type: 3}
       propertyPath: m_Name
       value: OpenChestLogic
+      objectReference: {fileID: 0}
+    - target: {fileID: 8653431008416481628, guid: d938b522067ee0041b04debe7388331b, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9159378204276109834, guid: d938b522067ee0041b04debe7388331b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1950,6 +1974,42 @@ PrefabInstance:
       value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[0].basePrice
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[1].basePrice
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[3].basePrice
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[4].basePrice
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[5].basePrice
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[6].basePrice
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[7].basePrice
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[8].basePrice
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[9].basePrice
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: tiers.Array.data[0].unlockTierText
       value: SMALL BOOSTER
       objectReference: {fileID: 0}
@@ -2028,6 +2088,42 @@ PrefabInstance:
     - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: tiers.Array.data[9].unlockTierLvl2Text
       value: SUPER THRUSTERS
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[0].totalPriceForThisTierDebugView
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[1].totalPriceForThisTierDebugView
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[3].totalPriceForThisTierDebugView
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[4].totalPriceForThisTierDebugView
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[5].totalPriceForThisTierDebugView
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[6].totalPriceForThisTierDebugView
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[7].totalPriceForThisTierDebugView
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[8].totalPriceForThisTierDebugView
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[9].totalPriceForThisTierDebugView
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 5812329141918195642, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: bestFlag
@@ -2242,12 +2338,184 @@ PrefabInstance:
       value: Managers
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.size
+      value: 13
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: showcaseCamDuration
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: showcaseCamDoneDelay
       value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[4].icon
+      value: 
+      objectReference: {fileID: 21300000, guid: 05809a2a90d36574381dee94b6540b92, type: 3}
+    - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[5].icon
+      value: 
+      objectReference: {fileID: 21300000, guid: 05809a2a90d36574381dee94b6540b92, type: 3}
+    - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[6].icon
+      value: 
+      objectReference: {fileID: 21300000, guid: 05809a2a90d36574381dee94b6540b92, type: 3}
+    - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[7].icon
+      value: 
+      objectReference: {fileID: 21300000, guid: 05809a2a90d36574381dee94b6540b92, type: 3}
+    - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[8].icon
+      value: 
+      objectReference: {fileID: 21300000, guid: 05809a2a90d36574381dee94b6540b92, type: 3}
+    - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[9].icon
+      value: 
+      objectReference: {fileID: 21300000, guid: 05809a2a90d36574381dee94b6540b92, type: 3}
+    - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[10].icon
+      value: 
+      objectReference: {fileID: 21300000, guid: 05809a2a90d36574381dee94b6540b92, type: 3}
+    - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[11].icon
+      value: 
+      objectReference: {fileID: 21300000, guid: 05809a2a90d36574381dee94b6540b92, type: 3}
+    - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[12].icon
+      value: 
+      objectReference: {fileID: 21300000, guid: 05809a2a90d36574381dee94b6540b92, type: 3}
+    - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[1].basePrice
+      value: 500
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[2].basePrice
+      value: 1000
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[3].basePrice
+      value: 2000
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[4].basePrice
+      value: 3000
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[5].basePrice
+      value: 4000
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[6].basePrice
+      value: 5000
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[7].basePrice
+      value: 5000
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[8].basePrice
+      value: 5000
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[9].basePrice
+      value: 5000
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[10].basePrice
+      value: 5000
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[11].basePrice
+      value: 5000
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[12].basePrice
+      value: 5000
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[4].priceIncreasePerLevel
+      value: 500
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[5].priceIncreasePerLevel
+      value: 600
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[6].priceIncreasePerLevel
+      value: 700
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[7].priceIncreasePerLevel
+      value: 700
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[8].priceIncreasePerLevel
+      value: 700
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[9].priceIncreasePerLevel
+      value: 700
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[10].priceIncreasePerLevel
+      value: 700
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[11].priceIncreasePerLevel
+      value: 700
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[12].priceIncreasePerLevel
+      value: 700
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[1].totalPriceForThisTierDebugView
+      value: 1500
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[2].totalPriceForThisTierDebugView
+      value: 2500
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[3].totalPriceForThisTierDebugView
+      value: 4000
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[4].totalPriceForThisTierDebugView
+      value: 5500
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[5].totalPriceForThisTierDebugView
+      value: 7000
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[6].totalPriceForThisTierDebugView
+      value: 8500
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[7].totalPriceForThisTierDebugView
+      value: 8500
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[8].totalPriceForThisTierDebugView
+      value: 8500
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[9].totalPriceForThisTierDebugView
+      value: 8500
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[10].totalPriceForThisTierDebugView
+      value: 8500
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[11].totalPriceForThisTierDebugView
+      value: 8500
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[12].totalPriceForThisTierDebugView
+      value: 8500
       objectReference: {fileID: 0}
     - target: {fileID: 8490287968754561570, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: m_LocalPosition.x
