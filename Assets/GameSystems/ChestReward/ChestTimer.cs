@@ -159,8 +159,9 @@ namespace GameSystems.ChestReward
 
         public void ShowNotification()
         {
+            ExitChestView();
             trippleIt.SetActive(false);
-            enableNotifications.SetActive(true);
+            //enableNotifications.SetActive(true);
         }
 
         public void EnableNotification()
