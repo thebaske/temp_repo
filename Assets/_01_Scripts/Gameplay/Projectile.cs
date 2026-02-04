@@ -107,8 +107,13 @@ namespace _01_Scripts.Gameplay
         {
             _inputManager.OnPressStart += OnPressStart;
             _inputManager.OnPressEnd += OnPressEnd;
+            InjectorMaster.GetDependency<ProjectileController>(InjectProjectileControler);
         }
 
+        private void InjectProjectileControler(ProjectileController obj)
+        {
+            projectileController = obj;
+        }
         private void OnDisable()
         {
             _inputManager.OnPressStart -= OnPressStart;

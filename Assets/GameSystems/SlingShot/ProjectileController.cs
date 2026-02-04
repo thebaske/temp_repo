@@ -73,6 +73,7 @@ namespace GameSystems.SlingShot
         private void OnEnable()
         {
             InjectorMaster.GetDependency<FinishLine>(InjectFinishLine);
+            InjectorMaster.CreateDependency(this);
         }
 
         private void InjectStartLine(StartLine obj)

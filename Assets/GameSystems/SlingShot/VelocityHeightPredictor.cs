@@ -1,6 +1,7 @@
 using System;
 using _01_Scripts.Gameplay;
 using BasicCore.Helpers.TrackValue;
+using BasicTools.InjectorMaster;
 using UnityEngine;
 
 namespace GameSystems.SlingShot
@@ -52,6 +53,12 @@ namespace GameSystems.SlingShot
             {
                 velocityCapacity = myProjectile.GetLaunchForceMagnitude;
             };
+            InjectorMaster.GetDependency<ProjectileController>(InjectProjectileControler);
+        }
+
+        private void InjectProjectileControler(ProjectileController obj)
+        {
+            projectileController = obj;
         }
 
         public float VelocityCapacity()
