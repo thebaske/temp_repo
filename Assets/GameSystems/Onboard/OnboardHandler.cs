@@ -62,7 +62,7 @@ namespace GameSystems.Onboard
                 
             }
         }
-
+        
         IEnumerator AwaitPlayerSlideInput()
         {
             while (!projectile.IsControlTaken)
@@ -78,7 +78,16 @@ namespace GameSystems.Onboard
 
         private void OnboardSlidePassed()
         {
-            PlayerPrefs.SetString(onboardSlide, "passed");
+            int amountOfSlides = PlayerPrefs.GetInt("SlideTimes", 0);
+            if (PlayerPrefs.HasKey("SlideTimes") && amountOfSlides >= 3)
+            {
+                PlayerPrefs.SetString(onboardSlide, "passed");
+            }
+            else
+            {
+                amountOfSlides++;
+                PlayerPrefs.SetInt("SlideTimes", amountOfSlides);
+            }
             onboardSlideObject.SetActive(false);
         }
         public void OnboardBoosterPassed()
