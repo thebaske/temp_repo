@@ -8,14 +8,16 @@ namespace _01_Scripts.Gameplay
     public class GliderUpgrade : UpgradeProgress
     {
         [Header("Airborne Forward Boost")]
-        [SerializeField] private float airborneForwardBoost = 0.3f;
-        [SerializeField] private float airborneBoostPerLevel = 0.5f;
+        [SerializeField][Tooltip("Default forward boost force amount")] private float airborneForwardBoost = 0.3f;
+        [SerializeField][Tooltip("Forward boost amount per increment")] private float airborneBoostPerLevel = 0.5f;
+        [SerializeField][Tooltip("Forward boost reduction in % when projectile is going slow")] private float forwardBoostReductionPercent;
+        [SerializeField][Tooltip("Threshold value X upgrade level (For example 10 x glider lvl 5 = 50) bellow which forward boost reduction % will take effect")] private float forwardBoostReductionPercentThresholdPerLevel;
 
         [Header("Uplift")]
-        [SerializeField] private float baseLift;
-        [SerializeField] private float liftPerLevel;
+        [SerializeField][Tooltip("Default up boost force amount")] private float baseLift;
+        [SerializeField][Tooltip("Up boost amount per increment")] private float liftPerLevel;
         
-        [Header("Airborne Up Boost Timed")]
+        [Header("Airborne Up Boost Timed (When launched)")]
         [SerializeField] private float baseUpBoost;
         [SerializeField] private float upBoostPerLevel;
         [SerializeField] private float baseUpBoostTime;
@@ -35,8 +37,17 @@ namespace _01_Scripts.Gameplay
         private IEnumerator CamShowcase()
         {
             UpgradesCanvas.Instance.ClosePanel();
-            CamController.Instance.UseGliderUpgradeCam();
-            yield return new WaitForSeconds(showcaseTextDelay);
+            
+            bool finished = false;
+            
+            CamController.Instance.UseGliderUpgradeCam(() =>
+            {
+                finished = true;
+                OnCameraShowcaseReached?.Invoke();
+            });
+            
+            yield return new WaitUntil(() => finished);
+            
             UpgradeTextCanvas.Instance.OpenPanel();
             UpgradeTextCanvas.Instance.ShowText(tiers[CurrentTier].unlockTierText);
             yield return new WaitForSeconds(showcaseCamDuration);
@@ -75,9 +86,16 @@ namespace _01_Scripts.Gameplay
 
             _timer = 0f;
         }
+
+        public float GetAirborneForwardBoost()
+        {
+            return airborneForwardBoost + airborneBoostPerLevel * GetTotalLevels();
+        }
         
-        public float GetAirborneForwardBoost() => airborneForwardBoost + airborneBoostPerLevel * GetTotalLevels();
+        public float GetForwardBoostReductionThreshold() => forwardBoostReductionPercentThresholdPerLevel * GetTotalLevels();
         
+        public float GetForwardBoostReductionPercent() => forwardBoostReductionPercent / 100f;
+
         public float GetUplift() => baseLift + liftPerLevel * GetTotalLevels();
 
         public float GetAirborneTimedBoost()

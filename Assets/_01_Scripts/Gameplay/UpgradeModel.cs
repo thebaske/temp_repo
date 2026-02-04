@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using _01_Scripts.Managers;
 using UnityEngine;
 
@@ -9,21 +10,25 @@ namespace _01_Scripts.Gameplay
     {
         [SerializeField] private UpgradeTypes upgradeTypeToReactTo;
         [SerializeField] private GameObject modelHolder;
-        [SerializeField] private List<Rigidbody> rigidBodiesToActivate;
-        private List<Collider> _collidersToActivate = new List<Collider>();
         [SerializeField] private int unlockTier;
-        public bool IsModelActive => modelHolder.activeInHierarchy;
-        //private bool _isModelActive;
+        
+        private List<Rigidbody> _rigidBodiesToActivate;
+        private List<Collider> _collidersToActivate = new List<Collider>();
         private UpgradeProgress _upgradeToReactTo;
-        private bool initialized;
-        public bool IsInitialized => initialized;
-        public bool enableOnlyWhenUsed = false;
+        private bool _initialized;
+        public bool enableOnlyWhenUsed;
+        
+        public bool IsModelActive => modelHolder.activeInHierarchy;
+        public bool IsInitialized => _initialized;
+
         private void Start()
         {
             _upgradeToReactTo = UpgradesFetcher.Instance.FetchUpgrade(upgradeTypeToReactTo);
-            _upgradeToReactTo.OnTierChanged += UpgradeToReactToOnOnTierChanged;
+            _upgradeToReactTo.OnCameraShowcaseReached += OnCameraShowcaseReached;
             
-            foreach (Rigidbody rb in rigidBodiesToActivate)
+            _rigidBodiesToActivate = GetComponentsInChildren<Rigidbody>(true).ToList();
+            
+            foreach (Rigidbody rb in _rigidBodiesToActivate)
             {
                 Collider col = rb.GetComponent<Collider>();
                 if (col != null)
@@ -39,36 +44,32 @@ namespace _01_Scripts.Gameplay
             {
                 if (!enableOnlyWhenUsed)
                 {
-                    //_isModelActive = true;
                     ActivateModel(true);
                 }
             }
             else
             {
-                //_isModelActive = false;
                 ActivateModel(false);
             }
             
             Projectile.Instance.OnCrashed += OnCrashed;
-            initialized = true;
+            _initialized = true;
         }
 
         private void OnDisable()
         {
-            _upgradeToReactTo.OnTierChanged -= UpgradeToReactToOnOnTierChanged;
+            _upgradeToReactTo.OnCameraShowcaseReached -= OnCameraShowcaseReached;
             Projectile.Instance.OnCrashed -= OnCrashed;
         }
 
-        private void UpgradeToReactToOnOnTierChanged(UpgradeProgress arg1, int arg2)
+        private void OnCameraShowcaseReached()
         {
-            if (IsModelActive && arg2 != unlockTier)
+            if (IsModelActive && _upgradeToReactTo.CurrentTier != unlockTier)
             {
-                //_isModelActive = false;
                 ActivateModel(false);
             }
-            else if (!IsModelActive && arg2 == unlockTier)
+            else if (!IsModelActive && _upgradeToReactTo.CurrentTier == unlockTier)
             {
-                //_isModelActive = true;
                 ActivateModel(true);
             }
         }
@@ -80,23 +81,24 @@ namespace _01_Scripts.Gameplay
 
         public bool TryGetRigidBodiesToActivate(out Rigidbody[] result)
         {
-            if (rigidBodiesToActivate != null && rigidBodiesToActivate.Count > 0)
+            if (_rigidBodiesToActivate != null && _rigidBodiesToActivate.Count > 0)
             {
-                result = rigidBodiesToActivate.ToArray();
+                result = _rigidBodiesToActivate.ToArray();
                 return true;
             }
 
-            result = default;
+            result = null;
             return false;
         }
+        
         public void OnCrashed()
         {
             if (IsModelActive)
             {
-                for (var i = 0; i < rigidBodiesToActivate.Count; i++)
+                for (var i = 0; i < _rigidBodiesToActivate.Count; i++)
                 {
-                    rigidBodiesToActivate[i].transform.parent = null;
-                    rigidBodiesToActivate[i].isKinematic = false;
+                    _rigidBodiesToActivate[i].transform.parent = null;
+                    _rigidBodiesToActivate[i].isKinematic = false;
                     if (_collidersToActivate != null && _collidersToActivate.Count < i)
                     {
                         _collidersToActivate[i].enabled = true;

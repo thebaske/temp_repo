@@ -1,6 +1,7 @@
 using System;
 using _01_Scripts.Interfaces;
 using _01_Scripts.Managers;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace _01_Scripts.Gameplay
@@ -10,7 +11,6 @@ namespace _01_Scripts.Gameplay
         [Header("Settings")]
         [SerializeField] private int maxLevelsPerTier = 5;
         [SerializeField] private Bank.Currency currencyToUse;
-        [SerializeField] protected float showcaseTextDelay = 1f;
         [SerializeField] protected float showcaseCamDuration = 3f;
         [SerializeField] protected float showcaseCamDoneDelay = 1f;
         
@@ -21,6 +21,8 @@ namespace _01_Scripts.Gameplay
             public int basePrice;
             public int priceIncreasePerLevel;
             public string unlockTierText;
+            [ShowInInspector, ReadOnly]
+            public int totalPriceForThisTierDebugView;
         }
 
         [Header("Tier Setup")]
@@ -36,7 +38,23 @@ namespace _01_Scripts.Gameplay
         // Events
         public event Action<UpgradeProgress, int> OnTierChanged;
         public event Action<UpgradeProgress, int> OnLevelChanged;
+        
+        public Action OnCameraShowcaseReached;
 
+        private void OnValidate()
+        {
+            if (tiers == null) return;
+
+            foreach (var tier in tiers)
+            {
+                if (tier == null) continue;
+
+                tier.totalPriceForThisTierDebugView =
+                    tier.basePrice +
+                    tier.priceIncreasePerLevel * maxLevelsPerTier;
+            }
+        }
+        
         private void Awake()
         {
             LoadData();

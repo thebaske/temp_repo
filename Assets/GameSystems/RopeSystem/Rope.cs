@@ -7,6 +7,7 @@ using BasicTools;
 using BasicTools.BasicBezier;
 using DG.Tweening;
 using UnityEngine.Events;
+using UnityEngine.PlayerLoop;
 using UnityEngine.Serialization;
 
 namespace GameSystems.RopeSystem
@@ -20,15 +21,16 @@ namespace GameSystems.RopeSystem
         [SerializeField] private RopeCell ropeCellPrefab;
 
         [SerializeField] private bool ignoreRaycast = false;
-        [SerializeField] private RopeRenderer renderer;
+        [SerializeField] private List<RopeRenderer> renderers;
+        [SerializeField] private float verticalOffset;
         [SerializeField] private BezierSpline ropeSPline;
 
         [Tooltip("How far the rope is extended (0 = fully retracted, 1 = fully extended)")]
         [Range(0f, 1f)]
         public float ropeExtrusion = 1f; // Public slider for editor control
 
-        [Tooltip("Desired spacing between rope cells (in world units) when fully extended")]
-        [SerializeField] private float ropeSegmentSpacing = 0.5f;
+        [Tooltip("Fixed number of segments along the rope (points = segments + 1)")]
+        [SerializeField] private int ropeSegments = 20;
 
         [SerializeField] private Vector3[] ropeCheckPoints;
 
@@ -49,7 +51,7 @@ namespace GameSystems.RopeSystem
         private void OnValidate()
         {
             // Clamp values
-            ropeSegmentSpacing = Mathf.Max(0.01f, ropeSegmentSpacing);
+            ropeSegments = Mathf.Max(2, ropeSegments);
             ropeExtrusion = Mathf.Clamp01(ropeExtrusion);
         }
 
@@ -58,57 +60,84 @@ namespace GameSystems.RopeSystem
             ropeExtrusion = 1f;
             retracted = false;
             InitializeRope();
-            renderer.RenderRope(ropeCheckPoints);
         }
         [SerializeField] private float extrusionDuration = 0.8f;
         
         private void Update()
         {
+            // Update every frame for moving splines (non-allocating)
             ReadSpline();
-            //renderer.RenderRope(ropeCheckPoints);
-           
+            if (ropeCheckPoints != null && ropeCheckPoints.Length >= 2)
+            {
+                RenderRopes(ropeCheckPoints);
+            }
         }
 
-        private void LateUpdate()
+        public void AddRopeRenderer(RopeRenderer renderer)
         {
-            renderer.RenderRope(ropeCheckPoints);
+            renderers.Add(renderer);
         }
+
+        public void RemoveRenderer(RopeRenderer renderer)
+        {
+            if (renderers.Contains(renderer))
+            {
+                renderers.Remove(renderer);
+            }
+        }
+        private void RenderRopes(Vector3[] checkPointsArray)
+        {
+            for (int i = 0; i < renderers.Count; i++)
+            {
+                renderers[i].RenderRope(checkPointsArray, i * verticalOffset);
+            }
+        }
+        // private void LateUpdate()
+        // {
+        //     if (ropeCheckPoints != null && ropeCheckPoints.Length >= 2)
+        //     {
+        //         RenderRopes(ropeCheckPoints);
+        //     }
+        // }
 
         private void ReadSpline()
         {
             if (ropeSPline == null)
             {
-                ropeCheckPoints = new Vector3[0];
                 return;
             }
 
-            float length = ropeSPline.GetTotalLength();
+            // Fixed number of points: segments + 1
+            int pointCount = ropeSegments + 1;
             
-            // Calculate how many cells fit on the spline based on spacing
-            int segmentCount = Mathf.FloorToInt(length / ropeSegmentSpacing);
+            // Allocate once, update positions every frame
+            if (ropeCheckPoints == null || ropeCheckPoints.Length != pointCount)
+            {
+                ropeCheckPoints = new Vector3[pointCount];
+            }
             
-            // Need at least 2 points for a valid rope
-            int pointCount = Mathf.Max(2, segmentCount + 1);
-            
-            ropeCheckPoints = ropeSPline.GetUniformPoints(pointCount);
-            renderer.RenderRope(ropeCheckPoints);
+            // Fill positions uniformly along spline (0 to 1)
+            for (int i = 0; i < pointCount; i++)
+            {
+                float t = i / (float)ropeSegments * ropeExtrusion;
+                ropeCheckPoints[i] = ropeSPline.GetPoint(t);
+            }
         }
 
         
 
         public void InitializeRope()
         {
-            // Clear existing cells
-           
             if (ropeSPline == null) return;
-            if (!TryGetComponent(out renderer))
+            
+            // Pre-allocate array once
+            int pointCount = ropeSegments + 1;
+            if (ropeCheckPoints == null || ropeCheckPoints.Length != pointCount)
             {
-                Debug.LogError($"Rope {gameObject.name} don't have renderer object");
+                ropeCheckPoints = new Vector3[pointCount];
             }
+            
             ReadSpline();
-            
-            
-            renderer.RenderRope(ropeCheckPoints);
         }
 
       

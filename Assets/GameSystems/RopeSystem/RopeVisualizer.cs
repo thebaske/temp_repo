@@ -8,13 +8,11 @@ namespace GameSystems.RopeSystem
 {
     public class RopeVisualizer : MonoBehaviour
     {   
-        
-        [SerializeField] private RopeRenderer ropeRenderer;
         [SerializeField] private Transform[] ropeWayPoints;
         [SerializeField] private SlingShotAnchor leftAnchor, rightAnchor;
         [SerializeField] private Transform launchPoint;
         
-        private void FixedUpdate()
+        private void Update()
         {
             PositionTheRope();
         }

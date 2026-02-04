@@ -29,19 +29,45 @@ namespace BasicTools.BasicBezier
     
         private float totalLength = 0f;
         public bool isDirty = true;
+        
+        // Cached arc-length parameterization data
+        private const int ARC_LENGTH_SAMPLES = 1000;
+        private Vector3[] cachedSamplePoints;
+        private float[] cachedDists;
+        private float cachedTotalLength;
     
+        private Vector3[] _lastAnchorPositions;
+        
         public void OnValidate() => isDirty = true;
     
         void Update()
         {
-            if (!Application.isPlaying)
+            // Check for anchor position changes every frame (mobile-compatible)
+            if (points != null && points.Count > 0)
             {
-                bool changed = points.Any(p => p.anchor != null && p.anchor.hasChanged);
+                bool changed = false;
+                
+                if (_lastAnchorPositions == null || _lastAnchorPositions.Length != points.Count)
+                {
+                    _lastAnchorPositions = new Vector3[points.Count];
+                    changed = true;
+                }
+                
+                for (int i = 0; i < points.Count; i++)
+                {
+                    if (points[i].anchor != null)
+                    {
+                        if (_lastAnchorPositions[i] != points[i].anchor.position)
+                        {
+                            _lastAnchorPositions[i] = points[i].anchor.position;
+                            changed = true;
+                        }
+                    }
+                }
+                
                 if (changed)
                 {
                     isDirty = true;
-                    foreach (var p in points)
-                        if (p.anchor != null) p.anchor.hasChanged = false;
                 }
             }
         }
@@ -100,30 +126,71 @@ namespace BasicTools.BasicBezier
         {
             if (points == null || points.Count < 2 || count <= 0)
                 return new Vector3[0];
-            const int samples = 1000;
-            var samplePoints = new Vector3[samples + 1];
-            var dists = new float[samples + 1];
-            samplePoints[0] = GetPoint(0f);
-            dists[0] = 0f;
-            for (int i = 1; i <= samples; i++)
-            {
-                float t = i / (float)samples;
-                samplePoints[i] = GetPoint(t);
-                dists[i] = dists[i-1] + Vector3.Distance(samplePoints[i-1], samplePoints[i]);
-            }
+            
             var result = new Vector3[count];
-            float total = dists[samples];
+            GetUniformPointsNonAlloc(count, result);
+            return result;
+        }
+        
+        /// <summary>
+        /// Non-allocating version of GetUniformPoints. Writes results into provided array.
+        /// Rebuilds arc-length cache every frame for runtime compatibility with moving splines.
+        /// Callers should ensure 'results' array has at least 'count' elements.
+        /// </summary>
+        public void GetUniformPointsNonAlloc(int count, Vector3[] results)
+        {
+            if (points == null || points.Count < 2 || count <= 0 || results == null)
+                return;
+            
+            // Always rebuild at runtime for moving splines
+            RebuildArcLengthCache(force: true);
+            
+            float total = cachedTotalLength;
             for (int i = 0; i < count; i++)
             {
                 float target = (i / (float)(count - 1)) * total;
-                int idx = System.Array.BinarySearch(dists, target);
+                int idx = System.Array.BinarySearch(cachedDists, target);
                 if (idx < 0) idx = ~idx - 1;
-                idx = Mathf.Clamp(idx, 0, samples - 1);
-                float segLen = dists[idx + 1] - dists[idx];
-                float lerp = segLen < 0.001f ? 0f : (target - dists[idx]) / segLen;
-                result[i] = Vector3.Lerp(samplePoints[idx], samplePoints[idx + 1], lerp);
+                idx = Mathf.Clamp(idx, 0, ARC_LENGTH_SAMPLES - 1);
+                float segLen = cachedDists[idx + 1] - cachedDists[idx];
+                float lerp = segLen < 0.001f ? 0f : (target - cachedDists[idx]) / segLen;
+                results[i] = Vector3.Lerp(cachedSamplePoints[idx], cachedSamplePoints[idx + 1], lerp);
             }
-            return result;
+        }
+        
+        /// <summary>
+        /// Gets total length using arc-length table. Rebuilds every frame at runtime.
+        /// </summary>
+        public float GetTotalLengthCached()
+        {
+            RebuildArcLengthCache(force: true);
+            return cachedTotalLength;
+        }
+        
+        private void RebuildArcLengthCache(bool force = false)
+        {
+            // In editor, only rebuild when dirty. At runtime, always rebuild for moving splines.
+            if (!force && !Application.isPlaying && !isDirty && cachedSamplePoints != null)
+                return;
+            
+            if (cachedSamplePoints == null)
+            {
+                cachedSamplePoints = new Vector3[ARC_LENGTH_SAMPLES + 1];
+                cachedDists = new float[ARC_LENGTH_SAMPLES + 1];
+            }
+            
+            cachedSamplePoints[0] = GetPoint(0f);
+            cachedDists[0] = 0f;
+            
+            for (int i = 1; i <= ARC_LENGTH_SAMPLES; i++)
+            {
+                float t = i / (float)ARC_LENGTH_SAMPLES;
+                cachedSamplePoints[i] = GetPoint(t);
+                cachedDists[i] = cachedDists[i-1] + Vector3.Distance(cachedSamplePoints[i-1], cachedSamplePoints[i]);
+            }
+            
+            cachedTotalLength = cachedDists[ARC_LENGTH_SAMPLES];
+            isDirty = false;
         }
     
         public float GetTotalLength()

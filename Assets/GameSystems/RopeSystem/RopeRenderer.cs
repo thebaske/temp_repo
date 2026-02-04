@@ -13,28 +13,20 @@ namespace GameSystems.RopeSystem
         [SerializeField] private MeshRenderer mRenderer;
         [SerializeField] private LineRenderer3D lineRenderer3D;
         // No longer needs a reference to the Rope script
-        
-        
-        // private void Update()
-        // {
-        //     // Call the render function every frame
-        //     
-        //     RenderRope();
-        // }
-        //
-        public void Retracted()
-        {
-            mRenderer.enabled = false;
-        }
+        [SerializeField] private Transform childrenHolder;
+
+        [SerializeField] private MeshRenderer ropeTieAnchor1;
+        [SerializeField] private MeshRenderer ropeTieAnchor2;
+        private bool anchorsPositioned = false;
         /// <summary>
         /// Updates the LineRenderer positions to match the child transforms.
         /// Assumes LIFO (Last-In, First-Out) child order.
         /// Child 0 is the "tail" (furthest).
         /// Child [N-1] is the "head" (closest to anchor).
         /// </summary>
-        public void RenderRope(Vector3[] points)
+        public void RenderRope(Vector3[] points, float verticalOffset)
         {
-            int childCount = transform.childCount;
+            int childCount = childrenHolder.childCount;
 
             if (childCount == 0)
             {
@@ -47,16 +39,42 @@ namespace GameSystems.RopeSystem
             for (int i = points.Length - 1; i > 0; i--)
             {
                 
-                lineRenderer3D.pathData.positions.Add(transform.InverseTransformPoint(points[i]));
+                lineRenderer3D.pathData.positions.Add(transform.InverseTransformPoint(points[i].WithAddY(verticalOffset)));
                 lineIndex++;
             }
             lineRenderer3D.UpdateMesh();
+            if (!anchorsPositioned)
+            {
+                anchorsPositioned = true;
+                PositionRopeTieAnchors();
+            }
         }
+
+        // private IEnumerator Start()
+        // {
+        //     yield return new WaitForSeconds(0.25f);
+        //     PositionRopeTieAnchors();
+        // }
 
         public void Color(Material mRendererMaterial)
         {
             mRenderer.sharedMaterial = mRendererMaterial;
             
         }
+        
+        public void PositionRopeTieAnchors()
+        {
+            ropeTieAnchor1.transform.localPosition = lineRenderer3D.pathData.positions[0];
+            ropeTieAnchor2.transform.localPosition = lineRenderer3D.pathData.positions[^1];
+        }
+
+        public void ChangeMaterialInuse(Material newMat)
+        {
+            mRenderer.material = newMat;
+            ropeTieAnchor1.material = newMat;
+            ropeTieAnchor2.material = newMat;
+        }
+        
+        public Material GetDefaultMat() => mRenderer.material;
     }
 }
