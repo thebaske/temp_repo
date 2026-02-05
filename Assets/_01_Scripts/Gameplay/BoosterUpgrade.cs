@@ -10,6 +10,10 @@ namespace _01_Scripts.Gameplay
         [Header("Airborne Up Boost Timed")]
         [SerializeField] private float baseUpBoost;
         [SerializeField] private float upBoostPerLevel;
+        [Space]
+        [SerializeField] private float baseForwardBoost;
+        [SerializeField] private float forwardBoostPerLevel;
+        [Space]
         [SerializeField] private float baseUpBoostTime;
         [SerializeField] private float upBoostTimePerLevel;
         
@@ -50,9 +54,8 @@ namespace _01_Scripts.Gameplay
 
         public void Use()
         {
-            Vector3 force = new Vector3(0f, baseUpBoost + upBoostPerLevel * GetTotalLevels(), 0f);
             float duration = baseUpBoostTime + upBoostTimePerLevel * GetTotalLevels();
-            
+            Vector3 force = new Vector3(0f, baseUpBoost + upBoostPerLevel * GetTotalLevels(), baseForwardBoost + forwardBoostPerLevel * GetTotalLevels());
             Projectile.Instance.ApplyOutsideTimedForce(force, duration, ForceMode.Acceleration);
             UsingBooster = false;
             UsingBoosterEvent?.Invoke(true);
