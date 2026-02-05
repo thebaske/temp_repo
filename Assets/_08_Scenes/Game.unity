@@ -2928,6 +2928,34 @@ PrefabInstance:
       propertyPath: projectile_Player
       value: 
       objectReference: {fileID: 8673490106760627526}
+    - target: {fileID: 5481627475929674774, guid: 796976d2e41de4841b043c83ca9457bf, type: 3}
+      propertyPath: OnLaunchFinished.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5481627475929674774, guid: 796976d2e41de4841b043c83ca9457bf, type: 3}
+      propertyPath: OnLaunchFinished.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5481627475929674774, guid: 796976d2e41de4841b043c83ca9457bf, type: 3}
+      propertyPath: OnLaunchFinished.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 4053438192140034765}
+    - target: {fileID: 5481627475929674774, guid: 796976d2e41de4841b043c83ca9457bf, type: 3}
+      propertyPath: OnLaunchFinished.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5481627475929674774, guid: 796976d2e41de4841b043c83ca9457bf, type: 3}
+      propertyPath: OnLaunchFinished.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: StopRope
+      objectReference: {fileID: 0}
+    - target: {fileID: 5481627475929674774, guid: 796976d2e41de4841b043c83ca9457bf, type: 3}
+      propertyPath: OnLaunchFinished.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: GameSystems.RopeSystem.Rope, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5481627475929674774, guid: 796976d2e41de4841b043c83ca9457bf, type: 3}
+      propertyPath: OnLaunchFinished.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 6828436661401003937, guid: 796976d2e41de4841b043c83ca9457bf, type: 3}
       propertyPath: m_LocalPosition.x
       value: -87.57
@@ -2973,6 +3001,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 796976d2e41de4841b043c83ca9457bf, type: 3}
+--- !u!114 &4053438192140034765 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5052400252557239610, guid: 796976d2e41de4841b043c83ca9457bf, type: 3}
+  m_PrefabInstance: {fileID: 4053438192140034764}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f3690aa712cb334e8e380cfc353ac8b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RopeChain
 --- !u!1001 &5155209828914433385
 PrefabInstance:
   m_ObjectHideFlags: 0
