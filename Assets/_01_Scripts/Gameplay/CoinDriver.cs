@@ -48,9 +48,13 @@ namespace _01_Scripts.Gameplay
 
         public void InjectCoin(Coin c)
         {
-            if (CoinSave.Instance.IsCollected(transform.name))
+            // if (CoinSave.Instance.IsCollected(transform.name))
+            // {
+            //     c.gameObject.SetActive(false);
+            //     return;
+            // }
+            if (!c.gameObject.activeSelf)
             {
-                c.gameObject.SetActive(false);
                 return;
             }
             CoinData cn = new CoinData(c);

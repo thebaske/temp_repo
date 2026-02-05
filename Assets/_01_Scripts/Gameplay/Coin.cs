@@ -20,8 +20,8 @@ namespace _01_Scripts.Gameplay
 
         private void Start()
         {
-            // if (CoinSave.Instance.IsCollected(transform.name))
-            //     gameObject.SetActive(false);
+            if (CoinSave.Instance.IsCollected(transform.name))
+                gameObject.SetActive(false);
 
             InjectorMaster.GetDependency<CoinDriver>(InjectCoinDriver);
         }
