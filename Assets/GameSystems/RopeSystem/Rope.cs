@@ -62,9 +62,18 @@ namespace GameSystems.RopeSystem
             InitializeRope();
         }
         [SerializeField] private float extrusionDuration = 0.8f;
-        
+        [SerializeField] private bool stopRenderRope = false;
+        public void StopRope()
+        {
+            stopRenderRope = true;
+        }
         private void Update()
         {
+            if (stopRenderRope)
+            {
+                //gameObject.SetActive(false);
+                return;
+            }
             // Update every frame for moving splines (non-allocating)
             ReadSpline();
             if (ropeCheckPoints != null && ropeCheckPoints.Length >= 2)

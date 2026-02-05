@@ -318,8 +318,11 @@ namespace _01_Scripts.Gameplay
             }
             _launchRoutine = null;
             pullCapacity = 0f;
+            yield return new WaitForSeconds(1f);
+            OnLaunchFinished?.Invoke();
         }
 
+        public UnityEvent OnLaunchFinished;
         /// <summary>
         /// Returns a multiplier for LerpUnclamped.
         /// t=0 returns 0.
