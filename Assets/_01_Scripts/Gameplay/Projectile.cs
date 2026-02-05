@@ -86,7 +86,7 @@ namespace _01_Scripts.Gameplay
         public float _launchForceMagnitude;
         [SerializeField] private VelocityHeightPredictor velocityHeightPredictor;
         private float _currentSteeringAngle;
-
+        private float launchTimeStamp = 0f;
         public float GetLaunchForceMagnitude => _launchForceMagnitude;
 
         // Events
@@ -369,7 +369,7 @@ namespace _01_Scripts.Gameplay
 
             // Apply airborne drop force when not on ground/water (glider upgrade reduces this)
             // Note: velocity capacity spending is handled by VelocityHeightPredictor
-            if (!_isOnGround && !_isOnWater)
+            if (!_isOnGround && !_isOnWater && Time.time - launchTimeStamp > 3.9f)
             {
                 float airDropForce = projectileController.GetAirborneDropForce();
                 _rb.AddForce(Vector3.down * airDropForce, ForceMode.Acceleration);
@@ -379,11 +379,11 @@ namespace _01_Scripts.Gameplay
             // This capacity is spent based on terrain (sand/water/slope) and board upgrade level
             _rb.velocity = Vector3.ClampMagnitude(_rb.velocity, velocityHeightPredictor.VelocityCapacity());
         }
-
+        
         public void LaunchProjectile(Vector3 force)
         {
             if (IsLaunched) return;
-
+            launchTimeStamp = Time.time;
             IsLaunched = true;
             SetToKinematic(false);
 
@@ -460,7 +460,7 @@ namespace _01_Scripts.Gameplay
             float initialMagnitude = initialVelocity.magnitude;
 
             // Calculate target direction (15-20 degrees above horizon)
-            Vector3 targetDirection = Quaternion.Euler(15f, 0f, 0f) * initialVelocity.normalized;
+            Vector3 targetDirection = Quaternion.Euler(-35f, 0f, 0f) * initialVelocity.normalized;
 
             float duration = 1f;
             float elapsed = 0f;
@@ -475,13 +475,13 @@ namespace _01_Scripts.Gameplay
 
                 // Maintain original magnitude
                 _rb.velocity = currentDirection * initialMagnitude;
-
+                _rb.AddForce(Vector3.up * 5f);
                 yield return new WaitForFixedUpdate();
             }
 
             uplifting = false;
             // Ensure final velocity has correct magnitude and direction
-            _rb.velocity = targetDirection * initialMagnitude;
+            //_rb.velocity = targetDirection * initialMagnitude;
         }
     }
 }
