@@ -311,18 +311,7 @@ namespace _01_Scripts.Gameplay
             float targetTiltZ = -HorizontalInput * tiltAmount;
 
             // keep yaw (Y), apply tilt (Z)
-            // float currentYaw = modelVisual.eulerAngles.y;
-            // Quaternion targetRotation = Quaternion.Euler(
-            //     0f,
-            //     currentYaw,
-            //     targetTiltZ
-            // );
-            //
-            // modelVisual.rotation = Quaternion.Lerp(
-            //     modelVisual.rotation,
-            //     targetRotation,
-            //     tiltSpeed * Time.fixedDeltaTime
-            // );
+           
             Quaternion target = Quaternion.LookRotation(_rb.velocity.normalized, Vector3.up);
             modelVisual.rotation = Quaternion.Slerp(modelVisual.rotation, target,
                 modelReturnRotationSpeed * Time.fixedDeltaTime);

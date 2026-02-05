@@ -74,6 +74,7 @@ namespace _01_Scripts.Gameplay
             ApplyAnimationStates(shouldGlide);
         }
 
+        private bool upliftSent = false;
         private void ApplyAnimationStates(bool isGliding)
         {
             // When gliding: Glider is open (ShouldClose: false), Board is closed (ShouldClose: true)
@@ -81,9 +82,15 @@ namespace _01_Scripts.Gameplay
             gliderAnimator.SetBool(ShouldClose, !isGliding);
             boardAnimator.SetBool(ShouldClose, isGliding);
             characterAnimator.SetBool(UseGliding, isGliding);
-            if (isGliding)
+            if (isGliding && !upliftSent)
             {
+                upliftSent = true;
                 Projectile.Instance.UpliftCoroutine();
+            }
+
+            if (!isGliding)
+            {
+                upliftSent = false;
             }
         }
         
