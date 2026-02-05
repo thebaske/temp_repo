@@ -48,9 +48,9 @@ namespace _01_Scripts.Gameplay
 
         public void InjectCoin(Coin c)
         {
-            if (CoinSave.Instance.IsCollected(transform.name))
+            if (!c.gameObject.activeSelf)
             {
-                c.gameObject.SetActive(false);
+                
                 return;
             }
             CoinData cn = new CoinData(c);
@@ -79,7 +79,7 @@ namespace _01_Scripts.Gameplay
                 }
                 if (distance < minMaxDistance.y)
                 {
-                    
+                    allCoins[i].coin.RotateDriver(Time.deltaTime);
                     float remapped = BTools.RemapValues(minMaxDistance.x, minMaxDistance.y, 0f, 1f,
                         Mathf.Clamp(distance, minMaxDistance.x, minMaxDistance.y));
                     allCoins[i].coin.transform.localScale = Vector3.Lerp(minScale,maxScale, remapped);

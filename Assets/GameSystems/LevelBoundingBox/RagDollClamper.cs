@@ -14,6 +14,7 @@ namespace GameSystems.LevelBoundingBox
             StartCoroutine(PelvisTracker(activator.GetPelvis()));
         }
 
+        public Transform GetPelvis() => activator.GetPelvis();
         IEnumerator PelvisTracker(Transform root)
         {
             while ((root.transform.position - transform.position).magnitude < maxMagnitude)
