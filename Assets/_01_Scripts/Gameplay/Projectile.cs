@@ -400,6 +400,7 @@ namespace _01_Scripts.Gameplay
         public void ApplyOutsideForce(Vector3 force, ForceMode forceMode = ForceMode.Impulse)
         {
             _rb.AddForce(force, forceMode);
+            UpliftCoroutine();
         }
 
         public void ApplyOutsideTimedForce(Vector3 force, float duration, ForceMode forceMode = ForceMode.Acceleration)

@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using System.Reflection;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace BasicCore.Helpers.TrackValue.Editor
 {
@@ -26,12 +28,26 @@ namespace BasicCore.Helpers.TrackValue.Editor
         private void OnEnable()
         {
             EditorApplication.playModeStateChanged += _ => Refresh();
+            EditorSceneManager.sceneLoaded += OnSceneLoaded;
+            EditorSceneManager.sceneOpened += OnSceneOpened;
             Refresh();
         }
 
         private void OnDisable()
         {
             EditorApplication.playModeStateChanged -= _ => Refresh();
+            EditorSceneManager.sceneLoaded -= OnSceneLoaded;
+            EditorSceneManager.sceneOpened -= OnSceneOpened;
+        }
+
+        private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            Refresh();
+        }
+
+        private void OnSceneOpened(Scene scene, OpenSceneMode mode)
+        {
+            Refresh();
         }
 
         private static void Refresh()
