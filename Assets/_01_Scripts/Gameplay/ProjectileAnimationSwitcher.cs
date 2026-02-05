@@ -81,6 +81,10 @@ namespace _01_Scripts.Gameplay
             gliderAnimator.SetBool(ShouldClose, !isGliding);
             boardAnimator.SetBool(ShouldClose, isGliding);
             characterAnimator.SetBool(UseGliding, isGliding);
+            if (isGliding)
+            {
+                Projectile.Instance.UpliftCoroutine();
+            }
         }
         
         public void SetGliderAnimator(Animator animator) => gliderAnimator = animator;

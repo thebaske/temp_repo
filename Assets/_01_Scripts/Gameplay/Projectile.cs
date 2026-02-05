@@ -65,6 +65,7 @@ namespace _01_Scripts.Gameplay
 
         public GroundRaycaster groundRaycaster;
 
+        public ProjectileAnimationSwitcher projectileAnimationSwitcher;
         // Private
         private InputManager _inputManager;
         private Rigidbody _rb;
