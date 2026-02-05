@@ -84,9 +84,9 @@ namespace GameSystems.SlingShot
                 yield return null;
             }
         }
-        private void UseBooster()
+        private void UseBooster(bool state)
         {
-            if (boosterUpgrade.UsingBooster)
+            if (state)
             {
                 if (!allUpgrades[activeBoosterIndex].IsModelActive)
                 {

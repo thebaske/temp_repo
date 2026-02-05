@@ -16,7 +16,6 @@ namespace _01_Scripts.Gameplay
         private List<Collider> _collidersToActivate = new List<Collider>();
         private UpgradeProgress _upgradeToReactTo;
         private bool _initialized;
-        public bool enableOnlyWhenUsed;
         
         public bool IsModelActive => modelHolder.activeInHierarchy;
         public bool IsInitialized => _initialized;
@@ -44,10 +43,7 @@ namespace _01_Scripts.Gameplay
 
             if (_upgradeToReactTo.CurrentTier == unlockTier)
             {
-                if (!enableOnlyWhenUsed)
-                {
-                    ActivateModel(true);
-                }
+                ActivateModel(true);
             }
             else
             {
