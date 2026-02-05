@@ -12083,6 +12083,7 @@ GameObject:
   - component: {fileID: 2197628766431934102}
   - component: {fileID: 4040713025253017879}
   - component: {fileID: 3733295463375386442}
+  - component: {fileID: 1326906181704752113}
   - component: {fileID: 1430180480995323468}
   - component: {fileID: 5283034845071619406}
   - component: {fileID: 4181431961470501817}
@@ -12229,6 +12230,20 @@ MonoBehaviour:
   waterSurfaceParticleRight: {fileID: 7066670042184352420}
   waterSurfaceTrail: {fileID: 5907338126802470305}
   sandDustParticle: {fileID: 3451704613909949204}
+--- !u!114 &1326906181704752113
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7207151983021030093}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7d8a5fd5b8ccce45a47610b80c7ee6a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  groundRaycaster: {fileID: 1430180480995323468}
+  sandHapticPlayIntervals: 0.15
 --- !u!114 &1430180480995323468
 MonoBehaviour:
   m_ObjectHideFlags: 0
