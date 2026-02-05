@@ -979,56 +979,11 @@ Transform:
   - {fileID: 6982132861689715615}
   m_Father: {fileID: 1519233659}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1347553614
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1347553615}
-  - component: {fileID: 1347553616}
-  m_Layer: 0
-  m_Name: CoinDriver
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1347553615
+--- !u!4 &1347553615 stripped
 Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 224690833889299511, guid: 080737d1fc5115a48a1c8f72b97eb0d1, type: 3}
+  m_PrefabInstance: {fileID: 449888682320622257}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1347553614}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1116800799660331895}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1347553616
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1347553614}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 91f755481e547d54297433349fd38bb1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  minMaxDistance: {x: 5, y: 800}
-  minScale: {x: 6, y: 6, z: 9}
-  maxScale: {x: 13.77756, y: 13.77756, z: 20.3093}
-  autoPickupDistance: 30
-  player: {fileID: 8673490106760627527}
-  amountOfCoins: 0
 --- !u!1 &1377817334
 GameObject:
   m_ObjectHideFlags: 0
@@ -1375,6 +1330,67 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed913d1b654bf194097dca46d57b5941, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1001 &449888682320622257
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1116800799660331895}
+    m_Modifications:
+    - target: {fileID: 224690833889299511, guid: 080737d1fc5115a48a1c8f72b97eb0d1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 224690833889299511, guid: 080737d1fc5115a48a1c8f72b97eb0d1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 224690833889299511, guid: 080737d1fc5115a48a1c8f72b97eb0d1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 224690833889299511, guid: 080737d1fc5115a48a1c8f72b97eb0d1, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 224690833889299511, guid: 080737d1fc5115a48a1c8f72b97eb0d1, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 224690833889299511, guid: 080737d1fc5115a48a1c8f72b97eb0d1, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 224690833889299511, guid: 080737d1fc5115a48a1c8f72b97eb0d1, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 224690833889299511, guid: 080737d1fc5115a48a1c8f72b97eb0d1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 224690833889299511, guid: 080737d1fc5115a48a1c8f72b97eb0d1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 224690833889299511, guid: 080737d1fc5115a48a1c8f72b97eb0d1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3042138550019342834, guid: 080737d1fc5115a48a1c8f72b97eb0d1, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 8673490106760627527}
+    - target: {fileID: 4760963299633152514, guid: 080737d1fc5115a48a1c8f72b97eb0d1, type: 3}
+      propertyPath: m_Name
+      value: CoinDriver
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 080737d1fc5115a48a1c8f72b97eb0d1, type: 3}
 --- !u!1001 &1116800799660331893
 PrefabInstance:
   m_ObjectHideFlags: 0
