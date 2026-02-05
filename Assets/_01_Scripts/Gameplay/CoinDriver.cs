@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using _01_Scripts.Managers;
 using BasicTools;
 using BasicTools.InjectorMaster;
 using UnityEngine;
@@ -34,7 +35,10 @@ namespace _01_Scripts.Gameplay
         }
         private void OnEnable()
         {
-
+            if (allCoins == null)
+            {
+                allCoins = new List<CoinData>();
+            }
             if (player == null)
             {
                 InjectorMaster.GetDependency<Projectile>(InjectProjectile);
@@ -44,13 +48,15 @@ namespace _01_Scripts.Gameplay
 
         public void InjectCoin(Coin c)
         {
-            CoinData cn = new CoinData(c);
-            if (allCoins != null && !allCoins.Contains(cn))
+            if (CoinSave.Instance.IsCollected(transform.name))
             {
-                allCoins.Add(cn);
+                c.gameObject.SetActive(false);
+                return;
             }
-
+            CoinData cn = new CoinData(c);
+            allCoins.Add(cn);
             amountOfCoins = allCoins.Count;
+            
         }
         private void InjectProjectile(Projectile obj)
         {
