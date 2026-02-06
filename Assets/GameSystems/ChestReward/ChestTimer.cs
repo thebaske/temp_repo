@@ -84,13 +84,21 @@ namespace GameSystems.ChestReward
 
         private IEnumerator WaitLoop(float seconds)
         {
-            // Optional: You could update a UI text here to show the countdown
             float counter = seconds;
             graphicRaycaster.enabled = false;
+
             while (counter > 0 || playFlow.CurrentPlayState != PlayState.PrePlay)
             {
+                // Clamp counter to 0 so it doesn't show negative numbers
+                float displayTime = Mathf.Max(0, counter);
+        
+                int minutes = Mathf.FloorToInt(displayTime / 60);
+                int secondsRemainder = Mathf.FloorToInt(displayTime % 60);
+
+                // Format as 00:00
+                buttonText.text = $"{minutes:00}:{secondsRemainder:00}";
+
                 counter -= Time.deltaTime;
-                buttonText.text = counter.ToString("F1");
                 yield return null;
             }
 
@@ -98,7 +106,6 @@ namespace GameSystems.ChestReward
             buttonText.text = "OPEN";
             ShowChestButton();
         }
-
         private void ShowChestButton()
         {
             if(chestButtonUI != null)
