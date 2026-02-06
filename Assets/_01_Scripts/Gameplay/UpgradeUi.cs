@@ -85,7 +85,7 @@ namespace _01_Scripts.Gameplay
             if (upgradeCostText != null)
                 upgradeCostText.text = _upgradeReference.CurrentPriceText;
             if (valueDisplayText != null)
-                valueDisplayText.text = $"{valuetextPrefix}{_upgradeReference.GetValue()}";
+                valueDisplayText.text = $"{valuetextPrefix}{_upgradeReference.GetValue():0.##}";
             
             if (!_upgradeReference.HasNextTier && _upgradeReference.IsMaxLevelOfTier)
                 maxedCover.SetActive(true);
