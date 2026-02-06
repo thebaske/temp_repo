@@ -43,14 +43,11 @@ namespace _01_Scripts.Managers
             Projectile.Instance.OnCrashed += OnCrashed;
         }
 
-        private void OnDisable()
+        private void OnDestroy()
         {
             Projectile.Instance.groundRaycaster.OnSurfaceChanged -= OnSurfaceChanged;
             Projectile.Instance.OnCrashed -= OnCrashed;
-        }
-
-        private void OnDestroy()
-        {
+            
             airTimeText.DOKill();
             coinImg.DOKill();
         }
