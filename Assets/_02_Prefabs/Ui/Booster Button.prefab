@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3450319135986860110}
   - component: {fileID: 5229406888673437738}
+  - component: {fileID: 416386094961861646}
   m_Layer: 0
   m_Name: Booster Button
   m_TagString: Untagged
@@ -50,6 +51,50 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   buttonHolder: {fileID: 8172435518965597213}
+--- !u!114 &416386094961861646
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1278173876337619920}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79f6133fe6442a64093d353a760542a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  OnPlayStateEventTrigger:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8172435518965597213}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+  OnWrongPlaystateEventTrigger:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8172435518965597213}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  ValidPlayStates: 4
+  playFlow: {fileID: 0}
 --- !u!1 &4593949355475721283
 GameObject:
   m_ObjectHideFlags: 0

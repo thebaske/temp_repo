@@ -72,6 +72,8 @@ namespace _01_Scripts.Gameplay
         private bool _rbYVelocityUp;
         private Vector2 _startPressPos;
         private bool _isInFinishLineState;
+        private bool _usePassiveMode;
+        private Vector3 _passiveMovementVelocity;
         [ShowInInspector, ReadOnly] private bool _controlTaken;
         
         // Events
@@ -166,6 +168,12 @@ namespace _01_Scripts.Gameplay
         {
             if (!IsLaunched) return;
 
+            if (_usePassiveMode)
+            {
+                _rb.velocity = _passiveMovementVelocity;
+                return;
+            }
+            
             ProjectileVelocity = _rb.velocity;
             ProjectileVelocityMagnitude = _rb.velocity.magnitude;
             RagdollVelocity = ragdollRootRb.velocity.magnitude;
@@ -201,13 +209,6 @@ namespace _01_Scripts.Gameplay
                 Debug.LogWarning("Crash, slowed down");
                 Crash();
             }
-
-            /*if (ProjectileVelocityMagnitude > 0 && ProjectileVelocity.z <= 0 && !HasCrashed)
-            {
-                Debug.LogWarning("Crash, span around");
-                
-                Crash();
-            }*/
 
             // Airborne boost from upgrade
             ApplyAirborneBoost();
@@ -421,6 +422,13 @@ namespace _01_Scripts.Gameplay
             _rb.isKinematic = state;
         }
 
+        public void SetToPassiveMode()
+        {
+            _usePassiveMode = true;
+            projectileCollider.enabled = false;
+            _passiveMovementVelocity = _rb.velocity;
+        }
+        
         public Rigidbody GetRigidbody() => _rb;
 
         public Transform GetRagdollRoot() => ragdollRootRb.transform;

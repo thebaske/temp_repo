@@ -64,5 +64,7 @@ namespace _01_Scripts.Managers
             if (currentLevelSo.Value > levelsToLoad.Count)
                 currentLevelSo.Value = levelToLoopBackTo;
         }
+        
+        public int GetCurrentLevelSoValue() => currentLevelSo.Value;
     }
 }
