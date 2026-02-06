@@ -17,6 +17,7 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private TMP_Text upgradeCostText;
         [SerializeField] private TMP_Text upgradeLevelText;
         [SerializeField] private GameObject maxedCover;
+        [SerializeField] private GameObject grayoutCover;
 
         [Header("Settings")] [SerializeField] private Color upgradeBarDefaultColor;
         [SerializeField] private Color upgradeBarUpgradedColor;
@@ -33,13 +34,25 @@ namespace _01_Scripts.Gameplay
             _upgradeReference.OnLevelChanged += UpgradeReferenceOnOnLevelChanged;
             _upgradeReference.OnTierChanged += UpgradeReferenceOnOnTierChanged;
             
+            Bank.Instance.OnMoneyAmountChanged += OnMoneyAmountChanged;
+            Projectile.Instance.OnLaunched += OnLaunched;
+            
             UpdateUi();
+            UpdateCanAffordCover(Bank.Instance.GetMoneyAmount());
         }
 
-        private void OnDestroy()
+        private void OnLaunched()
         {
+            Bank.Instance.OnMoneyAmountChanged -= OnMoneyAmountChanged;
+            Projectile.Instance.OnLaunched -= OnLaunched;
+            
             _upgradeReference.OnLevelChanged -= UpgradeReferenceOnOnLevelChanged;
             _upgradeReference.OnTierChanged -= UpgradeReferenceOnOnTierChanged;
+        }
+
+        private void OnMoneyAmountChanged(ulong money)
+        {
+            UpdateCanAffordCover(money);
         }
 
         private void UpgradeReferenceOnOnLevelChanged(UpgradeProgress arg1, int arg2)
@@ -78,6 +91,11 @@ namespace _01_Scripts.Gameplay
                 maxedCover.SetActive(true);
             else
                 maxedCover.SetActive(false);
+        }
+
+        private void UpdateCanAffordCover(ulong money)
+        {
+            grayoutCover.SetActive(_upgradeReference.CurrentPrice >= money);
         }
 
         public void CallUpgrade()
