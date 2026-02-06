@@ -28,6 +28,7 @@ namespace GameSystems.ChestReward
         [SerializeField] private DataCenter dataCenter;
         [SerializeField] private bool useAds;
         [SerializeField] private int initialRewardGiven;
+        [SerializeField] private GraphicRaycaster graphicRaycaster;
 
         [SerializeField] private string defaultText = "OPEN";
 
@@ -85,11 +86,16 @@ namespace GameSystems.ChestReward
         {
             // Optional: You could update a UI text here to show the countdown
             float counter = seconds;
+            graphicRaycaster.enabled = false;
             while (counter > 0 || playFlow.CurrentPlayState != PlayState.PrePlay)
             {
                 counter -= Time.deltaTime;
+                buttonText.text = counter.ToString("F1");
                 yield return null;
             }
+
+            graphicRaycaster.enabled = true;
+            buttonText.text = "OPEN";
             ShowChestButton();
         }
 
@@ -98,6 +104,7 @@ namespace GameSystems.ChestReward
             if(chestButtonUI != null)
                 chestButtonUI.SetActive(true);
             
+            graphicRaycaster.enabled = true;
             Debug.Log("Chest is ready to open!");
         }
 
@@ -167,6 +174,7 @@ namespace GameSystems.ChestReward
         {
             ExitChestView();
             trippleIt.SetActive(false);
+            
             //enableNotifications.SetActive(true);
         }
 
@@ -232,6 +240,9 @@ namespace GameSystems.ChestReward
             }
             hideUI.SetActive(true);
             enableNotifications.SetActive(false);
+            
+            if(chestButtonUI != null)
+                chestButtonUI.SetActive(true);
         }
     }
 }
