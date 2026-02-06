@@ -348,106 +348,42 @@ namespace BasicTools
         /// <param name="value">BigDouble value to format</param>
         /// <param name="decimals">Number of decimal places (default: 2)</param>
         /// <returns>Formatted string with appropriate suffix</returns>
-        // public static string NumberFormat(BigDouble value, int decimals = 0)
-        // {
-        //     if (BigDouble.IsNaN(value) || BigDouble.IsInfinity(value))
-        //         return value.ToString();
-        //
-        //     // Handle values less than 1000 (no suffix)
-        //     if (value < 1000)
-        //         return value.ToString($"F{decimals}");
-        //
-        //     // Handle basic suffixes (K, M, B, T, Q)
-        //     string[] basicSuffixes = { "", "K", "M", "B", "T", "Q" };
-        //
-        //     for (int i = 1; i < basicSuffixes.Length; i++)
-        //     {
-        //         BigDouble threshold = BigDouble.Pow(1000, i);
-        //         BigDouble nextThreshold = BigDouble.Pow(1000, i + 1);
-        //
-        //         if (value >= threshold && (i == basicSuffixes.Length - 1 || value < nextThreshold))
-        //         {
-        //             BigDouble scaledValue = value / threshold;
-        //
-        //             // If this is the last basic suffix (Q) and value is >= next threshold,
-        //             // we need to move to extended suffixes
-        //             if (i == basicSuffixes.Length - 1 && value >= nextThreshold)
-        //             {
-        //                 break; // Exit to handle extended suffixes
-        //             }
-        //
-        //             return scaledValue.ToString($"F{decimals}") + basicSuffixes[i];
-        //         }
-        //     }
-        //
-        //     // Handle extended suffixes (AA, AB, AC... AAA, AAB, AAC...)
-        //     BigDouble quintillionThreshold = BigDouble.Pow(1000, 6); // 10^18 (after Quadrillion)
-        //     if (value >= quintillionThreshold)
-        //     {
-        //         // Calculate which extended suffix we need
-        //         // Each extended suffix represents another factor of 1000
-        //         BigDouble logValue = BigDouble.Log10(value);
-        //         int suffixIndex = (int)((logValue - 18) / 3).ToDouble(); // Start from index 0 for AA (10^18)
-        //
-        //         BigDouble currentThreshold = quintillionThreshold * BigDouble.Pow(1000, suffixIndex);
-        //         BigDouble scaledValue = value / currentThreshold;
-        //
-        //         string extendedSuffix = GenerateExtendedSuffix(suffixIndex);
-        //         return scaledValue.ToString($"F{decimals}") + extendedSuffix;
-        //     }
-        //
-        //     return value.ToString($"F{decimals}");
-        // }
-        //
-        // /// <summary>
-        // /// Legacy NumberFormat function for backward compatibility with ulong
-        // /// </summary>
-        // /// <param name="money">ulong value to format</param>
-        // /// <returns>Formatted string with appropriate suffix</returns>
-        // public static string NumberFormat(ulong money)
-        // {
-        //     return NumberFormat(new BigDouble(money));
-        // }
-        //
-        // /// <summary>
-        // /// NumberFormat overload for int values
-        // /// </summary>
-        // /// <param name="value">int value to format</param>
-        // /// <returns>Formatted string with appropriate suffix</returns>
-        // public static string NumberFormat(int value)
-        // {
-        //     return NumberFormat(new BigDouble(value));
-        // }
-        //
-        // /// <summary>
-        // /// NumberFormat overload for long values
-        // /// </summary>
-        // /// <param name="value">long value to format</param>
-        // /// <returns>Formatted string with appropriate suffix</returns>
-        // public static string NumberFormat(long value)
-        // {
-        //     return NumberFormat(new BigDouble(value));
-        // }
-        //
-        // /// <summary>
-        // /// NumberFormat overload for float values
-        // /// </summary>
-        // /// <param name="value">float value to format</param>
-        // /// <returns>Formatted string with appropriate suffix</returns>
-        // public static string NumberFormat(float value)
-        // {
-        //     return NumberFormat(new BigDouble(value));
-        // }
-        //
-        // /// <summary>
-        // /// NumberFormat overload for double values
-        // /// </summary>
-        // /// <param name="value">double value to format</param>
-        // /// <returns>Formatted string with appropriate suffix</returns>
-        // public static string NumberFormat(double value)
-        // {
-        //     return NumberFormat(new BigDouble(value));
-        // }
+        public static string NumberFormat(double value, int decimals = 2)
+        {
+            if (double.IsNaN(value) || double.IsInfinity(value))
+                return value.ToString();
+
+            // Absolute value for logic (handles negative currency)
+            double absValue = Math.Abs(value);
+
+            if (absValue < 1000)
+                return value.ToString($"F{decimals}");
+
+            string[] basicSuffixes = { "", "K", "M", "B", "T", "Q" };
+    
+            // Log10 tells us the magnitude: 10^3 is K, 10^6 is M, etc.
+            int tier = (int)(Math.Log10(absValue) / 3);
+
+            // Handle Basic Suffixes (up to Quadrillion)
+            if (tier < basicSuffixes.Length)
+            {
+                double scaled = value / Math.Pow(1000, tier);
+                return scaled.ToString($"F{decimals}") + basicSuffixes[tier];
+            }
+
+            // Handle Extended Suffixes (AA, AB, etc.)
+            // Starting at 10^18 (Quintillion)
+            int extendedIndex = tier - 6; 
+            string extendedSuffix = GenerateExtendedSuffix(extendedIndex);
+            double extendedScaled = value / Math.Pow(1000, tier);
+
+            return extendedScaled.ToString($"F{decimals}") + extendedSuffix;
+        }
+
+// Overloads for common types
+        public static string NumberFormat(long value) => NumberFormat((double)value);
+        public static string NumberFormat(int value) => NumberFormat((double)value);
+        public static string NumberFormat(float value) => NumberFormat((double)value);
 
         /// <summary>
         /// Test method to verify NumberFormat functionality with extended suffixes
