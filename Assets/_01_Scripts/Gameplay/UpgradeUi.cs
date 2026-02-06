@@ -70,7 +70,7 @@ namespace _01_Scripts.Gameplay
             if (upgradeLevelText != null)
                 upgradeLevelText.text = _upgradeReference.GetTotalLevels().ToString();
             if (upgradeCostText != null)
-                upgradeCostText.text = _upgradeReference.CurrentPrice.ToString();
+                upgradeCostText.text = _upgradeReference.CurrentPriceText;
             if (valueDisplayText != null)
                 valueDisplayText.text = $"{valuetextPrefix}{_upgradeReference.GetValue()}";
             

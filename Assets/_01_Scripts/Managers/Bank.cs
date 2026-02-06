@@ -10,11 +10,11 @@ namespace _01_Scripts.Managers
     {
         public enum Currency { Money, Gems, PremiumGems }
         
-        [SerializeField] private IntValue moneyValueSo;
+        [SerializeField] private ULongValue moneyValueSo;
         [SerializeField] private IntValue gemsValueSo;
         [SerializeField] private IntValue premiumGemsValueSo;
 
-        public UnityAction<int> OnMoneyAmountChanged;
+        public UnityAction<ulong> OnMoneyAmountChanged;
         public UnityAction<int> OnGemsAmountChanged;
         public UnityAction<int> OnPremiumGemsAmountChanged;
 
@@ -52,17 +52,24 @@ namespace _01_Scripts.Managers
 
         #region Money
 
-        private void MoneyValueChanged(int value)
+        private void MoneyValueChanged(ulong value)
         {
             OnMoneyAmountChanged?.Invoke(value);
         }
 
-        public void AddMoney(int value)
+        public void AddMoney(ulong value)
         {
             moneyValueSo.Value += value;
         }
 
-        public void SpendMoney(int amount)
+        public void AddMoney(int value)
+        {
+            if (value < 0) return;
+            
+            moneyValueSo.Value += (ulong)value;
+        }
+
+        public void SpendMoney(ulong amount)
         {
             if (CanSpendMoney(amount))
             {
@@ -70,9 +77,9 @@ namespace _01_Scripts.Managers
             }
         }
 
-        public int GetMoneyAmount() => moneyValueSo.Value;
+        public ulong GetMoneyAmount() => moneyValueSo.Value;
 
-        public bool CanSpendMoney(int amount) => amount <= moneyValueSo.Value;
+        public bool CanSpendMoney(ulong amount) => amount <= moneyValueSo.Value;
         
         public void ResetMoney()
         {
@@ -134,7 +141,7 @@ namespace _01_Scripts.Managers
 
         #endregion
 
-        public void SpendCurrency(Currency currency, int amount)
+        public void SpendCurrency(Currency currency, ulong amount)
         {
             if (CanSpendCurrency(currency, amount))
             {
@@ -144,10 +151,10 @@ namespace _01_Scripts.Managers
                         SpendMoney(amount);
                         break;
                     case Currency.Gems:
-                        SpendGems(amount);
+                        SpendGems((int)amount);
                         break;
                     case Currency.PremiumGems:
-                        SpendPremiumGems(amount);
+                        SpendPremiumGems((int)amount);
                         break;
                     default:
                         throw new ArgumentOutOfRangeException(nameof(currency), currency, null);
@@ -155,16 +162,16 @@ namespace _01_Scripts.Managers
             }
         }
 
-        public bool CanSpendCurrency(Currency currency, int amount)
+        public bool CanSpendCurrency(Currency currency, ulong amount)
         {
             switch (currency)
             {
                 case Currency.Money:
                     return CanSpendMoney(amount);
                 case Currency.Gems:
-                    return CanSpendGems(amount);
+                    return CanSpendGems((int)amount);
                 case Currency.PremiumGems:
-                    return CanSpendPremiumGems(amount);
+                    return CanSpendPremiumGems((int)amount);
                 default:
                     throw new ArgumentOutOfRangeException(nameof(currency), currency, null);
             }

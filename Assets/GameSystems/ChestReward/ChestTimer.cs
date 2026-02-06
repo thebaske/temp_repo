@@ -27,7 +27,7 @@ namespace GameSystems.ChestReward
         [SerializeField] private GameObject enableNotifications;
         [SerializeField] private DataCenter dataCenter;
         [SerializeField] private bool useAds;
-        [SerializeField] private int initialRewardGiven;
+        [SerializeField] private ulong initialRewardGiven;
         [SerializeField] private GraphicRaycaster graphicRaycaster;
 
         [SerializeField] private string defaultText = "OPEN";
@@ -192,21 +192,21 @@ namespace GameSystems.ChestReward
         private void GiveReward()
         {
             initialRewardGiven = CalculateReward();
-            dataCenter.SetIntResource(DataValueTypes.RewardGiven, initialRewardGiven);
+            //dataCenter.SetIntResource(DataValueTypes.RewardGiven, initialRewardGiven);
             Bank.Instance.AddMoney(initialRewardGiven);
             Debug.Log($"You got {initialRewardGiven} coins!");
             
             // Add logic here to add coins to player inventory
         }
 
-        private int CalculateReward()
+        private ulong CalculateReward()
         {
             // You can add randomization logic here
             UpgradeProgress slingshot = UpgradesFetcher.Instance.FetchUpgrade(UpgradeTypes.Slingshot);
             UpgradeProgress glider = UpgradesFetcher.Instance.FetchUpgrade(UpgradeTypes.Glider);
             UpgradeProgress incom = UpgradesFetcher.Instance.FetchUpgrade(UpgradeTypes.Income);
             UpgradeProgress board = UpgradesFetcher.Instance.FetchUpgrade(UpgradeTypes.Board);
-            int total = slingshot.CurrentPrice + glider.CurrentPrice + incom.CurrentPrice + board.CurrentPrice;
+            ulong total = slingshot.CurrentPrice + glider.CurrentPrice + incom.CurrentPrice + board.CurrentPrice;
             return total / 4;
         }
 
