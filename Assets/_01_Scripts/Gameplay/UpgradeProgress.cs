@@ -37,7 +37,7 @@ namespace _01_Scripts.Gameplay
         public int CurrentTier { get; private set; }
         public int CurrentLevel { get; private set; } 
         public ulong CurrentPrice { get; private set; }
-        public string CurrentPriceText => BTools.NumberFormat(CurrentPrice, 1);
+        public string CurrentPriceText => BTools.NumberFormat(CurrentPrice, CurrentPrice < 1000 ? 0 : 1);
 
         public bool IsMaxLevelOfTier => CurrentLevel >= maxLevelsPerTier;
         public bool HasNextTier => CurrentTier < tiers.Length - 1;
@@ -118,7 +118,7 @@ namespace _01_Scripts.Gameplay
 
         private void Upgrade()
         {
-            if (!IsMaxLevelOfTier)
+            if (!IsMaxLevelOfTier && maxLevelsPerTier > 1)
             {
                 Bank.Instance.SpendCurrency(currencyToUse, CurrentPrice);
                 SoundManager.Instance.PlayUpgradeSfx();
