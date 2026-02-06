@@ -93,6 +93,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8635187040342874646}
   - component: {fileID: 3575983731434749870}
+  - component: {fileID: 5514945797612778175}
   - component: {fileID: 1983268292016742555}
   m_Layer: 6
   m_Name: Level_03
@@ -132,7 +133,19 @@ MonoBehaviour:
   upgradeTypeToReactTo: 3
   modelHolder: {fileID: 8790395139285572308}
   unlockTier: 3
-  enableOnlyWhenUsed: 1
+--- !u!114 &5514945797612778175
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1611783508955735958}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b46c966c5a7da254695f2d8cfd3f9cc7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  upgradeModel: {fileID: 3575983731434749870}
 --- !u!54 &1983268292016742555
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -583,7 +596,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5068338372605128184}
-  - component: {fileID: 3338854057522668866}
   m_Layer: 6
   m_Name: Booster
   m_TagString: Untagged
@@ -610,22 +622,6 @@ Transform:
   - {fileID: 4741329353490669123}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3338854057522668866
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2569972110728595085}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 82377253006c60541bc503316360d11f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  allUpgrades: []
-  activeBoosterIndex: 0
-  projectile: {fileID: 0}
-  boosterUpgrade: {fileID: 0}
 --- !u!1 &2932629257072000213
 GameObject:
   m_ObjectHideFlags: 0
@@ -777,6 +773,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4741329353490669123}
   - component: {fileID: 1555956615478173040}
+  - component: {fileID: 7197627208520264575}
   - component: {fileID: 4373352392453675377}
   m_Layer: 6
   m_Name: Level_04
@@ -816,7 +813,19 @@ MonoBehaviour:
   upgradeTypeToReactTo: 3
   modelHolder: {fileID: 2296449660231129905}
   unlockTier: 4
-  enableOnlyWhenUsed: 1
+--- !u!114 &7197627208520264575
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3196658108389954495}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b46c966c5a7da254695f2d8cfd3f9cc7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  upgradeModel: {fileID: 1555956615478173040}
 --- !u!54 &4373352392453675377
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -854,6 +863,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2227737703903640106}
   - component: {fileID: 8363305339158216141}
+  - component: {fileID: 4337874083073030292}
   - component: {fileID: 3273233222390436895}
   m_Layer: 6
   m_Name: Level_02
@@ -893,7 +903,19 @@ MonoBehaviour:
   upgradeTypeToReactTo: 3
   modelHolder: {fileID: 5895381615839652116}
   unlockTier: 2
-  enableOnlyWhenUsed: 1
+--- !u!114 &4337874083073030292
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3349464158054714396}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b46c966c5a7da254695f2d8cfd3f9cc7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  upgradeModel: {fileID: 8363305339158216141}
 --- !u!54 &3273233222390436895
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -2045,6 +2067,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5353122371197048785}
   - component: {fileID: 2149875559377541802}
+  - component: {fileID: 7169398947648353238}
   - component: {fileID: 5888078476959287977}
   m_Layer: 6
   m_Name: Level_01
@@ -2084,7 +2107,19 @@ MonoBehaviour:
   upgradeTypeToReactTo: 3
   modelHolder: {fileID: 7731946460586159941}
   unlockTier: 1
-  enableOnlyWhenUsed: 1
+--- !u!114 &7169398947648353238
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9026982356722717341}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b46c966c5a7da254695f2d8cfd3f9cc7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  upgradeModel: {fileID: 2149875559377541802}
 --- !u!54 &5888078476959287977
 Rigidbody:
   m_ObjectHideFlags: 0

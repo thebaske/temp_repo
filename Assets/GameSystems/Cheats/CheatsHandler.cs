@@ -1,12 +1,10 @@
 using _01_Scripts.GameDataSystemScripts;
 using _01_Scripts.Managers;
 using UnityEngine;
-using UnityEngine.EventSystems;
-using UnityEngine.SceneManagement;
 
 namespace GameSystems.Cheats
 {
-    public class CheatsHandler : MonoBehaviour, IPointerDownHandler
+    public class CheatsHandler : MonoBehaviour
     {
         [SerializeField] private SceneLoaderManager.SceneID sceneToLoad;
         [SerializeField]private float lastTimeStamp = 0f;
@@ -47,7 +45,7 @@ namespace GameSystems.Cheats
             SceneLoaderManager.Instance.LoadScene(sceneToLoad);
         }
         
-        public void OnPointerDown(PointerEventData eventData)
+        public void Click()
         {
             if (Time.time - lastTimeStamp < 2f)
             {
@@ -61,14 +59,16 @@ namespace GameSystems.Cheats
                 
             }
 
-            if (counter == 4)
+            if (counter == 4 && !cheatPanel.activeSelf)
             {
                 cheatPanel.SetActive(true);
             }
-            else
+            else if (cheatPanel.activeSelf)
             {
                 cheatPanel.SetActive(false);
+                counter = 0;
             }
+            
             lastTimeStamp = Time.time;
         }
     }

@@ -147,6 +147,7 @@ namespace GameSystems.ChestReward
             chestAnimation.SetBool("Open", true);
             StartChestCycle();
             RewardSpawner.Instance.SpawnDefaultCoinReward(transform.position);
+            SoundManager.Instance.PlayChestOpenCoinsSfx();
         }
 
         private void ShowTrippleIt()
