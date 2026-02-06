@@ -5,6 +5,7 @@ using _01_Scripts.Managers;
 using BasicCore.BasicTools.DataCenter;
 using BasicTools.InjectorMaster; // Needed for Coroutines
 using Cinemachine;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI; // Assuming you are using standard UI
@@ -27,6 +28,10 @@ namespace GameSystems.ChestReward
         [SerializeField] private DataCenter dataCenter;
         [SerializeField] private bool useAds;
         [SerializeField] private int initialRewardGiven;
+
+        [SerializeField] private string defaultText = "OPEN";
+
+        [SerializeField] private TMP_Text buttonText;
         // Key for saving data to PlayerPrefs
         private const string ChestSaveKey = "Chest_LastOpened_Ticks";
         private PlayFlowManagement playFlow;

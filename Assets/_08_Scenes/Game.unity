@@ -1088,6 +1088,14 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1053478239261442141, guid: d938b522067ee0041b04debe7388331b, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1197735810562861428, guid: d938b522067ee0041b04debe7388331b, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1672272436408815635, guid: d938b522067ee0041b04debe7388331b, type: 3}
       propertyPath: hideUI
       value: 
@@ -1159,8 +1167,65 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7438775146605020393, guid: d938b522067ee0041b04debe7388331b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1124050226553184239}
   m_SourcePrefab: {fileID: 100100000, guid: d938b522067ee0041b04debe7388331b, type: 3}
+--- !u!1 &1124050226553184237 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7438775146605020393, guid: d938b522067ee0041b04debe7388331b, type: 3}
+  m_PrefabInstance: {fileID: 1124050226553184236}
+  m_PrefabAsset: {fileID: 0}
+--- !u!223 &1124050226553184238 stripped
+Canvas:
+  m_CorrespondingSourceObject: {fileID: 6446740101371904338, guid: d938b522067ee0041b04debe7388331b, type: 3}
+  m_PrefabInstance: {fileID: 1124050226553184236}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1124050226553184239
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1124050226553184237}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79f6133fe6442a64093d353a760542a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  OnPlayStateEventTrigger:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1124050226553184238}
+        m_TargetAssemblyTypeName: UnityEngine.Behaviour, UnityEngine
+        m_MethodName: set_enabled
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+  OnWrongPlaystateEventTrigger:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1124050226553184238}
+        m_TargetAssemblyTypeName: UnityEngine.Behaviour, UnityEngine
+        m_MethodName: set_enabled
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  ValidPlayStates: 1
+  playFlow: {fileID: 0}
 --- !u!114 &1465780486736359862 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6440307152368575828, guid: f3fcc76c48f18bb4f9f0b32a144b87a4, type: 3}
