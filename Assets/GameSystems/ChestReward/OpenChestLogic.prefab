@@ -2887,7 +2887,7 @@ MonoBehaviour:
   OnChestOppened:
     m_PersistentCalls:
       m_Calls: []
-  chestIntervalDuration: 0
+  chestIntervalDuration: 900
   chestCamera: {fileID: 8259841816886420295}
   chestButtonUI: {fileID: 1294678529563693912}
   mainCam: {fileID: 0}
@@ -4116,8 +4116,43 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2126736533494673860, guid: 46dba0b256200f3439563313d8b0808f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2556244513331701302}
   m_SourcePrefab: {fileID: 100100000, guid: 46dba0b256200f3439563313d8b0808f, type: 3}
+--- !u!1 &2041706240736204068 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2126736533494673860, guid: 46dba0b256200f3439563313d8b0808f, type: 3}
+  m_PrefabInstance: {fileID: 132353273419801824}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2556244513331701302
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2041706240736204068}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c79899895906a2e46b2d96067cc59384, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  OnAnimationEventHit:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1672272436408815635}
+        m_TargetAssemblyTypeName: GameSystems.ChestReward.ChestTimer, Assembly-CSharp
+        m_MethodName: SpawnReward
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!4 &3889559506202672742 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3759462641231731334, guid: 46dba0b256200f3439563313d8b0808f, type: 3}

@@ -1516,10 +1516,6 @@ PrefabInstance:
       propertyPath: hideUI
       value: 
       objectReference: {fileID: 1994290151}
-    - target: {fileID: 1672272436408815635, guid: d938b522067ee0041b04debe7388331b, type: 3}
-      propertyPath: chestIntervalDuration
-      value: 900
-      objectReference: {fileID: 0}
     - target: {fileID: 2726324678305086384, guid: d938b522067ee0041b04debe7388331b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.4
@@ -1567,54 +1563,8 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 2041706240736204068, guid: d938b522067ee0041b04debe7388331b, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1124050226553184238}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d938b522067ee0041b04debe7388331b, type: 3}
---- !u!1 &1124050226553184237 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2041706240736204068, guid: d938b522067ee0041b04debe7388331b, type: 3}
-  m_PrefabInstance: {fileID: 1124050226553184236}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1124050226553184238
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1124050226553184237}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c79899895906a2e46b2d96067cc59384, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  OnAnimationEventHit:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1124050226553184239}
-        m_TargetAssemblyTypeName: GameSystems.ChestReward.ChestTimer, Assembly-CSharp
-        m_MethodName: SpawnReward
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
---- !u!114 &1124050226553184239 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1672272436408815635, guid: d938b522067ee0041b04debe7388331b, type: 3}
-  m_PrefabInstance: {fileID: 1124050226553184236}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: da9f9d42b3415ee4e8bf3d5611e0bf9e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &1465780486736359862 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6440307152368575828, guid: f3fcc76c48f18bb4f9f0b32a144b87a4, type: 3}
