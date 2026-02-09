@@ -1906,7 +1906,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: forwardBoostPerLevel
-      value: 5
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: showcaseCamDoneDelay
@@ -2357,6 +2357,10 @@ PrefabInstance:
       value: 619.0
       objectReference: {fileID: 0}
     - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[10]
       value: 743.0
       objectReference: {fileID: 0}
@@ -2579,6 +2583,98 @@ PrefabInstance:
     - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: forwardBoostReductionPercentPerLevel
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.data[0].time
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.data[1].time
+      value: 25.745155
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.data[2].time
+      value: 43.49722
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.data[3].time
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.data[1].value
+      value: 2.67468
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.data[2].value
+      value: 1.4158766
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.data[3].value
+      value: 0.6114068
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.data[0].inSlope
+      value: 0.47321373
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.data[1].inSlope
+      value: 0.2673388
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.data[2].inSlope
+      value: -0.11587527
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.data[3].inSlope
+      value: -0.12371166
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.data[0].outSlope
+      value: 0.47321373
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.data[1].inWeight
+      value: 0.2381345
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.data[1].outSlope
+      value: 0.2673388
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.data[2].inWeight
+      value: 0.33333334
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.data[2].outSlope
+      value: -0.11587527
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.data[3].inWeight
+      value: 0.33333334
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.data[3].outSlope
+      value: -0.12371166
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.data[1].outWeight
+      value: 0.0684241
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.data[2].outWeight
+      value: 0.19004613
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.data[1].tangentMode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.data[2].tangentMode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.data[3].tangentMode
+      value: 34
       objectReference: {fileID: 0}
     - target: {fileID: 7810843215862169025, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: dieCam
