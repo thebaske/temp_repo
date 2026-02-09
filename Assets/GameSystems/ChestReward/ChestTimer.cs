@@ -160,10 +160,14 @@ namespace GameSystems.ChestReward
 
             chestAnimation.SetBool("Open", true);
             StartChestCycle();
-            RewardSpawner.Instance.SpawnDefaultCoinReward(transform.position);
+            //RewardSpawner.Instance.SpawnDefaultCoinReward(transform.position);
             SoundManager.Instance.PlayChestOpenCoinsSfx();
         }
 
+        public void SpawnReward()
+        {
+            RewardSpawner.Instance.SpawnDefaultCoinReward(transform.position);
+        }
         private void ShowTrippleIt()
         {
             DDBDbug.LogCritical($"If add is available show tripple it, else show notification window");
