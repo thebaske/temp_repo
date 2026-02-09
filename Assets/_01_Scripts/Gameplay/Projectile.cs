@@ -22,7 +22,7 @@ namespace _01_Scripts.Gameplay
         private Collider projectileCollider;
 
         [SerializeField] private Rigidbody ragdollRootRb;
-
+        [SerializeField] private Vector3 velocity;
         [Header("Layers")] [SerializeField] private LayerMask environmentLayer;
         [SerializeField] private LayerMask waterLayer;
         [SerializeField] private LayerMask groundLayer;
@@ -88,6 +88,7 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private VelocityHeightPredictor velocityHeightPredictor;
         private float _currentSteeringAngle;
         private float launchTimeStamp = 0f;
+        public float GetLaunchTimestamp => launchTimeStamp;
         public float GetLaunchForceMagnitude => _launchForceMagnitude;
 
         // Events
@@ -246,6 +247,7 @@ namespace _01_Scripts.Gameplay
 
             ControlFlying();
             ProjectileDriver();
+            velocity = _rb.velocity;
         }
 
 
@@ -370,7 +372,7 @@ namespace _01_Scripts.Gameplay
             // This ensures constant forward momentum from the get-go
             Vector3 driveForce = horizontalDirection * _launchForceMagnitude;
             _rb.AddForce(driveForce, ForceMode.Acceleration);
-
+            velocity = _rb.velocity;
             // Apply horizontal steering force (from CalculateMovementForce)
             _rb.AddForce(CurrentMovementForce, ForceMode.Acceleration);
 
@@ -387,6 +389,12 @@ namespace _01_Scripts.Gameplay
             _rb.velocity = Vector3.ClampMagnitude(_rb.velocity, velocityHeightPredictor.VelocityCapacity());
             //_rb.velocity = transform.forward * velocityHeightPredictor.VelocityCapacity();
         }
+
+        [Button("TestLaunch")]
+        private void SetLaunchDebug()
+        {
+            LaunchProjectile(Vector3.forward * 350);
+        }
         
         public void LaunchProjectile(Vector3 force)
         {
@@ -400,6 +408,7 @@ namespace _01_Scripts.Gameplay
             launchForce = force;
             _launchForceMagnitude = force.magnitude; // Store magnitude for constant drive force
             _rb.AddForce(force, ForceMode.Impulse);
+            //_rb.velocity = force;
             _controlTaken = false;
             OnLaunched?.Invoke();
             DOVirtual.DelayedCall(flyCamActivateDelayAfterLaunch, () => { CamController.Instance.UseFlyCam(); }, false)
@@ -462,7 +471,7 @@ namespace _01_Scripts.Gameplay
 
         public void UpliftCoroutine()
         {
-            if (!uplifting)
+            if (!uplifting && Time.time - launchTimeStamp > 3)
             {
                 uplifting = true;
                 StartCoroutine(UpliftRoutine());
@@ -480,9 +489,9 @@ namespace _01_Scripts.Gameplay
             float initialMagnitude = initialVelocity.magnitude;
 
             // Calculate target direction (15-20 degrees above horizon)
-            Vector3 targetDirection = Quaternion.Euler(-35f, 0f, 0f) * initialVelocity.normalized;
+            Vector3 targetDirection = Quaternion.Euler(-15f, 0f, 0f) * initialVelocity.normalized;
 
-            float duration = 1f;
+            float duration = 0.5f;
             float elapsed = 0f;
 
             while (elapsed < duration)
@@ -495,7 +504,7 @@ namespace _01_Scripts.Gameplay
 
                 // Maintain original magnitude
                 _rb.velocity = currentDirection * initialMagnitude;
-                _rb.AddForce(Vector3.up * 5f);
+                _rb.AddForce(Vector3.up * 8f);
                 yield return new WaitForFixedUpdate();
             }
 

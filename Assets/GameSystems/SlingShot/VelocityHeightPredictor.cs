@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using _01_Scripts.Gameplay;
 using BasicCore.Helpers.TrackValue;
 using BasicTools.InjectorMaster;
@@ -71,9 +72,85 @@ namespace GameSystems.SlingShot
             velocityCapacity = magnitude;
         }
 
+        // private void HeightCorrectionOnLaunch()
+        // {
+        //     float forwardStep = 6f; // Increased forward look-ahead to bridge gaps/curves
+        //     float hoverOffset = 1.25f;
+        //     LayerMask combinedMask = groundLayer | waterLayer | sandLayer;
+        //
+        //     // 1. Find the ground point far ahead in the direction we are currently moving
+        //     Vector3 moveDir = rb.velocity.normalized;
+        //     if (moveDir.sqrMagnitude < 0.001f) moveDir = transform.forward; // Fallback if stationary
+        //
+        //     Vector3 futurePos = transform.position + (moveDir * forwardStep);
+        //     Vector3 rayOrigin = futurePos + Vector3.up * 10f; // High origin to catch steep ramps
+        //     Debug.DrawRay(rayOrigin, Vector3.down * 30f, Color.magenta, 2f);
+        //     if (Physics.Raycast(rayOrigin, Vector3.down, out RaycastHit hit, 30f, groundLayer))
+        //     {
+        //         // 2. Define the "Slope Path"
+        //         // We target the hit point (adjusted for our offset)
+        //         Vector3 targetPoint = hit.point + (Vector3.up * hoverOffset);
+        //         Vector3 directionToHit = (targetPoint - transform.position).normalized;
+        //
+        //         // 3. Preserve Magnitude, Update Direction
+        //         // We strictly set the velocity to point at the future ground point
+        //         float currentSpeed = rb.velocity.magnitude;
+        //         rb.velocity = directionToHit * currentSpeed;
+        //         Debug.DrawRay(hit.point, Vector3.right, Color.black, 2f);
+        //         Debug.DrawRay(hit.point, Vector3.left, Color.black, 2f);
+        //         Debug.DrawRay(hit.point, Vector3.forward, Color.black, 2f);
+        //         Debug.DrawRay(hit.point, Vector3.back, Color.black, 2f);
+        //     }
+        // }
+        private void HeightCorrectionOnLaunch()
+        {
+            float lookAheadDistance = 3f; // Distance to look ahead for slope calculation
+            LayerMask combinedMask = groundLayer | waterLayer | sandLayer;
+
+            // 1. Get current speed to preserve it later
+            float currentSpeed = rb.velocity.magnitude;
+            if (currentSpeed < 0.01f) return;
+
+            // 2. Raycast 1: Directly below the object to find the start of the slope
+            RaycastHit currentPosHit;
+            Vector3 currentRayOrigin = transform.position + Vector3.up * 5f; // Start high to ensure we hit
+            bool hitCurrent = Physics.Raycast(currentRayOrigin, Vector3.down, out currentPosHit, 15f, combinedMask);
+            Debug.DrawRay(currentPosHit.point, Vector3.right, Color.black, 2f);
+                    Debug.DrawRay(currentPosHit.point, Vector3.left, Color.black, 2f);
+                    Debug.DrawRay(currentPosHit.point, Vector3.forward, Color.black, 2f);
+                    Debug.DrawRay(currentPosHit.point, Vector3.back, Color.black, 2f);
+            //3. Raycast 2: Forward position to find the end of the slope
+            RaycastHit forwardPosHit;
+            Vector3 forwardDir = rb.velocity.normalized;
+            Vector3 forwardRayOrigin = (transform.position + forwardDir * lookAheadDistance) + Vector3.up * 5f;
+            bool hitForward = Physics.Raycast(forwardRayOrigin, Vector3.down, out forwardPosHit, 15f, combinedMask);
+            Debug.DrawRay(forwardPosHit.point, Vector3.right, Color.yellow, 2f);
+            Debug.DrawRay(forwardPosHit.point, Vector3.left, Color.yellow, 2f);
+            Debug.DrawRay(forwardPosHit.point, Vector3.forward, Color.yellow, 2f);
+            Debug.DrawRay(forwardPosHit.point, Vector3.back, Color.yellow, 2f);
+            // 4. Calculate Direction and Apply
+            if (hitCurrent && hitForward)
+            {
+                // This creates a vector that perfectly matches the terrain inclination between the two points
+                Vector3 slopeDirection = (forwardPosHit.point - currentPosHit.point).normalized;
+
+                // Redirect velocity along this slope, strictly preserving magnitude
+                rb.velocity = slopeDirection * currentSpeed;
+
+                // Debug visualization
+                Debug.DrawLine(currentPosHit.point, forwardPosHit.point, Color.green * 50, 10f);
+            }
+        }
         void FixedUpdate()
         {
-            
+            if (!myProjectile.IsLaunched)
+            {
+                HeightCorrectionOnLaunch();
+            }
+            else if(Time.time - myProjectile.GetLaunchTimestamp < 3)
+            {
+                HeightCorrectionOnLaunch();
+            }
             DetectSurface();
             CalculateSlope();
             if (!myProjectile.IsLaunched || myProjectile.HasCrashed) return;
