@@ -25,13 +25,10 @@ namespace GameSystems.SlingShot
         [SerializeField] private Transform startObject, finishObject;
         [SerializeField] private Projectile projectile;
 
-        [Header("Slingshot - Launch Power")]
-        
-        [SerializeField] private float launchPowerBase = 1f;
-        
-        [SerializeField] private float launchPowerMultiplier = 2f;
-
+        [Header("Slingshot - Launch Power, min = lvl. 0 max = lvl max")] [SerializeField]
+        private MinMaxValues launchPowerBase;
         [Header("Min value is at max level - least influence on initial speed, max value is at start")] 
+        
         [SerializeField]
         private MinMaxValues airDrop;
         [SerializeField]private MinMaxValues velocitySpendBase;
@@ -65,7 +62,9 @@ namespace GameSystems.SlingShot
         /// </summary>
         public float GetLaunchPower()
         {
-            return launchPowerBase + (slingShotUpgrade.GetTotalLevels() * launchPowerMultiplier);
+            int max = slingShotUpgrade.GetMaxLevel();
+            int currentLevel = slingShotUpgrade.GetTotalLevels();
+            return BTools.RemapValues(0, max, launchPowerBase.MinValue, launchPowerBase.MaxValue, currentLevel);
         }
 
         /// <summary>
