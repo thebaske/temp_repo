@@ -124,7 +124,7 @@ namespace GameSystems.SlingShot
         /// Higher board upgrade = even slower spending in water.
         /// Formula: Base - (Multiplier × Level), clamped to Min
         /// </summary>
-        public float GetWaterSpendMultiplier()
+        public float GetWaterSpendRate()
         {
             return Mathf.Max(waterSpendMin, waterSpendBase - (boardUpgrade.CurrentLevel * waterSpendMultiplier));
         }
@@ -135,8 +135,9 @@ namespace GameSystems.SlingShot
         /// Higher board upgrade = less punishing sand penalty.
         /// Formula: Base - (Multiplier × Level), clamped to Min
         /// </summary>
-        public float GetSandSpendMultiplier()
+        public float GetSandSpendRate()
         {
+            
             return Mathf.Max(sandSpendMin, sandSpendBase - (boardUpgrade.CurrentLevel * sandSpendMultiplier));
         }
 
@@ -145,7 +146,7 @@ namespace GameSystems.SlingShot
         /// Higher board upgrade = less penalty on uphill slopes.
         /// Formula: Base - (Multiplier × Level), clamped to Min
         /// </summary>
-        public float GetUphillSlopeMultiplier()
+        public float GetUphillSlopeRate()
         {
             return Mathf.Max(uphillSpendMin, uphillSpendBase - (boardUpgrade.CurrentLevel * uphillSpendMultiplier));
         }

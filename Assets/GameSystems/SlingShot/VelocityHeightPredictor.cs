@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using _01_Scripts.Gameplay;
 using BasicCore.Helpers.TrackValue;
+using BasicTools;
 using BasicTools.InjectorMaster;
 using UnityEngine;
 
@@ -43,7 +44,7 @@ namespace GameSystems.SlingShot
         private bool isOnWater;
         private bool isOnSand;
         private bool isOnGround;
-        
+        [SerializeField] private float currentspentamount;
         private void Awake()
         {
             rb = GetComponent<Rigidbody>();
@@ -68,41 +69,7 @@ namespace GameSystems.SlingShot
             return velocityCapacity;
         }
 
-        public void SetLaunchSpeed(float magnitude)
-        {
-            velocityCapacity = magnitude;
-        }
-
-        // private void HeightCorrectionOnLaunch()
-        // {
-        //     float forwardStep = 6f; // Increased forward look-ahead to bridge gaps/curves
-        //     float hoverOffset = 1.25f;
-        //     LayerMask combinedMask = groundLayer | waterLayer | sandLayer;
-        //
-        //     // 1. Find the ground point far ahead in the direction we are currently moving
-        //     Vector3 moveDir = rb.velocity.normalized;
-        //     if (moveDir.sqrMagnitude < 0.001f) moveDir = transform.forward; // Fallback if stationary
-        //
-        //     Vector3 futurePos = transform.position + (moveDir * forwardStep);
-        //     Vector3 rayOrigin = futurePos + Vector3.up * 10f; // High origin to catch steep ramps
-        //     Debug.DrawRay(rayOrigin, Vector3.down * 30f, Color.magenta, 2f);
-        //     if (Physics.Raycast(rayOrigin, Vector3.down, out RaycastHit hit, 30f, groundLayer))
-        //     {
-        //         // 2. Define the "Slope Path"
-        //         // We target the hit point (adjusted for our offset)
-        //         Vector3 targetPoint = hit.point + (Vector3.up * hoverOffset);
-        //         Vector3 directionToHit = (targetPoint - transform.position).normalized;
-        //
-        //         // 3. Preserve Magnitude, Update Direction
-        //         // We strictly set the velocity to point at the future ground point
-        //         float currentSpeed = rb.velocity.magnitude;
-        //         rb.velocity = directionToHit * currentSpeed;
-        //         Debug.DrawRay(hit.point, Vector3.right, Color.black, 2f);
-        //         Debug.DrawRay(hit.point, Vector3.left, Color.black, 2f);
-        //         Debug.DrawRay(hit.point, Vector3.forward, Color.black, 2f);
-        //         Debug.DrawRay(hit.point, Vector3.back, Color.black, 2f);
-        //     }
-        // }
+       
         private void HeightCorrectionOnLaunch()
         {
             float lookAheadDistance = 3f; // Distance to look ahead for slope calculation
@@ -230,7 +197,9 @@ namespace GameSystems.SlingShot
             if (velocityCapacity <= 0 || myProjectile.GetLaunchForceMagnitude <= 0) return;
             
             // Calculate how much velocity we have left relative to launch speed
-            float velocityRatio = Mathf.Clamp01(velocityCapacity / myProjectile.GetLaunchForceMagnitude);
+            float velocityRatio =
+                BTools.RemapValues(myProjectile.GetLaunchForceMagnitude, 0f, 0f, 1f, velocityCapacity);
+            //float velocityRatio = Mathf.Clamp01(velocityCapacity / myProjectile.GetLaunchForceMagnitude);
             
             // Sample the fragility curve - this determines how well we preserve velocity
             // At velocityRatio = 1 (full speed), curve value ~1.0 (well preserved, normal spend)
@@ -249,13 +218,13 @@ namespace GameSystems.SlingShot
             {
                 // Water: slower spending based on board upgrade
                 baseSpendRate = projectileController.GetBaseVelocitySpendRate();
-                surfaceMultiplier = projectileController.GetWaterSpendMultiplier();
+                surfaceMultiplier = projectileController.GetWaterSpendRate();
             }
             else if (isOnSand)
             {
                 // Sand: faster spending, but board upgrade reduces penalty
                 baseSpendRate = projectileController.GetBaseVelocitySpendRate();
-                surfaceMultiplier = projectileController.GetSandSpendMultiplier();
+                surfaceMultiplier = projectileController.GetSandSpendRate();
             }
             else if (isOnGround)
                        {
@@ -271,13 +240,13 @@ namespace GameSystems.SlingShot
             // Uphill slopes spend velocity faster
             if (currentSlopeAngle > 5f)
             {
-                float uphillMultiplier = projectileController.GetUphillSlopeMultiplier();
+                float uphillMultiplier = projectileController.GetUphillSlopeRate();
                 surfaceMultiplier *= uphillMultiplier;
             }
             
             // Combine all multipliers: surface + fragility
-            float finalSpendRate = baseSpendRate * surfaceMultiplier * fragilityMultiplier;
-            
+            float finalSpendRate = (baseSpendRate + surfaceMultiplier) * fragilityMultiplier;
+            currentspentamount = finalSpendRate;
             float spendAmount = finalSpendRate * Time.fixedDeltaTime;
             velocityCapacity = Mathf.Max(0, velocityCapacity - spendAmount);
             
