@@ -5,6 +5,7 @@ using _01_Scripts.Managers;
 using BasicCore.BasicTools.DataCenter;
 using BasicTools.InjectorMaster; // Needed for Coroutines
 using Cinemachine;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI; // Assuming you are using standard UI
@@ -26,7 +27,12 @@ namespace GameSystems.ChestReward
         [SerializeField] private GameObject enableNotifications;
         [SerializeField] private DataCenter dataCenter;
         [SerializeField] private bool useAds;
-        [SerializeField] private int initialRewardGiven;
+        [SerializeField] private ulong initialRewardGiven;
+        [SerializeField] private GraphicRaycaster graphicRaycaster;
+
+        [SerializeField] private string defaultText = "OPEN";
+
+        [SerializeField] private TMP_Text buttonText;
         // Key for saving data to PlayerPrefs
         private const string ChestSaveKey = "Chest_LastOpened_Ticks";
         private PlayFlowManagement playFlow;
@@ -78,21 +84,34 @@ namespace GameSystems.ChestReward
 
         private IEnumerator WaitLoop(float seconds)
         {
-            // Optional: You could update a UI text here to show the countdown
             float counter = seconds;
+            graphicRaycaster.enabled = false;
+
             while (counter > 0 || playFlow.CurrentPlayState != PlayState.PrePlay)
             {
+                // Clamp counter to 0 so it doesn't show negative numbers
+                float displayTime = Mathf.Max(0, counter);
+        
+                int minutes = Mathf.FloorToInt(displayTime / 60);
+                int secondsRemainder = Mathf.FloorToInt(displayTime % 60);
+
+                // Format as 00:00
+                buttonText.text = $"{minutes:00}:{secondsRemainder:00}";
+
                 counter -= Time.deltaTime;
                 yield return null;
             }
+
+            graphicRaycaster.enabled = true;
+            buttonText.text = "OPEN";
             ShowChestButton();
         }
-
         private void ShowChestButton()
         {
             if(chestButtonUI != null)
                 chestButtonUI.SetActive(true);
             
+            graphicRaycaster.enabled = true;
             Debug.Log("Chest is ready to open!");
         }
 
@@ -142,6 +161,7 @@ namespace GameSystems.ChestReward
             chestAnimation.SetBool("Open", true);
             StartChestCycle();
             RewardSpawner.Instance.SpawnDefaultCoinReward(transform.position);
+            SoundManager.Instance.PlayChestOpenCoinsSfx();
         }
 
         private void ShowTrippleIt()
@@ -161,6 +181,7 @@ namespace GameSystems.ChestReward
         {
             ExitChestView();
             trippleIt.SetActive(false);
+            
             //enableNotifications.SetActive(true);
         }
 
@@ -171,21 +192,21 @@ namespace GameSystems.ChestReward
         private void GiveReward()
         {
             initialRewardGiven = CalculateReward();
-            dataCenter.SetIntResource(DataValueTypes.RewardGiven, initialRewardGiven);
+            //dataCenter.SetIntResource(DataValueTypes.RewardGiven, initialRewardGiven);
             Bank.Instance.AddMoney(initialRewardGiven);
             Debug.Log($"You got {initialRewardGiven} coins!");
             
             // Add logic here to add coins to player inventory
         }
 
-        private int CalculateReward()
+        private ulong CalculateReward()
         {
             // You can add randomization logic here
             UpgradeProgress slingshot = UpgradesFetcher.Instance.FetchUpgrade(UpgradeTypes.Slingshot);
             UpgradeProgress glider = UpgradesFetcher.Instance.FetchUpgrade(UpgradeTypes.Glider);
             UpgradeProgress incom = UpgradesFetcher.Instance.FetchUpgrade(UpgradeTypes.Income);
             UpgradeProgress board = UpgradesFetcher.Instance.FetchUpgrade(UpgradeTypes.Board);
-            int total = slingshot.CurrentPrice + glider.CurrentPrice + incom.CurrentPrice + board.CurrentPrice;
+            ulong total = slingshot.CurrentPrice + glider.CurrentPrice + incom.CurrentPrice + board.CurrentPrice;
             return total / 4;
         }
 
@@ -226,6 +247,9 @@ namespace GameSystems.ChestReward
             }
             hideUI.SetActive(true);
             enableNotifications.SetActive(false);
+            
+            if(chestButtonUI != null)
+                chestButtonUI.SetActive(true);
         }
     }
 }

@@ -1,74 +1,30 @@
-﻿using Sirenix.OdinInspector;
+﻿using BasicTools;
+using Sirenix.OdinInspector;
 using UnityEngine;
-using UnityEngine.Events;
 
 namespace _01_Scripts.GameDataSystemScripts
 {
-    [System.Serializable]
     [CreateAssetMenu(fileName = "IntValue", menuName = "Values/IntValue")]
-    public class IntValue : ScriptableObject
+    public class IntValue : NumericValue<int>
     {
-        public UnityAction<int> MyValueChanged;
-        public bool savable;
-        public bool saveOnValueChange = true;
-        [SerializeField] private int value;
-        public int defaultValue;
-        
-        public int Value
-        {
-            get => value; 
-
-            set
-            {
-                this.value = value;
-                MyValueChanged?.Invoke(this.value);
-                if (savable && saveOnValueChange)
-                {
-                    SaveData();
-                }
-            }
-        }
-        
         public void AutoIncreaseByOne()
         {
             Value++;
         }
 
-        public void ResetValue()
-        {
-            value = defaultValue;
-        }
-        public void AddAmount(int amount)
+        public override void AddAmount(int amount)
         {
             Value += amount;
         }
 
-        public void SubtractAmount(int amount)
+        public override void SubtractAmount(int amount)
         {
             Value -= amount;
         }
 
-        public void SaveData()
+        public override string GetValueAsString()
         {
-            if (savable)
-                ES3.Save($"{name}", value);
-        }
-
-        public void LoadData()
-        {
-            value = ES3.Load($"{name}", defaultValue);
-        }
-
-        [Button]
-        private void EditorAddAmount(int amount)
-        {
-            AddAmount(amount);
-        }
-        
-        [Button("Reset to default")]
-        private void EditorResetToDefault()
-        {
-            Value = defaultValue;
+            return BTools.NumberFormat(Value, Value < 1000 ? 0 : 1);
         }
     }
 }

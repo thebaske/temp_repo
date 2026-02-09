@@ -1,61 +1,26 @@
-﻿using System;
-using Sirenix.OdinInspector;
+﻿using BasicTools;
 using UnityEngine;
-using UnityEngine.Events;
 
 namespace _01_Scripts.GameDataSystemScripts
 {
-    [Serializable]
     [CreateAssetMenu(fileName = "FloatValue", menuName = "Values/FloatValue")]
-    public class FloatValue : ScriptableObject
+    public class FloatValue : NumericValue<float>
     {
-        public UnityAction<float> MyValueChanged;
-        public bool savable;
-        public bool saveOnValueChange = true;
-        [SerializeField] private float value;
-        public float defaultValue;
-        
-        public float Value
-        {
-            get => value;
+        [SerializeField] private int decimals = 2;
 
-            set
-            {
-                this.value = value;
-                MyValueChanged?.Invoke(this.value);
-                if (savable && saveOnValueChange)
-                {
-                    SaveData();
-                }
-            }
-        }
-        
-        public void AddAmount(float amount)
+        public override void AddAmount(float amount)
         {
             Value += amount;
         }
 
-        public void SaveData()
+        public override void SubtractAmount(float amount)
         {
-            if (savable)
-                ES3.Save($"{name}", value);
+            Value -= amount;
         }
-        
-        public void LoadData()
+
+        public override string GetValueAsString()
         {
-            value = ES3.Load($"{name}", defaultValue);
+            return BTools.NumberFormat(Value, 2);
         }
-        
-        [Button]
-        private void EditorAddAmount(float amount)
-        {
-            AddAmount(amount);
-        }
-        
-        [Button("Reset to default")]
-        private void EditorResetToDefault()
-        {
-            Value = defaultValue;
-        }
-    } 
+    }
 }

@@ -15,11 +15,8 @@ namespace _01_Scripts.Gameplay
         private List<Rigidbody> _rigidBodiesToActivate;
         private List<Collider> _collidersToActivate = new List<Collider>();
         private UpgradeProgress _upgradeToReactTo;
-        private bool _initialized;
-        public bool enableOnlyWhenUsed;
         
-        public bool IsModelActive => modelHolder.activeInHierarchy;
-        public bool IsInitialized => _initialized;
+        public bool IsModelActive { get; private set; }
         
         public Action OnModelActivated;
 
@@ -44,10 +41,7 @@ namespace _01_Scripts.Gameplay
 
             if (_upgradeToReactTo.CurrentTier == unlockTier)
             {
-                if (!enableOnlyWhenUsed)
-                {
-                    ActivateModel(true);
-                }
+                ActivateModel(true);
             }
             else
             {
@@ -55,7 +49,6 @@ namespace _01_Scripts.Gameplay
             }
             
             Projectile.Instance.OnCrashed += OnCrashed;
-            _initialized = true;
         }
 
         private void OnDisable()
@@ -79,6 +72,8 @@ namespace _01_Scripts.Gameplay
         public void ActivateModel(bool value)
         {
             modelHolder.SetActive(value);
+
+            IsModelActive = value;
             
             if (value) OnModelActivated?.Invoke();
         }

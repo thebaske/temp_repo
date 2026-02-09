@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using _01_Scripts.Managers;
 using BasicTools;
 using BasicTools.InjectorMaster;
+using Cinemachine;
 using GameSystems;
 using GameSystems.SlingShot;
 using UnityEngine;
@@ -31,6 +32,8 @@ namespace _01_Scripts.Gameplay
         public float limitStretchBack;
         public float dragSensitivity;
         public float yOffsetForLaunch = 0f;
+        [SerializeField] private Vector2 cameraMinMaxFOV;
+        [SerializeField] private CinemachineVirtualCamera virtualCamFOV;
         [SerializeField] private float hapticPlayIntervals;
         
         // ---- Public ----
@@ -179,6 +182,8 @@ namespace _01_Scripts.Gameplay
             pullCapacity = BasicTools.BTools.RemapValues(limitStretchBack, limitStretchFront, 1f, 0f,
                 (_projectileStartPos - _projectileTrans.position).magnitude);
             pullCapacity = Mathf.Clamp(pullCapacity, 0f, 1f);
+            virtualCamFOV.m_Lens.FieldOfView =
+                BTools.RemapValues(0f, 1f, cameraMinMaxFOV.x, cameraMinMaxFOV.y, pullCapacity);
             centerAnchor.position = newPos.WithY(transform.position.y);
         }
 
@@ -319,7 +324,10 @@ namespace _01_Scripts.Gameplay
             _launchRoutine = null;
             pullCapacity = 0f;
             yield return new WaitForSeconds(1f);
-            OnLaunchFinished?.Invoke();
+            if (launched)
+            {
+                OnLaunchFinished?.Invoke();
+            }
         }
 
         public UnityEvent OnLaunchFinished;

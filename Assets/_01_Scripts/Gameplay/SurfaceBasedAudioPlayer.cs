@@ -20,6 +20,8 @@ namespace _01_Scripts.Gameplay
         private LayerMask _lastPlayed;
         private SoundManager _soundManager;
         private Projectile _projectile;
+        private bool _shouldUpdateVolume;
+        
         [ShowInInspector, ReadOnly] private bool _initialized;
         
         private void Awake()
@@ -45,15 +47,34 @@ namespace _01_Scripts.Gameplay
         {
             _projectile = Projectile.Instance;
             _projectile.OnCrashed += OnCrashed;
+            _projectile.OnLaunched += OnLaunched;
+            
+            GameManager.Instance.OnLevelWon += OnLevelWon;
         }
 
         private void OnDisable()
         {
             _projectile.OnCrashed -= OnCrashed;
+            _projectile.OnLaunched -= OnLaunched;
+            GameManager.Instance.OnLevelWon -= OnLevelWon;
+        }
+
+        private void OnLaunched()
+        {
+            _shouldUpdateVolume = true;
         }
 
         private void OnCrashed()
         {
+            _shouldUpdateVolume = false;
+            _soundManager.GetWaterSoundController().SetVolume(0f);
+            _soundManager.GetSandSoundController().SetVolume(0f);
+            _soundManager.GetAirborneSoundController().SetVolume(0f);
+        }
+
+        private void OnLevelWon()
+        {
+            _shouldUpdateVolume = false;
             _soundManager.GetWaterSoundController().SetVolume(0f);
             _soundManager.GetSandSoundController().SetVolume(0f);
             _soundManager.GetAirborneSoundController().SetVolume(0f);
@@ -77,7 +98,7 @@ namespace _01_Scripts.Gameplay
         }
         private void LateUpdate()
         {
-            if (!_initialized || !_projectile.IsLaunched || _projectile.HasCrashed) return;
+            if (!_shouldUpdateVolume) return;
             ReadLayerPlayAudio();
             UpdateVolumes();
         }
@@ -100,11 +121,6 @@ namespace _01_Scripts.Gameplay
             {
                 _soundManager.PlayWaterHitSfx();
             }
-
-            // if (groundRaycaster.surface == SurfaceTypes.Air)
-            // {
-            //     _soundManager.PlayGroundHitSfx();
-            // }
         }
     }
 }

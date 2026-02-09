@@ -15,12 +15,14 @@ namespace _01_Scripts.UI
         [SerializeField] private float scale = 0.3f;
 
         [SerializeField] private bool subToValueSo;
-        [SerializeField, ShowIf("subToValueSo")] private IntValue valueSo;
+        [SerializeField, ShowIf("subToValueSo")] private ScriptableObject valueSo;
+        private IReadScriptableValue _value;
         
         private Vector3 _originalScale;
 
         private void Awake()
         {
+            _value = valueSo as IReadScriptableValue;
             _originalScale = rect.localScale;
         }
 
@@ -33,31 +35,31 @@ namespace _01_Scripts.UI
         {
             if (subToValueSo)
             {
-                SetValue(valueSo.Value.ToString());
-                valueSo.MyValueChanged += ValueChanged;
+                _value.ValueChanged += RefreshValue;
+                RefreshValue();
             }
         }
 
         private void OnDisable()
         {
             if (subToValueSo)
-                valueSo.MyValueChanged -= ValueChanged;
+                _value.ValueChanged -= RefreshValue;
         }
 
         private void Start()
         {
             if (subToValueSo)
             {
-                SetValue(valueSo.Value.ToString());
+                RefreshValue();
             }
         }
 
-        private void ValueChanged(int value)
+        private void RefreshValue()
         {
-            SetValue(value.ToString());
+            SetValue(_value.GetValueAsString());
         }
-
-        public void SetValue(string value)
+        
+        private void SetValue(string value)
         {
             //add additional formatting for value
             textToSetValue.text = value;

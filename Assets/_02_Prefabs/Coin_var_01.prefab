@@ -27,9 +27,9 @@ Transform:
   m_GameObject: {fileID: 4502347456073946428}
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071065, y: 0.000000029802322, z: -0.000000022351642, w: 0.7071072}
-  m_LocalPosition: {x: 0, y: 0.206, z: 0}
-  m_LocalScale: {x: 1.3722717, y: 0.9309288, z: 0.99540454}
-  m_ConstrainProportionsScale: 0
+  m_LocalPosition: {x: 0, y: -0.002, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 8067122313797229780}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -287,7 +287,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 3
+      scalar: 2.5
       minScalar: 2
       maxCurve:
         serializedVersion: 2
@@ -4908,7 +4908,6 @@ GameObject:
   - component: {fileID: 8067122313797229780}
   - component: {fileID: 2923034453614694895}
   - component: {fileID: 1133826283349680544}
-  - component: {fileID: 8471381420416496176}
   - component: {fileID: 3337661037073856332}
   - component: {fileID: 8768533085156421142}
   m_Layer: 0
@@ -4928,7 +4927,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.22319908, z: 0, w: 0.97477293}
   m_LocalPosition: {x: -113, y: -50.09, z: 906}
-  m_LocalScale: {x: 13.777562, y: 13.777558, z: 20.309332}
+  m_LocalScale: {x: 13, y: 13, z: 13}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6904533407144621055}
@@ -4941,7 +4940,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8656546537753259923}
-  m_Mesh: {fileID: -5216581434543980006, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
+  m_Mesh: {fileID: 2534964839176971238, guid: 36db08fc7c2356d4b897be30ee71604a, type: 3}
 --- !u!23 &1133826283349680544
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -4962,7 +4961,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: ed328df14a162114e99ea90f24479f1a, type: 2}
+  - {fileID: 2100000, guid: 3eb1d7f21cdac574bb35324908a1f8cc, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -4984,20 +4983,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &8471381420416496176
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8656546537753259923}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4b74aadd00d9d549a23e8f134fa334d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  axis: {x: 0, y: 180, z: 0}
-  Speed: 150
 --- !u!65 &3337661037073856332
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -5032,8 +5017,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmountToAdd: 500
-  minMaxDistance: {x: 5, y: 800}
-  minScale: {x: 6, y: 6, z: 9}
-  maxScale: {x: 13.77756, y: 13.77756, z: 20.3093}
-  autoPickupDistance: 30
-  mRenderer: {fileID: 1133826283349680544}
+  rotationSpeed: 16

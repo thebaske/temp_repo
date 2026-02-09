@@ -9,12 +9,7 @@ namespace _01_Scripts.Gameplay
     public class Coin : MonoBehaviour
     {
         [SerializeField] private int moneyAmountToAdd;
-        [SerializeField] private Vector2 minMaxDistance;
-        
-        [SerializeField] private Vector3 minScale, maxScale; 
-        [SerializeField] private float autoPickupDistance = 30f;
-        
-        [SerializeField] private MeshRenderer mRenderer;
+        public float rotationSpeed = 9f;
         private Projectile player;
         private bool _collected;
 
@@ -32,6 +27,10 @@ namespace _01_Scripts.Gameplay
             
         }
 
+        public void RotateDriver(float deltaTime)
+        {
+            transform.Rotate(Vector3.up, rotationSpeed * deltaTime);
+        }
         // private void LateUpdate()
         // {
         //     if (player != null && player.ProjectileVelocity.magnitude > 1)

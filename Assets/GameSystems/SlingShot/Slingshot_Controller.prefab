@@ -56,14 +56,31 @@ MonoBehaviour:
   launcherBrain: {fileID: 4079959559263188871}
   limitStretchSide: 3
   limitStretchFront: 0
-  limitStretchBack: 13
-  dragSensitivity: 3
+  limitStretchBack: 20
+  dragSensitivity: 6
   yOffsetForLaunch: -0.2
-  hapticPlayIntervals: 0.25
+  cameraMinMaxFOV: {x: 50, y: 65}
+  virtualCamFOV: {fileID: 0}
+  hapticPlayIntervals: 0.025
   playState: 0
   currentDistance: 0
   pull: 0
   angle: 20
+  OnLaunchFinished:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5052400252557239610}
+        m_TargetAssemblyTypeName: GameSystems.RopeSystem.Rope, Assembly-CSharp
+        m_MethodName: StopRope
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &4079959559263188871
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -126,11 +143,31 @@ MonoBehaviour:
   upgradeTypeToReactTo: 0
   upgrades:
   - upgradeType: 1
-    material: {fileID: 2100000, guid: f0f6d74e85fcc9e49a87d4089cdc6524, type: 2}
+    material: {fileID: 2100000, guid: 12f7cf0fa2802cd42b3a7d04372c985e, type: 2}
+  - upgradeType: 1
+    material: {fileID: 2100000, guid: fd65652d3107fa5448a0b331ecc335a8, type: 2}
+  - upgradeType: 1
+    material: {fileID: 2100000, guid: e9ea6b9f780d7964281d4b717caafdb6, type: 2}
   - upgradeType: 0
     material: {fileID: 0}
   - upgradeType: 1
-    material: {fileID: 2100000, guid: caab37eaa4a5e494fa9f549939edf729, type: 2}
+    material: {fileID: 2100000, guid: 1cbb667f5ee743d4bb98f12d10ee42ba, type: 2}
+  - upgradeType: 1
+    material: {fileID: 2100000, guid: 5d49d0cbc1f124b4194148cebf84b17f, type: 2}
+  - upgradeType: 1
+    material: {fileID: 2100000, guid: 9721337cba969ed4c97b56360ec2c9a6, type: 2}
+  - upgradeType: 0
+    material: {fileID: 0}
+  - upgradeType: 1
+    material: {fileID: 2100000, guid: 03f68dc891133774e89f421380a11266, type: 2}
+  - upgradeType: 1
+    material: {fileID: 2100000, guid: 8b2cad0fa7335bd44a3de333e3baeb36, type: 2}
+  - upgradeType: 1
+    material: {fileID: 2100000, guid: c7ceb206fe626c84db62d3448b76c75e, type: 2}
+  - upgradeType: 1
+    material: {fileID: 2100000, guid: 15f0a833fb7643041b9c0452c2339ad6, type: 2}
+  - upgradeType: 0
+    material: {fileID: 0}
 --- !u!1001 &445273008823538450
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -139,6 +176,66 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6828436661401003937}
     m_Modifications:
+    - target: {fileID: 1823586458187376733, guid: a60a32bfc7e99324cbf955d5d51f3e90, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.5824623
+      objectReference: {fileID: 0}
+    - target: {fileID: 1823586458187376733, guid: a60a32bfc7e99324cbf955d5d51f3e90, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.7900078
+      objectReference: {fileID: 0}
+    - target: {fileID: 3385576903897178380, guid: a60a32bfc7e99324cbf955d5d51f3e90, type: 3}
+      propertyPath: isDirty
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3385576903897178380, guid: a60a32bfc7e99324cbf955d5d51f3e90, type: 3}
+      propertyPath: points.Array.data[0].tangentIn.x
+      value: 0.42814636
+      objectReference: {fileID: 0}
+    - target: {fileID: 3385576903897178380, guid: a60a32bfc7e99324cbf955d5d51f3e90, type: 3}
+      propertyPath: points.Array.data[0].tangentIn.z
+      value: 1.4835815
+      objectReference: {fileID: 0}
+    - target: {fileID: 3385576903897178380, guid: a60a32bfc7e99324cbf955d5d51f3e90, type: 3}
+      propertyPath: points.Array.data[1].tangentIn.x
+      value: 1.8718491
+      objectReference: {fileID: 0}
+    - target: {fileID: 3385576903897178380, guid: a60a32bfc7e99324cbf955d5d51f3e90, type: 3}
+      propertyPath: points.Array.data[1].tangentIn.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3385576903897178380, guid: a60a32bfc7e99324cbf955d5d51f3e90, type: 3}
+      propertyPath: points.Array.data[2].tangentIn.x
+      value: 0.49732208
+      objectReference: {fileID: 0}
+    - target: {fileID: 3385576903897178380, guid: a60a32bfc7e99324cbf955d5d51f3e90, type: 3}
+      propertyPath: points.Array.data[2].tangentIn.z
+      value: -1.5366821
+      objectReference: {fileID: 0}
+    - target: {fileID: 3385576903897178380, guid: a60a32bfc7e99324cbf955d5d51f3e90, type: 3}
+      propertyPath: points.Array.data[0].tangentOut.x
+      value: -0.42814636
+      objectReference: {fileID: 0}
+    - target: {fileID: 3385576903897178380, guid: a60a32bfc7e99324cbf955d5d51f3e90, type: 3}
+      propertyPath: points.Array.data[0].tangentOut.z
+      value: -1.4835815
+      objectReference: {fileID: 0}
+    - target: {fileID: 3385576903897178380, guid: a60a32bfc7e99324cbf955d5d51f3e90, type: 3}
+      propertyPath: points.Array.data[1].tangentOut.x
+      value: -1.738121
+      objectReference: {fileID: 0}
+    - target: {fileID: 3385576903897178380, guid: a60a32bfc7e99324cbf955d5d51f3e90, type: 3}
+      propertyPath: points.Array.data[1].tangentOut.z
+      value: -0.008483887
+      objectReference: {fileID: 0}
+    - target: {fileID: 3385576903897178380, guid: a60a32bfc7e99324cbf955d5d51f3e90, type: 3}
+      propertyPath: points.Array.data[2].tangentOut.x
+      value: -0.49732208
+      objectReference: {fileID: 0}
+    - target: {fileID: 3385576903897178380, guid: a60a32bfc7e99324cbf955d5d51f3e90, type: 3}
+      propertyPath: points.Array.data[2].tangentOut.z
+      value: 1.5366821
+      objectReference: {fileID: 0}
     - target: {fileID: 3521262174614557308, guid: a60a32bfc7e99324cbf955d5d51f3e90, type: 3}
       propertyPath: m_Name
       value: SlingShot_Visual

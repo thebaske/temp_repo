@@ -11,6 +11,7 @@ namespace _01_Scripts.Managers
         public bool useLogging;
         public bool useInGameConsole;
         public GameObject inGameConsole;
+        public GameObject graphy;
         
         private void Awake()
         {
@@ -27,7 +28,7 @@ namespace _01_Scripts.Managers
             ES3.CacheFile();
             
             inGameConsole.SetActive(useInGameConsole);
-            
+            graphy.SetActive(useInGameConsole);
         }
 
         private void Start()

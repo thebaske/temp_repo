@@ -105,7 +105,7 @@ namespace _01_Scripts.Gameplay
         
         private List<int> GetAffordableUpgradeIndices()
         {
-            int money = Bank.Instance.GetMoneyAmount();
+            ulong money = Bank.Instance.GetMoneyAmount();
 
             List<int> result = new List<int>();
             for (int i = 0; i < upgrades.Count; i++)

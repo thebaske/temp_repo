@@ -7,13 +7,20 @@ namespace _01_Scripts.Gameplay
 {
     public class BoosterUpgrade : UpgradeProgress
     {
-        public Action UsingBoosterEvent;
         [Header("Airborne Up Boost Timed")]
         [SerializeField] private float baseUpBoost;
         [SerializeField] private float upBoostPerLevel;
+        [Space]
+        [SerializeField] private float baseForwardBoost;
+        [SerializeField] private float forwardBoostPerLevel;
+        [Space]
         [SerializeField] private float baseUpBoostTime;
         [SerializeField] private float upBoostTimePerLevel;
-        public bool UsingBooster = false;
+        
+        public bool UsingBooster { get; private set; }
+        
+        public Action<bool> UsingBoosterEvent;
+        
         protected override void OnLevelChangedInternal()
         {
         }
@@ -47,12 +54,11 @@ namespace _01_Scripts.Gameplay
 
         public void Use()
         {
-            Vector3 force = new Vector3(0f, baseUpBoost + upBoostPerLevel * GetTotalLevels(), 0f);
             float duration = baseUpBoostTime + upBoostTimePerLevel * GetTotalLevels();
-            
+            Vector3 force = new Vector3(0f, baseUpBoost + upBoostPerLevel * GetTotalLevels(), baseForwardBoost + forwardBoostPerLevel * GetTotalLevels());
             Projectile.Instance.ApplyOutsideTimedForce(force, duration, ForceMode.Acceleration);
             UsingBooster = false;
-            UsingBoosterEvent?.Invoke();
+            UsingBoosterEvent?.Invoke(true);
             StartCoroutine(UsingBoosterWorker(duration));
 
         }
@@ -63,12 +69,11 @@ namespace _01_Scripts.Gameplay
             {
                 duration -= Time.deltaTime;
                 UsingBooster = true;
-                UsingBoosterEvent?.Invoke();
                 yield return null;
             }
 
             UsingBooster = false;
-            UsingBoosterEvent?.Invoke();
+            UsingBoosterEvent?.Invoke(false);
         }
     }
 }

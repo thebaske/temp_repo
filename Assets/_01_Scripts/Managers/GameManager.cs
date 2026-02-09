@@ -120,7 +120,12 @@ namespace _01_Scripts.Managers
 
         public void CallLevelFinished()
         {
-            OnLevelWon?.Invoke();
+            if (playFlowManagement != null)
+            {
+                playFlowManagement.SetState(PlayState.Finish);
+            }
+            
+            Projectile.Instance.SetToPassiveMode();
             
             Bank.Instance.ResetMoney();
             LevelLoaderManager.Instance.UnlockNextLevel();
@@ -130,6 +135,8 @@ namespace _01_Scripts.Managers
             
             Vector3 rewardSpawnPos = Projectile.Instance.GetRagdollRoot().transform.position;
 
+            OnLevelWon?.Invoke();
+            
             DOVirtual.DelayedCall(levelEndSpawnRewardDelay, () =>
             {
                 CurrencyCanvas.Instance.OpenPanel();
