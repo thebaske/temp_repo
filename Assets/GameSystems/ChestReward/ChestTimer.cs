@@ -5,6 +5,7 @@ using _01_Scripts.Managers;
 using BasicCore.BasicTools.DataCenter;
 using BasicTools.InjectorMaster; // Needed for Coroutines
 using Cinemachine;
+using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
@@ -43,12 +44,18 @@ namespace GameSystems.ChestReward
             if(chestButtonUI != null) chestButtonUI.SetActive(false);
             InjectorMaster.GetDependency<DataManager>(InjectDataManager);
             InjectorMaster.GetDependency<PlayFlowManagement>(InjectPlayFlow);
-            ActivateAppropriateChest();
+            ActivateAppropriateChest(LevelLoaderManager.Instance.CurrentLevel);
         }
 
-        private void ActivateAppropriateChest()
+        [SerializeField] private int testChestLevel;
+        [Button("TestLevel")]
+        private void TestChestLoop()
         {
-            int level = LevelLoaderManager.Instance.CurrentLevel;
+            ActivateAppropriateChest(testChestLevel);
+        }
+        private void ActivateAppropriateChest(int level)
+        {
+            
             ActivateDefault(true);
             for (int i = 0; i < topBottomPairs.Length; i++)
             {
@@ -57,7 +64,7 @@ namespace GameSystems.ChestReward
             }
             if (level > 1)
             {   
-                int counter = Mathf.Min(level - 1, topBottomPairs.Length - 1);
+                int counter = (int)Mathf.Repeat(level - 1, topBottomPairs.Length);
                 topBottomPairs[counter].bottomChest.SetActive(true);
                 topBottomPairs[counter].topChest.SetActive(true);
                 ActivateDefault(false);
@@ -290,8 +297,8 @@ namespace GameSystems.ChestReward
         [System.Serializable]
         private struct ChestTopBottomPair
         {
-            public GameObject topChest;
-            public GameObject bottomChest;
+            public MeshRenderer topChest;
+            public MeshRenderer bottomChest;
         }
     }
 }
