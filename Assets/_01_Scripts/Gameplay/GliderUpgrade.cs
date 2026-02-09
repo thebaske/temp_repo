@@ -10,9 +10,8 @@ namespace _01_Scripts.Gameplay
         [Header("Airborne Forward Boost")]
         [SerializeField][Tooltip("Default forward boost force amount")] private float airborneForwardBoost = 0.3f;
         [SerializeField][Tooltip("Forward boost amount per increment")] private float airborneBoostPerLevel = 0.5f;
-        [SerializeField][Tooltip("Forward boost reduction in % per upgrade lvl")][Range(0f, 100f)] private float forwardBoostReductionPercentPerLevel;
-        [SerializeField][Tooltip("Threshold value X upgrade lvl (For example 10 x glider lvl 5 = 50). If projectile moves above this speed forward boost reduction % will take effect")] private float forwardBoostReductionPercentThresholdPerLevel;
-
+        [SerializeField][Tooltip("X = level, Y = reduction percent (0..100)")] private AnimationCurve reductionCurve;
+        
         [Header("Uplift")]
         [SerializeField][Tooltip("Default up boost force amount")] private float baseLift;
         [SerializeField][Tooltip("Up boost amount per increment")] private float liftPerLevel;
@@ -92,9 +91,16 @@ namespace _01_Scripts.Gameplay
             return airborneForwardBoost + airborneBoostPerLevel * GetTotalLevels();
         }
         
-        public float GetForwardBoostReductionThreshold() => forwardBoostReductionPercentThresholdPerLevel * GetTotalLevels();
-        
-        public float GetForwardBoostReductionPercent() => forwardBoostReductionPercentPerLevel * GetTotalLevels();
+        /// <summary>
+        /// Returns reduction percent (0..100)
+        /// </summary>
+        public float GetForwardBoostReductionPercent()
+        {
+            int level = Mathf.Max(0, GetTotalLevels());
+
+            float percent = reductionCurve.Evaluate(level);
+            return Mathf.Clamp(percent, 0f, 100f);
+        }
 
         public float GetUplift() => baseLift + liftPerLevel * GetTotalLevels();
 
