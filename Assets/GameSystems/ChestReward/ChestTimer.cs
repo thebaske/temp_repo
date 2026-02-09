@@ -29,7 +29,8 @@ namespace GameSystems.ChestReward
         [SerializeField] private bool useAds;
         [SerializeField] private ulong initialRewardGiven;
         [SerializeField] private GraphicRaycaster graphicRaycaster;
-
+        [SerializeField] private MeshRenderer[] defaultTopAndBottom;
+        [SerializeField] private ChestTopBottomPair[] topBottomPairs;
         [SerializeField] private string defaultText = "OPEN";
 
         [SerializeField] private TMP_Text buttonText;
@@ -42,8 +43,38 @@ namespace GameSystems.ChestReward
             if(chestButtonUI != null) chestButtonUI.SetActive(false);
             InjectorMaster.GetDependency<DataManager>(InjectDataManager);
             InjectorMaster.GetDependency<PlayFlowManagement>(InjectPlayFlow);
+            ActivateAppropriateChest();
         }
 
+        private void ActivateAppropriateChest()
+        {
+            int level = LevelLoaderManager.Instance.CurrentLevel;
+            ActivateDefault(true);
+            for (int i = 0; i < topBottomPairs.Length; i++)
+            {
+                topBottomPairs[i].bottomChest.SetActive(false);
+                topBottomPairs[i].topChest.SetActive(false);
+            }
+            if (level > 1)
+            {   
+                int counter = Mathf.Min(level - 1, topBottomPairs.Length - 1);
+                topBottomPairs[counter].bottomChest.SetActive(true);
+                topBottomPairs[counter].topChest.SetActive(true);
+                ActivateDefault(false);
+            }
+            else
+            {
+                ActivateDefault(true);
+            }
+        }
+
+        private void ActivateDefault(bool value)
+        {
+            for (int d = 0; d < defaultTopAndBottom.Length; d++)
+            {
+                defaultTopAndBottom[d].enabled = value;
+            }
+        }
         private void InjectPlayFlow(PlayFlowManagement obj)
         {
             playFlow = obj;
@@ -254,6 +285,13 @@ namespace GameSystems.ChestReward
             
             if(chestButtonUI != null)
                 chestButtonUI.SetActive(true);
+        }
+
+        [System.Serializable]
+        private struct ChestTopBottomPair
+        {
+            public GameObject topChest;
+            public GameObject bottomChest;
         }
     }
 }
