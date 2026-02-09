@@ -41,15 +41,33 @@ namespace _01_Scripts.Managers
         {
             Projectile.Instance.groundRaycaster.OnSurfaceChanged += OnSurfaceChanged;
             Projectile.Instance.OnCrashed += OnCrashed;
+            
+            GameManager.Instance.OnLevelWon += OnLevelWon;
         }
 
         private void OnDestroy()
         {
-            Projectile.Instance.groundRaycaster.OnSurfaceChanged -= OnSurfaceChanged;
-            Projectile.Instance.OnCrashed -= OnCrashed;
+            if (Projectile.Instance != null)
+            {
+                Projectile.Instance.groundRaycaster.OnSurfaceChanged -= OnSurfaceChanged;
+                Projectile.Instance.OnCrashed -= OnCrashed;
+            }
+            
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.OnLevelWon -= OnLevelWon;
+            }
             
             airTimeText.DOKill();
             coinImg.DOKill();
+        }
+
+        private void OnLevelWon()
+        {
+            Projectile.Instance.groundRaycaster.OnSurfaceChanged -= OnSurfaceChanged;
+            Projectile.Instance.OnCrashed -= OnCrashed;
+            
+            GameManager.Instance.OnLevelWon -= OnLevelWon;
         }
 
         private void Update()

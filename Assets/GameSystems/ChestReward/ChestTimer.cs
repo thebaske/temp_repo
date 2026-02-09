@@ -5,6 +5,7 @@ using _01_Scripts.Managers;
 using BasicCore.BasicTools.DataCenter;
 using BasicTools.InjectorMaster; // Needed for Coroutines
 using Cinemachine;
+using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
@@ -29,7 +30,8 @@ namespace GameSystems.ChestReward
         [SerializeField] private bool useAds;
         [SerializeField] private ulong initialRewardGiven;
         [SerializeField] private GraphicRaycaster graphicRaycaster;
-
+        [SerializeField] private MeshRenderer[] defaultTopAndBottom;
+        [SerializeField] private ChestTopBottomPair[] topBottomPairs;
         [SerializeField] private string defaultText = "OPEN";
 
         [SerializeField] private TMP_Text buttonText;
@@ -42,8 +44,50 @@ namespace GameSystems.ChestReward
             if(chestButtonUI != null) chestButtonUI.SetActive(false);
             InjectorMaster.GetDependency<DataManager>(InjectDataManager);
             InjectorMaster.GetDependency<PlayFlowManagement>(InjectPlayFlow);
+            ActivateAppropriateChest(LevelLoaderManager.Instance.CurrentLevel);
         }
 
+        [SerializeField] private int testChestLevel;
+        [Button("TestLevel")]
+        private void TestChestLoop()
+        {
+            ActivateAppropriateChest(testChestLevel);
+        }
+        private void ActivateAppropriateChest(int level)
+        {
+            
+            ActivateDefault(true);
+            for (int i = 0; i < topBottomPairs.Length; i++)
+            {
+                if (topBottomPairs[i].bottomChest != null)
+                {
+                    topBottomPairs[i].bottomChest.enabled = false;
+                    topBottomPairs[i].topChest.enabled = false;
+                }
+            }
+            if (level > 1)
+            {   
+                int counter = (int)Mathf.Repeat(level - 1, topBottomPairs.Length);
+                if (topBottomPairs[counter].bottomChest != null)
+                {
+                    topBottomPairs[counter].bottomChest.enabled  = true;
+                    topBottomPairs[counter].topChest.enabled = true;
+                }
+                ActivateDefault(false);
+            }
+            else
+            {
+                ActivateDefault(true);
+            }
+        }
+
+        private void ActivateDefault(bool value)
+        {
+            for (int d = 0; d < defaultTopAndBottom.Length; d++)
+            {
+                defaultTopAndBottom[d].enabled = value;
+            }
+        }
         private void InjectPlayFlow(PlayFlowManagement obj)
         {
             playFlow = obj;
@@ -160,10 +204,14 @@ namespace GameSystems.ChestReward
 
             chestAnimation.SetBool("Open", true);
             StartChestCycle();
-            RewardSpawner.Instance.SpawnDefaultCoinReward(transform.position);
+            //RewardSpawner.Instance.SpawnDefaultCoinReward(transform.position);
             SoundManager.Instance.PlayChestOpenCoinsSfx();
         }
 
+        public void SpawnReward()
+        {
+            RewardSpawner.Instance.SpawnDefaultCoinReward(transform.position);
+        }
         private void ShowTrippleIt()
         {
             DDBDbug.LogCritical($"If add is available show tripple it, else show notification window");
@@ -250,6 +298,13 @@ namespace GameSystems.ChestReward
             
             if(chestButtonUI != null)
                 chestButtonUI.SetActive(true);
+        }
+
+        [System.Serializable]
+        private struct ChestTopBottomPair
+        {
+            public MeshRenderer topChest;
+            public MeshRenderer bottomChest;
         }
     }
 }
