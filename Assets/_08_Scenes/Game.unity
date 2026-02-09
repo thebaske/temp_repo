@@ -1882,7 +1882,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: baseUpBoostTime
-      value: 1
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: upBoostPerLevel
@@ -1890,7 +1890,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: baseForwardBoost
-      value: 80
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: basePriceMultiplier
@@ -1902,11 +1902,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: upBoostTimePerLevel
-      value: 0.2
+      value: 0.1
       objectReference: {fileID: 0}
     - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: forwardBoostPerLevel
-      value: 10
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: showcaseCamDoneDelay
@@ -2317,10 +2317,6 @@ PrefabInstance:
       value: 0.3
       objectReference: {fileID: 0}
     - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
-      propertyPath: forwardBoostReductionPercent
-      value: 50
-      objectReference: {fileID: 0}
-    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[0]
       value: 120.0
       objectReference: {fileID: 0}
@@ -2359,6 +2355,10 @@ PrefabInstance:
     - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[9]
       value: 619.0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.size
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[10]
@@ -2581,8 +2581,100 @@ PrefabInstance:
       value: 14.0M
       objectReference: {fileID: 0}
     - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
-      propertyPath: forwardBoostReductionPercentThresholdPerLevel
-      value: 3
+      propertyPath: forwardBoostReductionPercentPerLevel
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.data[0].time
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.data[1].time
+      value: 25.745155
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.data[2].time
+      value: 43.49722
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.data[3].time
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.data[1].value
+      value: 2.67468
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.data[2].value
+      value: 1.4158766
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.data[3].value
+      value: 0.6114068
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.data[0].inSlope
+      value: 0.47321373
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.data[1].inSlope
+      value: 0.2673388
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.data[2].inSlope
+      value: -0.11587527
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.data[3].inSlope
+      value: -0.12371166
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.data[0].outSlope
+      value: 0.47321373
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.data[1].inWeight
+      value: 0.2381345
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.data[1].outSlope
+      value: 0.2673388
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.data[2].inWeight
+      value: 0.33333334
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.data[2].outSlope
+      value: -0.11587527
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.data[3].inWeight
+      value: 0.33333334
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.data[3].outSlope
+      value: -0.12371166
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.data[1].outWeight
+      value: 0.0684241
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.data[2].outWeight
+      value: 0.19004613
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.data[1].tangentMode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.data[2].tangentMode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: reductionCurve.m_Curve.Array.data[3].tangentMode
+      value: 34
       objectReference: {fileID: 0}
     - target: {fileID: 7810843215862169025, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: dieCam
@@ -2634,7 +2726,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: basePriceMultiplier
-      value: 1.2
+      value: 1.16
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: multiplierIncrement
@@ -2642,263 +2734,263 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[0]
-      value: 240.0
+      value: 232.0
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[1]
-      value: 288.0
+      value: 269.0
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[2]
-      value: 346.0
+      value: 312.0
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[3]
-      value: 415.0
+      value: 362.0
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[4]
-      value: 498.0
+      value: 420.0
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[5]
-      value: 597.0
+      value: 487.0
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[6]
-      value: 717.0
+      value: 565.0
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[7]
-      value: 860.0
+      value: 656.0
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[8]
-      value: 1.0K
+      value: 761.0
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[9]
-      value: 1.2K
+      value: 882.0
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[10]
-      value: 1.5K
+      value: 1.0K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[11]
-      value: 1.8K
+      value: 1.2K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[12]
-      value: 2.1K
+      value: 1.4K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[13]
-      value: 2.6K
+      value: 1.6K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[14]
-      value: 3.1K
+      value: 1.9K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[15]
-      value: 3.7K
+      value: 2.2K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[16]
-      value: 4.4K
+      value: 2.5K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[17]
-      value: 5.3K
+      value: 2.9K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[18]
-      value: 6.4K
+      value: 3.4K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[19]
-      value: 7.7K
+      value: 3.9K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[20]
-      value: 9.2K
+      value: 4.5K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[21]
-      value: 11.0K
+      value: 5.2K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[22]
-      value: 13.2K
+      value: 6.1K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[23]
-      value: 15.9K
+      value: 7.0K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[24]
-      value: 19.1K
+      value: 8.2K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[25]
-      value: 22.9K
+      value: 9.5K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[26]
-      value: 27.5K
+      value: 11.0K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[27]
-      value: 33.0K
+      value: 12.8K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[28]
-      value: 39.6K
+      value: 14.8K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[29]
-      value: 47.5K
+      value: 17.2K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[30]
-      value: 57.0K
+      value: 19.9K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[31]
-      value: 68.4K
+      value: 23.1K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[32]
-      value: 82.0K
+      value: 26.8K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[33]
-      value: 98.4K
+      value: 31.1K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[34]
-      value: 118.1K
+      value: 36.1K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[35]
-      value: 141.8K
+      value: 41.8K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[36]
-      value: 170.1K
+      value: 48.5K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[37]
-      value: 204.1K
+      value: 56.3K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[38]
-      value: 245.0K
+      value: 65.3K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[39]
-      value: 294.0K
+      value: 75.7K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[40]
-      value: 352.7K
+      value: 87.9K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[41]
-      value: 423.3K
+      value: 101.9K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[42]
-      value: 508.0K
+      value: 118.2K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[43]
-      value: 609.5K
+      value: 137.1K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[44]
-      value: 731.5K
+      value: 159.1K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[45]
-      value: 877.7K
+      value: 184.5K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[46]
-      value: 1.1M
+      value: 214.1K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[47]
-      value: 1.3M
+      value: 248.3K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[48]
-      value: 1.5M
+      value: 288.1K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[49]
-      value: 1.8M
+      value: 334.1K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[50]
-      value: 2.2M
+      value: 387.6K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[51]
-      value: 2.6M
+      value: 449.6K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[52]
-      value: 3.1M
+      value: 521.6K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[53]
-      value: 3.8M
+      value: 605.0K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[54]
-      value: 4.5M
+      value: 701.8K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[55]
-      value: 5.4M
+      value: 814.1K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[56]
-      value: 6.5M
+      value: 944.4K
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[57]
-      value: 7.8M
+      value: 1.1M
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[58]
-      value: 9.4M
+      value: 1.3M
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[59]
-      value: 11.3M
+      value: 1.5M
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[60]
-      value: 13.5M
+      value: 1.7M
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[61]
-      value: 16.2M
+      value: 2.0M
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[62]
-      value: 19.5M
+      value: 2.3M
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[63]
-      value: 23.4M
+      value: 2.7M
       objectReference: {fileID: 0}
     - target: {fileID: 8370875380357759935, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[64]
-      value: 28.0M
+      value: 3.1M
       objectReference: {fileID: 0}
     - target: {fileID: 8490287968754561570, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3080,6 +3172,18 @@ PrefabInstance:
     - target: {fileID: 833784335683524395, guid: f3fcc76c48f18bb4f9f0b32a144b87a4, type: 3}
       propertyPath: m_Name
       value: UI
+      objectReference: {fileID: 0}
+    - target: {fileID: 1070999939421995206, guid: f3fcc76c48f18bb4f9f0b32a144b87a4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 5155209828914433388}
+    - target: {fileID: 1070999939421995206, guid: f3fcc76c48f18bb4f9f0b32a144b87a4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ToggleWindow
+      objectReference: {fileID: 0}
+    - target: {fileID: 1070999939421995206, guid: f3fcc76c48f18bb4f9f0b32a144b87a4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: _01_Scripts.Ui.DisplayDebugStats, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 1263220673539026147, guid: f3fcc76c48f18bb4f9f0b32a144b87a4, type: 3}
       propertyPath: bank
@@ -3421,6 +3525,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1116800799660331894}
+    - target: {fileID: 7968017416067254197, guid: f3fcc76c48f18bb4f9f0b32a144b87a4, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8448728569041128073, guid: f3fcc76c48f18bb4f9f0b32a144b87a4, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -3494,6 +3602,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b9be31202229ea34f99d5b633a16ee9c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &5155209828914433388 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3927059779152783125, guid: f3fcc76c48f18bb4f9f0b32a144b87a4, type: 3}
+  m_PrefabInstance: {fileID: 5155209828914433385}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23060845a6880a0439de8edc68633308, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &5417007585482397116 stripped
