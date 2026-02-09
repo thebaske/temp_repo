@@ -26,51 +26,20 @@ namespace GameSystems.SlingShot
         [SerializeField] private Projectile projectile;
 
         [Header("Slingshot - Launch Power")]
-        [Tooltip("Base launch power at level 0")]
+        
         [SerializeField] private float launchPowerBase = 1f;
-        [Tooltip("Power added per upgrade level")]
+        
         [SerializeField] private float launchPowerMultiplier = 2f;
 
-        [Header("Glider - Air Drop Rate (Lower = Better)")]
-        [Tooltip("Base downward force at level 0")]
-        [SerializeField] private float airDropBase = 2f;
-        [Tooltip("Drop rate reduction per level (subtracted)")]
-        [SerializeField] private float airDropMultiplier = 0.4f;
-        [Tooltip("Minimum drop rate (cannot go below this)")]
-        [SerializeField] private float airDropMin = 0.5f;
-
-        [Header("Board - Velocity Spend Rate (Lower = Better)")]
-        [Tooltip("Base velocity spend on ground at level 0")]
-        [SerializeField] private float velocitySpendBase = 3f;
-        [Tooltip("Spend rate reduction per level (subtracted)")]
-        [SerializeField] private float velocitySpendMultiplier = 0.4f;
-        [Tooltip("Minimum spend rate")]
-        [SerializeField] private float velocitySpendMin = 0.5f;
-
-        [Header("Board - Water Multiplier (Lower = Better)")]
-        [Tooltip("Base water velocity multiplier at level 0")]
-        [SerializeField] private float waterSpendBase = 0.8f;
-        [Tooltip("Multiplier reduction per level (subtracted)")]
-        [SerializeField] private float waterSpendMultiplier = 0.05f;
-        [Tooltip("Minimum water multiplier")]
-        [SerializeField] private float waterSpendMin = 0.3f;
-
-        [Header("Board - Sand Multiplier (Lower = Better)")]
-        [Tooltip("Base sand velocity multiplier at level 0")]
-        [SerializeField] private float sandSpendBase = 2.5f;
-        [Tooltip("Multiplier reduction per level (subtracted)")]
-        [SerializeField] private float sandSpendMultiplier = 0.15f;
-        [Tooltip("Minimum sand multiplier")]
-        [SerializeField] private float sandSpendMin = 1.1f;
-
-        [Header("Board - Uphill Slope (Lower = Better)")]
-        [Tooltip("Base uphill penalty multiplier at level 0")]
-        [SerializeField] private float uphillSpendBase = 2f;
-        [Tooltip("Penalty reduction per level (subtracted)")]
-        [SerializeField] private float uphillSpendMultiplier = 0.1f;
-        [Tooltip("Minimum uphill penalty")]
-        [SerializeField] private float uphillSpendMin = 1.1f;
-
+        [Header("Min value is at max level - least influence on initial speed, max value is at start")] 
+        [SerializeField]
+        private MinMaxValues airDrop;
+        [SerializeField]private MinMaxValues velocitySpendBase;
+        [SerializeField]private MinMaxValues waterSpendBase;
+        [SerializeField]private MinMaxValues sandSpendBase;
+        [SerializeField]private MinMaxValues uphillSpendBase;
+      
+      
         private void OnEnable()
         {
             InjectorMaster.GetDependency<FinishLine>(InjectFinishLine);
@@ -96,7 +65,7 @@ namespace GameSystems.SlingShot
         /// </summary>
         public float GetLaunchPower()
         {
-            return launchPowerBase + (slingShotUpgrade.CurrentLevel * launchPowerMultiplier);
+            return launchPowerBase + (slingShotUpgrade.GetTotalLevels() * launchPowerMultiplier);
         }
 
         /// <summary>
@@ -107,7 +76,8 @@ namespace GameSystems.SlingShot
         public float GetAirborneDropForce()
         {
             int max = glider.GetMaxLevel();
-            return BTools.RemapValues(0, max, airDropBase, airDropMin, max);
+            int currentLevel = glider.GetTotalLevels();
+            return BTools.RemapValues(0, max, airDrop.MaxValue, airDrop.MinValue, currentLevel);
             //return Mathf.Max(airDropMin, airDropBase - (glider.CurrentLevel * airDropMultiplier));
         }
 
@@ -119,7 +89,8 @@ namespace GameSystems.SlingShot
         public float GetBaseVelocitySpendRate()
         {
             int max = boardUpgrade.GetMaxLevel();
-            return BTools.RemapValues(0, max, velocitySpendBase, velocitySpendMin, max);
+            int currentLevel = boardUpgrade.GetTotalLevels();
+            return BTools.RemapValues(0, max, velocitySpendBase.MaxValue, velocitySpendBase.MinValue, currentLevel);
             //return Mathf.Max(velocitySpendMin, velocitySpendBase - (boardUpgrade.CurrentLevel * velocitySpendMultiplier));
         }
 
@@ -132,7 +103,8 @@ namespace GameSystems.SlingShot
         public float GetWaterSpendRate()
         {
             int max = boardUpgrade.GetMaxLevel();
-            return BTools.RemapValues(0, max, waterSpendBase, waterSpendMin, max);
+            int currentLevel = boardUpgrade.GetTotalLevels();
+            return BTools.RemapValues(0, max, waterSpendBase.MaxValue, waterSpendBase.MinValue, currentLevel);
             //return Mathf.Max(waterSpendMin, waterSpendBase - (boardUpgrade.CurrentLevel * waterSpendMultiplier));
         }
 
@@ -146,7 +118,8 @@ namespace GameSystems.SlingShot
         {
             
             int max = boardUpgrade.GetMaxLevel();
-            return BTools.RemapValues(0, max, sandSpendBase, sandSpendMin, max);
+            int currentLevel = boardUpgrade.GetTotalLevels();
+            return BTools.RemapValues(0, max, sandSpendBase.MaxValue, sandSpendBase.MinValue, currentLevel);
             //return Mathf.Max(sandSpendMin, sandSpendBase - (boardUpgrade.CurrentLevel * sandSpendMultiplier));
         }
 
@@ -158,8 +131,25 @@ namespace GameSystems.SlingShot
         public float GetUphillSlopeRate()
         {
             int max = boardUpgrade.GetMaxLevel();
-            return BTools.RemapValues(0, max, uphillSpendBase, uphillSpendMin, max);
+            int currentLevel = boardUpgrade.GetTotalLevels();
+            return BTools.RemapValues(0, max, uphillSpendBase.MaxValue, uphillSpendBase.MinValue, currentLevel);
             //return Mathf.Max(uphillSpendMin, uphillSpendBase - (boardUpgrade.CurrentLevel * uphillSpendMultiplier));
+        }
+
+        [System.Serializable]
+        public struct MinMaxValues
+        {
+            public AnimationCurve valuePropagation;
+            public float MaxValue;
+            public float MinValue;
+
+            public float GetPropagationValue(int level, int levelMax)
+            {
+                float remapped = BTools.RemapValues(0, levelMax, 0f, 1f, level);
+                float propagation = valuePropagation.Evaluate(remapped);
+                return BTools.RemapValues(0f, 1f, MaxValue, MinValue, propagation);
+
+            }
         }
     }
 }
