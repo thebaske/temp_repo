@@ -1,5 +1,6 @@
 using System;
 using _01_Scripts.Gameplay;
+using BasicTools;
 using BasicTools.InjectorMaster;
 using GameSystems.LevelBoundingBox;
 using Unity.VisualScripting;
@@ -105,7 +106,9 @@ namespace GameSystems.SlingShot
         /// </summary>
         public float GetAirborneDropForce()
         {
-            return Mathf.Max(airDropMin, airDropBase - (glider.CurrentLevel * airDropMultiplier));
+            int max = glider.GetMaxLevel();
+            return BTools.RemapValues(0, max, airDropBase, airDropMin, max);
+            //return Mathf.Max(airDropMin, airDropBase - (glider.CurrentLevel * airDropMultiplier));
         }
 
         /// <summary>
@@ -115,7 +118,9 @@ namespace GameSystems.SlingShot
         /// </summary>
         public float GetBaseVelocitySpendRate()
         {
-            return Mathf.Max(velocitySpendMin, velocitySpendBase - (boardUpgrade.CurrentLevel * velocitySpendMultiplier));
+            int max = boardUpgrade.GetMaxLevel();
+            return BTools.RemapValues(0, max, velocitySpendBase, velocitySpendMin, max);
+            //return Mathf.Max(velocitySpendMin, velocitySpendBase - (boardUpgrade.CurrentLevel * velocitySpendMultiplier));
         }
 
         /// <summary>
@@ -126,7 +131,9 @@ namespace GameSystems.SlingShot
         /// </summary>
         public float GetWaterSpendRate()
         {
-            return Mathf.Max(waterSpendMin, waterSpendBase - (boardUpgrade.CurrentLevel * waterSpendMultiplier));
+            int max = boardUpgrade.GetMaxLevel();
+            return BTools.RemapValues(0, max, waterSpendBase, waterSpendMin, max);
+            //return Mathf.Max(waterSpendMin, waterSpendBase - (boardUpgrade.CurrentLevel * waterSpendMultiplier));
         }
 
         /// <summary>
@@ -138,7 +145,9 @@ namespace GameSystems.SlingShot
         public float GetSandSpendRate()
         {
             
-            return Mathf.Max(sandSpendMin, sandSpendBase - (boardUpgrade.CurrentLevel * sandSpendMultiplier));
+            int max = boardUpgrade.GetMaxLevel();
+            return BTools.RemapValues(0, max, sandSpendBase, sandSpendMin, max);
+            //return Mathf.Max(sandSpendMin, sandSpendBase - (boardUpgrade.CurrentLevel * sandSpendMultiplier));
         }
 
         /// <summary>
@@ -148,7 +157,9 @@ namespace GameSystems.SlingShot
         /// </summary>
         public float GetUphillSlopeRate()
         {
-            return Mathf.Max(uphillSpendMin, uphillSpendBase - (boardUpgrade.CurrentLevel * uphillSpendMultiplier));
+            int max = boardUpgrade.GetMaxLevel();
+            return BTools.RemapValues(0, max, uphillSpendBase, uphillSpendMin, max);
+            //return Mathf.Max(uphillSpendMin, uphillSpendBase - (boardUpgrade.CurrentLevel * uphillSpendMultiplier));
         }
     }
 }
