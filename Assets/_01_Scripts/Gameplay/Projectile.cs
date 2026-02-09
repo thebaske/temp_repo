@@ -62,7 +62,8 @@ namespace _01_Scripts.Gameplay
         [TrackValue] public float HorizontalInput { get; private set; }
         [TrackValue] public Vector3 CurrentMovementForce { get; private set; }
         public bool IsControlTaken => _controlTaken;
-
+        [SerializeField] bool _usePassiveMode = true;
+        [SerializeField] private Vector3 _passiveMovementVelocity;
         public GroundRaycaster groundRaycaster;
 
         public ProjectileAnimationSwitcher projectileAnimationSwitcher;
@@ -211,19 +212,19 @@ namespace _01_Scripts.Gameplay
             ProjectileVelocity = _rb.velocity;
             ProjectileVelocityMagnitude = _rb.velocity.magnitude;
             RagdollVelocity = ragdollRootRb.velocity.magnitude;
-
+            
             float rbYVelocity = _rb.velocity.y;
             float deltaY = rbYVelocity - _lastRbYUpVelocity;
-
+            
             if (rbYVelocity < _rbYVelocityMinBeforeCollision)
                 _rbYVelocityMinBeforeCollision = rbYVelocity;
-
+            
             if (!_rbYVelocityUp && deltaY > upVelocityChangeForBumpAnim)
             {
                 _rbYVelocityUp = true;
                 _rbYVelocityMinBeforeCollision = 0f;
             }
-
+            
             _lastRbYUpVelocity = Mathf.Max(rbYVelocity, 0);
             if (HasCrashed)
             {
@@ -232,7 +233,7 @@ namespace _01_Scripts.Gameplay
                     _hasStoppedAfterCrash = true;
                     OnCrashStopped?.Invoke();
                 }
-
+            
                 return;
             }
 
@@ -300,8 +301,8 @@ namespace _01_Scripts.Gameplay
             HorizontalInput = deltaX / maxDragDistance;
             HorizontalInput = Mathf.Clamp(HorizontalInput, -1f, 1f);
 
-            Vector3 force = new Vector3(HorizontalInput * ProjectileVelocity.z * moveHorizontalStrength, 0f, 0f);
-            _rb.AddForce(force, ForceMode.Acceleration);
+            // Vector3 force = new Vector3(HorizontalInput * ProjectileVelocity.z * moveHorizontalStrength, 0f, 0f);
+            // _rb.AddForce(force, ForceMode.Acceleration);
 
             // 2) Turn around Y only (like a plane)
             float turnAmount = HorizontalInput * turnStrength * Time.fixedDeltaTime;
@@ -339,7 +340,13 @@ namespace _01_Scripts.Gameplay
             Vector3 baseForward = transform.forward;
             baseForward.y = 0f;
             baseForward.Normalize();
-
+            if (_usePassiveMode)
+            {
+                Vector3 pasiveForce = _passiveMovementVelocity;
+                _rb.AddForce(pasiveForce, ForceMode.Acceleration);
+                _rb.velocity = Vector3.ClampMagnitude(_rb.velocity, velocityHeightPredictor.VelocityCapacity());
+                return;
+            }
             // Calculate target steering angle based on input
             float targetSteeringAngle = _currentSteeringAngle; // Default to current angle (freeze when not controlling)
             if (_controlTaken && Mathf.Abs(HorizontalInput) > 0.01f)
@@ -378,11 +385,13 @@ namespace _01_Scripts.Gameplay
             // Clamp velocity using velocity capacity from VelocityHeightPredictor
             // This capacity is spent based on terrain (sand/water/slope) and board upgrade level
             _rb.velocity = Vector3.ClampMagnitude(_rb.velocity, velocityHeightPredictor.VelocityCapacity());
+            //_rb.velocity = transform.forward * velocityHeightPredictor.VelocityCapacity();
         }
         
         public void LaunchProjectile(Vector3 force)
         {
             if (IsLaunched) return;
+            projectileCollider.enabled = false;
             launchTimeStamp = Time.time;
             IsLaunched = true;
             SetToKinematic(false);
@@ -395,6 +404,11 @@ namespace _01_Scripts.Gameplay
             OnLaunched?.Invoke();
             DOVirtual.DelayedCall(flyCamActivateDelayAfterLaunch, () => { CamController.Instance.UseFlyCam(); }, false)
                 .SetLink(gameObject);
+            DOVirtual.DelayedCall(2f, () =>
+            {
+                projectileCollider.enabled = true;
+            });
+
         }
 
         public void ApplyOutsideForce(Vector3 force, ForceMode forceMode = ForceMode.Impulse)
@@ -454,7 +468,12 @@ namespace _01_Scripts.Gameplay
                 StartCoroutine(UpliftRoutine());
             }
         }
-
+        public void SetToPassiveMode()
+        {
+            _usePassiveMode = true;
+            projectileCollider.enabled = false;
+            _passiveMovementVelocity = _rb.velocity;
+        }
         private IEnumerator UpliftRoutine()
         {
             Vector3 initialVelocity = _rb.velocity;

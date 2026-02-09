@@ -73,10 +73,10 @@ namespace GameSystems.SlingShot
 
         void FixedUpdate()
         {
-            if (!myProjectile.IsLaunched || myProjectile.HasCrashed) return;
             
             DetectSurface();
             CalculateSlope();
+            if (!myProjectile.IsLaunched || myProjectile.HasCrashed) return;
             SpendVelocityCapacity();
             ApplySlopeVelocityBonus();
         }
@@ -124,7 +124,6 @@ namespace GameSystems.SlingShot
                 currentSlopeAngle = 0f;
                 return;
             }
-            
             Vector3 flatDir = new Vector3(rb.velocity.x, 0, rb.velocity.z).normalized;
             Vector3 aheadPoint = transform.position + flatDir * slopeDetectionDistance;
             

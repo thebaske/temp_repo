@@ -80,8 +80,11 @@ namespace _01_Scripts.Managers
             _isDisplaying = false;
             _airTime = 0f;
 
-            StopDelayCoroutine();
-            _delayCoroutine = StartCoroutine(DisplayAfterDelay());
+            if (gameObject.activeSelf)
+            {
+                StopDelayCoroutine();
+                _delayCoroutine = StartCoroutine(DisplayAfterDelay());
+            }
         }
 
         public void StopDisplay()
