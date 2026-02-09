@@ -1,6 +1,7 @@
 using System;
 using DG.Tweening;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace _01_Scripts.Gameplay
 {
@@ -13,9 +14,11 @@ namespace _01_Scripts.Gameplay
             myCollider.enabled = false;
         }
 
-        public void MoveUpAndEnableCollider(float upDistance, float upDuration, Ease upEase)
+        public void MoveUpAndEnableCollider(Vector3 moveOffset, float upDuration, Ease upEase)
         {
-            transform.DOMoveY(transform.position.y + upDistance, upDuration)
+            Vector3 pos = transform.position + moveOffset;
+            
+            transform.DOMove(pos, upDuration)
                 .SetEase(upEase)
                 .SetLink(gameObject)
                 .OnComplete(() =>  myCollider.enabled = true);

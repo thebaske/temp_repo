@@ -208,14 +208,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 57163d90ddbff6d4a9c68e48f92652f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  coinToSpawn: {fileID: 6317770375138070230, guid: c0d9428ea61d99648b367884914967da, type: 3}
-  gemToSpawn: {fileID: 7245615401572836147, guid: db445473c8d16944484e065cc928a390, type: 3}
-  noOfCoinsToSpawn: 30
-  noOfGemsToSpawn: 10
-  delayBetweenSpawns: 0.1
-  spawnMoveUpDistance: 5
-  spawnMoveUpDuration: 0.2
-  spawnMoveUpEase: 6
   moveToUiDuration: 0.5
   movetoUiEase: 4
 --- !u!1 &1463529023863975757
@@ -686,6 +678,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slingshotController: {fileID: 0}
   rewardSpawner: {fileID: 4787538286285161586}
+  crashCoinReward: {fileID: 11400000, guid: 3296f1fd55518e14bb197588bf438f1e, type: 2}
+  crashGemReward: {fileID: 11400000, guid: ee4b8f4342e872d439eca49e407a93cf, type: 2}
+  levelWonGemReward: {fileID: 11400000, guid: 953eccbd7bc50d947b08b00265659dec, type: 2}
   rewardPerMeter: 1
   launchControlsDelay: 1
   premiumCurrencyRewardChance: 30
