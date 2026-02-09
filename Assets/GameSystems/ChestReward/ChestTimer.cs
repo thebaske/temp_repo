@@ -59,14 +59,20 @@ namespace GameSystems.ChestReward
             ActivateDefault(true);
             for (int i = 0; i < topBottomPairs.Length; i++)
             {
-                topBottomPairs[i].bottomChest.SetActive(false);
-                topBottomPairs[i].topChest.SetActive(false);
+                if (topBottomPairs[i].bottomChest != null)
+                {
+                    topBottomPairs[i].bottomChest.enabled = false;
+                    topBottomPairs[i].topChest.enabled = false;
+                }
             }
             if (level > 1)
             {   
                 int counter = (int)Mathf.Repeat(level - 1, topBottomPairs.Length);
-                topBottomPairs[counter].bottomChest.SetActive(true);
-                topBottomPairs[counter].topChest.SetActive(true);
+                if (topBottomPairs[counter].bottomChest != null)
+                {
+                    topBottomPairs[counter].bottomChest.enabled  = true;
+                    topBottomPairs[counter].topChest.enabled = true;
+                }
                 ActivateDefault(false);
             }
             else
