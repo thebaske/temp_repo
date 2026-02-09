@@ -25,6 +25,7 @@ namespace GameSystems.SlingShot
         [Tooltip("Slope detection distance")]
         public float slopeDetectionDistance = 3f;
 
+        [SerializeField] private float heightFloatOffset;
         [Header("Velocity Preservation Curve")]
         [Tooltip(
             "Curve defining how velocity preservation changes based on current speed.\nX: Velocity ratio (0-1, where 1 = initial launch speed)\nY: Preservation coefficient (1 = normal spend, 0 = max spend)\nExample: At high speed (X=1), Y should be ~1 (preserve well). At low speed (X=0.1), Y should be ~0.2 (spend fast)")]
@@ -109,7 +110,7 @@ namespace GameSystems.SlingShot
 
             // 1. Get current speed to preserve it later
             float currentSpeed = rb.velocity.magnitude;
-            if (currentSpeed < 0.01f) return;
+            //if (currentSpeed < 0.01f) return;
 
             // 2. Raycast 1: Directly below the object to find the start of the slope
             RaycastHit currentPosHit;
@@ -136,7 +137,8 @@ namespace GameSystems.SlingShot
 
                 // Redirect velocity along this slope, strictly preserving magnitude
                 rb.velocity = slopeDirection * currentSpeed;
-
+                rb.transform.position = new Vector3(rb.transform.position.x, currentPosHit.point.y + heightFloatOffset,
+                    rb.transform.position.z);
                 // Debug visualization
                 Debug.DrawLine(currentPosHit.point, forwardPosHit.point, Color.green * 50, 10f);
             }
