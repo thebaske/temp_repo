@@ -10,8 +10,8 @@ namespace _01_Scripts.Gameplay
         [Header("Airborne Forward Boost")]
         [SerializeField][Tooltip("Default forward boost force amount")] private float airborneForwardBoost = 0.3f;
         [SerializeField][Tooltip("Forward boost amount per increment")] private float airborneBoostPerLevel = 0.5f;
-        [SerializeField][Tooltip("Forward boost reduction in % when projectile is going slow")] private float forwardBoostReductionPercent;
-        [SerializeField][Tooltip("Threshold value X upgrade level (For example 10 x glider lvl 5 = 50) bellow which forward boost reduction % will take effect")] private float forwardBoostReductionPercentThresholdPerLevel;
+        [SerializeField][Tooltip("Forward boost reduction in % per upgrade lvl")][Range(0f, 100f)] private float forwardBoostReductionPercentPerLevel;
+        [SerializeField][Tooltip("Threshold value X upgrade lvl (For example 10 x glider lvl 5 = 50). If projectile moves above this speed forward boost reduction % will take effect")] private float forwardBoostReductionPercentThresholdPerLevel;
 
         [Header("Uplift")]
         [SerializeField][Tooltip("Default up boost force amount")] private float baseLift;
@@ -94,7 +94,7 @@ namespace _01_Scripts.Gameplay
         
         public float GetForwardBoostReductionThreshold() => forwardBoostReductionPercentThresholdPerLevel * GetTotalLevels();
         
-        public float GetForwardBoostReductionPercent() => forwardBoostReductionPercent / 100f;
+        public float GetForwardBoostReductionPercent() => forwardBoostReductionPercentPerLevel * GetTotalLevels();
 
         public float GetUplift() => baseLift + liftPerLevel * GetTotalLevels();
 

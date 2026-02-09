@@ -2581,6 +2581,10 @@ PrefabInstance:
       value: 14.0M
       objectReference: {fileID: 0}
     - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: forwardBoostReductionPercentPerLevel
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496231317478387957, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: forwardBoostReductionPercentThresholdPerLevel
       value: 3
       objectReference: {fileID: 0}
@@ -3081,6 +3085,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: UI
       objectReference: {fileID: 0}
+    - target: {fileID: 1070999939421995206, guid: f3fcc76c48f18bb4f9f0b32a144b87a4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 5155209828914433388}
+    - target: {fileID: 1070999939421995206, guid: f3fcc76c48f18bb4f9f0b32a144b87a4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ToggleWindow
+      objectReference: {fileID: 0}
+    - target: {fileID: 1070999939421995206, guid: f3fcc76c48f18bb4f9f0b32a144b87a4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: _01_Scripts.Ui.DisplayDebugStats, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 1263220673539026147, guid: f3fcc76c48f18bb4f9f0b32a144b87a4, type: 3}
       propertyPath: bank
       value: 
@@ -3421,6 +3437,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1116800799660331894}
+    - target: {fileID: 7968017416067254197, guid: f3fcc76c48f18bb4f9f0b32a144b87a4, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8448728569041128073, guid: f3fcc76c48f18bb4f9f0b32a144b87a4, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -3494,6 +3514,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b9be31202229ea34f99d5b633a16ee9c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &5155209828914433388 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3927059779152783125, guid: f3fcc76c48f18bb4f9f0b32a144b87a4, type: 3}
+  m_PrefabInstance: {fileID: 5155209828914433385}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23060845a6880a0439de8edc68633308, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &5417007585482397116 stripped

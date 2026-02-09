@@ -15,7 +15,6 @@ namespace _01_Scripts.Ui
         [Header("UI")] 
         [SerializeField] private TMP_Text text;
         [SerializeField] private RectTransform background;
-        [SerializeField] private GameObject statsButton;
     
         [Header("Layout")] 
         [SerializeField] private Vector2 padding;
@@ -43,10 +42,9 @@ namespace _01_Scripts.Ui
             text.fontSize = fontSize;
         }
 
-        public void ShowWindow(bool state)
+        public void ToggleWindow()
         {
-            statsButton.SetActive(!state);
-            background.gameObject.SetActive(state);
+            background.gameObject.SetActive(!background.gameObject.activeSelf);
         }
 
         public void ShowText(
@@ -136,6 +134,9 @@ namespace _01_Scripts.Ui
                 text.text,
                 maxWidth,
                 Mathf.Infinity);
+            
+            preferred.x = Mathf.Max(preferred.x, 50f);
+            preferred.y = Mathf.Max(preferred.y, 50f);
 
             text.rectTransform.sizeDelta = preferred;
             background.sizeDelta = preferred + padding * 2f;
