@@ -167,6 +167,11 @@ namespace _01_Scripts.Gameplay
             
             return CurrentTier * maxLevelsPerTier + CurrentLevel;
         }
+
+        public int GetMaxLevel()
+        {
+            return maxLevelsPerTier * tiers.Length;
+        }
         
         public Sprite GetIcon()
         {
