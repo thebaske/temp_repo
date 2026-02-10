@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using _01_Scripts.Gameplay;
 //using Tabtale.TTPlugins;
 using UnityEngine;
 
@@ -69,22 +71,70 @@ namespace _01_Scripts.Managers
           //  TTPGameProgression.FirebaseEvents.MissionFailed(parameters);
         }
 
+        // Current game level - We have level 1 or level 2 for now
+        private int _currentLevel;
+        private int _currentStep;
+
+        private bool _hasStarted;
+        
         public void CallGameStart()
         {
-            int mojlevel = PlayerPrefs.GetInt("mojLevel", 1);
+            _currentLevel = LevelLoaderManager.Instance.CurrentLevel;
+            _currentStep = 0;
+            LevelStarted(_currentLevel, _currentStep);
+
+            _hasStarted = true;
+
+            /*int mojlevel = PlayerPrefs.GetInt("mojLevel", 1);
             CallLevelStarted(mojlevel);
-            Debug.Log("#analytics Game Start mojlevel " + mojlevel);
+            Debug.Log("#analytics Game Start mojlevel " + mojlevel);*/
         }
 
+        private void Update()
+        {
+            if (!_hasStarted) return;
+            
+            TrackLevelPercent();
+        }
+
+        private void TrackLevelPercent()
+        {
+            int currentPercent = Mathf.FloorToInt(DistanceTracker.Instance.CurrentPercent);
+
+            // Convert percent to 10% step (0, 10, 20, ...)
+            int newStep = (currentPercent / 10) * 10;
+
+            // No change
+            if (newStep <= _currentStep)
+                return;
+
+            // Complete previous step
+            LevelCompleted(_currentLevel, _currentStep);
+
+            // Start new step
+            _currentStep = newStep;
+            LevelStarted(_currentLevel, _currentStep);
+        }
+        
         public void CallGameEnd()
         {
-            int mojlevel = PlayerPrefs.GetInt("mojLevel", 1);
+            /*int mojlevel = PlayerPrefs.GetInt("mojLevel", 1);
 
             Debug.Log("#analytics Game End mojlevel " + mojlevel);
             CallLevelCompleted(mojlevel);
             mojlevel++;
-            PlayerPrefs.SetInt("mojLevel", mojlevel);
+            PlayerPrefs.SetInt("mojLevel", mojlevel);*/
             
+        }
+
+        private void LevelStarted(int level, int percent)
+        {
+            Debug.Log($"LevelStarted_{level}_{percent}");
+        }
+        
+        private void LevelCompleted(int level, int percent)
+        {
+            Debug.Log($"LevelCompleted_{level}_{percent}");
         }
     }
 }
