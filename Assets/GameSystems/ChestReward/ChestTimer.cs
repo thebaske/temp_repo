@@ -70,20 +70,12 @@ namespace GameSystems.ChestReward
             ActivateDefault(true);
             for (int i = 0; i < topBottomPairs.Length; i++)
             {
-                if (topBottomPairs[i].bottomChest != null)
-                {
-                    topBottomPairs[i].bottomChest.enabled = false;
-                    topBottomPairs[i].topChest.enabled = false;
-                }
+                topBottomPairs[i].ActivateChestPieces(false);
             }
             if (level > 1)
             {   
                 int counter = (int)Mathf.Repeat(level - 1, topBottomPairs.Length);
-                if (topBottomPairs[counter].bottomChest != null)
-                {
-                    topBottomPairs[counter].bottomChest.enabled  = true;
-                    topBottomPairs[counter].topChest.enabled = true;
-                }
+                topBottomPairs[counter].ActivateChestPieces(true);
                 ActivateDefault(false);
             }
             else
@@ -317,8 +309,15 @@ namespace GameSystems.ChestReward
         [System.Serializable]
         private struct ChestTopBottomPair
         {
-            public MeshRenderer topChest;
-            public MeshRenderer bottomChest;
+            public MeshRenderer[] chestPieces;
+            
+            public void ActivateChestPieces(bool value)
+            {
+                for (int i = 0; i < chestPieces.Length; i++)
+                {
+                    chestPieces[i].enabled = value;
+                }
+            }
         }
     }
 }

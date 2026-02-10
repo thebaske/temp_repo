@@ -161,7 +161,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 164911704564311777}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -4.2700195}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -3532,7 +3532,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   chestCoinReward: {fileID: 11400000, guid: 0ae5b8b41395b2b43a664a8dc4d575b6, type: 2}
-  chestIntervalDuration: 900
+  chestIntervalDuration: 5
   chestCamera: {fileID: 8259841816886420295}
   chestButtonUI: {fileID: 1294678529563693912}
   mainCam: {fileID: 0}
@@ -3549,13 +3549,15 @@ MonoBehaviour:
   - {fileID: 4726584022592670839}
   - {fileID: 2063819908183238185}
   topBottomPairs:
-  - topChest: {fileID: 5908836607986014912}
-    bottomChest: {fileID: 2323843545928671932}
-  - topChest: {fileID: 5908836607986014912}
-    bottomChest: {fileID: 2323843545928671932}
-  - topChest: {fileID: 5908836607986014912}
-    bottomChest: {fileID: 2323843545928671932}
+  - chestPieces:
+    - {fileID: 5908836607986014912}
+    - {fileID: 2323843545928671932}
+  - chestPieces:
+    - {fileID: 1960869894988137557}
+    - {fileID: 5908836607986014912}
+    - {fileID: 2323843545928671932}
   defaultText: OPEN
+  rewardGiven: {fileID: 8323866318325820799}
   buttonText: {fileID: 4358980703988243629}
   testChestLevel: 0
 --- !u!65 &6349044440519173277
@@ -5147,6 +5149,11 @@ PrefabInstance:
 --- !u!4 &827892791032512314 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 57984833a03502e419d5865ea9012f76, type: 3}
+  m_PrefabInstance: {fileID: 934494062619400401}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &1960869894988137557 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 57984833a03502e419d5865ea9012f76, type: 3}
   m_PrefabInstance: {fileID: 934494062619400401}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &3145582097932660834
