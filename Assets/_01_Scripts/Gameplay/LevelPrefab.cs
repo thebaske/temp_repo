@@ -1,18 +1,11 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
-public class LevelPrefab : MonoBehaviour
+namespace _01_Scripts.Gameplay
 {
-    // Start is called before the first frame update
-    void Start()
+    public class LevelPrefab : MonoBehaviour
     {
+        [SerializeField] private FinishLine finishLine;
         
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        public FinishLine GetFinishLine() => finishLine;
     }
 }

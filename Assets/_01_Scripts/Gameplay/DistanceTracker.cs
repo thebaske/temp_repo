@@ -16,8 +16,6 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private TMP_Text uiDistanceText;
         [SerializeField] private RectTransform bestDistanceStrip;
         [SerializeField] private Slider hudProgressSlider;
-        [SerializeField] private Transform startPoint;
-        [SerializeField] private Transform endPoint;
         [SerializeField] private Flag currentFlag;
         [SerializeField] private Flag bestFlag;
 
@@ -27,6 +25,7 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private float bestStripAnchorFromY;
         [SerializeField] private float bestStripAnchorToY;
 
+        private Transform _levelEndTrans;
         private Transform _projectileTrans;
         private Vector3 _startPos;
         private Vector3 _endPos;
@@ -49,18 +48,22 @@ namespace _01_Scripts.Gameplay
             if (BestDistance > 0f)
                 SetBestDistanceStrip();
         }
+        
         public void ResetData()
         {
             ES3.DeleteKey($"{transform.name}_BestDistance");
             ES3.DeleteKey($"{transform.name}_bestSliderProgress");
         }
+        
         private void Start()
         {
             SaveCaller.Instance.AddSaver(this);
             _projectileTrans = Projectile.Instance.GetRagdollRoot().transform;
+
+            _levelEndTrans = LevelLoaderManager.Instance.CurrentLevelPrefab.GetFinishLine().transform;
             
-            _startPos = GetPos(startPoint.position);
-            _endPos = GetPos(endPoint.position);
+            _startPos = GetPos(_projectileTrans.position);
+            _endPos = GetPos(_levelEndTrans.position);
             _levelTotal = Vector3.Distance(_startPos, _endPos);
             
             Projectile.Instance.OnCrashStopped += OnCrashStopped;
