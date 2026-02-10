@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using _01_Scripts.Interfaces;
 using UnityEngine;
@@ -22,11 +23,23 @@ namespace _01_Scripts.Managers
             Instance = this;
 
             LoadData();
+
+            foreach (string collectedCoin in _collectedCoins)
+            {
+                Debug.LogWarning(collectedCoin);
+            }
         }
+
+        private void Start()
+        {
+            SaveCaller.Instance.AddSaver(this);
+        }
+
         public void ResetData()
         {
             ES3.DeleteKey(SaveKey);
         }
+        
         public bool IsCollected(string coinId)
         {
             return _collectedCoins.Contains(coinId);
@@ -52,7 +65,10 @@ namespace _01_Scripts.Managers
         public void LoadData()
         {
             if (ES3.KeyExists(SaveKey))
+            {
                 _collectedCoins = new HashSet<string>(ES3.Load<List<string>>(SaveKey));
+                Debug.LogWarning("LOAD VEC POSTOJI");
+            }
             else
                 _collectedCoins = new HashSet<string>();
         }
