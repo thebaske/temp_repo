@@ -46,9 +46,17 @@ namespace GameSystems.ChestReward
             if(chestButtonUI != null) chestButtonUI.SetActive(false);
             InjectorMaster.GetDependency<DataManager>(InjectDataManager);
             InjectorMaster.GetDependency<PlayFlowManagement>(InjectPlayFlow);
-            ActivateAppropriateChest(LevelLoaderManager.Instance.CurrentLevel);
+            StartCoroutine(AwaitReference());
         }
 
+        IEnumerator AwaitReference()
+        {
+            while (LevelLoaderManager.Instance == null)
+            {
+                yield return null;
+            }
+            ActivateAppropriateChest(LevelLoaderManager.Instance.CurrentLevel);
+        }
         [SerializeField] private int testChestLevel;
         [Button("TestLevel")]
         private void TestChestLoop()
