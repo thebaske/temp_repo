@@ -27,7 +27,8 @@ namespace _01_Scripts.Gameplay
 
         private RectTransform _myRectTransform;
         private UpgradeProgress _upgradeReference;
-
+        private Bank _bankInstance;
+        
         private void Start()
         {
             _myRectTransform = GetComponent<RectTransform>();
@@ -36,16 +37,18 @@ namespace _01_Scripts.Gameplay
             _upgradeReference.OnLevelChanged += UpgradeReferenceOnOnLevelChanged;
             _upgradeReference.OnTierChanged += UpgradeReferenceOnOnTierChanged;
             
-            Bank.Instance.OnMoneyAmountChanged += OnMoneyAmountChanged;
+            _bankInstance = Bank.Instance;
+            
+            _bankInstance.OnMoneyAmountChanged += OnMoneyAmountChanged;
             Projectile.Instance.OnLaunched += OnLaunched;
             
             UpdateUi();
-            UpdateCanAffordCover(Bank.Instance.GetMoneyAmount());
+            UpdateCanAffordCover(_bankInstance.GetMoneyAmount());
         }
 
         private void OnLaunched()
         {
-            Bank.Instance.OnMoneyAmountChanged -= OnMoneyAmountChanged;
+            _bankInstance.OnMoneyAmountChanged -= OnMoneyAmountChanged;
             Projectile.Instance.OnLaunched -= OnLaunched;
             
             _upgradeReference.OnLevelChanged -= UpgradeReferenceOnOnLevelChanged;
@@ -102,6 +105,8 @@ namespace _01_Scripts.Gameplay
                 maxedCover.SetActive(true);
             else
                 maxedCover.SetActive(false);
+            
+            UpdateCanAffordCover(_bankInstance.GetMoneyAmount());;
         }
 
         private void UpdateCanAffordCover(ulong money)
