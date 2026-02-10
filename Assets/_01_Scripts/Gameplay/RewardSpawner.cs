@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using _01_Scripts.GameDataSystemScripts;
 using DG.Tweening;
 using UnityEngine;
 
@@ -8,22 +9,10 @@ namespace _01_Scripts.Gameplay
 {
     public class RewardSpawner : MonoBehaviour
     {
-        [Header("References")] 
-        [SerializeField] private RewardCoin coinToSpawn;
-        [SerializeField] private RewardCoin gemToSpawn;
-        
-        [Header("Settings")] 
-        [SerializeField] private int noOfCoinsToSpawn;
-        [SerializeField] private int noOfGemsToSpawn;
-        [Space]
-        [SerializeField] private float delayBetweenSpawns;
-        [SerializeField] private float spawnMoveUpDistance;
-        [SerializeField] private float spawnMoveUpDuration;
-        [SerializeField] private Ease spawnMoveUpEase;
-        [Space] 
+        [Header("Game end reward spawn")] 
         [SerializeField] private float moveToUiDuration;
         [SerializeField] private Ease movetoUiEase;
-
+        
         private List<RewardCoin> _spawnedCoins = new List<RewardCoin>();
         private List<RewardCoin> _spawnedGems = new List<RewardCoin>();
         
@@ -34,22 +23,56 @@ namespace _01_Scripts.Gameplay
             Instance = this;
         }
 
-        public void SpawnDefaultCoinReward(Vector3 spawnPos, Action onComplete = null)
+        public void SpawnCoinReward(Vector3 spawnPos, RewardSpawnSettingsSo rewardSpawnSettingsSo, Action onComplete = null)
         {
-            StartCoroutine(CoinSpawnRoutine(spawnPos, noOfCoinsToSpawn, onComplete));
+            StartCoroutine(CoinSpawnRoutine(spawnPos, rewardSpawnSettingsSo, _spawnedCoins, onComplete));
         }
 
-        private IEnumerator CoinSpawnRoutine(Vector3 spawnPos, int noOfCoins, Action onComplete)
+        public void SpawnGemReward(Vector3 spawnPos, RewardSpawnSettingsSo rewardSpawnSettingsSo, Action onComplete = null)
         {
-            for (int i = 0; i < noOfCoins; i++)
+            StartCoroutine(CoinSpawnRoutine(spawnPos, rewardSpawnSettingsSo, _spawnedGems, onComplete));
+        }
+
+        private IEnumerator CoinSpawnRoutine(Vector3 spawnPos, RewardSpawnSettingsSo rewardSpawnSettingsSo, List<RewardCoin> listToUse, Action onComplete)
+        {
+            int remainingWaves = rewardSpawnSettingsSo.wavesCount;
+
+            // Start all waves
+            for (int i = 0; i < rewardSpawnSettingsSo.wavesCount; i++)
             {
-                RewardCoin rewardCoin = Instantiate(coinToSpawn, spawnPos, Quaternion.identity);
-                _spawnedCoins.Add(rewardCoin);
-                rewardCoin.MoveUpAndEnableCollider(spawnMoveUpDistance, spawnMoveUpDuration, spawnMoveUpEase);
-                yield return new WaitForSeconds(delayBetweenSpawns);
+                StartCoroutine(CoinSpawnWave(spawnPos, rewardSpawnSettingsSo, listToUse, () =>
+                {
+                    remainingWaves--;
+                }));
+
+                yield return new WaitForSeconds(rewardSpawnSettingsSo.delayBetweenWaves);
             }
-            
+
+            // Wait until all waves finish
+            yield return new WaitUntil(() => remainingWaves <= 0);
+
             onComplete?.Invoke();
+        }
+
+        private IEnumerator CoinSpawnWave(Vector3 spawnPos, RewardSpawnSettingsSo rewardSpawnSettingsSo, List<RewardCoin> listToUse, Action onWaveComplete = null)
+        {
+            for (int j = 0; j < rewardSpawnSettingsSo.coinsPerWave; j++)
+            {
+                RewardCoin rewardCoin = Instantiate(rewardSpawnSettingsSo.rewardCoinPrefab, spawnPos, Quaternion.identity);
+                listToUse.Add(rewardCoin);
+
+                rewardCoin.MoveUpAndEnableCollider(
+                    new Vector3(rewardSpawnSettingsSo.GetRandomXOffset(),
+                        rewardSpawnSettingsSo.moveUpDistance,
+                        rewardSpawnSettingsSo.GetRandomZOffset()),
+                    rewardSpawnSettingsSo.moveUpDuration,
+                    rewardSpawnSettingsSo.moveUpEase
+                );
+
+                yield return new WaitForSeconds(rewardSpawnSettingsSo.delayBetweenCoins);
+            }
+
+            onWaveComplete?.Invoke();
         }
 
         public void MoveAllSpawnedCoins(Vector3 targetPos, Action onComplete = null)
@@ -65,24 +88,6 @@ namespace _01_Scripts.Gameplay
             DOVirtual.DelayedCall(moveToUiDuration, () => onComplete?.Invoke()).SetLink(gameObject);
         }
 
-        public void SpawnGemReward(Vector3 spawnPos, Action onComplete = null)
-        {
-            StartCoroutine(GemSpawnRoutine(spawnPos, noOfGemsToSpawn, onComplete));
-        }
-        
-        private IEnumerator GemSpawnRoutine(Vector3 spawnPos, int noOfGems, Action onComplete)
-        {
-            for (int i = 0; i < noOfGems; i++)
-            {
-                RewardCoin rewardCoin = Instantiate(gemToSpawn, spawnPos, Quaternion.identity);
-                _spawnedGems.Add(rewardCoin);
-                rewardCoin.MoveUpAndEnableCollider(spawnMoveUpDistance, spawnMoveUpDuration, spawnMoveUpEase);
-                yield return new WaitForSeconds(delayBetweenSpawns);
-            }
-            
-            onComplete?.Invoke();
-        }
-        
         public void MoveAllSpawnedGems(Vector3 targetPos, Action onComplete = null)
         {
             foreach (RewardCoin rewardCoin in _spawnedGems)

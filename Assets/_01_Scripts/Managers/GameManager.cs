@@ -1,4 +1,5 @@
 using System;
+using _01_Scripts.GameDataSystemScripts;
 using _01_Scripts.Gameplay;
 using _01_Scripts.Ui;
 using BasicTools.InjectorMaster;
@@ -14,6 +15,9 @@ namespace _01_Scripts.Managers
         [Header("References")]
         [SerializeField] private SlingshotController slingshotController;
         [SerializeField] private RewardSpawner rewardSpawner;
+        [SerializeField] private RewardSpawnSettingsSo crashCoinReward;
+        [SerializeField] private RewardSpawnSettingsSo crashGemReward;
+        [SerializeField] private RewardSpawnSettingsSo levelWonGemReward;
 
         [Header("Settings")] 
         [SerializeField] private int rewardPerMeter;
@@ -81,9 +85,9 @@ namespace _01_Scripts.Managers
             PremiumReward = givePremiumReward ? Random.Range(premiumCurrencyRewardAmountMin, premiumCurrencyRewardAmountMax) : 0;
             
             if (givePremiumReward)
-                rewardSpawner.SpawnGemReward(Projectile.Instance.GetRagdollRoot().transform.position);
+                rewardSpawner.SpawnGemReward(Projectile.Instance.GetRagdollRoot().transform.position, crashGemReward);
 
-            rewardSpawner.SpawnDefaultCoinReward(Projectile.Instance.GetRagdollRoot().transform.position, () =>
+            rewardSpawner.SpawnCoinReward(Projectile.Instance.GetRagdollRoot().transform.position, crashCoinReward, () =>
             {
                 GameEndCanvas.Instance.OpenPanel();
                 GameEndCanvas.Instance.SetRewardText(TotalReward);
@@ -141,7 +145,7 @@ namespace _01_Scripts.Managers
             {
                 CurrencyCanvas.Instance.OpenPanel();
                 
-                rewardSpawner.SpawnGemReward(rewardSpawnPos, () =>
+                rewardSpawner.SpawnGemReward(rewardSpawnPos, levelWonGemReward, () =>
                 {
                     GameFinishLineCanvas.Instance.OpenPanel();
                     GameFinishLineCanvas.Instance.ShowPremiumCurrencyReward(PremiumReward);

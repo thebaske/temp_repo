@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using _01_Scripts.GameDataSystemScripts;
 using _01_Scripts.Gameplay;
 using _01_Scripts.Managers;
 using BasicCore.BasicTools.DataCenter;
@@ -16,7 +17,8 @@ namespace GameSystems.ChestReward
     public class ChestTimer : MonoBehaviour
     {
         public UnityEvent OnChestOppened;
-        [Header("Settings")]
+        [Header("Settings")] 
+        [SerializeField] private RewardSpawnSettingsSo chestCoinReward;
         [SerializeField] private float chestIntervalDuration = 900f; // 15 minutes in seconds
         [SerializeField] private CinemachineVirtualCamera chestCamera;
         [SerializeField] private GameObject chestButtonUI; // Drag your button here
@@ -210,8 +212,9 @@ namespace GameSystems.ChestReward
 
         public void SpawnReward()
         {
-            RewardSpawner.Instance.SpawnDefaultCoinReward(transform.position);
+            RewardSpawner.Instance.SpawnCoinReward(transform.position, chestCoinReward);
         }
+        
         private void ShowTrippleIt()
         {
             DDBDbug.LogCritical($"If add is available show tripple it, else show notification window");
