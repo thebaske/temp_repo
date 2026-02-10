@@ -4,6 +4,7 @@ using _01_Scripts.GameDataSystemScripts;
 using _01_Scripts.Gameplay;
 using _01_Scripts.Managers;
 using BasicCore.BasicTools.DataCenter;
+using BasicCore.BasicTools.ValueSetters;
 using BasicTools.InjectorMaster; // Needed for Coroutines
 using Cinemachine;
 using Sirenix.OdinInspector;
@@ -35,7 +36,7 @@ namespace GameSystems.ChestReward
         [SerializeField] private MeshRenderer[] defaultTopAndBottom;
         [SerializeField] private ChestTopBottomPair[] topBottomPairs;
         [SerializeField] private string defaultText = "OPEN";
-
+        [SerializeField] private TMP_ValueSetter rewardGiven; 
         [SerializeField] private TMP_Text buttonText;
         // Key for saving data to PlayerPrefs
         private const string ChestSaveKey = "Chest_LastOpened_Ticks";
@@ -208,7 +209,7 @@ namespace GameSystems.ChestReward
             GiveReward();
             tapToOpen.SetActive(false);
             DDBDbug.LogHigh($"Wait fixed time to show tripple it or wait animation to end...");
-            Invoke(nameof(ShowTrippleIt), 2f);
+            
             // Hide the button again and restart the cycle
             if(chestButtonUI != null) chestButtonUI.SetActive(false);
 
@@ -221,11 +222,13 @@ namespace GameSystems.ChestReward
         public void SpawnReward()
         {
             RewardSpawner.Instance.SpawnCoinReward(transform.position, chestCoinReward);
+            Invoke(nameof(ShowTrippleIt), 2f);
         }
         
         private void ShowTrippleIt()
         {
             DDBDbug.LogCritical($"If add is available show tripple it, else show notification window");
+            rewardGiven.SetValue(initialRewardGiven.ToString());
             trippleIt.SetActive(true);
         }
         public void TrippleItHandler()
