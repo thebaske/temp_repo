@@ -3,6 +3,7 @@ using _01_Scripts.Gameplay;
 using BasicTools;
 using BasicTools.InjectorMaster;
 using GameSystems.LevelBoundingBox;
+using Sirenix.OdinInspector;
 using Unity.VisualScripting;
 using UnityEngine;
 using FinishLine = _01_Scripts.Gameplay.FinishLine;
@@ -24,18 +25,19 @@ namespace GameSystems.SlingShot
         [SerializeField] private StartLine startLine;
         [SerializeField] private Transform startObject, finishObject;
         [SerializeField] private Projectile projectile;
-
+        [SerializeField] private AnimationCurve upgradesDistributionAccrosslevels;
         [Header("Slingshot - Launch Power, min = lvl. 0 max = lvl max")] [SerializeField]
-        private MinMaxValues launchPowerBase;
+        private Vector2 launchPowerBaseMinMax;
         [Header("Min value is at max level - least influence on initial speed, max value is at start")] 
         
         [SerializeField]
-        private MinMaxValues airDrop;
-        [SerializeField]private MinMaxValues velocitySpendBase;
-        [SerializeField]private MinMaxValues waterSpendBase;
-        [SerializeField]private MinMaxValues sandSpendBase;
-        [SerializeField]private MinMaxValues uphillSpendBase;
-      
+        private Vector2 airDropMinMax;
+        [SerializeField]private Vector2 velocitySpendBaseMinMax;
+        [SerializeField]private Vector2 waterSpendBaseMinMax;
+        [SerializeField]private Vector2 sandSpendBaseMinMax;
+        [SerializeField]private Vector2 uphillSpendBaseMinMax;
+        [Header("DebugForTesting")] public bool EnableDebug = false;
+        [SerializeField][ShowIf("EnableDebug")] [Range(0, 65)] private float d_SlingShot, d_Glider, d_board;
       
         private void OnEnable()
         {
@@ -64,7 +66,13 @@ namespace GameSystems.SlingShot
         {
             int max = slingShotUpgrade.GetMaxLevel();
             int currentLevel = slingShotUpgrade.GetTotalLevels();
-            return BTools.RemapValues(0, max, launchPowerBase.MinValue, launchPowerBase.MaxValue, currentLevel);
+            if (EnableDebug)
+            {
+                currentLevel = (int)d_SlingShot;
+            }
+            float remapped = BTools.RemapValues(0f, max, 0f, 1f, currentLevel);
+            float curveEvaluated = upgradesDistributionAccrosslevels.Evaluate(remapped);
+            return BTools.RemapValues(0, 1, launchPowerBaseMinMax.y, launchPowerBaseMinMax.x, curveEvaluated);
         }
 
         /// <summary>
@@ -76,7 +84,13 @@ namespace GameSystems.SlingShot
         {
             int max = glider.GetMaxLevel();
             int currentLevel = glider.GetTotalLevels();
-            return BTools.RemapValues(0, max, airDrop.MaxValue, airDrop.MinValue, currentLevel);
+            if (EnableDebug)
+            {
+                currentLevel = (int)d_Glider;
+            }
+            float remapped = BTools.RemapValues(0f, max, 0f, 1f, currentLevel);
+            float curveEvaluated = upgradesDistributionAccrosslevels.Evaluate(remapped);
+            return BTools.RemapValues(0f, 1f, airDropMinMax.x, airDropMinMax.y, curveEvaluated);
             //return Mathf.Max(airDropMin, airDropBase - (glider.CurrentLevel * airDropMultiplier));
         }
 
@@ -89,8 +103,13 @@ namespace GameSystems.SlingShot
         {
             int max = boardUpgrade.GetMaxLevel();
             int currentLevel = boardUpgrade.GetTotalLevels();
-            return BTools.RemapValues(0, max, velocitySpendBase.MaxValue, velocitySpendBase.MinValue, currentLevel);
-            //return Mathf.Max(velocitySpendMin, velocitySpendBase - (boardUpgrade.CurrentLevel * velocitySpendMultiplier));
+            if (EnableDebug)
+            {
+                currentLevel = (int)d_board;
+            }
+            float remapped = BTools.RemapValues(0f, max, 0f, 1f, currentLevel);
+            float curveEvaluated = upgradesDistributionAccrosslevels.Evaluate(remapped);
+            return BTools.RemapValues(0f, 1f, velocitySpendBaseMinMax.x, velocitySpendBaseMinMax.y, curveEvaluated);
         }
 
         /// <summary>
@@ -103,7 +122,13 @@ namespace GameSystems.SlingShot
         {
             int max = boardUpgrade.GetMaxLevel();
             int currentLevel = boardUpgrade.GetTotalLevels();
-            return BTools.RemapValues(0, max, waterSpendBase.MaxValue, waterSpendBase.MinValue, currentLevel);
+            if (EnableDebug)
+            {
+                currentLevel = (int)d_board;
+            }
+            float remapped = BTools.RemapValues(0f, max, 0f, 1f, currentLevel);
+            float curveEvaluated = upgradesDistributionAccrosslevels.Evaluate(remapped);
+            return BTools.RemapValues(0f, 1f, waterSpendBaseMinMax.x, waterSpendBaseMinMax.y, curveEvaluated);
             //return Mathf.Max(waterSpendMin, waterSpendBase - (boardUpgrade.CurrentLevel * waterSpendMultiplier));
         }
 
@@ -115,10 +140,16 @@ namespace GameSystems.SlingShot
         /// </summary>
         public float GetSandSpendRate()
         {
-            
+             
             int max = boardUpgrade.GetMaxLevel();
             int currentLevel = boardUpgrade.GetTotalLevels();
-            return BTools.RemapValues(0, max, sandSpendBase.MaxValue, sandSpendBase.MinValue, currentLevel);
+            if (EnableDebug)
+            {
+                currentLevel = (int)d_board;
+            }
+            float remapped = BTools.RemapValues(0f, max, 0f, 1f, currentLevel);
+            float curveEvaluated = upgradesDistributionAccrosslevels.Evaluate(remapped);
+            return BTools.RemapValues(0f, 1f, sandSpendBaseMinMax.x, sandSpendBaseMinMax.y, curveEvaluated);
             //return Mathf.Max(sandSpendMin, sandSpendBase - (boardUpgrade.CurrentLevel * sandSpendMultiplier));
         }
 
@@ -131,24 +162,17 @@ namespace GameSystems.SlingShot
         {
             int max = boardUpgrade.GetMaxLevel();
             int currentLevel = boardUpgrade.GetTotalLevels();
-            return BTools.RemapValues(0, max, uphillSpendBase.MaxValue, uphillSpendBase.MinValue, currentLevel);
+            if (EnableDebug)
+            {
+                currentLevel = (int)d_board;
+            }
+            float remapped = BTools.RemapValues(0f, max, 0f, 1f, currentLevel);
+            float curveEvaluated = upgradesDistributionAccrosslevels.Evaluate(remapped);
+            return BTools.RemapValues(0f, 1f, uphillSpendBaseMinMax.x, uphillSpendBaseMinMax.y, curveEvaluated);
             //return Mathf.Max(uphillSpendMin, uphillSpendBase - (boardUpgrade.CurrentLevel * uphillSpendMultiplier));
         }
 
-        [System.Serializable]
-        public struct MinMaxValues
-        {
-            public AnimationCurve valuePropagation;
-            public float MaxValue;
-            public float MinValue;
-
-            public float GetPropagationValue(int level, int levelMax)
-            {
-                float remapped = BTools.RemapValues(0, levelMax, 0f, 1f, level);
-                float propagation = valuePropagation.Evaluate(remapped);
-                return BTools.RemapValues(0f, 1f, MaxValue, MinValue, propagation);
-
-            }
-        }
+        
     }
+   
 }
