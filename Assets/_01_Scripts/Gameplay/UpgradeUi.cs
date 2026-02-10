@@ -4,6 +4,7 @@ using _01_Scripts.Managers;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.UI.ProceduralImage;
 
 namespace _01_Scripts.Gameplay
 {
@@ -18,6 +19,7 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private TMP_Text upgradeLevelText;
         [SerializeField] private GameObject maxedCover;
         [SerializeField] private GameObject grayoutCover;
+        [SerializeField] private ProceduralImage upgradeFill;
 
         [Header("Settings")] [SerializeField] private Color upgradeBarDefaultColor;
         [SerializeField] private Color upgradeBarUpgradedColor;
@@ -80,12 +82,21 @@ namespace _01_Scripts.Gameplay
                     upgradeBars[i].color = upgradeBarUpgradedColor;
             }
 
+            // Update upgrade level if used
             if (upgradeLevelText != null)
                 upgradeLevelText.text = _upgradeReference.GetTotalLevels().ToString();
+            
+            // Update upgrade cost if used
             if (upgradeCostText != null)
                 upgradeCostText.text = _upgradeReference.CurrentPriceText;
+            
+            // Update value of upgrade if used
             if (valueDisplayText != null)
                 valueDisplayText.text = $"{valuetextPrefix}{_upgradeReference.GetValue():0.##}";
+
+            // Update fill if used
+            if (upgradeFill != null)
+                upgradeFill.fillAmount = _upgradeReference.CurrentLevel / (float)_upgradeReference.GetMaxLevel();
             
             if (!_upgradeReference.HasNextTier && _upgradeReference.IsMaxLevelOfTier)
                 maxedCover.SetActive(true);
@@ -95,6 +106,13 @@ namespace _01_Scripts.Gameplay
 
         private void UpdateCanAffordCover(ulong money)
         {
+            // If maxed we dont need cover
+            if (!_upgradeReference.HasNextTier && _upgradeReference.IsMaxLevelOfTier)
+            {
+                grayoutCover.SetActive(false);
+                return;
+            }
+            
             grayoutCover.SetActive(_upgradeReference.CurrentPrice >= money);
         }
 
