@@ -75,7 +75,8 @@ namespace _01_Scripts.Gameplay
             HapticCaller.Instance.PlayLightHaptic();
 
             Vector3 worldDirection = transform.TransformDirection(localForceDirection.normalized);
-            Projectile.Instance.ApplyOutsideForce(worldDirection * forceStrength);
+            Projectile.Instance.VelocityDirectionModifier(Vector3.up * 15f);
+            Projectile.Instance.UpliftCoroutine();
         }
 
         private void OnDrawGizmos()

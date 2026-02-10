@@ -293,6 +293,11 @@ namespace _01_Scripts.Gameplay
             }
         }
 
+        public void VelocityDirectionModifier(Vector3 modifier)
+        {
+            _rb.velocity += modifier;
+            
+        }
         // Player-controlled flight: turn and tilt visually based on drag input
         private void PlayerControlFlying()
         {
@@ -335,7 +340,8 @@ namespace _01_Scripts.Gameplay
             }
         }
 
-
+        private float straightFlightDuration = 2f;
+        
         private void ProjectileDriver()
         {
             // Calculate base forward direction (flat, no vertical component)
@@ -378,10 +384,21 @@ namespace _01_Scripts.Gameplay
 
             // Apply airborne drop force when not on ground/water (glider upgrade reduces this)
             // Note: velocity capacity spending is handled by VelocityHeightPredictor
-            if (!_isOnGround && !_isOnWater && Time.time - launchTimeStamp > 3.9f)
+            if (!_isOnGround && !_isOnWater && !uplifting && Time.time - launchTimeStamp > 3.9f)
             {
                 float airDropForce = projectileController.GetAirborneDropForce();
-                _rb.AddForce(Vector3.down * airDropForce, ForceMode.Acceleration);
+                if (straightFlightDuration <= 0)
+                {
+                    _rb.AddForce(Vector3.down * airDropForce, ForceMode.Acceleration);
+                }
+                else
+                {
+                    straightFlightDuration -= Time.deltaTime;
+                }
+            }
+            else
+            {
+                straightFlightDuration = 2f;
             }
 
             // Clamp velocity using velocity capacity from VelocityHeightPredictor
