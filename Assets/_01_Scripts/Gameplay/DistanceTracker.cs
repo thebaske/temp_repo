@@ -35,6 +35,7 @@ namespace _01_Scripts.Gameplay
         
         public float CurrentDistance { get; private set; }
         public float BestDistance { get; private set; }
+        public int CurrentPercent { get; private set; }
 
         public static DistanceTracker Instance { get; private set; }
         
@@ -110,8 +111,10 @@ namespace _01_Scripts.Gameplay
                 float rawFromLevelStart = Vector3.Distance(_startPos, current);
                 _sliderProgress = Mathf.Clamp01(rawFromLevelStart / _levelTotal);
                 hudProgressSlider.value = _sliderProgress;
-                
-                percentDistanceText.text = Utility.Remap(_sliderProgress, 0f, 1f, 0f, 100f).ToString("0") + "%";
+
+                CurrentPercent = (int)Utility.Remap(_sliderProgress, 0f, 1f, 0f, 100f);
+
+                percentDistanceText.text = $"{CurrentPercent}%";
             }
         }
 

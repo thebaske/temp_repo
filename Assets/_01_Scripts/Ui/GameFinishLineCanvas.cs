@@ -74,6 +74,7 @@ namespace _01_Scripts.Ui
 
         public void CollectNewSledAndRestart()
         {
+            LoadingCanvasManager.Instance.OpenLoadingScreen();
             SceneLoaderManager.Instance.LoadScene(SceneLoaderManager.SceneID.Game);
         }
     }
