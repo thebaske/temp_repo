@@ -20,28 +20,53 @@ namespace _01_Scripts.Gameplay
         [SerializeField, ReadOnly]
         private string coinId;
         
+#if UNITY_EDITOR
+        // Used only to detect duplication in editor
+        [SerializeField, HideInInspector]
+        private string editorInstanceToken;
+#endif
+
         public string CoinId => coinId;
 
-        private void Awake()
-        {
-            // Safety check (runtime only)
-            if (string.IsNullOrEmpty(coinId))
-                GenerateId();
-        }
-        
 #if UNITY_EDITOR
         private void OnValidate()
         {
-            // Ensures copied coins get a new ID in editor
-            if (string.IsNullOrEmpty(CoinId))
-                GenerateId();
+            if (Application.isPlaying)
+                return;
+
+            // First time creation
+            if (string.IsNullOrEmpty(editorInstanceToken))
+            {
+                AssignNewIdentity();
+                return;
+            }
+
+            // Detect duplication:
+            // When object is duplicated, Unity copies serialized fields,
+            // but instance ID changes. We compare stored token with a fresh one.
+            string currentToken = GetEditorObjectToken();
+
+            if (editorInstanceToken != currentToken)
+            {
+                AssignNewIdentity();
+            }
         }
-#endif
-        
-        private void GenerateId()
+
+        private void AssignNewIdentity()
         {
             coinId = System.Guid.NewGuid().ToString();
+            editorInstanceToken = GetEditorObjectToken();
+
+            EditorUtility.SetDirty(this);
         }
+
+        private string GetEditorObjectToken()
+        {
+            // InstanceID is stable during editor session
+            // and changes on duplication
+            return gameObject.GetInstanceID().ToString();
+        }
+#endif
         
         private void Start()
         {
@@ -70,7 +95,9 @@ namespace _01_Scripts.Gameplay
             Bank.Instance.AddMoney(moneyAmountToAdd);
             CoinPickupDisplay.Instance.Show(moneyAmountToAdd);
             HapticCaller.Instance.PlayLightHaptic();
+            
             CoinSave.Instance.MarkCollected($"Coin_{coinId}");
+            
             gameObject.SetActive(false);
         }
     }
