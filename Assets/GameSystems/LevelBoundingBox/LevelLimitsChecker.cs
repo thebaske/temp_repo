@@ -44,6 +44,15 @@ namespace GameSystems.LevelBoundingBox
                     crashed = true;
                 }
             }
+
+            if (projectile.HasCrashed)
+            {
+                if (!crashed)
+                {
+                    StartCoroutine(TrackPelvis());
+                }
+                crashed = true;
+            }
         }
 
         IEnumerator TrackPelvis()
