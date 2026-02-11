@@ -26,7 +26,7 @@ Set these in **repo → Settings → Secrets and variables → Actions**:
 
 | Secret | Description |
 |--------|-------------|
-| `UNITY_LICENSE` | Unity license file content (`.ulf`) |
+| `UNITY_SERIAL` | Unity Pro serial key (format: `XX-XXXX-XXXX-XXXX-XXXX-XXXX`) |
 | `UNITY_EMAIL` | Unity account email |
 | `UNITY_PASSWORD` | Unity account password |
 | `ANDROID_KEYSTORE_BASE64` | Base64-encoded `.keystore` file |
@@ -36,12 +36,10 @@ Set these in **repo → Settings → Secrets and variables → Actions**:
 | `ANDROID_KEYALIAS_PASS` | Key alias password |
 | `SLACK_WEBHOOK_URL` | Slack incoming webhook URL |
 
-### How to get Unity License for CI
-1. Use the GameCI activation workflow: https://game.ci/docs/github/activation
-2. Run the activation workflow, download the `.alf` file
-3. Go to https://license.unity3d.com/manual and upload the `.alf`
-4. Download the `.ulf` file
-5. Paste the entire `.ulf` content as the `UNITY_LICENSE` secret
+### Unity Pro License for CI
+- Find your serial key at id.unity.com → Subscriptions → Serial Number
+- Set it as the `UNITY_SERIAL` secret (format: `XX-XXXX-XXXX-XXXX-XXXX-XXXX`)
+- GameCI handles activation automatically with serial + email + password
 
 ### How to Base64-encode your Keystore
 ```bash
