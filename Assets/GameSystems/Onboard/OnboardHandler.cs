@@ -16,6 +16,8 @@ namespace GameSystems.Onboard
         [SerializeField] private Button boosterButton;
         [SerializeField] private Projectile projectile;
         private PlayFlowManagement playFlow;
+        
+        private Coroutine _slideCoroutine;
 
         private void OnEnable()
         {
@@ -25,12 +27,33 @@ namespace GameSystems.Onboard
             }
         }
 
+        private void OnDisable()
+        {
+            if (Projectile.Instance != null)
+                Projectile.Instance.OnCrashed -= OnCrashed;
+        }
+
+        private void Start()
+        {
+            Projectile.Instance.OnCrashed += OnCrashed;
+        }
+
+        private void OnCrashed()
+        {
+            if (_slideCoroutine != null)
+                StopCoroutine(_slideCoroutine);
+            
+            onboardBoosterObject.SetActive(false);
+            onboardSlideObject.SetActive(false);
+        }
+
         [Button("Delete onboard prefs")]
         private void DeletePrefs()
         {
             PlayerPrefs.DeleteKey(onboardSlide);
             PlayerPrefs.DeleteKey(onboardBooster);
         }
+        
         private void InjectPlayFlow(PlayFlowManagement obj)
         {
             playFlow = obj;
@@ -51,7 +74,7 @@ namespace GameSystems.Onboard
                 {
                     onboardSlideObject.SetActive(true);
                     StopAllCoroutines();
-                    StartCoroutine(AwaitPlayerSlideInput());
+                    _slideCoroutine = StartCoroutine(AwaitPlayerSlideInput());
                 }
                 
             }
@@ -63,7 +86,7 @@ namespace GameSystems.Onboard
             }
         }
         
-        IEnumerator AwaitPlayerSlideInput()
+        private IEnumerator AwaitPlayerSlideInput()
         {
             while (!projectile.IsControlTaken)
             {
@@ -90,6 +113,7 @@ namespace GameSystems.Onboard
             }
             onboardSlideObject.SetActive(false);
         }
+        
         public void OnboardBoosterPassed()
         {
             PlayerPrefs.SetString(onboardBooster, "passed");
