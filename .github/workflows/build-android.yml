@@ -1,0 +1,157 @@
+name: Build Android
+
+on:
+  # Manual trigger from GitHub Actions tab
+  workflow_dispatch:
+    inputs:
+      build_version:
+        description: 'Version number (e.g. 1.0.0)'
+        required: false
+        default: ''
+      build_number:
+        description: 'Build number / version code'
+        required: false
+        default: ''
+      build_format:
+        description: 'Build output format'
+        required: true
+        default: 'apk'
+        type: choice
+        options:
+          - apk
+          - aab
+
+  # Tag trigger for releases (push tags like v1.0.0)
+  push:
+    tags:
+      - 'v*'
+
+env:
+  UNITY_VERSION: 2022.3.62f1
+  PROJECT_PATH: .
+
+jobs:
+  build-android:
+    name: Android Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      # --- Checkout ---
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      # --- Determine version ---
+      - name: Set build variables
+        id: vars
+        run: |
+          # Version from tag or manual input
+          if [[ "${{ github.ref_type }}" == "tag" ]]; then
+            VERSION="${{ github.ref_name }}"
+            VERSION="${VERSION#v}"  # strip leading 'v'
+          elif [[ -n "${{ github.event.inputs.build_version }}" ]]; then
+            VERSION="${{ github.event.inputs.build_version }}"
+          else
+            VERSION="0.0.1"
+          fi
+
+          # Build number from input or run number
+          if [[ -n "${{ github.event.inputs.build_number }}" ]]; then
+            BUILD_NUMBER="${{ github.event.inputs.build_number }}"
+          else
+            BUILD_NUMBER="${{ github.run_number }}"
+          fi
+
+          # Build format from input or default aab for tags
+          if [[ "${{ github.ref_type }}" == "tag" ]]; then
+            BUILD_FORMAT="aab"
+          elif [[ -n "${{ github.event.inputs.build_format }}" ]]; then
+            BUILD_FORMAT="${{ github.event.inputs.build_format }}"
+          else
+            BUILD_FORMAT="apk"
+          fi
+
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "build_number=$BUILD_NUMBER" >> $GITHUB_OUTPUT
+          echo "build_format=$BUILD_FORMAT" >> $GITHUB_OUTPUT
+          echo "artifact_name=DinoSurf-v${VERSION}-${BUILD_NUMBER}" >> $GITHUB_OUTPUT
+
+          echo "### Build Config" >> $GITHUB_STEP_SUMMARY
+          echo "- Version: $VERSION" >> $GITHUB_STEP_SUMMARY
+          echo "- Build Number: $BUILD_NUMBER" >> $GITHUB_STEP_SUMMARY
+          echo "- Format: $BUILD_FORMAT" >> $GITHUB_STEP_SUMMARY
+
+      # --- Cache ---
+      - name: Cache Unity Library
+        uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-Android-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: |
+            Library-Android-
+
+      # --- Build ---
+      - name: Build Android
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          targetPlatform: Android
+          buildMethod: BuildAutomation.BuildScript.BuildAndroid
+          versioning: Custom
+          version: ${{ steps.vars.outputs.version }}
+          androidVersionCode: ${{ steps.vars.outputs.build_number }}
+          androidAppBundle: ${{ steps.vars.outputs.build_format == 'aab' }}
+          androidKeystoreName: ${{ secrets.ANDROID_KEYSTORE_NAME }}
+          androidKeystoreBase64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          androidKeystorePass: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          androidKeyaliasName: ${{ secrets.ANDROID_KEYALIAS_NAME }}
+          androidKeyaliasPass: ${{ secrets.ANDROID_KEYALIAS_PASS }}
+
+      # --- Upload artifact ---
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.vars.outputs.artifact_name }}
+          path: build/Android/
+          retention-days: 14
+
+      # --- Slack notification ---
+      - name: Notify Slack
+        if: always()
+        uses: slackapi/slack-github-action@v2.1.0
+        with:
+          webhook: ${{ secrets.SLACK_WEBHOOK_URL }}
+          webhook-type: incoming-webhook
+          payload: |
+            {
+              "blocks": [
+                {
+                  "type": "header",
+                  "text": {
+                    "type": "plain_text",
+                    "text": "${{ job.status == 'success' && '✅' || '❌' }} Android Build ${{ job.status }}"
+                  }
+                },
+                {
+                  "type": "section",
+                  "fields": [
+                    { "type": "mrkdwn", "text": "*Version:*\n${{ steps.vars.outputs.version }}" },
+                    { "type": "mrkdwn", "text": "*Build #:*\n${{ steps.vars.outputs.build_number }}" },
+                    { "type": "mrkdwn", "text": "*Format:*\n${{ steps.vars.outputs.build_format }}" },
+                    { "type": "mrkdwn", "text": "*Branch:*\n${{ github.ref_name }}" }
+                  ]
+                },
+                {
+                  "type": "section",
+                  "text": {
+                    "type": "mrkdwn",
+                    "text": "*Triggered by:* ${{ github.actor }}\n*<${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|View Build Log>*"
+                  }
+                }
+              ]
+            }
