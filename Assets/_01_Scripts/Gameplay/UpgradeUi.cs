@@ -39,25 +39,48 @@ namespace _01_Scripts.Gameplay
             
             _bankInstance = Bank.Instance;
             
-            _bankInstance.OnMoneyAmountChanged += OnMoneyAmountChanged;
+            SubToCurrency(true);
             Projectile.Instance.OnLaunched += OnLaunched;
             
             UpdateUi();
-            UpdateCanAffordCover(_bankInstance.GetMoneyAmount());
+            UpdateCanAffordCover();
         }
 
         private void OnLaunched()
         {
-            _bankInstance.OnMoneyAmountChanged -= OnMoneyAmountChanged;
+            SubToCurrency(false);
             Projectile.Instance.OnLaunched -= OnLaunched;
             
             _upgradeReference.OnLevelChanged -= UpgradeReferenceOnOnLevelChanged;
             _upgradeReference.OnTierChanged -= UpgradeReferenceOnOnTierChanged;
         }
 
+        private void SubToCurrency(bool state)
+        {
+            if (_upgradeReference.GetCurrencyToUse() == Bank.Currency.Money)
+            {
+                if (state)
+                    _bankInstance.OnMoneyAmountChanged += OnMoneyAmountChanged;
+                else
+                    _bankInstance.OnMoneyAmountChanged -= OnMoneyAmountChanged;
+            }
+            else if (_upgradeReference.GetCurrencyToUse() == Bank.Currency.Gems)
+            {
+                if (state)
+                    _bankInstance.OnGemsAmountChanged += OnGemsAmountChanged;
+                else
+                    _bankInstance.OnGemsAmountChanged -= OnGemsAmountChanged;
+            }
+        }
+        
         private void OnMoneyAmountChanged(ulong money)
         {
-            UpdateCanAffordCover(money);
+            UpdateCanAffordCover();
+        }
+
+        private void OnGemsAmountChanged(int gems)
+        {
+            UpdateCanAffordCover();
         }
 
         private void UpgradeReferenceOnOnLevelChanged(UpgradeProgress arg1, int arg2)
@@ -106,10 +129,10 @@ namespace _01_Scripts.Gameplay
             else
                 maxedCover.SetActive(false);
             
-            UpdateCanAffordCover(_bankInstance.GetMoneyAmount());;
+            UpdateCanAffordCover();;
         }
 
-        private void UpdateCanAffordCover(ulong money)
+        private void UpdateCanAffordCover()
         {
             // If maxed we dont need cover
             if (!_upgradeReference.HasNextTier && _upgradeReference.IsMaxLevelOfTier)
@@ -117,8 +140,8 @@ namespace _01_Scripts.Gameplay
                 grayoutCover.SetActive(false);
                 return;
             }
-            
-            grayoutCover.SetActive(_upgradeReference.CurrentPrice >= money);
+
+            grayoutCover.SetActive(!_bankInstance.CanSpendCurrency(_upgradeReference.GetCurrencyToUse(), _upgradeReference.CurrentPrice));
         }
 
         public void CallUpgrade()

@@ -166,7 +166,7 @@ namespace _01_Scripts.Gameplay
         
         public int GetTotalLevels()
         {
-            if (maxLevelsPerTier == 0)
+            if (maxLevelsPerTier is 0 or 1)
                 return CurrentTier;
             
             return CurrentTier * maxLevelsPerTier + CurrentLevel;
@@ -186,6 +186,8 @@ namespace _01_Scripts.Gameplay
         {
             return 0f;
         }
+        
+        public Bank.Currency GetCurrencyToUse() => currencyToUse;
         
         public void SaveData()
         {

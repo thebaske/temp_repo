@@ -49,6 +49,7 @@ namespace _01_Scripts.Gameplay
             if (state)
             {
                 boosterAnimator.SetTrigger(UseBoost);
+                SoundManager.Instance.PlayBoosterSfx();
             }
             else
             {

@@ -29,6 +29,7 @@ namespace _01_Scripts.Managers
         [SerializeField] private MMF_Player gameEndRewardCollectSfxPlayer;
         [SerializeField] private MMF_Player chestOpenCoinsSfxPlayer;
         [SerializeField] private MMF_Player geyserSfxPlayer;
+        [SerializeField] private MMF_Player boosterSfxPlayer;
         
         public static SoundManager Instance { get; private set; }
         
@@ -134,6 +135,11 @@ namespace _01_Scripts.Managers
         public void PlayGeyserSfx()
         {
             geyserSfxPlayer.PlayFeedbacks();
+        }
+        
+        public void PlayBoosterSfx()
+        {
+            boosterSfxPlayer.PlayFeedbacks();
         }
         
         public CustomSoundController GetWaterSoundController() => waterSoundController;
