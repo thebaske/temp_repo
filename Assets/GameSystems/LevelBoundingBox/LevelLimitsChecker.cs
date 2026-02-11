@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using _01_Scripts.Gameplay;
 using BasicTools;
 using UnityEngine;
@@ -13,7 +14,7 @@ namespace GameSystems.LevelBoundingBox
         [SerializeField] private bool drawGizmos;
         [SerializeField] private Projectile projectile;
         [SerializeField] bool crashed = false;
-        [SerializeField] private RagDollClamper ragdollClamper;
+        [SerializeField] private RagdollActivator pelvis;
         private void FixedUpdate()
         {
             RaycastHit[] allHit = new RaycastHit[30];
@@ -32,15 +33,37 @@ namespace GameSystems.LevelBoundingBox
             }
             else
             {
-                if (projectile.HasCrashed)
+                
+                if (!projectile.HasCrashed)
                 {
-                    crashed = true;
                     projectile.Crash();
-                    ragdollClamper.TrackPelvis();
+                    if (!crashed)
+                    {
+                        StartCoroutine(TrackPelvis());
+                    }
+                    crashed = true;
                 }
             }
         }
 
+        IEnumerator TrackPelvis()
+        {
+            float timer = 5f;
+            while (timer > 0f )
+            {
+                timer -= Time.deltaTime;
+                if (lastKnownLegalLocation.y - pelvis.GetPelvis().transform.position.y > 30f)
+                {
+                    pelvis.DeactivateRagdoll();
+                    pelvis.transform.position = lastKnownLegalLocation;
+                    yield break;
+                }
+                yield return null;
+
+            }
+            pelvis.DeactivateRagdoll();
+            pelvis.transform.position = lastKnownLegalLocation.WithAddY(6f);
+        }
         private void OnDrawGizmos()
         {
             if (drawGizmos)
