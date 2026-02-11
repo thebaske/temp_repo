@@ -60,7 +60,6 @@ namespace _01_Scripts.Gameplay
             UsingBooster = false;
             UsingBoosterEvent?.Invoke(true);
             StartCoroutine(UsingBoosterWorker(duration));
-
         }
 
         IEnumerator UsingBoosterWorker(float duration)

@@ -17,6 +17,7 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private Animator characterAnimator;
         [SerializeField] private Animator boardAnimator;
         [SerializeField] private Animator gliderAnimator;
+        [SerializeField] private Animator boosterAnimator;
 
         [Header("Settings")]
         [SerializeField] private float distanceFromGroundToEnableGlider;
@@ -76,13 +77,19 @@ namespace _01_Scripts.Gameplay
 
         private void ApplyAnimationStates(bool isGliding)
         {
-            // When gliding: Glider is open (ShouldClose: false), Board is closed (ShouldClose: true)
-            // When sliding: Glider is closed (ShouldClose: true), Board is open (ShouldClose: false)
+            // When gliding: Glider is open (ShouldClose: false), Boost is open - Only if Unlocked - (ShouldClose: false), Board is closed (ShouldClose: true)
+            // When sliding: Glider is closed (ShouldClose: true), Boost is closed - Only if Unlocked - (ShouldClose: true), Board is open (ShouldClose: false)
             gliderAnimator.SetBool(ShouldClose, !isGliding);
+            
+            if (boosterAnimator != null)
+                boosterAnimator.SetBool(ShouldClose, !isGliding);
+            
             boardAnimator.SetBool(ShouldClose, isGliding);
             characterAnimator.SetBool(UseGliding, isGliding);
         }
         
         public void SetGliderAnimator(Animator animator) => gliderAnimator = animator;
+        
+        public void SetBoosterAnimator(Animator animator) => boosterAnimator = animator;
     }
 }
