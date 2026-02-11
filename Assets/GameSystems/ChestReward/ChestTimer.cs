@@ -7,6 +7,7 @@ using BasicCore.BasicTools.DataCenter;
 using BasicCore.BasicTools.ValueSetters;
 using BasicTools.InjectorMaster; // Needed for Coroutines
 using Cinemachine;
+using DG.Tweening;
 using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
@@ -38,6 +39,8 @@ namespace GameSystems.ChestReward
         [SerializeField] private string defaultText = "OPEN";
         [SerializeField] private TMP_ValueSetter rewardGiven; 
         [SerializeField] private TMP_Text buttonText;
+
+        [SerializeField] private CoinUiTarget coinUiTarget;
         // Key for saving data to PlayerPrefs
         private const string ChestSaveKey = "Chest_LastOpened_Ticks";
         private PlayFlowManagement playFlow;
@@ -235,7 +238,14 @@ namespace GameSystems.ChestReward
         {
             ExitChestView();
             trippleIt.SetActive(false);
-            
+            Vector3 screenPosOfUI = coinUiTarget.GetCoinUiTarget().position;
+            screenPosOfUI.z = 10f;
+            RewardSpawner.Instance.MoveAllSpawnedCoins(Camera.main.ScreenToWorldPoint(screenPosOfUI));
+            DOVirtual.DelayedCall(5f, () =>
+            {
+                chestAnimation.SetBool("Open", false);
+                chestAnimation.SetBool("Close", true);
+            });
             //enableNotifications.SetActive(true);
         }
 
