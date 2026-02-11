@@ -20,6 +20,11 @@ namespace GameSystems.Cheats
             bank.AddMoney(moneyAmountToGive);
         }
 
+        public void AddGems()
+        {
+            bank.AddGems(20);
+        }
+
         public void ResetWorldCoins()
         {
             CoinSave.Instance.ResetData();
@@ -28,7 +33,7 @@ namespace GameSystems.Cheats
         
         public void ResetMoney()
         {
-            bank.ResetMoney();
+            bank.ResetData();
         }
 
         public void ResetStats()
@@ -41,7 +46,8 @@ namespace GameSystems.Cheats
         {
             currentLevelSo.Value = level;
             currentLevelSo.SaveData();
-            
+         
+            CoinSave.Instance.ResetData();
             SceneLoaderManager.Instance.LoadScene(sceneToLoad);
         }
         

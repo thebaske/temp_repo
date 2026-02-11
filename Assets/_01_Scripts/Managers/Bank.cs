@@ -25,12 +25,14 @@ namespace _01_Scripts.Managers
             Instance = this;
             LoadData();
         }
+        
         public void ResetData()
         {
             moneyValueSo.ResetValue();
             gemsValueSo.ResetValue();
             premiumGemsValueSo.ResetValue();
         }
+        
         private void OnEnable()
         {
             moneyValueSo.MyValueChanged += MoneyValueChanged;
