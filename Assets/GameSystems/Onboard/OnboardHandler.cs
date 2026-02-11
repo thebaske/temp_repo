@@ -17,6 +17,8 @@ namespace GameSystems.Onboard
         [SerializeField] private Projectile projectile;
         private PlayFlowManagement playFlow;
         
+        private BoosterUpgrade _boosterUpgrade;
+        
         private Coroutine _slideCoroutine;
 
         private void OnEnable()
@@ -35,6 +37,7 @@ namespace GameSystems.Onboard
 
         private void Start()
         {
+            _boosterUpgrade = (BoosterUpgrade)UpgradesFetcher.Instance.FetchUpgrade(UpgradeTypes.Booster);
             Projectile.Instance.OnCrashed += OnCrashed;
         }
 
@@ -64,7 +67,7 @@ namespace GameSystems.Onboard
         {
             if (ps == PlayState.Play)
             {
-                if (!PlayerPrefs.HasKey(onboardBooster) && boosterButton.gameObject.activeSelf)
+                if (!PlayerPrefs.HasKey(onboardBooster) && _boosterUpgrade.CurrentLevel > 0)
                 {
                     onboardBoosterObject.SetActive(true);
                     boosterButton.onClick.AddListener(OnboardBoosterPassed);

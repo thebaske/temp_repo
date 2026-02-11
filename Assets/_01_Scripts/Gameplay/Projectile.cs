@@ -383,8 +383,6 @@ namespace _01_Scripts.Gameplay
             {
                 CamController.Instance.UseFlyCam();
             }, false).SetLink(gameObject);
-            
-            Debug.LogWarning($"Launched with force: {force}");
         }
 
         public void ApplyOutsideForce(Vector3 force, ForceMode forceMode = ForceMode.Impulse)
