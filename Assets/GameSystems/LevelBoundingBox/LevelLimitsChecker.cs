@@ -57,7 +57,7 @@ namespace GameSystems.LevelBoundingBox
 
         IEnumerator TrackPelvis()
         {
-            float timer = 5f;
+            float timer = 7f;
             while (timer > 0f )
             {
                 timer -= Time.deltaTime;
@@ -70,8 +70,16 @@ namespace GameSystems.LevelBoundingBox
                 yield return null;
 
             }
-            pelvis.DeactivateRagdoll();
-            pelvis.transform.position = lastKnownLegalLocation.WithAddY(6f);
+            RaycastHit[] allHit = new RaycastHit[30];
+            int hitCount = Physics.RaycastNonAlloc(pelvis.transform.position.WithAddY(5f), Vector3.down, allHit, Mathf.Infinity, layerToHit,
+                QueryTriggerInteraction.Ignore);
+            levelLegal = hitCount > 0;
+            if (!levelLegal)
+            {
+                pelvis.DeactivateRagdoll();
+                pelvis.transform.position = lastKnownLegalLocation.WithAddY(6f);    
+            }
+            
         }
         private void OnDrawGizmos()
         {
