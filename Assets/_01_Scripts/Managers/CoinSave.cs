@@ -32,6 +32,7 @@ namespace _01_Scripts.Managers
 
         public void ResetData()
         {
+            _collectedCoins.Clear();
             ES3.DeleteKey(SaveKey);
         }
         
@@ -44,12 +45,6 @@ namespace _01_Scripts.Managers
         {
             if (_collectedCoins.Add(coinId))
                 SaveData();
-        }
-
-        public void Clear()
-        {
-            _collectedCoins.Clear();
-            ES3.DeleteKey(SaveKey);
         }
 
         public void SaveData()
