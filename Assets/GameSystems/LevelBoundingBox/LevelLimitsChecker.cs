@@ -57,7 +57,7 @@ namespace GameSystems.LevelBoundingBox
 
         IEnumerator TrackPelvis()
         {
-            float timer = 7f;
+            float timer = 2f;
             while (timer > 0f )
             {
                 timer -= Time.deltaTime;
