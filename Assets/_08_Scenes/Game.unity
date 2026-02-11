@@ -158,60 +158,6 @@ Transform:
   - {fileID: 2093879020}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &176052946 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4208217317078278456, guid: 5ddfc9281830ad14e9dc577d8212e5a0, type: 3}
-  m_PrefabInstance: {fileID: 9026350212741756912}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &176052947 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3643219467351212865, guid: 5ddfc9281830ad14e9dc577d8212e5a0, type: 3}
-  m_PrefabInstance: {fileID: 9026350212741756912}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &176052948
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 176052947}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 79f6133fe6442a64093d353a760542a2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  OnPlayStateEventTrigger:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 176052946}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
-  OnWrongPlaystateEventTrigger:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 176052946}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  ValidPlayStates: 6
-  playFlow: {fileID: 0}
 --- !u!114 &192502435 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8910993309973459811, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
@@ -1052,7 +998,7 @@ MonoBehaviour:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-  m_CustomBlends: {fileID: 0}
+  m_CustomBlends: {fileID: 11400000, guid: c6e5f6b069b770344961a567c63d2269, type: 2}
   m_CameraCutEvent:
     m_PersistentCalls:
       m_Calls: []
@@ -1109,7 +1055,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3930118392641764154, guid: 5ddfc9281830ad14e9dc577d8212e5a0, type: 3}
   m_PrefabInstance: {fileID: 9026350212741756912}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 176052946}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 45e653bab7fb20e499bda25e1b646fea, type: 3}
@@ -3977,10 +3923,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6631703227210363167, guid: 5ddfc9281830ad14e9dc577d8212e5a0, type: 3}
-      propertyPath: m_TrackedObjectOffset.y
-      value: -2
-      objectReference: {fileID: 0}
     - target: {fileID: 7404177971063667292, guid: 5ddfc9281830ad14e9dc577d8212e5a0, type: 3}
       propertyPath: m_Follow
       value: 
@@ -3989,21 +3931,10 @@ PrefabInstance:
       propertyPath: m_Follow
       value: 
       objectReference: {fileID: 2109546948}
-    - target: {fileID: 8188896053918479533, guid: 5ddfc9281830ad14e9dc577d8212e5a0, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -65.18982
-      objectReference: {fileID: 0}
-    - target: {fileID: 8188896053918479533, guid: 5ddfc9281830ad14e9dc577d8212e5a0, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 163.49416
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 3643219467351212865, guid: 5ddfc9281830ad14e9dc577d8212e5a0, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 176052948}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5ddfc9281830ad14e9dc577d8212e5a0, type: 3}
 --- !u!114 &9026350212741756913 stripped
 MonoBehaviour:
