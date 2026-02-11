@@ -61,7 +61,7 @@ namespace GameSystems.LevelBoundingBox
             while (timer > 0f )
             {
                 timer -= Time.deltaTime;
-                if (lastKnownLegalLocation.y - pelvis.GetPelvis().transform.position.y > 30f)
+                if (lastKnownLegalLocation.y - pelvis.GetPelvis().transform.position.y > 130f)
                 {
                     pelvis.DeactivateRagdoll();
                     pelvis.transform.position = lastKnownLegalLocation;
