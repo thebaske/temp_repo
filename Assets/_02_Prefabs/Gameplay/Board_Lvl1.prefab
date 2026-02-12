@@ -213,7 +213,6 @@ MonoBehaviour:
   upgradeTypeToReactTo: 1
   modelHolder: {fileID: 403988202546277641}
   unlockTier: 11
-  enableOnlyWhenUsed: 0
 --- !u!1 &118822898568514569
 GameObject:
   m_ObjectHideFlags: 0
@@ -229,7 +228,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &6869249940239556943
 Transform:
   m_ObjectHideFlags: 0
@@ -527,7 +526,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &3056751453564391181
 Transform:
   m_ObjectHideFlags: 0
@@ -866,7 +865,6 @@ MonoBehaviour:
   upgradeTypeToReactTo: 1
   modelHolder: {fileID: 7677895630251993891}
   unlockTier: 9
-  enableOnlyWhenUsed: 0
 --- !u!1 &880863576283145308
 GameObject:
   m_ObjectHideFlags: 0
@@ -878,8 +876,8 @@ GameObject:
   - component: {fileID: 3797255847941573727}
   - component: {fileID: 4089802268303909792}
   - component: {fileID: 7316454280413332451}
-  - component: {fileID: 3957679407218627829}
   - component: {fileID: 8964948130177892499}
+  - component: {fileID: 5355743966624364014}
   m_Layer: 0
   m_Name: Object009
   m_TagString: Untagged
@@ -952,28 +950,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &3957679407218627829
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 880863576283145308}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 4944557015945844418, guid: 08abeef177ac98c45a845b01b2bc8390, type: 3}
 --- !u!54 &8964948130177892499
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1001,6 +977,27 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!65 &5355743966624364014
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 880863576283145308}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.019231172, y: 0.01381144, z: 0.0004553508}
+  m_Center: {x: -0.000000006344635, y: 0.0009674205, z: -0.00055343064}
 --- !u!1 &902332857353620365
 GameObject:
   m_ObjectHideFlags: 0
@@ -1482,7 +1479,6 @@ MonoBehaviour:
   upgradeTypeToReactTo: 1
   modelHolder: {fileID: 4685411587642927940}
   unlockTier: 7
-  enableOnlyWhenUsed: 0
 --- !u!1 &1723303957259002206
 GameObject:
   m_ObjectHideFlags: 0
@@ -1498,7 +1494,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &7886220764079500035
 Transform:
   m_ObjectHideFlags: 0
@@ -1563,7 +1559,6 @@ MonoBehaviour:
   upgradeTypeToReactTo: 1
   modelHolder: {fileID: 1723303957259002206}
   unlockTier: 1
-  enableOnlyWhenUsed: 0
 --- !u!1 &1988202709447961653
 GameObject:
   m_ObjectHideFlags: 0
@@ -1627,7 +1622,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -8499701361930146817, guid: 08abeef177ac98c45a845b01b2bc8390, type: 3}
+  - {fileID: 2100000, guid: 634f185e13e0d9d44985c85150336b49, type: 2}
   - {fileID: 2100000, guid: 3a03c3642518a1646b54040c5a61a245, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
@@ -2089,7 +2084,6 @@ MonoBehaviour:
   upgradeTypeToReactTo: 1
   modelHolder: {fileID: 7126222850696149418}
   unlockTier: 4
-  enableOnlyWhenUsed: 0
 --- !u!1 &2336122626281994898
 GameObject:
   m_ObjectHideFlags: 0
@@ -2437,7 +2431,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &3944974590704330103
 Transform:
   m_ObjectHideFlags: 0
@@ -2769,7 +2763,6 @@ MonoBehaviour:
   upgradeTypeToReactTo: 1
   modelHolder: {fileID: 4859442210167467745}
   unlockTier: 6
-  enableOnlyWhenUsed: 0
 --- !u!1 &2809608189644656193
 GameObject:
   m_ObjectHideFlags: 0
@@ -2785,7 +2778,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &6054406100369860835
 Transform:
   m_ObjectHideFlags: 0
@@ -4322,7 +4315,6 @@ MonoBehaviour:
   upgradeTypeToReactTo: 1
   modelHolder: {fileID: 118822898568514569}
   unlockTier: 2
-  enableOnlyWhenUsed: 0
 --- !u!1 &4580770417674015167
 GameObject:
   m_ObjectHideFlags: 0
@@ -4638,7 +4630,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &136065566652467706
 Transform:
   m_ObjectHideFlags: 0
@@ -4672,7 +4664,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &354805799653886633
 Transform:
   m_ObjectHideFlags: 0
@@ -4738,7 +4730,6 @@ MonoBehaviour:
   upgradeTypeToReactTo: 1
   modelHolder: {fileID: 2809608189644656193}
   unlockTier: 8
-  enableOnlyWhenUsed: 0
 --- !u!1 &5128330096675862019
 GameObject:
   m_ObjectHideFlags: 0
@@ -5549,8 +5540,8 @@ GameObject:
   - component: {fileID: 4561477894594411822}
   - component: {fileID: 1048673599872755420}
   - component: {fileID: 2311209145394163719}
-  - component: {fileID: 745434720565282794}
   - component: {fileID: 6630011308259779527}
+  - component: {fileID: 7673740723132238295}
   m_Layer: 0
   m_Name: Bamboo_Board_Upgrade_017
   m_TagString: Untagged
@@ -5624,28 +5615,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &745434720565282794
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6247639911538586850}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 604243438707961800, guid: 08abeef177ac98c45a845b01b2bc8390, type: 3}
 --- !u!54 &6630011308259779527
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -5673,6 +5642,27 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!65 &7673740723132238295
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6247639911538586850}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.008646517, y: 0.022929663, z: 0.002917323}
+  m_Center: {x: -0.0000000060827006, y: 0.0021142338, z: -0.00079314096}
 --- !u!1 &6445245131626065420
 GameObject:
   m_ObjectHideFlags: 0
@@ -5984,8 +5974,8 @@ GameObject:
   - component: {fileID: 4759596580028234063}
   - component: {fileID: 6209448787953910912}
   - component: {fileID: 8056756550725412876}
-  - component: {fileID: 8178779632898713648}
   - component: {fileID: 2241023140204142160}
+  - component: {fileID: 2245992497486986875}
   m_Layer: 0
   m_Name: Object008
   m_TagString: Untagged
@@ -6058,28 +6048,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &8178779632898713648
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6728655625484054860}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -7647463442239531939, guid: 08abeef177ac98c45a845b01b2bc8390, type: 3}
 --- !u!54 &2241023140204142160
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -6107,6 +6075,27 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!65 &2245992497486986875
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6728655625484054860}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.013026216, y: 0.008289798, z: 0.0042237826}
+  m_Center: {x: -0.0000000058791803, y: -0.007093978, z: -0.00017861392}
 --- !u!1 &6778642713477227555
 GameObject:
   m_ObjectHideFlags: 0
@@ -6155,7 +6144,6 @@ MonoBehaviour:
   upgradeTypeToReactTo: 1
   modelHolder: {fileID: 7041355251361512333}
   unlockTier: 12
-  enableOnlyWhenUsed: 0
 --- !u!1 &6908104407295628130
 GameObject:
   m_ObjectHideFlags: 0
@@ -6345,7 +6333,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1338886487793127645
 Transform:
   m_ObjectHideFlags: 0
@@ -6378,7 +6366,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &9216990365888933446
 Transform:
   m_ObjectHideFlags: 0
@@ -7249,7 +7237,6 @@ MonoBehaviour:
   upgradeTypeToReactTo: 1
   modelHolder: {fileID: 9037601927569851178}
   unlockTier: 10
-  enableOnlyWhenUsed: 0
 --- !u!1 &8702792131064669236
 GameObject:
   m_ObjectHideFlags: 0
@@ -7298,7 +7285,6 @@ MonoBehaviour:
   upgradeTypeToReactTo: 1
   modelHolder: {fileID: 9201507009028498398}
   unlockTier: 3
-  enableOnlyWhenUsed: 0
 --- !u!1 &8714385162078640294
 GameObject:
   m_ObjectHideFlags: 0
@@ -7812,7 +7798,6 @@ MonoBehaviour:
   upgradeTypeToReactTo: 1
   modelHolder: {fileID: 1571855103864251441}
   unlockTier: 0
-  enableOnlyWhenUsed: 0
 --- !u!1 &9037601927569851178
 GameObject:
   m_ObjectHideFlags: 0
@@ -7828,7 +7813,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &5686199104685871461
 Transform:
   m_ObjectHideFlags: 0
@@ -8034,7 +8019,6 @@ MonoBehaviour:
   upgradeTypeToReactTo: 1
   modelHolder: {fileID: 2437730356959543707}
   unlockTier: 5
-  enableOnlyWhenUsed: 0
 --- !u!1 &9162240796516952450
 GameObject:
   m_ObjectHideFlags: 0
@@ -8317,7 +8301,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1454693282222841093
 Transform:
   m_ObjectHideFlags: 0
