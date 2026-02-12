@@ -31,11 +31,12 @@ namespace _01_Scripts.Gameplay
         private Vector3 _endPos;
         private float _levelTotal;
         private float _sliderProgress;
-        private float _bestSliderProgress;
         
         public float CurrentDistance { get; private set; }
         public float BestDistance { get; private set; }
+        public float BestSliderProgress { get; private set; }
         public int CurrentPercent { get; private set; }
+        public int BestPercent { get; private set; }
 
         public static DistanceTracker Instance { get; private set; }
         
@@ -82,7 +83,8 @@ namespace _01_Scripts.Gameplay
             if (CurrentDistance > BestDistance)
             {
                 BestDistance = CurrentDistance;
-                _bestSliderProgress = _sliderProgress;
+                BestSliderProgress = _sliderProgress;
+                BestPercent = CurrentPercent;
                 
                 SetBestDistanceStrip();
                 bestFlag.RaiseFlag();
@@ -133,20 +135,22 @@ namespace _01_Scripts.Gameplay
         {
             bestDistanceStrip.gameObject.SetActive(true);
             Vector3 pos = bestDistanceStrip.anchoredPosition;
-            pos.y = Utility.Remap(_bestSliderProgress, 0f, 1f, bestStripAnchorFromY, bestStripAnchorToY);
+            pos.y = Utility.Remap(BestSliderProgress, 0f, 1f, bestStripAnchorFromY, bestStripAnchorToY);
             bestDistanceStrip.anchoredPosition = pos;
         }
 
         public void SaveData()
         {
             ES3.Save($"{transform.name}_BestDistance", BestDistance);
-            ES3.Save($"{transform.name}_bestSliderProgress", _bestSliderProgress);
+            ES3.Save($"{transform.name}_bestSliderProgress", BestSliderProgress);
+            ES3.Save($"{transform.name}_BestPercent", BestPercent);
         }
 
         public void LoadData()
         {
             BestDistance = ES3.Load($"{transform.name}_BestDistance", 0f);
-            _bestSliderProgress = ES3.Load($"{transform.name}_bestSliderProgress", 0f);
+            BestSliderProgress = ES3.Load($"{transform.name}_bestSliderProgress", 0f);
+            BestPercent = ES3.Load($"{transform.name}_BestPercent", 0);
         }
     }
 }
