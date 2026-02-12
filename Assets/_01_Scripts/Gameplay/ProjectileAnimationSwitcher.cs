@@ -1,4 +1,5 @@
 using System;
+using _01_Scripts.Managers;
 using DG.Tweening;
 using UnityEngine;
 
@@ -24,11 +25,14 @@ namespace _01_Scripts.Gameplay
 
         private bool _useAnimationSwitcher;
         private bool? _isGliding;
+        private BoosterUpgrade _boosterUpgradeReference;
 
         private void Start()
         {
             Projectile.Instance.OnLaunched += OnLaunched;
             Projectile.Instance.OnCrashed += OnCrashed;
+
+            _boosterUpgradeReference = (BoosterUpgrade)UpgradesFetcher.Instance.FetchUpgrade(UpgradeTypes.Booster);
         }
 
         private void OnDisable()
@@ -68,6 +72,9 @@ namespace _01_Scripts.Gameplay
 
             bool shouldGlide = groundRaycaster.GroundDistance > distanceFromGroundToEnableGlider;
 
+            if (_boosterUpgradeReference.UsingBooster)
+                shouldGlide = true;
+            
             // Only update animators if the state has actually changed
             if (_isGliding == shouldGlide) return;
 
