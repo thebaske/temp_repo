@@ -1,5 +1,7 @@
 using _01_Scripts.GameDataSystemScripts;
 using _01_Scripts.Managers;
+using DG.Tweening;
+using IngameDebugConsole;
 using UnityEngine;
 
 namespace GameSystems.Cheats
@@ -49,6 +51,14 @@ namespace GameSystems.Cheats
          
             CoinSave.Instance.ResetData();
             SceneLoaderManager.Instance.LoadScene(sceneToLoad);
+        }
+
+        public void ToggleConsole()
+        {
+            if (DebugLogManager.Instance.IsLogWindowVisible)
+                DebugLogManager.Instance.HideLogWindow();
+            else
+                DebugLogManager.Instance.ShowLogWindow();
         }
         
         public void Click()
