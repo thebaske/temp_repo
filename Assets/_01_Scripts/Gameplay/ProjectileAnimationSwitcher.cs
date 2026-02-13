@@ -48,7 +48,7 @@ namespace _01_Scripts.Gameplay
             gliderAnimator.SetTrigger(StopIdle);
             
             ApplyAnimationStates(true);
-            
+            _useAnimationSwitcher = true;
             DOVirtual.DelayedCall(LaunchAnimationDelay, () =>
             {
                 _useAnimationSwitcher = true;
@@ -92,15 +92,14 @@ namespace _01_Scripts.Gameplay
                 upliftSent = false;
             }
         }
-
+        private readonly int GLIDER_FLY_HASH = Animator.StringToHash("glider_fly");
         public bool IsGliderAnimationFinished()
         {
-            // Get information about the current state on the base layer (0)
             AnimatorStateInfo stateInfo = gliderAnimator.GetCurrentAnimatorStateInfo(0);
-
-            // Check if the animation has played through (NormalizedTime >= 1)
-            // and ensure the Animator isn't currently transitioning to another state
-            return stateInfo.normalizedTime >= 1.0f && !gliderAnimator.IsInTransition(0);
+    
+            // 2. Compare the hashes directly (fastest)
+            return stateInfo.shortNameHash == GLIDER_FLY_HASH;
+            
         }
         private void ApplyAnimationStates(bool isGliding)
         {

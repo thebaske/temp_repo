@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Text;
 using _01_Scripts.Managers;
 using BasicCore.BasicTools.DataCenter;
 using BasicCore.Helpers.TrackValue;
@@ -10,6 +11,7 @@ using DG.Tweening;
 using GameSystems;
 using GameSystems.SlingShot;
 using Sirenix.OdinInspector;
+using UnityEditor.ShaderGraph.Drawing.Inspector.PropertyDrawers;
 using UnityEngine;
 
 namespace _01_Scripts.Gameplay
@@ -350,7 +352,7 @@ namespace _01_Scripts.Gameplay
 
         private float straightFlightDuration = 2f;
         [SerializeField] [TrackValue] private Vector3 driveForce;
-        
+        [TrackValue] private bool isLaunching = false;
         private void ProjectileDriver()
         {
             if (_usePassiveMode)
@@ -444,11 +446,12 @@ namespace _01_Scripts.Gameplay
             // Apply horizontal steering force (from CalculateMovementForce)
             _rb.AddForce(CurrentMovementForce, ForceMode.Acceleration);
             float launchTime = projectileController.GetUpliftLaunchTime();
-            bool isLaunching = Time.time - launchTimeStamp < launchTime;
+            isLaunching = Time.time - launchTimeStamp < launchTime;
             float timeUplift = projectileController.GetUpliftTime(isLaunching);
-            
+            bool grounded = groundRaycaster.IsGrounded;
+            //&& projectileAnimationSwitcher.IsGliderAnimationFinished()
             // Apply airborne drop force when not on ground/water
-            if (!groundRaycaster.IsGrounded && projectileAnimationSwitcher.IsGliderAnimationFinished())
+            if (UpliftCondition(isLaunching))
             {
                 if (straightFlightDuration < 0f)
                 {
@@ -462,8 +465,8 @@ namespace _01_Scripts.Gameplay
                 else
                 {
                     float upliftForce = projectileController.GetUplift(isLaunching);
-                    float remap = BTools.RemapValues(timeUplift, 0f, upliftForce, 0, straightFlightDuration);
-                    _rb.AddForce(Vector3.up * remap, ForceMode.Acceleration);
+                    givenUpliftForce = BTools.RemapValues(timeUplift, 0f, upliftForce, 0, straightFlightDuration);
+                    _rb.AddForce(Vector3.up * givenUpliftForce, ForceMode.Acceleration);
                 }
                 straightFlightDuration -= Time.deltaTime;
             }
@@ -476,6 +479,30 @@ namespace _01_Scripts.Gameplay
             _rb.velocity = Vector3.ClampMagnitude(_rb.velocity, velocityHeightPredictor.VelocityCapacity());
         }
 
+        [TrackValue] private float givenUpliftForce;
+        private bool UpliftCondition(bool isLaunchng)
+        {
+            if (isLaunchng)
+            {
+                return true;
+            }
+            if (groundRaycaster.IsGrounded)
+            {
+                return false;
+            }
+
+            if (!groundRaycaster.IsGrounded)
+            {
+                if (projectileAnimationSwitcher.IsGliderAnimationFinished())
+                {
+                    return true;
+                }
+
+                return false;
+            }
+
+            return false;
+        }
         [Button("TestLaunch")]
         private void SetLaunchDebug()
         {
@@ -488,6 +515,8 @@ namespace _01_Scripts.Gameplay
             projectileCollider.enabled = true;
             launchTimeStamp = Time.time;
             IsLaunched = true;
+            float timeUplift1 = projectileController.GetUpliftTime(isLaunching);
+            straightFlightDuration = timeUplift1;
             SetToKinematic(false);
 
 
