@@ -101,7 +101,7 @@ namespace _01_Scripts.Managers
             airTimeText.text = $"Air time: {_airTime * rewardMultiplier:0}";
         }
 
-        private void StartDisplay()
+        public void StartDisplay()
         {
             _isAirborne = true;
             _isDisplaying = false;

@@ -3,6 +3,7 @@ using System.Collections;
 using _01_Scripts.Managers;
 using BasicCore.BasicTools.DataCenter;
 using BasicCore.Helpers.TrackValue;
+using BasicTools;
 using BasicTools.InjectorMaster;
 using BasicTools.Switchers.TextSwitchers;
 using DG.Tweening;
@@ -209,7 +210,10 @@ namespace _01_Scripts.Gameplay
         private void FixedUpdate()
         {
             if (!IsLaunched) return;
-
+            if (Time.time - launchTimeStamp < 1f)
+            {
+                return;
+            }
             ProjectileVelocity = _rb.velocity;
             ProjectileVelocityMagnitude = _rb.velocity.magnitude;
             RagdollVelocity = ragdollRootRb.velocity.magnitude;
@@ -387,14 +391,10 @@ namespace _01_Scripts.Gameplay
             if (!_isOnGround && !_isOnWater && !uplifting && Time.time - launchTimeStamp > 3.9f)
             {
                 float airDropForce = projectileController.GetAirborneDropForce();
-                if (straightFlightDuration <= 0)
-                {
-                    _rb.AddForce(Vector3.down * airDropForce, ForceMode.Acceleration);
-                }
-                else
-                {
-                    straightFlightDuration -= Time.deltaTime;
-                }
+                float usableAirDropForce = 0f;
+                usableAirDropForce = Mathf.Lerp(0f, airDropForce,BTools.RemapValues(2f, 0f, 0f, 1f, straightFlightDuration));
+                _rb.AddForce(Vector3.down * usableAirDropForce, ForceMode.Acceleration);
+                straightFlightDuration -= Time.deltaTime;
             }
             else
             {
@@ -416,7 +416,7 @@ namespace _01_Scripts.Gameplay
         public void LaunchProjectile(Vector3 force)
         {
             if (IsLaunched) return;
-            projectileCollider.enabled = false;
+            projectileCollider.enabled = true;
             launchTimeStamp = Time.time;
             IsLaunched = true;
             SetToKinematic(false);
@@ -425,15 +425,12 @@ namespace _01_Scripts.Gameplay
             launchForce = force;
             _launchForceMagnitude = force.magnitude; // Store magnitude for constant drive force
             _rb.AddForce(force, ForceMode.Impulse);
-            //_rb.velocity = force;
+            _rb.velocity = force;
             _controlTaken = false;
             OnLaunched?.Invoke();
             DOVirtual.DelayedCall(flyCamActivateDelayAfterLaunch, () => { CamController.Instance.UseFlyCam(); }, false)
                 .SetLink(gameObject);
-            DOVirtual.DelayedCall(2f, () =>
-            {
-                projectileCollider.enabled = true;
-            });
+            
 
         }
 

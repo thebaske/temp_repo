@@ -114,11 +114,13 @@ namespace GameSystems.SlingShot
         {
             if (!myProjectile.IsLaunched)
             {
-                HeightCorrectionOnLaunch();
+                //HeightCorrectionOnLaunch();
+                return;
             }
-            else if(Time.time - myProjectile.GetLaunchTimestamp < 3)
+            if(Time.time - myProjectile.GetLaunchTimestamp < 1f)
             {
-                HeightCorrectionOnLaunch();
+                //HeightCorrectionOnLaunch();
+                return;
             }
             DetectSurface();
             CalculateSlope();

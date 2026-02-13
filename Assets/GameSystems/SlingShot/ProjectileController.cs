@@ -48,13 +48,13 @@ namespace GameSystems.SlingShot
         private void InjectStartLine(StartLine obj)
         {
             startLine = obj;
-            startObject.transform.position = startLine.transform.position.FlattenedXZ();
+            //startObject.transform.position = startLine.transform.position.FlattenedXZ();
         }
 
         private void InjectFinishLine(FinishLine obj)
         {
             finishLine = obj;
-            finishObject.transform.position = finishLine.transform.position.FlattenedXZ();
+            //finishObject.transform.position = finishLine.transform.position.FlattenedXZ();
             InjectorMaster.GetDependency<StartLine>(InjectStartLine);
         }
 
