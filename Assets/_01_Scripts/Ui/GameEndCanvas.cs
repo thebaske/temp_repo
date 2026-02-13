@@ -13,7 +13,6 @@ namespace _01_Scripts.Ui
         [SerializeField] private GameObject panelHolder;
         [SerializeField] private TMP_Text rewardTxt;
         [SerializeField] private TMP_Text airtimeRewardTxt;
-        [SerializeField] private TMP_Text premiumCurrencyRewardTxt;
         [SerializeField] private RectTransform coinCurrencyIcon;
         [SerializeField] private RectTransform gemCurrencyIcon;
         [SerializeField] private Image coinImage;
@@ -38,11 +37,6 @@ namespace _01_Scripts.Ui
         public void ClosePanel()
         {
             panelHolder.SetActive(false);
-        }
-
-        public void ShowPremiumCurrencyReward(int rewardAmount)
-        {
-            premiumCurrencyRewardTxt.text = rewardAmount.ToString();
         }
 
         public void SetRewardText(int rewardAmount)
