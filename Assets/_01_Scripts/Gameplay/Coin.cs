@@ -12,6 +12,10 @@ namespace _01_Scripts.Gameplay
 {
     public class Coin : MonoBehaviour
     {
+        [Header("References")] 
+        [SerializeField] private MeshRenderer meshRenderer;
+        [Header("Settings")]
+        [SerializeField] private Bank.Currency currencyToAdd;
         [SerializeField] private int moneyAmountToAdd;
         public float rotationSpeed = 9f;
         private Projectile player;
@@ -41,13 +45,15 @@ namespace _01_Scripts.Gameplay
             if (_collected) return;
 
             _collected = true;
-            Bank.Instance.AddMoney(moneyAmountToAdd);
-            CoinPickupDisplay.Instance.Show(moneyAmountToAdd);
+            Bank.Instance.AddCurrency(currencyToAdd, moneyAmountToAdd);
+            CoinPickupDisplay.Instance.ShowCoin(moneyAmountToAdd);
             HapticCaller.Instance.PlayLightHaptic();
             
             CoinSave.Instance.MarkCollected(transform.name);
             
             gameObject.SetActive(false);
         }
+        
+        public MeshRenderer GetMeshRenderer() => meshRenderer;
     }
 }

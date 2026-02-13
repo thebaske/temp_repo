@@ -143,6 +143,24 @@ namespace _01_Scripts.Managers
 
         #endregion
 
+        public void AddCurrency(Currency currency, int amount)
+        {
+            switch (currency)
+            {
+                case Currency.Money:
+                    AddMoney(amount);
+                    break;
+                case Currency.Gems:
+                    AddGems(amount);
+                    break;
+                case Currency.PremiumGems:
+                    AddPremiumGems(amount);
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(currency), currency, null);
+            }
+        }
+        
         public void SpendCurrency(Currency currency, ulong amount)
         {
             if (CanSpendCurrency(currency, amount))

@@ -28,10 +28,11 @@ namespace _01_Scripts.Gameplay
             public CoinData(Coin c)
             {
                 coin = c;
-                if (!c.transform.TryGetComponent(out mRenderer))
+                mRenderer = coin.GetMeshRenderer();
+                /*if (!c.transform.TryGetComponent(out mRenderer))
                 {
                     mRenderer = null;
-                }
+                }*/
 
                 position = c.transform.position;
             }
