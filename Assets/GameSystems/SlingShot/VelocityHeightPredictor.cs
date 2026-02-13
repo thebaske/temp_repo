@@ -190,7 +190,8 @@ namespace GameSystems.SlingShot
             }
         }
 
-        [SerializeField] private float fragilityMultiplier;
+        [TrackValue]private float spendAmount = 0;
+        [TrackValue][SerializeField] private float fragilityMultiplier;
         /// <summary>
         /// Spends velocity capacity based on surface type, upgrades, and velocity fragility curve.
         /// Higher velocity = better preservation (less spend). Lower velocity = fragile (more spend).
@@ -250,7 +251,7 @@ namespace GameSystems.SlingShot
             // Combine all multipliers: surface + fragility
             float finalSpendRate = (baseSpendRate + surfaceMultiplier) * fragilityMultiplier;
             currentspentamount = finalSpendRate;
-            float spendAmount = finalSpendRate * Time.fixedDeltaTime;
+            spendAmount = finalSpendRate * Time.fixedDeltaTime;
             velocityCapacity = Mathf.Max(0, velocityCapacity - spendAmount);
             
             // Debug visualization of fragility

@@ -66,6 +66,7 @@ namespace _01_Scripts.Gameplay
             UpdateAnimationStates();
         }
 
+        private bool upliftSent = false;
         private void UpdateAnimationStates()
         {
             if (!_useAnimationSwitcher) return;
@@ -80,6 +81,16 @@ namespace _01_Scripts.Gameplay
 
             _isGliding = shouldGlide;
             ApplyAnimationStates(shouldGlide);
+            if (shouldGlide && !upliftSent)
+            {
+                upliftSent = true;
+                Projectile.Instance.UpliftCoroutine();
+            }
+
+            if (!shouldGlide)
+            {
+                upliftSent = false;
+            }
         }
 
         private void ApplyAnimationStates(bool isGliding)

@@ -28,10 +28,13 @@ namespace GameSystems.SlingShot
         [SerializeField] private AnimationCurve upgradesDistributionAccrosslevels;
         [Header("Slingshot - Launch Power, min = lvl. 0 max = lvl max")] [SerializeField]
         private Vector2 launchPowerBaseMinMax;
+
         [Header("Min value is at max level - least influence on initial speed, max value is at start")] 
+        [SerializeField] private float launchAirUpliftMultiplier = 3f;
         
-        [SerializeField]
-        private Vector2 airDropMinMax;
+        [SerializeField] private Vector2 upliftTimeMinMax;
+        [SerializeField] private Vector2 upliftForceMinMax;
+        [SerializeField] private Vector2 airDropMinMax;
         [SerializeField]private Vector2 velocitySpendBaseMinMax;
         [SerializeField]private Vector2 waterSpendBaseMinMax;
         [SerializeField]private Vector2 sandSpendBaseMinMax;
@@ -94,6 +97,35 @@ namespace GameSystems.SlingShot
             //return Mathf.Max(airDropMin, airDropBase - (glider.CurrentLevel * airDropMultiplier));
         }
 
+        public float GetLaunchUpliftMultiplier()
+        {
+            return launchAirUpliftMultiplier;
+        }
+        public float GetUplift()
+        {
+            int max = glider.GetMaxLevel();
+            int currentLevel = glider.GetTotalLevels();
+            if (EnableDebug)
+            {
+                currentLevel = (int)d_Glider;
+            }
+            float remapped = BTools.RemapValues(0f, max, 0f, 1f, currentLevel);
+            float curveEvaluated = upgradesDistributionAccrosslevels.Evaluate(remapped);
+            return BTools.RemapValues(0f, 1f, upliftForceMinMax.x, upliftForceMinMax.y, curveEvaluated);
+        }
+
+        public float GetUpliftTime()
+        {
+            int max = glider.GetMaxLevel();
+            int currentLevel = glider.GetTotalLevels();
+            if (EnableDebug)
+            {
+                currentLevel = (int)d_Glider;
+            }
+            float remapped = BTools.RemapValues(0f, max, 0f, 1f, currentLevel);
+            float curveEvaluated = upgradesDistributionAccrosslevels.Evaluate(remapped);
+            return BTools.RemapValues(0f, 1f, upliftTimeMinMax.x, upliftTimeMinMax.y, curveEvaluated);
+        }
         /// <summary>
         /// Gets the base velocity spend rate for ground surfaces.
         /// Higher board upgrade = slower velocity spending (longer rides).
