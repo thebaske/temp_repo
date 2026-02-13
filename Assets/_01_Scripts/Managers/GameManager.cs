@@ -6,7 +6,6 @@ using BasicTools.InjectorMaster;
 using DG.Tweening;
 using GameSystems;
 using UnityEngine;
-using Random = UnityEngine.Random;
 
 namespace _01_Scripts.Managers
 {
@@ -34,6 +33,7 @@ namespace _01_Scripts.Managers
         private UpgradeProgress _multiplierUpgrade;
 
         public Action OnLevelWon;
+        public Action OnLaunchReady;
         
         public static GameManager Instance { get; private set; }
         
@@ -57,6 +57,8 @@ namespace _01_Scripts.Managers
             
             Projectile.Instance.OnLaunched += OnLaunched;
             Projectile.Instance.OnCrashStopped += OnCrashStopped;
+            
+            PrepareForLaunch();
         }
 
         private void OnDisable()
@@ -95,13 +97,15 @@ namespace _01_Scripts.Managers
 
         public void PrepareForLaunch()
         {
-            CamController.Instance.UseLaunchCam();
+            CamController.Instance.UseLaunchCam(() => OnLaunchReady?.Invoke());
             UpgradesCanvas.Instance.ClosePanel();
             CurrencyCanvas.Instance.ClosePanel();
+            
             if (playFlowManagement != null)
             {
                 playFlowManagement.SetState(PlayState.Launch);
             }
+            
             DOVirtual.DelayedCall(launchControlsDelay, () =>
             {
                 slingshotController.CanLaunch = true;

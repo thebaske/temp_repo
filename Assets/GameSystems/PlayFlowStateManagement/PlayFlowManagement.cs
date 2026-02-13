@@ -27,9 +27,10 @@ namespace GameSystems
         private IEnumerator Start()
         {
             yield return null;
-            currentCurrentPlayState = PlayState.PrePlay;
+            currentCurrentPlayState = PlayState.Launch;
             InjectorMaster.CreateDependency(this);
-            PrePlay();
+            LaunchState();
+            //PrePlay();
             //subscribe to input events so it gets listend 
         }
 

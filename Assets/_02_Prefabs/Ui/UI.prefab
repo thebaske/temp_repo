@@ -456,7 +456,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2002167343738589634}
-  - component: {fileID: 4789105320652414016}
   - component: {fileID: 1785561848529439617}
   - component: {fileID: 1319006069857092312}
   m_Layer: 0
@@ -494,50 +493,6 @@ Transform:
   - {fileID: 780181590680337551}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &4789105320652414016
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 833784335683524395}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 79f6133fe6442a64093d353a760542a2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  OnPlayStateEventTrigger:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2859069759662579628}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
-  OnWrongPlaystateEventTrigger:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2859069759662579628}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  ValidPlayStates: 2
-  playFlow: {fileID: 0}
 --- !u!114 &1785561848529439617
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1265,6 +1220,7 @@ MonoBehaviour:
   manager: {fileID: 0}
   percentageText: {fileID: 4088885000721058342}
   dragHand: {fileID: 6103375889676068263}
+  validPlayStates: 2
 --- !u!1 &3722854893089894150
 GameObject:
   m_ObjectHideFlags: 0
