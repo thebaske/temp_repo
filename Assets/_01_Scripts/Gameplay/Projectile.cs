@@ -443,9 +443,12 @@ namespace _01_Scripts.Gameplay
             
             // Apply horizontal steering force (from CalculateMovementForce)
             _rb.AddForce(CurrentMovementForce, ForceMode.Acceleration);
-            float timeUplift = projectileController.GetUpliftTime();
+            float launchTime = projectileController.GetUpliftLaunchTime();
+            bool isLaunching = Time.time - launchTimeStamp < launchTime;
+            float timeUplift = projectileController.GetUpliftTime(isLaunching);
+            
             // Apply airborne drop force when not on ground/water
-            if (!groundRaycaster.IsGrounded)
+            if (!groundRaycaster.IsGrounded && projectileAnimationSwitcher.IsGliderAnimationFinished())
             {
                 if (straightFlightDuration < 0f)
                 {
@@ -458,13 +461,8 @@ namespace _01_Scripts.Gameplay
                 }
                 else
                 {
-                    float upliftForce = projectileController.GetUplift();
+                    float upliftForce = projectileController.GetUplift(isLaunching);
                     float remap = BTools.RemapValues(timeUplift, 0f, upliftForce, 0, straightFlightDuration);
-                    if (Time.time - launchTimeStamp < 3f)
-                    {
-                        remap *= projectileController.GetLaunchUpliftMultiplier();
-                    }
-
                     _rb.AddForce(Vector3.up * remap, ForceMode.Acceleration);
                 }
                 straightFlightDuration -= Time.deltaTime;
@@ -557,11 +555,6 @@ namespace _01_Scripts.Gameplay
         public void UpliftCoroutine()
         {
             return;
-            if (!uplifting && Time.time - launchTimeStamp > 3)
-            {
-                uplifting = true;
-                StartCoroutine(UpliftRoutine());
-            }
         }
         public void SetToPassiveMode()
         {

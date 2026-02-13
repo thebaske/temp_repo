@@ -6,6 +6,7 @@ using GameSystems.LevelBoundingBox;
 using Sirenix.OdinInspector;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Serialization;
 using FinishLine = _01_Scripts.Gameplay.FinishLine;
 
 namespace GameSystems.SlingShot
@@ -32,8 +33,10 @@ namespace GameSystems.SlingShot
         [Header("Min value is at max level - least influence on initial speed, max value is at start")] 
         [SerializeField] private float launchAirUpliftMultiplier = 3f;
         
-        [SerializeField] private Vector2 upliftTimeMinMax;
-        [SerializeField] private Vector2 upliftForceMinMax;
+        [SerializeField] private Vector2 uplift_Normal_TimeMinMax;
+        [SerializeField] private Vector2 uplift_Normal_ForceMinMax;
+        [SerializeField] private Vector2 uplift_Launch_TimeMinMax;
+        [SerializeField] private Vector2 uplift_Launch_ForceMinMax;
         [SerializeField] private Vector2 airDropMinMax;
         [SerializeField]private Vector2 velocitySpendBaseMinMax;
         [SerializeField]private Vector2 waterSpendBaseMinMax;
@@ -96,12 +99,7 @@ namespace GameSystems.SlingShot
             return BTools.RemapValues(0f, 1f, airDropMinMax.x, airDropMinMax.y, curveEvaluated);
             //return Mathf.Max(airDropMin, airDropBase - (glider.CurrentLevel * airDropMultiplier));
         }
-
-        public float GetLaunchUpliftMultiplier()
-        {
-            return launchAirUpliftMultiplier;
-        }
-        public float GetUplift()
+        public float GetUplift(bool isLaunching = false)
         {
             int max = glider.GetMaxLevel();
             int currentLevel = glider.GetTotalLevels();
@@ -111,10 +109,16 @@ namespace GameSystems.SlingShot
             }
             float remapped = BTools.RemapValues(0f, max, 0f, 1f, currentLevel);
             float curveEvaluated = upgradesDistributionAccrosslevels.Evaluate(remapped);
-            return BTools.RemapValues(0f, 1f, upliftForceMinMax.x, upliftForceMinMax.y, curveEvaluated);
+            if (!isLaunching)
+            {
+                return BTools.RemapValues(0f, 1f, uplift_Normal_ForceMinMax.x, uplift_Normal_ForceMinMax.y, curveEvaluated);
+            }
+            else
+            {
+                return BTools.RemapValues(0f, 1f, uplift_Launch_ForceMinMax.x, uplift_Launch_ForceMinMax.y, curveEvaluated);
+            }
         }
-
-        public float GetUpliftTime()
+        public float GetUpliftLaunchTime()
         {
             int max = glider.GetMaxLevel();
             int currentLevel = glider.GetTotalLevels();
@@ -124,7 +128,26 @@ namespace GameSystems.SlingShot
             }
             float remapped = BTools.RemapValues(0f, max, 0f, 1f, currentLevel);
             float curveEvaluated = upgradesDistributionAccrosslevels.Evaluate(remapped);
-            return BTools.RemapValues(0f, 1f, upliftTimeMinMax.x, upliftTimeMinMax.y, curveEvaluated);
+            return BTools.RemapValues(0f, 1f, uplift_Launch_TimeMinMax.x, uplift_Launch_TimeMinMax.y, curveEvaluated);
+        }
+        public float GetUpliftTime(bool isLaunching = false)
+        {
+            int max = glider.GetMaxLevel();
+            int currentLevel = glider.GetTotalLevels();
+            if (EnableDebug)
+            {
+                currentLevel = (int)d_Glider;
+            }
+            float remapped = BTools.RemapValues(0f, max, 0f, 1f, currentLevel);
+            float curveEvaluated = upgradesDistributionAccrosslevels.Evaluate(remapped);
+            if (!isLaunching)
+            {
+                return BTools.RemapValues(0f, 1f, uplift_Normal_TimeMinMax.x, uplift_Normal_TimeMinMax.y, curveEvaluated);
+            }
+            else
+            {
+                return BTools.RemapValues(0f, 1f, uplift_Launch_TimeMinMax.x, uplift_Launch_TimeMinMax.y, curveEvaluated);
+            }
         }
         /// <summary>
         /// Gets the base velocity spend rate for ground surfaces.

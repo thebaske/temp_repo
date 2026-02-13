@@ -93,6 +93,15 @@ namespace _01_Scripts.Gameplay
             }
         }
 
+        public bool IsGliderAnimationFinished()
+        {
+            // Get information about the current state on the base layer (0)
+            AnimatorStateInfo stateInfo = gliderAnimator.GetCurrentAnimatorStateInfo(0);
+
+            // Check if the animation has played through (NormalizedTime >= 1)
+            // and ensure the Animator isn't currently transitioning to another state
+            return stateInfo.normalizedTime >= 1.0f && !gliderAnimator.IsInTransition(0);
+        }
         private void ApplyAnimationStates(bool isGliding)
         {
             // When gliding: Glider is open (ShouldClose: false), Boost is open - Only if Unlocked - (ShouldClose: false), Board is closed (ShouldClose: true)
