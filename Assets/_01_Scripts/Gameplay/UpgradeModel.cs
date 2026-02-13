@@ -98,10 +98,11 @@ namespace _01_Scripts.Gameplay
                 {
                     _rigidBodiesToActivate[i].transform.parent = null;
                     _rigidBodiesToActivate[i].isKinematic = false;
-                    if (_collidersToActivate != null && _collidersToActivate.Count < i)
-                    {
-                        _collidersToActivate[i].enabled = true;
-                    }
+                }
+
+                for (int i = 0; i < _collidersToActivate.Count; i++)
+                {
+                    _collidersToActivate[i].enabled = true;
                 }
             }
         }

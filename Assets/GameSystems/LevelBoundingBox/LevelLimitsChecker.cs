@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using _01_Scripts.Gameplay;
 using BasicTools;
 using UnityEngine;
@@ -13,7 +14,7 @@ namespace GameSystems.LevelBoundingBox
         [SerializeField] private bool drawGizmos;
         [SerializeField] private Projectile projectile;
         [SerializeField] bool crashed = false;
-        [SerializeField] private RagDollClamper ragdollClamper;
+        [SerializeField] private RagdollActivator pelvis;
         private void FixedUpdate()
         {
             RaycastHit[] allHit = new RaycastHit[30];
@@ -32,15 +33,54 @@ namespace GameSystems.LevelBoundingBox
             }
             else
             {
-                if (projectile.HasCrashed)
+                
+                if (!projectile.HasCrashed)
                 {
-                    crashed = true;
                     projectile.Crash();
-                    ragdollClamper.TrackPelvis();
+                    if (!crashed)
+                    {
+                        StartCoroutine(TrackPelvis());
+                    }
+                    crashed = true;
                 }
+            }
+
+            if (projectile.HasCrashed)
+            {
+                if (!crashed)
+                {
+                    StartCoroutine(TrackPelvis());
+                }
+                crashed = true;
             }
         }
 
+        IEnumerator TrackPelvis()
+        {
+            float timer = 2f;
+            while (timer > 0f )
+            {
+                timer -= Time.deltaTime;
+                if (lastKnownLegalLocation.y - pelvis.GetPelvis().transform.position.y > 130f)
+                {
+                    pelvis.DeactivateRagdoll();
+                    pelvis.transform.position = lastKnownLegalLocation;
+                    yield break;
+                }
+                yield return null;
+
+            }
+            RaycastHit[] allHit = new RaycastHit[30];
+            int hitCount = Physics.RaycastNonAlloc(pelvis.transform.position.WithAddY(5f), Vector3.down, allHit, Mathf.Infinity, layerToHit,
+                QueryTriggerInteraction.Ignore);
+            levelLegal = hitCount > 0;
+            if (!levelLegal)
+            {
+                pelvis.DeactivateRagdoll();
+                pelvis.transform.position = lastKnownLegalLocation.WithAddY(6f);    
+            }
+            
+        }
         private void OnDrawGizmos()
         {
             if (drawGizmos)

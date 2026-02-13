@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using _01_Scripts.Interfaces;
 using UnityEngine;
@@ -23,10 +24,18 @@ namespace _01_Scripts.Managers
 
             LoadData();
         }
+
+        private void Start()
+        {
+            SaveCaller.Instance.AddSaver(this);
+        }
+
         public void ResetData()
         {
+            _collectedCoins.Clear();
             ES3.DeleteKey(SaveKey);
         }
+        
         public bool IsCollected(string coinId)
         {
             return _collectedCoins.Contains(coinId);
@@ -38,12 +47,6 @@ namespace _01_Scripts.Managers
                 SaveData();
         }
 
-        public void Clear()
-        {
-            _collectedCoins.Clear();
-            ES3.DeleteKey(SaveKey);
-        }
-
         public void SaveData()
         {
             ES3.Save(SaveKey, new List<string>(_collectedCoins));
@@ -52,7 +55,9 @@ namespace _01_Scripts.Managers
         public void LoadData()
         {
             if (ES3.KeyExists(SaveKey))
+            {
                 _collectedCoins = new HashSet<string>(ES3.Load<List<string>>(SaveKey));
+            }
             else
                 _collectedCoins = new HashSet<string>();
         }

@@ -26,10 +26,9 @@ namespace _01_Scripts.Managers
         private void Start()
         {
             ShowLoadingCanvas(true);
-            SceneLoaderManager.Instance.OnSceneToBeLoaded += OnSceneToBeLoaded;
         }
 
-        private void OnSceneToBeLoaded()
+        public void OpenLoadingScreen()
         {
             ShowLoadingCanvas(true);
         }
@@ -42,9 +41,6 @@ namespace _01_Scripts.Managers
         private void OnDisable()
         {
             SceneManager.sceneLoaded -= OnSceneLoaded;
-            
-            if (SceneLoaderManager.Instance != null)
-                SceneLoaderManager.Instance.OnSceneToBeLoaded -= OnSceneToBeLoaded;
         }
 
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
@@ -52,7 +48,7 @@ namespace _01_Scripts.Managers
             ShowLoadingCanvas(false);
         }
         
-        public void ShowLoadingCanvas(bool state)
+        private void ShowLoadingCanvas(bool state)
         {
             loadingCanvas.enabled = state;
         }

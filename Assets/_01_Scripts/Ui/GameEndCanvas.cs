@@ -14,7 +14,6 @@ namespace _01_Scripts.Ui
         [SerializeField] private TMP_Text rewardTxt;
         [SerializeField] private TMP_Text airtimeRewardTxt;
         [SerializeField] private TMP_Text premiumCurrencyRewardTxt;
-        [SerializeField] private GameObject premiumCurrencyRewardHolder;
         [SerializeField] private RectTransform coinCurrencyIcon;
         [SerializeField] private RectTransform gemCurrencyIcon;
         [SerializeField] private Image coinImage;
@@ -27,7 +26,6 @@ namespace _01_Scripts.Ui
         private void Awake()
         {
             Instance = this;
-            premiumCurrencyRewardHolder.SetActive(false);
         }
 
         public void OpenPanel()
@@ -44,7 +42,6 @@ namespace _01_Scripts.Ui
 
         public void ShowPremiumCurrencyReward(int rewardAmount)
         {
-            premiumCurrencyRewardHolder.SetActive(true);
             premiumCurrencyRewardTxt.text = rewardAmount.ToString();
         }
 
@@ -107,7 +104,7 @@ namespace _01_Scripts.Ui
 
             RewardSpawner.Instance.MoveAllSpawnedGems(Camera.main.ScreenToWorldPoint(screenPosOfUI), () =>
             {
-                Bank.Instance.AddPremiumGems(GameManager.Instance.PremiumReward);
+                Bank.Instance.AddGems(GameManager.Instance.PremiumReward);
                 noOfFinished++;
                 
                 if (noOfFinished == 2)

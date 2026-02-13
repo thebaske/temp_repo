@@ -2,7 +2,11 @@ using System;
 using _01_Scripts.Managers;
 using BasicTools;
 using BasicTools.InjectorMaster;
+using Sirenix.OdinInspector;
 using UnityEngine;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 
 namespace _01_Scripts.Gameplay
 {
@@ -12,7 +16,7 @@ namespace _01_Scripts.Gameplay
         public float rotationSpeed = 9f;
         private Projectile player;
         private bool _collected;
-
+        
         private void Start()
         {
             if (CoinSave.Instance.IsCollected(transform.name))
@@ -31,40 +35,6 @@ namespace _01_Scripts.Gameplay
         {
             transform.Rotate(Vector3.up, rotationSpeed * deltaTime);
         }
-        // private void LateUpdate()
-        // {
-        //     if (player != null && player.ProjectileVelocity.magnitude > 1)
-        //     {
-        //         float distance = Vector3.Distance(player.transform.position, transform.position);
-        //         if (distance < 1500)
-        //         {
-        //             mRenderer.enabled = true;
-        //         }
-        //         else
-        //         {
-        //             mRenderer.enabled = false;
-        //         }
-        //         if (distance < minMaxDistance.y)
-        //         {
-        //             
-        //             float remapped = BTools.RemapValues(minMaxDistance.x, minMaxDistance.y, 0f, 1f,
-        //                 Mathf.Clamp(distance, minMaxDistance.x, minMaxDistance.y));
-        //             transform.localScale = Vector3.Lerp(minScale,maxScale, remapped);
-        //             if (distance <= autoPickupDistance)
-        //             {
-        //                 transform.position =
-        //                     Vector3.Lerp(transform.position, player.transform.position, 12 * Time.deltaTime);
-        //             }
-        //         }
-        //         
-        //
-        //         if (player.transform.position.z > transform.position.z)
-        //         {
-        //             gameObject.SetActive(false);
-        //         }
-        //         
-        //     }
-        // }
 
         private void OnTriggerEnter(Collider other)
         {
@@ -74,7 +44,9 @@ namespace _01_Scripts.Gameplay
             Bank.Instance.AddMoney(moneyAmountToAdd);
             CoinPickupDisplay.Instance.Show(moneyAmountToAdd);
             HapticCaller.Instance.PlayLightHaptic();
+            
             CoinSave.Instance.MarkCollected(transform.name);
+            
             gameObject.SetActive(false);
         }
     }

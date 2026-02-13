@@ -16,8 +16,6 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private TMP_Text uiDistanceText;
         [SerializeField] private RectTransform bestDistanceStrip;
         [SerializeField] private Slider hudProgressSlider;
-        [SerializeField] private Transform startPoint;
-        [SerializeField] private Transform endPoint;
         [SerializeField] private Flag currentFlag;
         [SerializeField] private Flag bestFlag;
 
@@ -27,15 +25,18 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private float bestStripAnchorFromY;
         [SerializeField] private float bestStripAnchorToY;
 
+        private Transform _levelEndTrans;
         private Transform _projectileTrans;
         private Vector3 _startPos;
         private Vector3 _endPos;
         private float _levelTotal;
         private float _sliderProgress;
-        private float _bestSliderProgress;
         
         public float CurrentDistance { get; private set; }
         public float BestDistance { get; private set; }
+        public float BestSliderProgress { get; private set; }
+        public int CurrentPercent { get; private set; }
+        public int BestPercent { get; private set; }
 
         public static DistanceTracker Instance { get; private set; }
         
@@ -49,18 +50,22 @@ namespace _01_Scripts.Gameplay
             if (BestDistance > 0f)
                 SetBestDistanceStrip();
         }
+        
         public void ResetData()
         {
             ES3.DeleteKey($"{transform.name}_BestDistance");
             ES3.DeleteKey($"{transform.name}_bestSliderProgress");
         }
+        
         private void Start()
         {
             SaveCaller.Instance.AddSaver(this);
             _projectileTrans = Projectile.Instance.GetRagdollRoot().transform;
+
+            _levelEndTrans = LevelLoaderManager.Instance.CurrentLevelPrefab.GetFinishLine().transform;
             
-            _startPos = GetPos(startPoint.position);
-            _endPos = GetPos(endPoint.position);
+            _startPos = GetPos(_projectileTrans.position);
+            _endPos = GetPos(_levelEndTrans.position);
             _levelTotal = Vector3.Distance(_startPos, _endPos);
             
             Projectile.Instance.OnCrashStopped += OnCrashStopped;
@@ -78,7 +83,8 @@ namespace _01_Scripts.Gameplay
             if (CurrentDistance > BestDistance)
             {
                 BestDistance = CurrentDistance;
-                _bestSliderProgress = _sliderProgress;
+                BestSliderProgress = _sliderProgress;
+                BestPercent = CurrentPercent;
                 
                 SetBestDistanceStrip();
                 bestFlag.RaiseFlag();
@@ -107,8 +113,10 @@ namespace _01_Scripts.Gameplay
                 float rawFromLevelStart = Vector3.Distance(_startPos, current);
                 _sliderProgress = Mathf.Clamp01(rawFromLevelStart / _levelTotal);
                 hudProgressSlider.value = _sliderProgress;
-                
-                percentDistanceText.text = Utility.Remap(_sliderProgress, 0f, 1f, 0f, 100f).ToString("0") + "%";
+
+                CurrentPercent = (int)Utility.Remap(_sliderProgress, 0f, 1f, 0f, 100f);
+
+                percentDistanceText.text = $"{CurrentPercent}%";
             }
         }
 
@@ -127,20 +135,22 @@ namespace _01_Scripts.Gameplay
         {
             bestDistanceStrip.gameObject.SetActive(true);
             Vector3 pos = bestDistanceStrip.anchoredPosition;
-            pos.y = Utility.Remap(_bestSliderProgress, 0f, 1f, bestStripAnchorFromY, bestStripAnchorToY);
+            pos.y = Utility.Remap(BestSliderProgress, 0f, 1f, bestStripAnchorFromY, bestStripAnchorToY);
             bestDistanceStrip.anchoredPosition = pos;
         }
 
         public void SaveData()
         {
             ES3.Save($"{transform.name}_BestDistance", BestDistance);
-            ES3.Save($"{transform.name}_bestSliderProgress", _bestSliderProgress);
+            ES3.Save($"{transform.name}_bestSliderProgress", BestSliderProgress);
+            ES3.Save($"{transform.name}_BestPercent", BestPercent);
         }
 
         public void LoadData()
         {
             BestDistance = ES3.Load($"{transform.name}_BestDistance", 0f);
-            _bestSliderProgress = ES3.Load($"{transform.name}_bestSliderProgress", 0f);
+            BestSliderProgress = ES3.Load($"{transform.name}_bestSliderProgress", 0f);
+            BestPercent = ES3.Load($"{transform.name}_BestPercent", 0);
         }
     }
 }

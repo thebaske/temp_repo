@@ -24,7 +24,8 @@ namespace _01_Scripts.Managers
         private float _airTime;
         private bool _isDisplaying;
         private bool _isAirborne;
-
+        private bool _canDisplay;
+        
         private Coroutine _delayCoroutine;
         
         public int TotalReward { get; private set; }
@@ -43,6 +44,8 @@ namespace _01_Scripts.Managers
             Projectile.Instance.OnCrashed += OnCrashed;
             
             GameManager.Instance.OnLevelWon += OnLevelWon;
+
+            _canDisplay = true;
         }
 
         private void OnDestroy()
@@ -62,8 +65,27 @@ namespace _01_Scripts.Managers
             coinImg.DOKill();
         }
 
+        private void OnSurfaceChanged(SurfaceTypes surfaceTypes)
+        {
+            if (!_canDisplay) return;
+            
+            if (surfaceTypes == SurfaceTypes.Air)
+                StartDisplay();
+            else
+                StopDisplay();
+        }
+
+        private void OnCrashed()
+        {
+            _canDisplay = false;
+            StopDisplay();
+        }
+
         private void OnLevelWon()
         {
+            _canDisplay = false;
+            StopDisplay();
+            
             Projectile.Instance.groundRaycaster.OnSurfaceChanged -= OnSurfaceChanged;
             Projectile.Instance.OnCrashed -= OnCrashed;
             
@@ -79,30 +101,14 @@ namespace _01_Scripts.Managers
             airTimeText.text = $"Air time: {_airTime * rewardMultiplier:0}";
         }
 
-        private void OnSurfaceChanged(SurfaceTypes surfaceTypes)
-        {
-            if (surfaceTypes == SurfaceTypes.Air)
-                StartDisplay();
-            else
-                StopDisplay();
-        }
-
-        private void OnCrashed()
-        {
-            StopDisplay();
-        }
-
-        public void StartDisplay()
+        private void StartDisplay()
         {
             _isAirborne = true;
             _isDisplaying = false;
             _airTime = 0f;
 
-            if (gameObject.activeSelf)
-            {
-                StopDelayCoroutine();
-                _delayCoroutine = StartCoroutine(DisplayAfterDelay());
-            }
+            StopDelayCoroutine();
+            _delayCoroutine = StartCoroutine(DisplayAfterDelay());
         }
 
         public void StopDisplay()

@@ -30,17 +30,21 @@ namespace _01_Scripts.Gameplay
 
         private void Awake()
         {
-            _mats = targetRenderer.materials;
+            if (targetRenderer != null)
+            {
+                _mats = targetRenderer.materials;
 
-            foreach (int i in _arrowMaterialIndices)
-                _mats[i].color = defaultColor;
+                foreach (int i in _arrowMaterialIndices)
+                    _mats[i].color = defaultColor;
 
-            targetRenderer.materials = _mats;
+                targetRenderer.materials = _mats;
+            }
         }
 
         private void Start()
         {
-            StartCoroutine(ArrowLoop());
+            if (targetRenderer != null)
+                StartCoroutine(ArrowLoop());
         }
 
         private IEnumerator ArrowLoop()
@@ -70,7 +74,7 @@ namespace _01_Scripts.Gameplay
             }
         }
 
-        private void OnTriggerEnter(Collider other)
+        protected virtual void OnTriggerEnter(Collider other)
         {
             HapticCaller.Instance.PlayLightHaptic();
 

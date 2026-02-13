@@ -65,7 +65,7 @@ namespace _01_Scripts.Ui
 
             RewardSpawner.Instance.MoveAllSpawnedGems(Camera.main.ScreenToWorldPoint(screenPosOfUI), () =>
             {
-                Bank.Instance.AddPremiumGems(GameManager.Instance.PremiumReward);
+                Bank.Instance.AddGems(GameManager.Instance.PremiumReward);
                 
                 HidePremiumCurrencyReward();
                 ShowNewSled();
@@ -74,6 +74,7 @@ namespace _01_Scripts.Ui
 
         public void CollectNewSledAndRestart()
         {
+            LoadingCanvasManager.Instance.OpenLoadingScreen();
             SceneLoaderManager.Instance.LoadScene(SceneLoaderManager.SceneID.Game);
         }
     }

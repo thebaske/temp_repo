@@ -30,7 +30,7 @@ namespace _01_Scripts.Gameplay
             public string unlockTierText;
             public string unlockTierLvl2Text;
         }
-
+        
         [Header("Tier Setup")]
         public TierData[] tiers;
 
@@ -95,6 +95,10 @@ namespace _01_Scripts.Gameplay
             ResetData();
         }
 
+        public void Debug_SetCurrentLevel(int lvl)
+        {
+            CurrentLevel = lvl;
+        }
         public void RecalculatePrice()
         {
             int globalLevelIndex = CurrentTier * maxLevelsPerTier + CurrentLevel;
@@ -162,7 +166,7 @@ namespace _01_Scripts.Gameplay
         
         public int GetTotalLevels()
         {
-            if (maxLevelsPerTier == 0)
+            if (maxLevelsPerTier is 0 or 1)
                 return CurrentTier;
             
             return CurrentTier * maxLevelsPerTier + CurrentLevel;
@@ -182,6 +186,8 @@ namespace _01_Scripts.Gameplay
         {
             return 0f;
         }
+        
+        public Bank.Currency GetCurrencyToUse() => currencyToUse;
         
         public void SaveData()
         {

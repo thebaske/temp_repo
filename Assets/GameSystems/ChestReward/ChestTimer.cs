@@ -4,8 +4,10 @@ using _01_Scripts.GameDataSystemScripts;
 using _01_Scripts.Gameplay;
 using _01_Scripts.Managers;
 using BasicCore.BasicTools.DataCenter;
+using BasicCore.BasicTools.ValueSetters;
 using BasicTools.InjectorMaster; // Needed for Coroutines
 using Cinemachine;
+using DG.Tweening;
 using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
@@ -35,8 +37,10 @@ namespace GameSystems.ChestReward
         [SerializeField] private MeshRenderer[] defaultTopAndBottom;
         [SerializeField] private ChestTopBottomPair[] topBottomPairs;
         [SerializeField] private string defaultText = "OPEN";
-
+        [SerializeField] private TMP_ValueSetter rewardGiven; 
         [SerializeField] private TMP_Text buttonText;
+
+        [SerializeField] private CoinUiTarget coinUiTarget;
         // Key for saving data to PlayerPrefs
         private const string ChestSaveKey = "Chest_LastOpened_Ticks";
         private PlayFlowManagement playFlow;
@@ -46,9 +50,17 @@ namespace GameSystems.ChestReward
             if(chestButtonUI != null) chestButtonUI.SetActive(false);
             InjectorMaster.GetDependency<DataManager>(InjectDataManager);
             InjectorMaster.GetDependency<PlayFlowManagement>(InjectPlayFlow);
-            ActivateAppropriateChest(LevelLoaderManager.Instance.CurrentLevel);
+            StartCoroutine(AwaitReference());
         }
 
+        IEnumerator AwaitReference()
+        {
+            while (LevelLoaderManager.Instance == null)
+            {
+                yield return null;
+            }
+            ActivateAppropriateChest(LevelLoaderManager.Instance.CurrentLevel);
+        }
         [SerializeField] private int testChestLevel;
         [Button("TestLevel")]
         private void TestChestLoop()
@@ -61,20 +73,12 @@ namespace GameSystems.ChestReward
             ActivateDefault(true);
             for (int i = 0; i < topBottomPairs.Length; i++)
             {
-                if (topBottomPairs[i].bottomChest != null)
-                {
-                    topBottomPairs[i].bottomChest.enabled = false;
-                    topBottomPairs[i].topChest.enabled = false;
-                }
+                topBottomPairs[i].ActivateChestPieces(false);
             }
             if (level > 1)
             {   
                 int counter = (int)Mathf.Repeat(level - 1, topBottomPairs.Length);
-                if (topBottomPairs[counter].bottomChest != null)
-                {
-                    topBottomPairs[counter].bottomChest.enabled  = true;
-                    topBottomPairs[counter].topChest.enabled = true;
-                }
+                topBottomPairs[counter].ActivateChestPieces(true);
                 ActivateDefault(false);
             }
             else
@@ -200,7 +204,7 @@ namespace GameSystems.ChestReward
             GiveReward();
             tapToOpen.SetActive(false);
             DDBDbug.LogHigh($"Wait fixed time to show tripple it or wait animation to end...");
-            Invoke(nameof(ShowTrippleIt), 2f);
+            
             // Hide the button again and restart the cycle
             if(chestButtonUI != null) chestButtonUI.SetActive(false);
 
@@ -213,11 +217,13 @@ namespace GameSystems.ChestReward
         public void SpawnReward()
         {
             RewardSpawner.Instance.SpawnCoinReward(transform.position, chestCoinReward);
+            Invoke(nameof(ShowTrippleIt), 2f);
         }
         
         private void ShowTrippleIt()
         {
             DDBDbug.LogCritical($"If add is available show tripple it, else show notification window");
+            rewardGiven.SetValue(initialRewardGiven.ToString());
             trippleIt.SetActive(true);
         }
         public void TrippleItHandler()
@@ -232,7 +238,14 @@ namespace GameSystems.ChestReward
         {
             ExitChestView();
             trippleIt.SetActive(false);
-            
+            Vector3 screenPosOfUI = coinUiTarget.GetCoinUiTarget().position;
+            screenPosOfUI.z = 10f;
+            RewardSpawner.Instance.MoveAllSpawnedCoins(Camera.main.ScreenToWorldPoint(screenPosOfUI));
+            DOVirtual.DelayedCall(5f, () =>
+            {
+                chestAnimation.SetBool("Open", false);
+                chestAnimation.SetBool("Close", true);
+            });
             //enableNotifications.SetActive(true);
         }
 
@@ -306,8 +319,15 @@ namespace GameSystems.ChestReward
         [System.Serializable]
         private struct ChestTopBottomPair
         {
-            public MeshRenderer topChest;
-            public MeshRenderer bottomChest;
+            public MeshRenderer[] chestPieces;
+            
+            public void ActivateChestPieces(bool value)
+            {
+                for (int i = 0; i < chestPieces.Length; i++)
+                {
+                    chestPieces[i].enabled = value;
+                }
+            }
         }
     }
 }

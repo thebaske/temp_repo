@@ -16,6 +16,10 @@ namespace GameSystems.Onboard
         [SerializeField] private Button boosterButton;
         [SerializeField] private Projectile projectile;
         private PlayFlowManagement playFlow;
+        
+        private BoosterUpgrade _boosterUpgrade;
+        
+        private Coroutine _slideCoroutine;
 
         private void OnEnable()
         {
@@ -25,12 +29,34 @@ namespace GameSystems.Onboard
             }
         }
 
+        private void OnDisable()
+        {
+            if (Projectile.Instance != null)
+                Projectile.Instance.OnCrashed -= OnCrashed;
+        }
+
+        private void Start()
+        {
+            _boosterUpgrade = (BoosterUpgrade)UpgradesFetcher.Instance.FetchUpgrade(UpgradeTypes.Booster);
+            Projectile.Instance.OnCrashed += OnCrashed;
+        }
+
+        private void OnCrashed()
+        {
+            if (_slideCoroutine != null)
+                StopCoroutine(_slideCoroutine);
+            
+            onboardBoosterObject.SetActive(false);
+            onboardSlideObject.SetActive(false);
+        }
+
         [Button("Delete onboard prefs")]
         private void DeletePrefs()
         {
             PlayerPrefs.DeleteKey(onboardSlide);
             PlayerPrefs.DeleteKey(onboardBooster);
         }
+        
         private void InjectPlayFlow(PlayFlowManagement obj)
         {
             playFlow = obj;
@@ -41,7 +67,7 @@ namespace GameSystems.Onboard
         {
             if (ps == PlayState.Play)
             {
-                if (!PlayerPrefs.HasKey(onboardBooster) && boosterButton.gameObject.activeSelf)
+                if (!PlayerPrefs.HasKey(onboardBooster) && _boosterUpgrade.CurrentLevel > 0)
                 {
                     onboardBoosterObject.SetActive(true);
                     boosterButton.onClick.AddListener(OnboardBoosterPassed);
@@ -51,7 +77,7 @@ namespace GameSystems.Onboard
                 {
                     onboardSlideObject.SetActive(true);
                     StopAllCoroutines();
-                    StartCoroutine(AwaitPlayerSlideInput());
+                    _slideCoroutine = StartCoroutine(AwaitPlayerSlideInput());
                 }
                 
             }
@@ -63,7 +89,7 @@ namespace GameSystems.Onboard
             }
         }
         
-        IEnumerator AwaitPlayerSlideInput()
+        private IEnumerator AwaitPlayerSlideInput()
         {
             while (!projectile.IsControlTaken)
             {
@@ -90,6 +116,7 @@ namespace GameSystems.Onboard
             }
             onboardSlideObject.SetActive(false);
         }
+        
         public void OnboardBoosterPassed()
         {
             PlayerPrefs.SetString(onboardBooster, "passed");

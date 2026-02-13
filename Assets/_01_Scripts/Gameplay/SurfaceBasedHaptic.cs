@@ -29,6 +29,7 @@ namespace _01_Scripts.Gameplay
 
         private void OnCrashed()
         {
+            groundRaycaster.OnSurfaceChanged -= OnSurfaceChanged;
             HandleSandExit();
         }
 

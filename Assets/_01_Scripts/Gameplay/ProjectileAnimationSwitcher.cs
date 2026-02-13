@@ -1,4 +1,5 @@
 using System;
+using _01_Scripts.Managers;
 using DG.Tweening;
 using UnityEngine;
 
@@ -17,17 +18,21 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private Animator characterAnimator;
         [SerializeField] private Animator boardAnimator;
         [SerializeField] private Animator gliderAnimator;
+        [SerializeField] private Animator boosterAnimator;
 
         [Header("Settings")]
         [SerializeField] private float distanceFromGroundToEnableGlider;
 
         private bool _useAnimationSwitcher;
-        [SerializeField]private bool? _isGliding;
+        private bool? _isGliding;
+        private BoosterUpgrade _boosterUpgradeReference;
 
         private void Start()
         {
             Projectile.Instance.OnLaunched += OnLaunched;
             Projectile.Instance.OnCrashed += OnCrashed;
+
+            _boosterUpgradeReference = (BoosterUpgrade)UpgradesFetcher.Instance.FetchUpgrade(UpgradeTypes.Booster);
         }
 
         private void OnDisable()
@@ -67,6 +72,9 @@ namespace _01_Scripts.Gameplay
 
             bool shouldGlide = groundRaycaster.GroundDistance > distanceFromGroundToEnableGlider;
 
+            if (_boosterUpgradeReference.UsingBooster)
+                shouldGlide = true;
+            
             // Only update animators if the state has actually changed
             if (_isGliding == shouldGlide) return;
 
@@ -74,26 +82,21 @@ namespace _01_Scripts.Gameplay
             ApplyAnimationStates(shouldGlide);
         }
 
-        private bool upliftSent = false;
         private void ApplyAnimationStates(bool isGliding)
         {
-            // When gliding: Glider is open (ShouldClose: false), Board is closed (ShouldClose: true)
-            // When sliding: Glider is closed (ShouldClose: true), Board is open (ShouldClose: false)
+            // When gliding: Glider is open (ShouldClose: false), Boost is open - Only if Unlocked - (ShouldClose: false), Board is closed (ShouldClose: true)
+            // When sliding: Glider is closed (ShouldClose: true), Boost is closed - Only if Unlocked - (ShouldClose: true), Board is open (ShouldClose: false)
             gliderAnimator.SetBool(ShouldClose, !isGliding);
+            
+            if (boosterAnimator != null)
+                boosterAnimator.SetBool(ShouldClose, !isGliding);
+            
             boardAnimator.SetBool(ShouldClose, isGliding);
             characterAnimator.SetBool(UseGliding, isGliding);
-            if (isGliding && !upliftSent)
-            {
-                upliftSent = true;
-                Projectile.Instance.UpliftCoroutine();
-            }
-
-            if (!isGliding)
-            {
-                upliftSent = false;
-            }
         }
         
         public void SetGliderAnimator(Animator animator) => gliderAnimator = animator;
+        
+        public void SetBoosterAnimator(Animator animator) => boosterAnimator = animator;
     }
 }

@@ -133,7 +133,7 @@ namespace _01_Scripts.Managers
             
             Bank.Instance.ResetMoney();
             LevelLoaderManager.Instance.UnlockNextLevel();
-            CoinSave.Instance.Clear();
+            CoinSave.Instance.ResetData();
             
             PremiumReward = levelEndGemReward;
             
