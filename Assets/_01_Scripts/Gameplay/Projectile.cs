@@ -35,12 +35,12 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private float upVelocityChangeForBumpAnim;
         [SerializeField] private float downVelocityAmountForBumpAnim;
 
-        [Header("Fly Settings")] 
-        [Tooltip("If TRUE: Uses Lateral Force (Slide). If FALSE: Uses Angular Steering (Rotate).")]
+        [Header("Fly Settings")]
+        [Tooltip("If TRUE: Uses Lateral Force (Side Push). If FALSE: Uses Perfect Rotational Steer (Velocity Angle).")]
         [SerializeField] private bool useLateralSteering = false; 
 
         [SerializeField]
-        private float turnStrength;
+        private float turnStrength; // NOTE: The script below uses hardcoded 30f as per your request.
 
         [SerializeField] private float tiltAmount;
         [SerializeField] private float tiltSpeed;
@@ -361,16 +361,18 @@ namespace _01_Scripts.Gameplay
                 return;
             }
 
-            // --- BIFURCATION POINT ---
+            // =========================================================
+            //  BRANCHED STEERING LOGIC
+            // =========================================================
+
             if (useLateralSteering)
             {
                 // =========================================================
-                // NEW METHOD (Lateral Force / Side Push)
-                // Behavior: Adds side force based on input. Locks direction when input stops.
+                // METHOD 1: LATERAL FORCE STEER (Side Push)
+                // Behavior: Adds forces to the X axis relative to velocity.
                 // =========================================================
 
                 // 1. Base Forward (Locked to current velocity)
-                // This ensures that when we stop steering, we keep going in the current direction (no drift back)
                 Vector3 baseForward = _rb.velocity;
                 baseForward.y = 0f;
                 if (baseForward.sqrMagnitude > 0.001f) baseForward.Normalize();
@@ -379,56 +381,67 @@ namespace _01_Scripts.Gameplay
                 // 2. Lateral Force (Side Push)
                 if (_controlTaken && Mathf.Abs(HorizontalInput) > 0.01f)
                 {
-                    // Multiply by Z velocity to keep steering feeling consistent at speed
+                    // Multiply by Z velocity magnitude so turning feels consistent at speed
                     float sideForceMagnitude = HorizontalInput * Mathf.Abs(_rb.velocity.z) * moveHorizontalStrength;
                     Vector3 sideForce = new Vector3(sideForceMagnitude, 0f, 0f);
                     _rb.AddForce(sideForce, ForceMode.Acceleration);
                 }
 
-                // 3. Forward Drive (Pushing in the direction we are currently going)
+                // 3. Forward Drive (Just push forward)
                 driveForce = baseForward * _launchForceMagnitude;
                 _rb.AddForce(driveForce, ForceMode.Acceleration);
             }
             else
             {
                 // =========================================================
-                // ORIGINAL METHOD (Angular Steering)
-                // Behavior: Rotates the drive vector based on input. 
+                // METHOD 2: PERFECT ROTATIONAL STEER (Velocity Rotation)
+                // Behavior: Rotates the DRIVE vector relative to current velocity.
+                // Advantage: No drift. Locks direction on release.
                 // =========================================================
-                
-                // Calculate base forward direction (flat, no vertical component)
-                Vector3 baseForward = transform.forward;
-                baseForward.y = 0f;
-                baseForward.Normalize();
 
-                // Calculate target steering angle based on input
-                float targetSteeringAngle = _currentSteeringAngle; // Default to current
-                if (_controlTaken && Mathf.Abs(HorizontalInput) > 0.01f)
-                {
-                    // When controlling, target angle based on horizontal input (max 30 degrees)
-                    targetSteeringAngle = HorizontalInput * 30f;
-                }
+                // 1. Get Base Forward direction (From current velocity)
+                Vector3 baseForward = _rb.velocity;
+                baseForward.y = 0f;
+                if (baseForward.sqrMagnitude > 0.001f)
+                    baseForward.Normalize();
+                else
+                    baseForward = transform.forward; // fallback if velocity is 0
                 
-                // Smoothly interpolate current steering angle to target only when controlling
+                // 2. Handle Steering using your requested Logic
+                float rotationOffset = 0f;
+
                 if (_controlTaken)
                 {
+                    // Calculate target steering angle based on input (using your requested 30f multiplier)
+                    float targetSteeringAngle = HorizontalInput * 30f;
+                    
+                    // Smoothly interpolate current steering angle
                     _currentSteeringAngle = Mathf.Lerp(_currentSteeringAngle, targetSteeringAngle,
                         rotationReturnSpeed * Time.fixedDeltaTime);
-                    baseForward = _rb.velocity.normalized.FlattenedXZ();
+
+                    rotationOffset = _currentSteeringAngle;
+                }
+                else
+                {
+                    // LOCK VELOCITY: 
+                    // We reset the angle to 0. 
+                    _currentSteeringAngle = 0f;
+                    rotationOffset = 0f;
                 }
 
-                // Calculate horizontal steering direction with smoothed angle
-                Vector3 horizontalDirection = Quaternion.Euler(0f, _currentSteeringAngle, 0f) * baseForward;
+                // 3. Calculate Drive Direction
+                Vector3 horizontalDirection = Quaternion.Euler(0f, rotationOffset, 0f) * baseForward;
 
-                // Apply forward force with magnitude equal to launch force magnitude
+                // 4. Apply Forward Force
                 driveForce = horizontalDirection * _launchForceMagnitude;
                 _rb.AddForce(driveForce, ForceMode.Acceleration);
             }
 
-            // --- COMMON LOGIC (Gravity, Clamping) ---
-
+            // --- COMMON FORCE APPLICATION ---
+            
             velocity = _rb.velocity;
-            // Apply horizontal steering force (from CalculateMovementForce) - Note: This seems to be an external force in Original script
+            
+            // Apply horizontal steering force (from CalculateMovementForce)
             _rb.AddForce(CurrentMovementForce, ForceMode.Acceleration);
 
             // Apply airborne drop force when not on ground/water
@@ -445,7 +458,7 @@ namespace _01_Scripts.Gameplay
                 straightFlightDuration = 2f;
             }
 
-            // Clamp velocity using velocity capacity from VelocityHeightPredictor
+            // Clamp velocity
             _rb.velocity = Vector3.ClampMagnitude(_rb.velocity, velocityHeightPredictor.VelocityCapacity());
         }
 
