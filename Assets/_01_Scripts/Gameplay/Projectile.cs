@@ -366,13 +366,14 @@ namespace _01_Scripts.Gameplay
                 // When controlling, target angle based on horizontal input (max 30 degrees)
                 targetSteeringAngle = HorizontalInput * 30f;
             }
-
+            
             // Smoothly interpolate current steering angle to target only when controlling
             // When user lets go, steering angle is frozen (maintains current direction)
             if (_controlTaken)
             {
                 _currentSteeringAngle = Mathf.Lerp(_currentSteeringAngle, targetSteeringAngle,
                     rotationReturnSpeed * Time.fixedDeltaTime);
+                baseForward = _rb.velocity.normalized.FlattenedXZ();
             }
 
             // Calculate horizontal steering direction with smoothed angle
