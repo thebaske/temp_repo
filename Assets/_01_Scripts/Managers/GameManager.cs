@@ -22,9 +22,6 @@ namespace _01_Scripts.Managers
         [Header("Settings")] 
         [SerializeField] private int rewardPerMeter;
         [SerializeField] private float launchControlsDelay;
-        [SerializeField] private float premiumCurrencyRewardChance;
-        [SerializeField] private int premiumCurrencyRewardAmountMin;
-        [SerializeField] private int premiumCurrencyRewardAmountMax;
         
         [Header("Level end settings")]
         [SerializeField] private int levelEndGemReward;
@@ -80,22 +77,11 @@ namespace _01_Scripts.Managers
         private void OnCrashStopped()
         {
             TotalReward = (int)((DistanceTracker.Instance.CurrentDistance * rewardPerMeter) * _multiplierUpgrade.GetValue());
-            
-            bool givePremiumReward = Random.Range(0f, 100f) < premiumCurrencyRewardChance;
-            PremiumReward = givePremiumReward ? Random.Range(premiumCurrencyRewardAmountMin, premiumCurrencyRewardAmountMax) : 0;
-            
-            if (givePremiumReward)
-                rewardSpawner.SpawnGemReward(Projectile.Instance.GetRagdollRoot().transform.position, crashGemReward);
 
             rewardSpawner.SpawnCoinReward(Projectile.Instance.GetRagdollRoot().transform.position, crashCoinReward, () =>
             {
                 GameEndCanvas.Instance.OpenPanel();
                 GameEndCanvas.Instance.SetRewardText(TotalReward);
-                
-                if (givePremiumReward)
-                {
-                    GameEndCanvas.Instance.ShowPremiumCurrencyReward(PremiumReward);
-                }
             });
             
             CurrencyCanvas.Instance.OpenPanel();
