@@ -2,7 +2,9 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using _01_Scripts.Managers;
+using BasicTools.InjectorMaster;
 using DG.Tweening;
+using GameSystems;
 using UnityEngine;
 
 namespace _01_Scripts.Gameplay
@@ -11,6 +13,7 @@ namespace _01_Scripts.Gameplay
     {
         [Header("Upgrades")]
         [SerializeField] private List<UpgradeUi> upgrades;
+        [SerializeField] private PlayState validPlayStates;
 
         [Header("Timing")]
         [SerializeField] private float checkInterval;
@@ -25,22 +28,31 @@ namespace _01_Scripts.Gameplay
         private Tween _currentTween;
         private int _lastShakenIndex = -1;
         private bool _stopRequested;
+        private PlayFlowManagement _playFlow;
         
         private void Start()
         {
-            Projectile.Instance.OnLaunched += OnLaunched;
-            
             StartShaking();
         }
-
-        private void OnDisable()
+        
+        private void OnEnable()
         {
-            Projectile.Instance.OnLaunched -= OnLaunched;
+            InjectorMaster.GetDependency<PlayFlowManagement>(InjectPlayFlow);
         }
 
-        private void OnLaunched()
+        private void InjectPlayFlow(PlayFlowManagement obj)
         {
-            StopShaking();
+            _playFlow = obj;
+            _playFlow.OnPlayStateChanged += HandlePlayStateChanged;
+            HandlePlayStateChanged(_playFlow.CurrentPlayState);
+        }
+        
+        private void HandlePlayStateChanged(PlayState ps)
+        {
+            if ((validPlayStates & ps) == ps)
+                StartShaking();
+            else
+                StopShaking();
         }
 
         private void StartShaking()
