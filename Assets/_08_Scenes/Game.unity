@@ -671,11 +671,11 @@ PrefabInstance:
       objectReference: {fileID: 2350088485860619330}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: d_board
-      value: 36.7
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: d_Glider
-      value: 38.5
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: projectile
@@ -687,7 +687,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: d_SlingShot
-      value: 38
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: boardUpgrade
@@ -702,8 +702,12 @@ PrefabInstance:
       value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
+      propertyPath: airDropMinMax.x
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: airDropMinMax.y
-      value: 47
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: slingShotUpgrade
@@ -734,32 +738,40 @@ PrefabInstance:
       value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
+      propertyPath: launchPowerBaseMinMax.x
+      value: 350
+      objectReference: {fileID: 0}
+    - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
+      propertyPath: launchPowerBaseMinMax.y
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: launchAirUpliftMultiplier
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: uplift_Launch_TimeMinMax.x
-      value: 3
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: uplift_Launch_TimeMinMax.y
-      value: 10
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: uplift_Normal_TimeMinMax.x
-      value: 2
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: uplift_Normal_TimeMinMax.y
-      value: 7
+      value: 1.3
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: uplift_Launch_ForceMinMax.x
-      value: 80
+      value: 500
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: uplift_Launch_ForceMinMax.y
-      value: 200
+      value: 800
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: uplift_Normal_ForceMinMax.x
@@ -767,7 +779,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: uplift_Normal_ForceMinMax.y
-      value: 40
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8372989083917134451, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1759,6 +1771,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: baseUpBoost
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: baseUpBoostTime
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: upBoostPerLevel
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: upBoostTimePerLevel
+      value: 0.2
+      objectReference: {fileID: 0}
     - target: {fileID: 5812329141918195642, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: bestFlag
       value: 
