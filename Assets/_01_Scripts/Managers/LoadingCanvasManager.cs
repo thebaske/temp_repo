@@ -28,11 +28,6 @@ namespace _01_Scripts.Managers
             ShowLoadingCanvas(true);
         }
 
-        public void OpenLoadingScreen()
-        {
-            ShowLoadingCanvas(true);
-        }
-
         private void OnEnable()
         {
             SceneManager.sceneLoaded += OnSceneLoaded;
@@ -45,10 +40,10 @@ namespace _01_Scripts.Managers
 
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
-            ShowLoadingCanvas(false);
+            //ShowLoadingCanvas(false);
         }
         
-        private void ShowLoadingCanvas(bool state)
+        public void ShowLoadingCanvas(bool state)
         {
             loadingCanvas.enabled = state;
         }
