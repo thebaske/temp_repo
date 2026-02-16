@@ -59,20 +59,32 @@ namespace _01_Scripts.Gameplay
         private void Old()
         {
             steerInput = _projectile.HorizontalInput;
-            
-            float lean = -steerInput * maxLeanAngle;
+    
+            // 1. Calculate Targets
+            float targetLeanZ = -steerInput * maxLeanAngle;
+    
             Vector3 cross = Vector3.Cross(Vector3.forward, projectileRigidBody.velocity.normalized.FlattenedZY());
             float dot = Vector3.Dot(Vector3.right, cross);
-            float lerpSpeed = leanSmoothing;
-            
-            float remapped = BTools.RemapValues(-1, 1, -minMaxPitch, minMaxPitch, dot);
+            float targetPitchX = BTools.RemapValues(-1, 1, -minMaxPitch, minMaxPitch, dot);
+
+            // 2. Define Independent Speeds
+            float lerpSpeedZ = leanSmoothing;
+            float lerpSpeedX = leanSmoothing;
+
             if (groundRaycaster.IsGrounded)
             {
-                remapped = 0;
+                targetPitchX = 0;
+                lerpSpeedX *= 15f; // The "5 times faster" requirement
             }
-            Quaternion target = _baseRot * Quaternion.Euler(remapped, 0f, lean); // Lean on Z axis
 
-            _newValue = Quaternion.Slerp(_newValue, target, Time.deltaTime * lerpSpeed);
+            // 3. Smooth components independently
+            // We use LerpAngle to handle the 360/0 degree wrap-around safely
+            float currentX = Mathf.LerpAngle(modelRoot.localEulerAngles.x, targetPitchX, Time.deltaTime * lerpSpeedX);
+            float currentZ = Mathf.LerpAngle(modelRoot.localEulerAngles.z, targetLeanZ, Time.deltaTime * lerpSpeedZ);
+
+            // 4. Combine and Apply
+            // We multiply by _baseRot to maintain the original offset logic
+            _newValue = _baseRot * Quaternion.Euler(currentX, 0f, currentZ);
 
             modelRoot.localRotation = _newValue;
             boardAndGliderRoot.localRotation = _newValue;
