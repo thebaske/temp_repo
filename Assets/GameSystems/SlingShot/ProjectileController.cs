@@ -27,6 +27,7 @@ namespace GameSystems.SlingShot
         [SerializeField] private Transform startObject, finishObject;
         [SerializeField] private Projectile projectile;
         [SerializeField] private AnimationCurve upgradesDistributionAccrosslevels;
+        [SerializeField] private AnimationCurve glideToSpeedDistribution;
         [Header("Slingshot - Launch Power, min = lvl. 0 max = lvl max")] [SerializeField]
         private Vector2 launchPowerBaseMinMax;
 
@@ -61,7 +62,7 @@ namespace GameSystems.SlingShot
             startLine = obj;
             //startObject.transform.position = startLine.transform.position.FlattenedXZ();
         }
-
+        
         private void InjectFinishLine(FinishLine obj)
         {
             finishLine = obj;
@@ -86,6 +87,12 @@ namespace GameSystems.SlingShot
             return BTools.RemapValues(0, 1, launchPowerBaseMinMax.y, launchPowerBaseMinMax.x, curveEvaluated);
         }
 
+        public float GetGlideFactor(float maxSpeed, float currentSpeed)
+        {
+            float remapped = BTools.RemapValues(maxSpeed, 0f, 0f, 1f, currentSpeed);
+            float evaluated = glideToSpeedDistribution.Evaluate(remapped);
+            return evaluated;
+        }
         /// <summary>
         /// Gets the downward force applied when airborne.
         /// Higher glider upgrade = less downward force (stays in air longer).
@@ -103,6 +110,11 @@ namespace GameSystems.SlingShot
             float curveEvaluated = upgradesDistributionAccrosslevels.Evaluate(remapped);
             return BTools.RemapValues(0f, 1f, airDropMinMax.x, airDropMinMax.y, curveEvaluated);
             //return Mathf.Max(airDropMin, airDropBase - (glider.CurrentLevel * airDropMultiplier));
+        }
+
+        public float GetAirDropForceMax()
+        {
+            return airDropMinMax.x;
         }
         public float GetUplift(bool isLaunching = false)
         {

@@ -354,13 +354,14 @@ namespace _01_Scripts.Gameplay
             Open,
             Closed
         }
-
+        
         private GliderState gliderState;
         private float straightFlightDuration = 2f;
         [SerializeField] private float closedGliderDropLerpSpeed = 1f;
         private float _closedGliderDropTimer;
         [SerializeField] [TrackValue] private Vector3 driveForce;
         [TrackValue] private bool isLaunching = false;
+        [TrackValue] private float additionalSpeedBasedDrop;
         private void ProjectileDriver()
         {
             if (_usePassiveMode)
@@ -524,7 +525,14 @@ namespace _01_Scripts.Gameplay
                             float airDropForce = projectileController.GetAirborneDropForce();
                             float usableAirDropForce = Mathf.Lerp(0f, airDropForce,
                                 BTools.RemapValues(0f, normalTimeUpliftCurrent, 0f, 1f, absTimer));
-                            _rb.AddForce(Vector3.down * usableAirDropForce, ForceMode.Acceleration);
+                            
+                            float mappedVelocityPercentage =
+                                projectileController.GetGlideFactor(launchForce.magnitude,
+                                    _rb.velocity.magnitude);
+                            
+                            additionalSpeedBasedDrop = usableAirDropForce + 
+                                                       BTools.RemapValues(1f, 0f, 0f, projectileController.GetAirDropForceMax(), mappedVelocityPercentage);
+                            _rb.AddForce(Vector3.down * additionalSpeedBasedDrop, ForceMode.Acceleration);
                         }
                         else
                         {
