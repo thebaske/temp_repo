@@ -54,7 +54,7 @@ namespace _01_Scripts.UI
             }
         }
 
-        private void RefreshValue()
+        public void RefreshValue()
         {
             SetValue(_value.GetValueAsString());
         }
@@ -69,6 +69,11 @@ namespace _01_Scripts.UI
             {
                 rect.localScale = _originalScale;
             });
+        }
+
+        public void SetValueText(string value)
+        {
+            textToSetValue.text = value;
         }
 
         [Button("TestPunchScale")]
