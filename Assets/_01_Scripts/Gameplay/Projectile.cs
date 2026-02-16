@@ -647,6 +647,7 @@ namespace _01_Scripts.Gameplay
             {
                 _rb.AddForce(force, forceMode);
                 elapsed += Time.fixedDeltaTime;
+                straightFlightDuration = projectileController.GetUpliftTime();
                 yield return new WaitForFixedUpdate();
             }
         }
