@@ -1,17 +1,12 @@
 using System;
 using System.Collections;
-using System.Text;
 using _01_Scripts.Managers;
-using BasicCore.BasicTools.DataCenter;
 using BasicCore.Helpers.TrackValue;
 using BasicTools;
 using BasicTools.InjectorMaster;
-using BasicTools.Switchers.TextSwitchers;
 using DG.Tweening;
-using GameSystems;
 using GameSystems.SlingShot;
 using Sirenix.OdinInspector;
-using UnityEditor.ShaderGraph.Drawing.Inspector.PropertyDrawers;
 using UnityEngine;
 
 namespace _01_Scripts.Gameplay
