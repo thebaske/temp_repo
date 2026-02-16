@@ -699,7 +699,7 @@ PrefabInstance:
       objectReference: {fileID: 8673490106760627527}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: EnableDebug
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: d_SlingShot
@@ -1934,6 +1934,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: basePrice
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: baseUpBoost
       value: 80
       objectReference: {fileID: 0}
@@ -1946,8 +1950,52 @@ PrefabInstance:
       value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: basePriceMultiplier
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: upBoostTimePerLevel
       value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: debugPricesPerLevel.Array.data[0]
+      value: 5.0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: debugPricesPerLevel.Array.data[1]
+      value: 6.0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: debugPricesPerLevel.Array.data[2]
+      value: 7.0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: debugPricesPerLevel.Array.data[3]
+      value: 8.0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: debugPricesPerLevel.Array.data[4]
+      value: 10.0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: debugPricesPerLevel.Array.data[5]
+      value: 12.0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: debugPricesPerLevel.Array.data[6]
+      value: 14.0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: debugPricesPerLevel.Array.data[7]
+      value: 17.0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: debugPricesPerLevel.Array.data[8]
+      value: 21.0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: debugPricesPerLevel.Array.data[9]
+      value: 25.0
       objectReference: {fileID: 0}
     - target: {fileID: 5140710361679113844, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: backButton
@@ -2924,7 +2972,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5283034845071619406, guid: 880ea1418decdd74eafada64144ec690, type: 3}
       propertyPath: minMaxPitch
-      value: 75
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 5283034845071619406, guid: 880ea1418decdd74eafada64144ec690, type: 3}
       propertyPath: useJoystick
