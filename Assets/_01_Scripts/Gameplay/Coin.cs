@@ -1,12 +1,7 @@
 using System;
 using _01_Scripts.Managers;
-using BasicTools;
 using BasicTools.InjectorMaster;
-using Sirenix.OdinInspector;
 using UnityEngine;
-#if UNITY_EDITOR
-using UnityEditor;
-#endif
 
 namespace _01_Scripts.Gameplay
 {
@@ -15,10 +10,8 @@ namespace _01_Scripts.Gameplay
         [Header("References")] 
         [SerializeField] private MeshRenderer meshRenderer;
         [Header("Settings")]
-        [SerializeField] private Bank.Currency currencyToAdd;
         [SerializeField] private int moneyAmountToAdd;
         public float rotationSpeed = 9f;
-        private Projectile player;
         private bool _collected;
         
         private void Start()
@@ -45,13 +38,13 @@ namespace _01_Scripts.Gameplay
             if (_collected) return;
 
             _collected = true;
-            Bank.Instance.AddCurrency(currencyToAdd, moneyAmountToAdd);
+            Bank.Instance.AddMoney(moneyAmountToAdd);
             CoinPickupDisplay.Instance.ShowCoin(moneyAmountToAdd);
             HapticCaller.Instance.PlayLightHaptic();
             
             CoinSave.Instance.MarkCollected(transform.name);
             
-            GameManager.Instance.CurrencyCollectedOnRun(currencyToAdd, moneyAmountToAdd);
+            GameManager.Instance.CurrencyCollectedOnRun(Bank.Currency.Money, moneyAmountToAdd);
             
             gameObject.SetActive(false);
         }
