@@ -29,7 +29,10 @@ namespace _01_Scripts.Managers
         private PlayFlowManagement playFlowManagement;
         public int TotalReward { get; private set; }
         public int PremiumReward { get; private set; }
-
+        
+        public int CoinAmountCollectedDuringRun { get; private set; }
+        public int GemAmountCollectedDuringRun { get; private set; }
+        
         private UpgradeProgress _multiplierUpgrade;
 
         public Action OnLevelWon;
@@ -87,6 +90,15 @@ namespace _01_Scripts.Managers
             });
             
             CurrencyCanvas.Instance.OpenPanel();
+
+            if (GemAmountCollectedDuringRun > 0)
+            {
+                // In ui set the gems amount to current amount - GemAmountCollectedDuringRun. So that when particles get collected we update it to current amount
+                CurrencyCanvas.Instance.gemsValueSetter.SetValueText((Bank.Instance.GetGemsAmount() - GemAmountCollectedDuringRun).ToString());
+                
+                rewardSpawner.SpawnGemReward(Projectile.Instance.GetRagdollRoot().transform.position, crashGemReward);
+                GameEndCanvas.Instance.ShowPremiumCurrencyReward(GemAmountCollectedDuringRun);
+            }
             
             Analytics.Instance.CallGameEnd();
             if (playFlowManagement != null)
@@ -141,6 +153,19 @@ namespace _01_Scripts.Managers
                     GameFinishLineCanvas.Instance.ShowPremiumCurrencyReward(PremiumReward);
                 });
             }).SetLink(gameObject);
+        }
+
+        public void CurrencyCollectedOnRun(Bank.Currency currency, int amount)
+        {
+            switch (currency)
+            {
+                case Bank.Currency.Money:
+                    CoinAmountCollectedDuringRun += amount;
+                    break;
+                case Bank.Currency.Gems:
+                    GemAmountCollectedDuringRun += amount;
+                    break;
+            }
         }
     }
 }

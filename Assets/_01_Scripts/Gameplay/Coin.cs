@@ -51,6 +51,8 @@ namespace _01_Scripts.Gameplay
             
             CoinSave.Instance.MarkCollected(transform.name);
             
+            GameManager.Instance.CurrencyCollectedOnRun(currencyToAdd, moneyAmountToAdd);
+            
             gameObject.SetActive(false);
         }
         
