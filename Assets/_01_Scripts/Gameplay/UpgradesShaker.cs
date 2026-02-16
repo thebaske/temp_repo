@@ -30,11 +30,6 @@ namespace _01_Scripts.Gameplay
         private bool _stopRequested;
         private PlayFlowManagement _playFlow;
         
-        private void Start()
-        {
-            StartShaking();
-        }
-        
         private void OnEnable()
         {
             InjectorMaster.GetDependency<PlayFlowManagement>(InjectPlayFlow);

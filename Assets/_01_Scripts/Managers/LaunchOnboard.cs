@@ -1,25 +1,36 @@
 using System;
 using _01_Scripts.Gameplay;
+using _01_Scripts.Interfaces;
 using GameSystems;
 using UnityEngine;
 
 namespace _01_Scripts.Managers
 {
-    public class LaunchOnboard : MonoBehaviour
+    public class LaunchOnboard : MonoBehaviour, ISaveData
     {
         [SerializeField] private PlayFlowManagement playFlowManagement;
         [SerializeField] private GameObject backButton;
         
-        private string _launchOnboardComplete;
+        private bool _isOnboardCompleted;
+
+        private void Awake()
+        {
+            LoadData();
+        }
 
         private void Start()
         {
-            int onboardComplete = PlayerPrefs.GetInt(_launchOnboardComplete, 0);
+            SaveCaller.Instance.AddSaver(this);
             
-            if (onboardComplete == 1)
+            if (_isOnboardCompleted)
                 StartRegular();
             else
                 StartOnboard();
+        }
+
+        private void OnDisable()
+        {
+            Projectile.Instance.OnLaunched -= OnLaunched;   
         }
 
         private void StartOnboard()
@@ -33,16 +44,29 @@ namespace _01_Scripts.Managers
 
         private void OnLaunched()
         {
-            Projectile.Instance.OnLaunched -= OnLaunched;
-            
-            PlayerPrefs.SetInt(_launchOnboardComplete, 1);
-            PlayerPrefs.Save();
+            _isOnboardCompleted = true;
         }
 
         private void StartRegular()
         {
             playFlowManagement.SetState(PlayState.PrePlay);
             LoadingCanvasManager.Instance.ShowLoadingCanvas(false);
+        }
+
+        public void SaveData()
+        {
+            ES3.Save($"{transform.name}_isOnboardCompleted", _isOnboardCompleted);
+        }
+
+        public void LoadData()
+        {
+            _isOnboardCompleted = ES3.Load($"{transform.name}_isOnboardCompleted", false);
+        }
+
+        public void ResetData()
+        {
+            _isOnboardCompleted = false;
+            ES3.DeleteKey($"{transform.name}_isOnboardCompleted");
         }
     }
 }
