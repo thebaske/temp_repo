@@ -1,4 +1,5 @@
 using System;
+using BasicTools;
 using DG.Tweening;
 using UnityEngine;
 
@@ -10,6 +11,9 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private Transform boardAndGliderRoot;
         public float maxLeanAngle = 25f;
         public float leanSmoothing = 8f;
+        [SerializeField] private Rigidbody projectileRigidBody;
+        [SerializeField] private float minMaxPitch = 35;
+        [SerializeField] private GroundRaycaster groundRaycaster;
         [Space]
         public bool useTweenInstead;
         public float leanDuration;
@@ -57,10 +61,18 @@ namespace _01_Scripts.Gameplay
             steerInput = _projectile.HorizontalInput;
             
             float lean = -steerInput * maxLeanAngle;
+            Vector3 cross = Vector3.Cross(Vector3.forward, projectileRigidBody.velocity.normalized.FlattenedZY());
+            float dot = Vector3.Dot(Vector3.right, cross);
+            float lerpSpeed = leanSmoothing;
+            
+            float remapped = BTools.RemapValues(-1, 1, -minMaxPitch, minMaxPitch, dot);
+            if (groundRaycaster.IsGrounded)
+            {
+                remapped = 0;
+            }
+            Quaternion target = _baseRot * Quaternion.Euler(remapped, 0f, lean); // Lean on Z axis
 
-            Quaternion target = _baseRot * Quaternion.Euler(0f, 0f, lean); // Lean on Z axis
-
-            _newValue = Quaternion.Slerp(_newValue, target, Time.deltaTime * leanSmoothing);
+            _newValue = Quaternion.Slerp(_newValue, target, Time.deltaTime * lerpSpeed);
 
             modelRoot.localRotation = _newValue;
             boardAndGliderRoot.localRotation = _newValue;
@@ -69,9 +81,12 @@ namespace _01_Scripts.Gameplay
         private void New()
         {
             steerInput = _projectile.HorizontalInput;
-            float lean = -steerInput * maxLeanAngle;
             
-            _targetRot = _baseRot * Quaternion.Euler(0f, 0f, lean); // Lean on Z axis
+            float lean = -steerInput * maxLeanAngle;
+            Vector3 cross = Vector3.Cross(Vector3.forward, projectileRigidBody.velocity.normalized.FlattenedZY());
+            float dot = Vector3.Dot(Vector3.right, cross);
+            float remapped = BTools.RemapValues(-1, 1, -minMaxPitch, minMaxPitch, dot);
+            _targetRot = _baseRot * Quaternion.Euler(remapped, 0f, lean); // Lean on Z axis
             
             _leanTween?.Kill(false);
 
