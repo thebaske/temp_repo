@@ -1,6 +1,8 @@
 using System;
 using System.Collections;
 using _01_Scripts.Managers;
+using BasicTools.InjectorMaster;
+using GameSystems.SlingShot;
 using UnityEngine;
 
 namespace _01_Scripts.Gameplay
@@ -39,8 +41,15 @@ namespace _01_Scripts.Gameplay
 
                 targetRenderer.materials = _mats;
             }
+            InjectorMaster.GetDependency<ProjectileController>(InjectController);
         }
 
+        private void InjectController(ProjectileController obj)
+        {
+            pControler = obj;
+        }
+
+        private ProjectileController pControler;
         private void Start()
         {
             if (targetRenderer != null)
@@ -78,9 +87,13 @@ namespace _01_Scripts.Gameplay
         {
             HapticCaller.Instance.PlayLightHaptic();
 
+            float multiplier = 1;
+            if (pControler != null)
+            {
+                multiplier = pControler.GetJumpPadForceMultiplier();
+            }
             Vector3 worldDirection = transform.TransformDirection(localForceDirection.normalized);
-            Projectile.Instance.VelocityDirectionModifier(Vector3.up * 15f);
-            Projectile.Instance.UpliftCoroutine();
+            Projectile.Instance.ApplyOutsideForce(worldDirection * (forceStrength * multiplier));
         }
 
         private void OnDrawGizmos()

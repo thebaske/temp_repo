@@ -42,6 +42,7 @@ namespace GameSystems.SlingShot
         [SerializeField]private Vector2 waterSpendBaseMinMax;
         [SerializeField]private Vector2 sandSpendBaseMinMax;
         [SerializeField]private Vector2 uphillSpendBaseMinMax;
+        [SerializeField] private float jumpPadForceMultiplier;
         [Header("DebugForTesting")] public bool EnableDebug = false;
         [SerializeField][ShowIf("EnableDebug")] [Range(0, 65)] private float d_SlingShot, d_Glider, d_board;
       
@@ -51,6 +52,10 @@ namespace GameSystems.SlingShot
             InjectorMaster.CreateDependency(this);
         }
 
+        public float GetJumpPadForceMultiplier()
+        {
+            return jumpPadForceMultiplier;
+        }
         private void InjectStartLine(StartLine obj)
         {
             startLine = obj;

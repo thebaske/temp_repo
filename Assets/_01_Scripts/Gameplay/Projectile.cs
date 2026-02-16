@@ -518,8 +518,6 @@ namespace _01_Scripts.Gameplay
             float timeUplift1 = projectileController.GetUpliftTime(isLaunching);
             straightFlightDuration = timeUplift1;
             SetToKinematic(false);
-
-
             launchForce = force;
             _launchForceMagnitude = force.magnitude; // Store magnitude for constant drive force
             _rb.AddForce(force, ForceMode.Impulse);
