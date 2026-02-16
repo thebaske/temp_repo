@@ -569,9 +569,11 @@ namespace _01_Scripts.Gameplay
             {
                 deathSlowdownCounter -= Time.deltaTime;
                 float evaluation = projectileController.DeathVelocityDropEvaluate(deathSlowdownCounter);
-                float maxVelocity = Mathf.Lerp(velocityThresholdToActivateRagdoll, 0f, evaluation);
+                float remapped = BTools.RemapValues(1f, 0f, 0f, 1f, evaluation);
+                float maxVelocity = Mathf.Lerp(velocityThresholdToActivateRagdoll, 0f, remapped);
                 _rb.velocity = Vector3.ClampMagnitude(_rb.velocity, maxVelocity);
-                if (deathSlowdownCounter <= 0 && !HasCrashed)
+                
+                if (deathSlowdownCounter <= 0f && !HasCrashed)
                 {
                     Crash();
                 }
