@@ -1,6 +1,7 @@
 using System;
 using BasicTools;
 using DG.Tweening;
+using GameSystems.OnScreenJoystick;
 using UnityEngine;
 
 namespace _01_Scripts.Gameplay
@@ -18,6 +19,7 @@ namespace _01_Scripts.Gameplay
         public bool useTweenInstead;
         public float leanDuration;
         public Ease leanEase;
+        [SerializeField] private bool useJoystick;
         
         // This is set by Projectile script
         [HideInInspector] public float steerInput;
@@ -75,6 +77,10 @@ namespace _01_Scripts.Gameplay
             {
                 targetPitchX = 0;
                 lerpSpeedX *= 15f; // The "5 times faster" requirement
+            }
+            else if (useJoystick)
+            {
+                targetPitchX = BTools.RemapValues(-1, 1, -minMaxPitch, minMaxPitch, OnScreenFloatingJoystick.JoystickValue.y);
             }
 
             // 3. Smooth components independently

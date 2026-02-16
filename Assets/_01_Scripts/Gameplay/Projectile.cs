@@ -67,6 +67,7 @@ namespace _01_Scripts.Gameplay
         [TrackValue] public float ProjectileVelocityMagnitude { get; private set; }
         [TrackValue] public float RagdollVelocity { get; private set; }
         [TrackValue] public float HorizontalInput { get; private set; }
+        
         [TrackValue] public Vector3 CurrentMovementForce { get; private set; }
         public bool IsControlTaken => _controlTaken;
         [SerializeField] bool _usePassiveMode = true;
@@ -324,7 +325,7 @@ namespace _01_Scripts.Gameplay
 
             HorizontalInput = deltaX / maxDragDistance;
             HorizontalInput = Mathf.Clamp(HorizontalInput, -1f, 1f);
-
+            
             // Vector3 force = new Vector3(HorizontalInput * ProjectileVelocity.z * moveHorizontalStrength, 0f, 0f);
             // _rb.AddForce(force, ForceMode.Acceleration);
 
