@@ -250,7 +250,6 @@ namespace _01_Scripts.Gameplay
             // trigger ragdoll once when we slow down enough
             if (_canCheckCrash && !HasCrashed && _rb.velocity.magnitude < velocityThresholdToActivateRagdoll)
             {
-                Debug.LogWarning("Crash, slowed down");
                 //deathSlowdownCounter -= Time.deltaTime;
                 deathSlowdownStarted = true;
                 //Crash();
