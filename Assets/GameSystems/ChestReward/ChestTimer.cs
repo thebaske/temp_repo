@@ -212,6 +212,7 @@ namespace GameSystems.ChestReward
             StartChestCycle();
             //RewardSpawner.Instance.SpawnDefaultCoinReward(transform.position);
             SoundManager.Instance.PlayChestOpenCoinsSfx();
+            _01_Scripts.Managers.Analytics.Instance.CallChestOpened();
         }
 
         public void SpawnReward()

@@ -10,6 +10,8 @@ namespace _01_Scripts.Managers
     {
         public static Analytics Instance { get; private set; }
 
+        private int _noOfChestsOpened;
+        
         private void Awake()
         {
             if (Instance != null && Instance != this)
@@ -21,6 +23,8 @@ namespace _01_Scripts.Managers
             Instance = this;
             DontDestroyOnLoad(gameObject);
            // TTPCore.Setup();
+           
+           _noOfChestsOpened = PlayerPrefs.GetInt("_noOfChestsOpened", 0);
         }
         public Dictionary<string, object> parameters;
 
@@ -135,6 +139,15 @@ namespace _01_Scripts.Managers
         private void LevelCompleted(int level, int percent)
         {
             Debug.Log($"LevelCompleted_{level}_{percent}");
+        }
+
+        public void CallChestOpened()
+        {
+            _noOfChestsOpened++;
+            Debug.Log($"#analytics ChestOpened: _noOfChestsOpened={_noOfChestsOpened}");
+            
+            PlayerPrefs.SetInt("_noOfChestsOpened", _noOfChestsOpened);
+            PlayerPrefs.Save();
         }
     }
 }
