@@ -93,13 +93,16 @@ namespace _01_Scripts.Gameplay
             }
         }
         private readonly int GLIDER_FLY_HASH = Animator.StringToHash("glider_fly");
+        private readonly int GLIDER_OPPENING_HASH = Animator.StringToHash("glider_open_up");
         public bool IsGliderAnimationFinished()
         {
             AnimatorStateInfo stateInfo = gliderAnimator.GetCurrentAnimatorStateInfo(0);
-    
-            // 2. Compare the hashes directly (fastest)
-            return stateInfo.shortNameHash == GLIDER_FLY_HASH;
-            
+
+            if (stateInfo.shortNameHash == GLIDER_FLY_HASH || stateInfo.shortNameHash == GLIDER_OPPENING_HASH)
+            {
+                return true;
+            }
+            return false;
         }
         private void ApplyAnimationStates(bool isGliding)
         {

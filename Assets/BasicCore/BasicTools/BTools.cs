@@ -1139,7 +1139,71 @@ public static class ExtensionMethods
     {
         return new Vector3(0f, vector.y, vector.z);
     }
+    /// <summary>
+    /// Returns the name of the AnimationClip currently playing on the Base Layer (Layer 0).
+    /// </summary>
+    public static string CurrentStatePlaying(this Animator animator, int layerIndex = 0)
+    {
+        // GetCurrentAnimatorClipInfo returns an array of information about the clips currently playing.
+        // We grab the first one (most dominant).
+        AnimatorClipInfo[] clipInfo = animator.GetCurrentAnimatorClipInfo(layerIndex);
 
+        if (clipInfo.Length > 0)
+        {
+            // This returns the name of the actual .anim file (e.g., "Glider_Fly_v2")
+            return clipInfo[0].clip.name;
+        }
+
+        return "None";
+    }
+    /// <summary>
+    /// Returns a string array of ALL animation clips currently playing across ALL layers.
+    /// This includes clips inside Blend Trees.
+    /// </summary>
+    public static string[] CurrentClipsPlaying(this Animator animator)
+    {
+        List<string> activeClips = new List<string>();
+
+        // Iterate through all layers in the Animator Controller
+        for (int i = 0; i < animator.layerCount; i++)
+        {
+            // Get all clips involved in the current state of this layer (handling Blend Trees)
+            AnimatorClipInfo[] clipInfos = animator.GetCurrentAnimatorClipInfo(i);
+
+            foreach (var info in clipInfos)
+            {
+                // Optional: Check info.weight > 0 if you only want visible animations
+                if(info.clip != null)
+                {
+                    activeClips.Add(info.clip.name);
+                }
+            }
+        }
+
+        return activeClips.ToArray();
+    }
+    /// <summary>
+    /// Returns the normalized time (0.0 to 1.0+) of the current state.
+    /// Note: Returns float for math logic. Call .ToString() if you need a string.
+    /// </summary>
+    public static float CurrentStateTimeNormalized(this Animator animator, int layerIndex = 0)
+    {
+        AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(layerIndex);
+        
+        // Note: This value goes above 1.0 if the animation loops. 
+        // If you want strictly 0-1 for loops, use: return stateInfo.normalizedTime % 1f;
+        return stateInfo.normalizedTime;
+    }
+
+    // --- HELPER METHOD (Performance Optimized) ---
+    
+    /// <summary>
+    /// A cheaper way to check states without garbage collection from String allocation.
+    /// </summary>
+    public static bool IsPlayingState(this Animator animator, string stateName, int layerIndex = 0)
+    {
+        return animator.GetCurrentAnimatorStateInfo(layerIndex).IsName(stateName);
+    }
     public static float DistanceFlat(this Vector3 origin, Vector3 destination)
     {
         return Vector3.Distance(origin.Flattened(), destination.Flattened());
