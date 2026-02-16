@@ -133,6 +133,7 @@ namespace _01_Scripts.Gameplay
         private void InjectProjectileControler(ProjectileController obj)
         {
             projectileController = obj;
+            deathSlowdownCounter = projectileController.GetDeathVelocityDuration();
         }
 
         private void OnDisable()
@@ -213,6 +214,8 @@ namespace _01_Scripts.Gameplay
             }
         }
 
+        [TrackValue]private float deathSlowdownCounter = 0f;
+        [TrackValue]private bool deathSlowdownStarted = false;
         private void FixedUpdate()
         {
             if (!IsLaunched) return;
@@ -252,8 +255,12 @@ namespace _01_Scripts.Gameplay
             if (_canCheckCrash && !HasCrashed && _rb.velocity.magnitude < velocityThresholdToActivateRagdoll)
             {
                 Debug.LogWarning("Crash, slowed down");
-                Crash();
+                //deathSlowdownCounter -= Time.deltaTime;
+                deathSlowdownStarted = true;
+                //Crash();
             }
+
+            
 
             ControlFlying();
             ProjectileDriver();
@@ -552,32 +559,23 @@ namespace _01_Scripts.Gameplay
                 _closedGliderDropTimer = 0f;
                 straightFlightDuration = timeUplift;
             }
-            // if (UpliftCondition(isLaunching))
-            // {
-            //     if (straightFlightDuration < 0f)
-            //     {
-            //         float absTimer = Mathf.Clamp(Mathf.Abs(straightFlightDuration), -timeUplift, timeUplift);
-            //         float airDropForce = projectileController.GetAirborneDropForce();
-            //         float usableAirDropForce = 0f;
-            //         usableAirDropForce = Mathf.Lerp(0f, airDropForce,
-            //             BTools.RemapValues(0f, timeUplift, 0f, 1f, absTimer));
-            //         _rb.AddForce(Vector3.down * usableAirDropForce, ForceMode.Acceleration);
-            //     }
-            //     else
-            //     {
-            //         float upliftForce = projectileController.GetUplift(isLaunching);
-            //         givenUpliftForce = BTools.RemapValues(timeUplift, 0f, upliftForce, 0, straightFlightDuration);
-            //         _rb.AddForce(Vector3.up * givenUpliftForce, ForceMode.Acceleration);
-            //     }
-            //     straightFlightDuration -= Time.deltaTime;
-            // }
-            // else
-            // {
-            //     straightFlightDuration = timeUplift;
-            // }
-
+           
             // Clamp velocity
-            _rb.velocity = Vector3.ClampMagnitude(_rb.velocity, velocityHeightPredictor.VelocityCapacity());
+            if (!deathSlowdownStarted)
+            {
+                _rb.velocity = Vector3.ClampMagnitude(_rb.velocity, velocityHeightPredictor.VelocityCapacity());
+            }
+            else
+            {
+                deathSlowdownCounter -= Time.deltaTime;
+                float evaluation = projectileController.DeathVelocityDropEvaluate(deathSlowdownCounter);
+                float maxVelocity = Mathf.Lerp(velocityThresholdToActivateRagdoll, 0f, evaluation);
+                _rb.velocity = Vector3.ClampMagnitude(_rb.velocity, maxVelocity);
+                if (deathSlowdownCounter <= 0 && !HasCrashed)
+                {
+                    Crash();
+                }
+            }
         }
 
         [TrackValue] private float givenUpliftForce;

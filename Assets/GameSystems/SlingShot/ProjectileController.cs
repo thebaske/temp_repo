@@ -28,6 +28,8 @@ namespace GameSystems.SlingShot
         [SerializeField] private Projectile projectile;
         [SerializeField] private AnimationCurve upgradesDistributionAccrosslevels;
         [SerializeField] private AnimationCurve glideToSpeedDistribution;
+        [SerializeField] private AnimationCurve deathSlowdown;
+        [SerializeField] private float deathSlowdownDuration;
         [Header("Slingshot - Launch Power, min = lvl. 0 max = lvl max")] [SerializeField]
         private Vector2 launchPowerBaseMinMax;
 
@@ -224,7 +226,7 @@ namespace GameSystems.SlingShot
             return BTools.RemapValues(0f, 1f, sandSpendBaseMinMax.x, sandSpendBaseMinMax.y, curveEvaluated);
             //return Mathf.Max(sandSpendMin, sandSpendBase - (boardUpgrade.CurrentLevel * sandSpendMultiplier));
         }
-
+        
         /// <summary>
         /// Gets the uphill slope penalty multiplier.
         /// Higher board upgrade = less penalty on uphill slopes.
@@ -244,6 +246,14 @@ namespace GameSystems.SlingShot
             //return Mathf.Max(uphillSpendMin, uphillSpendBase - (boardUpgrade.CurrentLevel * uphillSpendMultiplier));
         }
 
+        public float GetDeathVelocityDuration()
+        {
+            return deathSlowdownDuration;
+        }
+        public float DeathVelocityDropEvaluate(float counter)
+        {
+            return deathSlowdown.Evaluate(BTools.RemapValues(deathSlowdownDuration, 0f, 0f, 1f, counter));
+        }
         
     }
    
