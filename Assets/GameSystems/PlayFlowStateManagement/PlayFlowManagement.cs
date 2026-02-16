@@ -1,11 +1,6 @@
 using System;
-using System.Collections;
-using System.Transactions;
-using BasicCore.Helpers;
 using BasicTools.InjectorMaster;
 using UnityEngine;
-using UnityEngine.Serialization;
-using UnityEngine.Timeline;
 
 namespace GameSystems
 {
@@ -24,14 +19,10 @@ namespace GameSystems
         [SerializeField] private PlayState currentCurrentPlayState;
 
         public PlayState CurrentPlayState => currentCurrentPlayState;
-        private IEnumerator Start()
+
+        private void Awake()
         {
-            yield return null;
-            currentCurrentPlayState = PlayState.Launch;
             InjectorMaster.CreateDependency(this);
-            LaunchState();
-            //PrePlay();
-            //subscribe to input events so it gets listend 
         }
 
         public void PrePlay()

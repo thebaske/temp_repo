@@ -58,6 +58,7 @@ namespace _01_Scripts.Gameplay
             dieCam.gameObject.SetActive(false);
             
             _noise = flyCam.GetCinemachineComponent<CinemachineBasicMultiChannelPerlin>();
+            _mainCam = Camera.main;
         }
 
         private void OnDisable()
@@ -67,7 +68,6 @@ namespace _01_Scripts.Gameplay
 
         private void Start()
         {
-            _mainCam = Camera.main;
             _projectile = Projectile.Instance;
             _followSource = _projectile.transform;
             

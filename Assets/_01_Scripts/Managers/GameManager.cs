@@ -61,7 +61,7 @@ namespace _01_Scripts.Managers
             Projectile.Instance.OnLaunched += OnLaunched;
             Projectile.Instance.OnCrashStopped += OnCrashStopped;
             
-            PrepareForLaunch();
+            //PrepareForLaunch();
         }
 
         private void OnDisable()

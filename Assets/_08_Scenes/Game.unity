@@ -446,6 +446,11 @@ MonoBehaviour:
   m_LightCookieSize: {x: 1, y: 1}
   m_LightCookieOffset: {x: 0, y: 0}
   m_SoftShadowQuality: 0
+--- !u!1 &327632281 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 815067423408120216, guid: f3fcc76c48f18bb4f9f0b32a144b87a4, type: 3}
+  m_PrefabInstance: {fileID: 5155209828914433385}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &505218974
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -682,11 +687,11 @@ PrefabInstance:
       objectReference: {fileID: 2350088485860619330}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: d_board
-      value: 5
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: d_Glider
-      value: 5
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: projectile
@@ -698,7 +703,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: d_SlingShot
-      value: 5
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: boardUpgrade
@@ -818,10 +823,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: deathSlowdown.m_Curve.Array.size
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: deathSlowdown.m_Curve.Array.data[1].time
+      value: 0.33165577
+      objectReference: {fileID: 0}
+    - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
+      propertyPath: deathSlowdown.m_Curve.Array.data[2].time
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
@@ -829,12 +838,24 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
+      propertyPath: deathSlowdown.m_Curve.Array.data[1].value
+      value: 0.3361111
+      objectReference: {fileID: 0}
+    - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
+      propertyPath: deathSlowdown.m_Curve.Array.data[2].value
+      value: 0.0015869141
+      objectReference: {fileID: 0}
+    - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: deathSlowdown.m_Curve.Array.data[0].inSlope
-      value: -0.032493353
+      value: -3.6534395
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: deathSlowdown.m_Curve.Array.data[1].inSlope
-      value: -2.3196201
+      value: -0.7107701
+      objectReference: {fileID: 0}
+    - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
+      propertyPath: deathSlowdown.m_Curve.Array.data[2].inSlope
+      value: -0.42593354
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: glideToSpeedDistribution.m_Curve.Array.size
@@ -842,19 +863,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: deathSlowdown.m_Curve.Array.data[0].outSlope
-      value: -0.032493353
+      value: -3.6534395
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: deathSlowdown.m_Curve.Array.data[1].inWeight
-      value: 0.03191489
+      value: 0.33333334
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: deathSlowdown.m_Curve.Array.data[1].outSlope
-      value: -2.3196201
+      value: -0.7107701
+      objectReference: {fileID: 0}
+    - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
+      propertyPath: deathSlowdown.m_Curve.Array.data[2].inWeight
+      value: 0.049658626
+      objectReference: {fileID: 0}
+    - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
+      propertyPath: deathSlowdown.m_Curve.Array.data[2].outSlope
+      value: -0.42593354
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: deathSlowdown.m_Curve.Array.data[0].outWeight
-      value: 0.055555556
+      value: 0.024531025
+      objectReference: {fileID: 0}
+    - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
+      propertyPath: deathSlowdown.m_Curve.Array.data[1].outWeight
+      value: 0.03953686
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: glideToSpeedDistribution.m_Curve.Array.data[1].time
@@ -1906,6 +1939,14 @@ PrefabInstance:
       propertyPath: upBoostTimePerLevel
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 5140710361679113844, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: backButton
+      value: 
+      objectReference: {fileID: 327632281}
+    - target: {fileID: 5140710361679113844, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: playFlowManagement
+      value: 
+      objectReference: {fileID: 1116800799660331894}
     - target: {fileID: 5812329141918195642, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: bestFlag
       value: 
@@ -2558,6 +2599,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -50
       objectReference: {fileID: 0}
+    - target: {fileID: 7788853743473424086, guid: f3fcc76c48f18bb4f9f0b32a144b87a4, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 8.299988
+      objectReference: {fileID: 0}
     - target: {fileID: 7941551559988949929, guid: f3fcc76c48f18bb4f9f0b32a144b87a4, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -2853,7 +2898,7 @@ PrefabInstance:
       objectReference: {fileID: 8673490106760627532}
     - target: {fileID: 4923224097371705914, guid: 880ea1418decdd74eafada64144ec690, type: 3}
       propertyPath: velocityThresholdToActivateRagdoll
-      value: 8
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 5283034845071619406, guid: 880ea1418decdd74eafada64144ec690, type: 3}
       propertyPath: m_Enabled
