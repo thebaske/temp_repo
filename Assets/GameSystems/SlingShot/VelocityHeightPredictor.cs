@@ -69,6 +69,10 @@ namespace GameSystems.SlingShot
             return velocityCapacity;
         }
 
+        public void SetVelocityCapacity(float newCapacity)
+        {
+            velocityCapacity = newCapacity;
+        }
        
         private void HeightCorrectionOnLaunch()
         {

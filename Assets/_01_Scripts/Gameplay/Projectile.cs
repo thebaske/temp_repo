@@ -100,7 +100,11 @@ namespace _01_Scripts.Gameplay
         public Action OnLaunched;
 
         public static Projectile Instance { get; private set; }
-
+        [SerializeField] private float additionalCapacity;
+        public float GetVelocityCapacity()
+        {
+            return velocityHeightPredictor.VelocityCapacity();
+        }
         private void Awake()
         {
             Instance = this;
@@ -642,20 +646,27 @@ namespace _01_Scripts.Gameplay
             UpliftCoroutine();
         }
 
-        public void ApplyOutsideTimedForce(Vector3 force, float duration, ForceMode forceMode = ForceMode.Acceleration)
+        public void ApplyOutsideTimedForce(Vector3 force, float duration, ForceMode forceMode = ForceMode.Acceleration, bool increaseCapacity = false)
         {
-            StartCoroutine(ApplyForceRoutine(force, duration, forceMode));
+            StartCoroutine(ApplyForceRoutine(force, duration, forceMode, increaseCapacity));
         }
 
-        private IEnumerator ApplyForceRoutine(Vector3 force, float duration, ForceMode forceMode)
+        private IEnumerator ApplyForceRoutine(Vector3 force, float duration, ForceMode forceMode, bool increaseCapacity = false)
         {
             float elapsed = 0f;
-
+            float percentageToAdd = projectileController.GetVelocityBoostPercentage();
+            float maxVelocity = velocityHeightPredictor.VelocityCapacity() +
+                                (velocityHeightPredictor.VelocityCapacity() * percentageToAdd);
             while (elapsed < duration)
             {
                 _rb.AddForce(force, forceMode);
                 elapsed += Time.fixedDeltaTime;
                 straightFlightDuration = projectileController.GetUpliftTime();
+                if (increaseCapacity)
+                {
+                    float clampedMaxVelocity = Mathf.Clamp(_rb.velocity.magnitude, 0, maxVelocity);
+                    velocityHeightPredictor.SetVelocityCapacity(clampedMaxVelocity);
+                }
                 yield return new WaitForFixedUpdate();
             }
         }

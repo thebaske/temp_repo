@@ -687,11 +687,11 @@ PrefabInstance:
       objectReference: {fileID: 2350088485860619330}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: d_board
-      value: 56
+      value: 65
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: d_Glider
-      value: 56
+      value: 10.6
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: projectile
@@ -703,12 +703,16 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: d_SlingShot
-      value: 56
+      value: 34.4
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: boardUpgrade
       value: 
       objectReference: {fileID: 2350088485860619329}
+    - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
+      propertyPath: jumpPadForce
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: upliftMinMax.x
       value: 2
@@ -738,6 +742,14 @@ PrefabInstance:
       value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
+      propertyPath: jumpPadBoostAngle.x
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
+      propertyPath: jumpPadBoostAngle.y
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: upliftForceMinMax.x
       value: 5
       objectReference: {fileID: 0}
@@ -746,8 +758,24 @@ PrefabInstance:
       value: 150
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
+      propertyPath: velocityCapacityAdd
+      value: 0.425
+      objectReference: {fileID: 0}
+    - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
+      propertyPath: jumpPadForceDuration
+      value: 1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: deathSlowdownDuration
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
+      propertyPath: forwardUpBoostForce.x
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
+      propertyPath: forwardUpBoostForce.y
+      value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: sandSpendBaseMinMax.x
@@ -768,6 +796,10 @@ PrefabInstance:
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: waterSpendBaseMinMax.y
       value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
+      propertyPath: forwardVectorMultiplier
+      value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: launchPowerBaseMinMax.x

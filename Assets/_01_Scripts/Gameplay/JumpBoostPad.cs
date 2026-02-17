@@ -87,13 +87,21 @@ namespace _01_Scripts.Gameplay
         {
             HapticCaller.Instance.PlayLightHaptic();
 
-            float multiplier = 1;
+            float forceForward = 1;
+            float forceUpward = 1f;
+            
+            
+            float duration = 2;
             if (pControler != null)
             {
-                multiplier = pControler.GetJumpPadForceMultiplier();
+                forceForward = pControler.GetJumpPadForce().x;
+                forceUpward = pControler.GetJumpPadForce().y;
+                duration = pControler.GetJumpPadDuration();
             }
             Vector3 worldDirection = transform.TransformDirection(localForceDirection.normalized);
-            Projectile.Instance.ApplyOutsideForce(worldDirection * (forceStrength * multiplier));
+            Vector3 forwardForce = worldDirection.normalized * forceForward;
+            Vector3 upwardFOrce = Vector3.up * forceUpward;
+            Projectile.Instance.ApplyOutsideTimedForce((forwardForce + upwardFOrce), duration, ForceMode.Acceleration, true);
         }
 
         private void OnDrawGizmos()

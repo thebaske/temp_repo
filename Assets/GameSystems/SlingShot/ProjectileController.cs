@@ -45,7 +45,13 @@ namespace GameSystems.SlingShot
         [SerializeField]private Vector2 waterSpendBaseMinMax;
         [SerializeField]private Vector2 sandSpendBaseMinMax;
         [SerializeField]private Vector2 uphillSpendBaseMinMax;
-        [SerializeField] private float jumpPadForceMultiplier;
+        [SerializeField] private Vector2 flySpendBaseMinMax;
+        [SerializeField] private float jumpPadForceDuration;
+        [SerializeField] private Vector2 jumpPadBoostAngle;
+        [Header("Boosting current speed by this percentate ( 0 = 0%, 1 = 100%) of the current speed")]
+        [SerializeField] [Range(0, 1)] private float velocityCapacityAdd; 
+        
+        
         [Header("DebugForTesting")] public bool EnableDebug = false;
         [SerializeField][ShowIf("EnableDebug")] [Range(0, 65)] private float d_SlingShot, d_Glider, d_board;
       
@@ -55,9 +61,18 @@ namespace GameSystems.SlingShot
             InjectorMaster.CreateDependency(this);
         }
 
-        public float GetJumpPadForceMultiplier()
+        public float GetVelocityBoostPercentage()
         {
-            return jumpPadForceMultiplier;
+            return velocityCapacityAdd;
+        }
+        public Vector2 GetJumpPadForce()
+        {
+            return jumpPadBoostAngle;
+        }
+
+        public float GetJumpPadDuration()
+        {
+            return jumpPadForceDuration;
         }
         private void InjectStartLine(StartLine obj)
         {
