@@ -4989,7 +4989,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8067122313797229780}
-  - component: {fileID: 3337661037073856332}
   - component: {fileID: 2290409865365245032}
   m_Layer: 0
   m_Name: Gem World
@@ -5015,27 +5014,6 @@ Transform:
   - {fileID: 4527423808928273643}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 25.794, z: 0}
---- !u!65 &3337661037073856332
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8656546537753259923}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.48541293, y: 0.4955738, z: 0.37946633}
-  m_Center: {x: -0.0037450506, y: 0.04818128, z: 0.021581685}
 --- !u!114 &2290409865365245032
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5050,3 +5028,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   meshRenderer: {fileID: 818710787172028179}
   amountToAdd: 5
+  rotationSpeed: 9

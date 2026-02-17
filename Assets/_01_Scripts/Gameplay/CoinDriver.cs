@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using _01_Scripts.Managers;
 using BasicTools;
 using BasicTools.InjectorMaster;
 using GameSystems;
@@ -14,21 +13,21 @@ namespace _01_Scripts.Gameplay
 
         [SerializeField] private Vector3 minScale, maxScale;
         [SerializeField] private float autoPickupDistance = 30f;
-        [SerializeField] private Projectile player;
         [SerializeField] private List<Coin> allCoins;
-        
+
+        private Projectile _projectile;
         private PlayFlowManagement _playFlow;
         private PlayState _playState;
 
         private void OnEnable()
         {
-            if (player == null)
-            {
-                InjectorMaster.GetDependency<Projectile>(InjectProjectile);
-            }
-
             InjectorMaster.CreateDependency(this);
             InjectorMaster.GetDependency<PlayFlowManagement>(InjectPlayFlow);
+        }
+
+        private void Start()
+        {
+            _projectile = Projectile.Instance;
         }
 
         private void InjectPlayFlow(PlayFlowManagement obj)
@@ -47,11 +46,6 @@ namespace _01_Scripts.Gameplay
             allCoins.Add(c);
         }
 
-        private void InjectProjectile(Projectile obj)
-        {
-            player = obj;
-        }
-
         private void SetPlayState(PlayState state)
         {
             _playState = state;
@@ -63,7 +57,7 @@ namespace _01_Scripts.Gameplay
             {
                 Coin coin = allCoins[i];
                 
-                float distance = Vector3.Distance(player.transform.position, coin.transform.position);
+                float distance = Vector3.Distance(_projectile.transform.position, coin.transform.position);
 
                 // Render coin if close enough
                 coin.EnableRenderer(distance < 1500);
@@ -79,11 +73,11 @@ namespace _01_Scripts.Gameplay
                     
                     if (!coin.IsBeingCollected && distance <= autoPickupDistance)
                     {
-                        coin.CollectToPlayer(player.transform, 0.5f);
+                        coin.CollectToPlayer(_projectile.transform, 0.5f);
                     }
                 }
 
-                if (player.transform.position.z > coin.transform.position.z)
+                if (_projectile.transform.position.z > coin.transform.position.z)
                 {
                     if (!coin.IsBeingCollected)
                         coin.gameObject.SetActive(false);
