@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using _01_Scripts.Managers;
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace _01_Scripts.Gameplay
 {
@@ -19,6 +20,7 @@ namespace _01_Scripts.Gameplay
         public bool IsModelActive { get; private set; }
         
         public Action OnModelActivated;
+        public UnityEvent OnUpgradeToThisModelEvent;
 
         private void Start()
         {
@@ -66,6 +68,7 @@ namespace _01_Scripts.Gameplay
             else if (!IsModelActive && _upgradeToReactTo.CurrentTier == unlockTier)
             {
                 ActivateModel(true);
+                OnUpgradeToThisModelEvent?.Invoke();
             }
         }
 

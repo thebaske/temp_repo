@@ -467,6 +467,35 @@ namespace _01_Scripts.Gameplay
             // =========================================================
             //  AIRBORNE FORCES: Uplift / Straight / Drop
             // =========================================================
+            AirborneHandler(grounded, timeUplift);
+           
+            // Clamp velocity
+            if (!deathSlowdownStarted)
+            {
+                float velocityCapacity = velocityHeightPredictor.VelocityCapacity();
+                if (!grounded && velocityCapacity < 50)
+                {
+                    velocityCapacity = Mathf.Lerp(velocityCapacity, 50, Time.deltaTime * 25);
+                }
+                _rb.velocity = Vector3.ClampMagnitude(_rb.velocity, velocityCapacity);
+            }
+            else
+            {
+                deathSlowdownCounter -= Time.deltaTime;
+                float evaluation = projectileController.DeathVelocityDropEvaluate(deathSlowdownCounter);
+                float remapped = BTools.RemapValues(1f, 0f, 0f, 1f, evaluation);
+                float maxVelocity = Mathf.Lerp(velocityThresholdToActivateRagdoll, 0f, remapped);
+                _rb.velocity = Vector3.ClampMagnitude(_rb.velocity, maxVelocity);
+                
+                if (deathSlowdownCounter <= 0f && !HasCrashed)
+                {
+                    Crash();
+                }
+            }
+        }
+
+        private void AirborneHandler(bool grounded, float timeUplift)
+        {
             if (!grounded)
             {
                 bool gliderOpen = projectileAnimationSwitcher.IsGliderAnimationFinished();
@@ -497,6 +526,7 @@ namespace _01_Scripts.Gameplay
                         givenUpliftForce = BTools.RemapValues(timeUplift, 0f, upliftForce, 0f, straightFlightDuration);
                         _rb.AddForce(Vector3.up * givenUpliftForce, ForceMode.Acceleration);
                     }
+
                     straightFlightDuration -= Time.deltaTime;
                 }
                 else
@@ -531,22 +561,25 @@ namespace _01_Scripts.Gameplay
                             float airDropForce = projectileController.GetAirborneDropForce();
                             float usableAirDropForce = Mathf.Lerp(0f, airDropForce,
                                 BTools.RemapValues(0f, normalTimeUpliftCurrent, 0f, 1f, absTimer));
-                            
+
                             float mappedVelocityPercentage =
                                 projectileController.GetGlideFactor(launchForce.magnitude,
                                     _rb.velocity.magnitude);
-                            
-                            additionalSpeedBasedDrop = usableAirDropForce + 
-                                                       BTools.RemapValues(1f, 0f, 0f, projectileController.GetAirDropForceMax(), mappedVelocityPercentage);
+
+                            additionalSpeedBasedDrop = usableAirDropForce +
+                                                       BTools.RemapValues(1f, 0f, 0f, projectileController.GetAirDropForceMax(),
+                                                           mappedVelocityPercentage);
                             _rb.AddForce(Vector3.down * additionalSpeedBasedDrop, ForceMode.Acceleration);
                         }
                         else
                         {
                             // Uplift phase: glider catches air
                             float upliftForce = projectileController.GetUplift(false);
-                            givenUpliftForce = BTools.RemapValues(normalTimeUpliftCurrent, 0f, upliftForce, 0f, straightFlightDuration);
+                            givenUpliftForce = BTools.RemapValues(normalTimeUpliftCurrent, 0f, upliftForce, 0f,
+                                straightFlightDuration);
                             _rb.AddForce(Vector3.up * givenUpliftForce, ForceMode.Acceleration);
                         }
+
                         straightFlightDuration -= Time.deltaTime;
                     }
                 }
@@ -557,30 +590,6 @@ namespace _01_Scripts.Gameplay
                 gliderState = GliderState.Closed;
                 _closedGliderDropTimer = 0f;
                 straightFlightDuration = timeUplift;
-            }
-           
-            // Clamp velocity
-            if (!deathSlowdownStarted)
-            {
-                float velocityCapacity = velocityHeightPredictor.VelocityCapacity();
-                if (!grounded && velocityCapacity < 50)
-                {
-                    velocityCapacity = Mathf.Lerp(velocityCapacity, 50, Time.deltaTime * 25);
-                }
-                _rb.velocity = Vector3.ClampMagnitude(_rb.velocity, velocityCapacity);
-            }
-            else
-            {
-                deathSlowdownCounter -= Time.deltaTime;
-                float evaluation = projectileController.DeathVelocityDropEvaluate(deathSlowdownCounter);
-                float remapped = BTools.RemapValues(1f, 0f, 0f, 1f, evaluation);
-                float maxVelocity = Mathf.Lerp(velocityThresholdToActivateRagdoll, 0f, remapped);
-                _rb.velocity = Vector3.ClampMagnitude(_rb.velocity, maxVelocity);
-                
-                if (deathSlowdownCounter <= 0f && !HasCrashed)
-                {
-                    Crash();
-                }
             }
         }
 
