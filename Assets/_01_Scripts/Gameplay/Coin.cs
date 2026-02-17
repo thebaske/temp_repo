@@ -1,6 +1,7 @@
 using System;
 using _01_Scripts.Managers;
 using BasicTools.InjectorMaster;
+using DG.Tweening;
 using UnityEngine;
 
 namespace _01_Scripts.Gameplay
@@ -9,23 +10,36 @@ namespace _01_Scripts.Gameplay
     {
         [Header("References")] 
         [SerializeField] private MeshRenderer meshRenderer;
+        [SerializeField] private GameObject childrenHolder;
         [Header("Settings")]
         [SerializeField] private int moneyAmountToAdd;
         public float rotationSpeed = 9f;
         private bool _collected;
         
+        private bool _isRendererEnabled;
+        
+        public bool IsBeingCollected { get; private set; }
+
+        private void Awake()
+        {
+            _isRendererEnabled = true;
+        }
+
         private void Start()
         {
             if (CoinSave.Instance.IsCollected(transform.name))
+            {
                 gameObject.SetActive(false);
-
-            InjectorMaster.GetDependency<CoinDriver>(InjectCoinDriver);
+            }
+            else
+            {
+                InjectorMaster.GetDependency<CoinDriver>(InjectCoinDriver);
+            }
         }
 
-        private void InjectCoinDriver(CoinDriver obj)
+        private void InjectCoinDriver(CoinDriver coinDriver)
         {
-            obj.InjectCoin(this);
-            
+            coinDriver.InjectCoin(this);
         }
 
         public void RotateDriver(float deltaTime)
@@ -33,7 +47,21 @@ namespace _01_Scripts.Gameplay
             transform.Rotate(Vector3.up, rotationSpeed * deltaTime);
         }
 
-        private void OnTriggerEnter(Collider other)
+        public void CollectToPlayer(Transform player, float duration)
+        {
+            IsBeingCollected = true;
+            
+            Vector3 startPos = transform.position;
+
+            DOVirtual.Float(0f, 1f, duration, t =>
+                {
+                    transform.position = Vector3.Lerp(startPos, player.position, t);
+                })
+                .SetEase(Ease.Linear)
+                .OnComplete(OnCollected);
+        }
+        
+        private void OnCollected()
         {
             if (_collected) return;
 
@@ -48,7 +76,21 @@ namespace _01_Scripts.Gameplay
             
             gameObject.SetActive(false);
         }
-        
-        public MeshRenderer GetMeshRenderer() => meshRenderer;
+
+        public void EnableRenderer(bool state)
+        {
+            if (state && !_isRendererEnabled)
+            {
+                meshRenderer.enabled = true;
+                childrenHolder.SetActive(true);
+            }
+            else if (!state && _isRendererEnabled)
+            {
+                meshRenderer.enabled = false;
+                childrenHolder.SetActive(false);
+            }
+            
+            _isRendererEnabled = state;
+        }
     }
 }
