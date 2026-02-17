@@ -657,6 +657,10 @@ namespace _01_Scripts.Gameplay
             float percentageToAdd = projectileController.GetVelocityBoostPercentage();
             float maxVelocity = velocityHeightPredictor.VelocityCapacity() +
                                 (velocityHeightPredictor.VelocityCapacity() * percentageToAdd);
+            if (maxVelocity > launchForce.magnitude)
+            {
+                maxVelocity = launchForce.magnitude;
+            }
             while (elapsed < duration)
             {
                 _rb.AddForce(force, forceMode);

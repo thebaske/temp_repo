@@ -451,6 +451,11 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 815067423408120216, guid: f3fcc76c48f18bb4f9f0b32a144b87a4, type: 3}
   m_PrefabInstance: {fileID: 5155209828914433385}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &386476007 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4208217317078278456, guid: 5ddfc9281830ad14e9dc577d8212e5a0, type: 3}
+  m_PrefabInstance: {fileID: 9026350212741756912}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &505218974
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -759,7 +764,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: velocityCapacityAdd
-      value: 0.425
+      value: 0.89
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: jumpPadForceDuration
@@ -1219,12 +1224,25 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3930118392641764154, guid: 5ddfc9281830ad14e9dc577d8212e5a0, type: 3}
   m_PrefabInstance: {fileID: 9026350212741756912}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 386476007}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 45e653bab7fb20e499bda25e1b646fea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1178744451
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 386476007}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b574733de66adf4e8b2e3cf867d57a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  newRotation: {x: 25, y: 0, z: 0}
 --- !u!114 &1258886858 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8782216760974535514, guid: 5ddfc9281830ad14e9dc577d8212e5a0, type: 3}
@@ -9743,7 +9761,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4208217317078278456, guid: 5ddfc9281830ad14e9dc577d8212e5a0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1178744451}
   m_SourcePrefab: {fileID: 100100000, guid: 5ddfc9281830ad14e9dc577d8212e5a0, type: 3}
 --- !u!114 &9026350212741756913 stripped
 MonoBehaviour:
