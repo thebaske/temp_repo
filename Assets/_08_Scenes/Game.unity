@@ -835,7 +835,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: uplift_Normal_TimeMinMax.y
-      value: 1
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: uplift_Launch_ForceMinMax.x
@@ -922,6 +922,10 @@ PrefabInstance:
       value: 0.03953686
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
+      propertyPath: upliftToAirDropCurveConnection.m_Curve.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: glideToSpeedDistribution.m_Curve.Array.data[1].time
       value: 1
       objectReference: {fileID: 0}
@@ -958,11 +962,75 @@ PrefabInstance:
       value: 0.03655604
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
+      propertyPath: upliftToAirDropCurveConnection.m_Curve.Array.data[1].time
+      value: 0.5048462
+      objectReference: {fileID: 0}
+    - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
+      propertyPath: upliftToAirDropCurveConnection.m_Curve.Array.data[2].time
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: glideToSpeedDistribution.m_Curve.Array.data[0].tangentMode
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: glideToSpeedDistribution.m_Curve.Array.data[1].tangentMode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
+      propertyPath: upliftToAirDropCurveConnection.m_Curve.Array.data[1].value
+      value: 0.49619517
+      objectReference: {fileID: 0}
+    - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
+      propertyPath: upliftToAirDropCurveConnection.m_Curve.Array.data[2].value
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
+      propertyPath: upliftToAirDropCurveConnection.m_Curve.Array.data[0].inSlope
+      value: 0.2748736
+      objectReference: {fileID: 0}
+    - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
+      propertyPath: upliftToAirDropCurveConnection.m_Curve.Array.data[1].inSlope
+      value: 0.075030975
+      objectReference: {fileID: 0}
+    - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
+      propertyPath: upliftToAirDropCurveConnection.m_Curve.Array.data[2].inSlope
+      value: 0.07510343
+      objectReference: {fileID: 0}
+    - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
+      propertyPath: upliftToAirDropCurveConnection.m_Curve.Array.data[0].outSlope
+      value: 0.2748736
+      objectReference: {fileID: 0}
+    - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
+      propertyPath: upliftToAirDropCurveConnection.m_Curve.Array.data[1].inWeight
+      value: 0.33333334
+      objectReference: {fileID: 0}
+    - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
+      propertyPath: upliftToAirDropCurveConnection.m_Curve.Array.data[1].outSlope
+      value: 0.075030975
+      objectReference: {fileID: 0}
+    - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
+      propertyPath: upliftToAirDropCurveConnection.m_Curve.Array.data[2].inWeight
+      value: 0.07210404
+      objectReference: {fileID: 0}
+    - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
+      propertyPath: upliftToAirDropCurveConnection.m_Curve.Array.data[2].outSlope
+      value: 0.07510343
+      objectReference: {fileID: 0}
+    - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
+      propertyPath: upliftToAirDropCurveConnection.m_Curve.Array.data[0].outWeight
+      value: 0.059101656
+      objectReference: {fileID: 0}
+    - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
+      propertyPath: upliftToAirDropCurveConnection.m_Curve.Array.data[1].outWeight
+      value: 0.10241135
+      objectReference: {fileID: 0}
+    - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
+      propertyPath: upliftToAirDropCurveConnection.m_Curve.Array.data[0].tangentMode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
+      propertyPath: upliftToAirDropCurveConnection.m_Curve.Array.data[1].tangentMode
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8372989083917134451, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}

@@ -62,6 +62,15 @@ namespace GameSystems.SlingShot
             InjectorMaster.CreateDependency(this);
         }
 
+        /// <summary>
+        /// Counter between 0-1
+        /// </summary>
+        /// <param name="counter"></param>
+        /// <returns></returns>
+        public float UpliftDropCurveEvaluation(float counter)
+        {
+            return upliftToAirDropCurveConnection.Evaluate(Mathf.Clamp(counter, 0f, 1f));
+        }
         public float GetVelocityBoostPercentage()
         {
             return velocityCapacityAdd;
