@@ -29,6 +29,7 @@ namespace GameSystems.SlingShot
         [SerializeField] private AnimationCurve upgradesDistributionAccrosslevels;
         [SerializeField] private AnimationCurve glideToSpeedDistribution;
         [SerializeField] private AnimationCurve deathSlowdown;
+        [SerializeField] private AnimationCurve upliftToAirDropCurveConnection;
         [SerializeField] private float deathSlowdownDuration;
         [Header("Slingshot - Launch Power, min = lvl. 0 max = lvl max")] [SerializeField]
         private Vector2 launchPowerBaseMinMax;
