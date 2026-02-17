@@ -246,6 +246,7 @@ namespace GameSystems.SlingShot
                 if (velocityCapacity > 55)
                 {
                     surfaceMultiplier = projectileController.GetAirSpend();
+                    TrackValue.TrackDynamic("AirSpend", surfaceMultiplier.ToString("F"), this);
                 }
             }
             

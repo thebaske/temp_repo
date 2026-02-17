@@ -89,18 +89,21 @@ namespace BasicCore.Helpers.TrackValue.Editor
 
         private void OnGUI()
         {
+            int dynamicCount = TrackValue.Entries.Count;
+            int totalCount = tracked.Count + dynamicCount;
+
             // 1. TOOLBAR
             EditorGUILayout.BeginHorizontal(EditorStyles.toolbar);
             if (GUILayout.Button("Refresh", EditorStyles.toolbarButton)) PerformRefresh();
             GUILayout.FlexibleSpace();
-            GUILayout.Label($"{tracked.Count} Items", EditorStyles.miniLabel);
+            GUILayout.Label($"{totalCount} Items", EditorStyles.miniLabel);
             EditorGUILayout.EndHorizontal();
 
             // 2. RESIZE LOGIC
             // We handle this before drawing the scroll view so the cursor updates smoothly
             HandleResize();
 
-            if (tracked.Count == 0)
+            if (totalCount == 0)
             {
                 EditorGUILayout.HelpBox("No tracked values in Play Mode.", MessageType.Info);
                 return;
@@ -109,12 +112,25 @@ namespace BasicCore.Helpers.TrackValue.Editor
             // 3. LIST OF ITEMS
             scroll = EditorGUILayout.BeginScrollView(scroll);
 
+            // Attribute-tracked values
             for (int i = 0; i < tracked.Count; i++)
             {
                 var entry = tracked[i];
                 if (entry.target == null) continue;
 
                 DrawResizableRow(entry);
+            }
+
+            // Dynamic values
+            if (dynamicCount > 0)
+            {
+                if (tracked.Count > 0)
+                    DrawSeparator("Dynamic");
+
+                foreach (var kvp in TrackValue.Entries)
+                {
+                    DrawDynamicRow(kvp.Value);
+                }
             }
 
             EditorGUILayout.EndScrollView();
@@ -174,6 +190,44 @@ namespace BasicCore.Helpers.TrackValue.Editor
             EditorGUILayout.TextField(valueStr);
 
             EditorGUILayout.EndHorizontal();
+        }
+
+        private void DrawDynamicRow(TrackValue.DynamicEntry entry)
+        {
+            EditorGUILayout.BeginHorizontal();
+
+            // 1. BUTTON: Value Name
+            string tooltip = entry.sender != null
+                ? $"Object: {entry.sender.name} | Type: {entry.sender.GetType().Name}"
+                : "Dynamic value (no sender)";
+
+            GUIContent btnContent = new GUIContent(entry.name, tooltip);
+
+            if (GUILayout.Button(btnContent, EditorStyles.miniButton, GUILayout.Width(nameColumnWidth)))
+            {
+                if (entry.sender != null)
+                {
+                    Selection.activeObject = entry.sender;
+                    EditorGUIUtility.PingObject(entry.sender);
+                }
+            }
+
+            // 2. VALUE: Takes up remaining space
+            EditorGUILayout.TextField(entry.value);
+
+            EditorGUILayout.EndHorizontal();
+        }
+
+        private void DrawSeparator(string label)
+        {
+            EditorGUILayout.Space(2);
+            EditorGUILayout.BeginHorizontal();
+            GUILayout.Label(label, EditorStyles.miniBoldLabel, GUILayout.Width(nameColumnWidth));
+            var rect = GUILayoutUtility.GetRect(0, 1, GUILayout.ExpandWidth(true));
+            rect.y += 5;
+            EditorGUI.DrawRect(rect, new Color(0.3f, 0.3f, 0.3f, 0.5f));
+            EditorGUILayout.EndHorizontal();
+            EditorGUILayout.Space(2);
         }
 
         private string GetValueSafe(TrackedMember entry)
