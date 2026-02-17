@@ -202,6 +202,7 @@ GameObject:
   - component: {fileID: 5032542743836843504}
   - component: {fileID: 2824301162333361069}
   - component: {fileID: 235984017409510771}
+  - component: {fileID: 5829031337104812414}
   m_Layer: 6
   m_Name: Level_05
   m_TagString: Untagged
@@ -239,7 +240,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   upgradeTypeToReactTo: 3
   modelHolder: {fileID: 158532736957092991}
-  unlockTier: 4
+  unlockTier: 5
 --- !u!114 &2824301162333361069
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -262,8 +263,8 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1095091320784076763}
   serializedVersion: 4
-  m_Mass: 1
-  m_Drag: 0
+  m_Mass: 200
+  m_Drag: 1
   m_AngularDrag: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -281,6 +282,27 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!65 &5829031337104812414
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1095091320784076763}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.75, y: 0.75, z: 1.25}
+  m_Center: {x: 0, y: 0.25, z: 0.3}
 --- !u!1 &1611783508955735958
 GameObject:
   m_ObjectHideFlags: 0
@@ -293,6 +315,7 @@ GameObject:
   - component: {fileID: 3575983731434749870}
   - component: {fileID: 5514945797612778175}
   - component: {fileID: 1983268292016742555}
+  - component: {fileID: 5745222697723888605}
   m_Layer: 6
   m_Name: Level_03
   m_TagString: Untagged
@@ -353,8 +376,8 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1611783508955735958}
   serializedVersion: 4
-  m_Mass: 1
-  m_Drag: 0
+  m_Mass: 200
+  m_Drag: 1
   m_AngularDrag: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -372,6 +395,27 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!65 &5745222697723888605
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1611783508955735958}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.75, y: 0.75, z: 1.25}
+  m_Center: {x: 0, y: 0.25, z: 0.3}
 --- !u!1 &2234749040997450635
 GameObject:
   m_ObjectHideFlags: 0
@@ -950,6 +994,7 @@ GameObject:
   - component: {fileID: 1555956615478173040}
   - component: {fileID: 7197627208520264575}
   - component: {fileID: 4373352392453675377}
+  - component: {fileID: 765879026327235347}
   m_Layer: 6
   m_Name: Level_04
   m_TagString: Untagged
@@ -1010,8 +1055,8 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3196658108389954495}
   serializedVersion: 4
-  m_Mass: 1
-  m_Drag: 0
+  m_Mass: 200
+  m_Drag: 1
   m_AngularDrag: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -1029,6 +1074,27 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!65 &765879026327235347
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3196658108389954495}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.75, y: 0.75, z: 1.25}
+  m_Center: {x: 0, y: 0.25, z: 0.3}
 --- !u!1 &3349464158054714396
 GameObject:
   m_ObjectHideFlags: 0
@@ -1041,6 +1107,7 @@ GameObject:
   - component: {fileID: 8363305339158216141}
   - component: {fileID: 4337874083073030292}
   - component: {fileID: 3273233222390436895}
+  - component: {fileID: 7345088263919436385}
   m_Layer: 6
   m_Name: Level_02
   m_TagString: Untagged
@@ -1101,8 +1168,8 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3349464158054714396}
   serializedVersion: 4
-  m_Mass: 1
-  m_Drag: 0
+  m_Mass: 200
+  m_Drag: 1
   m_AngularDrag: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -1120,6 +1187,27 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!65 &7345088263919436385
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3349464158054714396}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.75, y: 0.75, z: 1.25}
+  m_Center: {x: 0, y: 0.25, z: 0.3}
 --- !u!1 &3473805406415448390
 GameObject:
   m_ObjectHideFlags: 0
