@@ -15,36 +15,13 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private Vector3 minScale, maxScale;
         [SerializeField] private float autoPickupDistance = 30f;
         [SerializeField] private Projectile player;
-        [SerializeField] private List<CoinData> allCoins = new List<CoinData>();
-        [SerializeField] private int amountOfCoins = 0;
-        private PlayFlowManagement playFlow;
-
-        private struct CoinData
-        {
-            public Coin coin;
-            public MeshRenderer mRenderer;
-            public Vector3 position;
-
-            public CoinData(Coin c)
-            {
-                coin = c;
-                mRenderer = coin.GetMeshRenderer();
-                /*if (!c.transform.TryGetComponent(out mRenderer))
-                {
-                    mRenderer = null;
-                }*/
-
-                position = c.transform.position;
-            }
-        }
+        [SerializeField] private List<Coin> allCoins;
+        
+        private PlayFlowManagement _playFlow;
+        private PlayState _playState;
 
         private void OnEnable()
         {
-            if (allCoins == null)
-            {
-                allCoins = new List<CoinData>();
-            }
-
             if (player == null)
             {
                 InjectorMaster.GetDependency<Projectile>(InjectProjectile);
@@ -56,8 +33,8 @@ namespace _01_Scripts.Gameplay
 
         private void InjectPlayFlow(PlayFlowManagement obj)
         {
-            playFlow = obj;
-            playFlow.OnPlayStateChanged += SetPlayState;
+            _playFlow = obj;
+            _playFlow.OnPlayStateChanged += SetPlayState;
         }
 
         public void InjectCoin(Coin c)
@@ -67,9 +44,7 @@ namespace _01_Scripts.Gameplay
                 return;
             }
 
-            CoinData cn = new CoinData(c);
-            allCoins.Add(cn);
-            amountOfCoins = allCoins.Count;
+            allCoins.Add(c);
         }
 
         private void InjectProjectile(Projectile obj)
@@ -77,51 +52,41 @@ namespace _01_Scripts.Gameplay
             player = obj;
         }
 
-        void SetPlayState(PlayState state)
+        private void SetPlayState(PlayState state)
         {
-            playState = state;
+            _playState = state;
         }
 
         private void CheckCoins()
         {
             for (int i = 0; i < allCoins.Count; i++)
             {
-                float distance = Vector3.Distance(player.transform.position, allCoins[i].position);
-                if (distance < 1500)
-                {
-                    allCoins[i].mRenderer.enabled = true;
-                    if (allCoins[i].coin.transform.childCount > 0)
-                    {
-                        allCoins[i].coin.transform.GetChild(0).gameObject.SetActive(true);
-                    }
-                }
-                else
-                {
-                    allCoins[i].mRenderer.enabled = false;
-                    if (allCoins[i].coin.transform.childCount > 0)
-                    {
-                        allCoins[i].coin.transform.GetChild(0).gameObject.SetActive(false);
-                    }
-                }
+                Coin coin = allCoins[i];
+                
+                float distance = Vector3.Distance(player.transform.position, coin.transform.position);
+
+                // Render coin if close enough
+                coin.EnableRenderer(distance < 1500);
 
                 if (distance < minMaxDistance.y)
                 {
-                    allCoins[i].coin.RotateDriver(Time.deltaTime);
+                    coin.RotateDriver(Time.deltaTime);
+                    
                     float remapped = BTools.RemapValues(minMaxDistance.x, minMaxDistance.y, 0f, 1f,
                         Mathf.Clamp(distance, minMaxDistance.x, minMaxDistance.y));
-                    allCoins[i].coin.transform.localScale = Vector3.Lerp(minScale, maxScale, remapped);
-                    if (distance <= autoPickupDistance)
+                    
+                    coin.transform.localScale = Vector3.Lerp(minScale, maxScale, remapped);
+                    
+                    if (!coin.IsBeingCollected && distance <= autoPickupDistance)
                     {
-                        allCoins[i].coin.transform.position =
-                            Vector3.Lerp(allCoins[i].coin.transform.position, player.transform.position,
-                                12 * Time.deltaTime);
+                        coin.CollectToPlayer(player.transform, 0.5f);
                     }
                 }
 
-                if (player.transform.position.z > allCoins[i].position.z)
+                if (player.transform.position.z > coin.transform.position.z)
                 {
-                    allCoins[i].coin.gameObject.SetActive(false);
-                    //gameObject.SetActive(false);
+                    if (!coin.IsBeingCollected)
+                        coin.gameObject.SetActive(false);
                 }
             }
         }
@@ -130,19 +95,13 @@ namespace _01_Scripts.Gameplay
         {
             for (int i = 0; i < allCoins.Count; i++)
             {
-                allCoins[i].mRenderer.enabled = false;
-                if (allCoins[i].coin.transform.childCount > 0)
-                {
-                    allCoins[i].coin.transform.GetChild(0).gameObject.SetActive(false);
-                }
+                allCoins[i].EnableRenderer(false);
             }
         }
 
-        private PlayState playState;
-
         private void LateUpdate()
         {
-            if (player != null && playState != PlayState.PrePlay)
+            if (_playState != PlayState.PrePlay)
             {
                 CheckCoins();
             }
