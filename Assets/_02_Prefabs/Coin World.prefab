@@ -4908,7 +4908,6 @@ GameObject:
   - component: {fileID: 8067122313797229780}
   - component: {fileID: 2923034453614694895}
   - component: {fileID: 1133826283349680544}
-  - component: {fileID: 3337661037073856332}
   - component: {fileID: 8768533085156421142}
   m_Layer: 0
   m_Name: Coin World
@@ -4983,27 +4982,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &3337661037073856332
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8656546537753259923}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 887
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.39999998, y: 0.3992107, z: 0.07}
-  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!114 &8768533085156421142
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5017,6 +4995,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   meshRenderer: {fileID: 1133826283349680544}
-  currencyToAdd: 0
+  childrenHolder: {fileID: 4502347456073946428}
   moneyAmountToAdd: 500
   rotationSpeed: 100

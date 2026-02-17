@@ -451,11 +451,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 815067423408120216, guid: f3fcc76c48f18bb4f9f0b32a144b87a4, type: 3}
   m_PrefabInstance: {fileID: 5155209828914433385}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &386476007 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4208217317078278456, guid: 5ddfc9281830ad14e9dc577d8212e5a0, type: 3}
-  m_PrefabInstance: {fileID: 9026350212741756912}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &505218974
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -692,11 +687,11 @@ PrefabInstance:
       objectReference: {fileID: 2350088485860619330}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: d_board
-      value: 65
+      value: 49.5
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: d_Glider
-      value: 10.6
+      value: 49.1
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: projectile
@@ -708,7 +703,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: d_SlingShot
-      value: 34.4
+      value: 48.5
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: boardUpgrade
@@ -836,11 +831,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: uplift_Normal_TimeMinMax.x
-      value: 0.8
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: uplift_Normal_TimeMinMax.y
-      value: 1.3
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: uplift_Launch_ForceMinMax.x
@@ -852,11 +847,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: uplift_Normal_ForceMinMax.x
-      value: 5
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: uplift_Normal_ForceMinMax.y
-      value: 7
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: deathSlowdown.m_Curve.Array.size
@@ -1224,25 +1219,12 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3930118392641764154, guid: 5ddfc9281830ad14e9dc577d8212e5a0, type: 3}
   m_PrefabInstance: {fileID: 9026350212741756912}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 386476007}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 45e653bab7fb20e499bda25e1b646fea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &1178744451
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 386476007}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8b574733de66adf4e8b2e3cf867d57a7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  newRotation: {x: 25, y: 0, z: 0}
 --- !u!114 &1258886858 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8782216760974535514, guid: 5ddfc9281830ad14e9dc577d8212e5a0, type: 3}
@@ -9666,10 +9648,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 593096778761618011, guid: 5ddfc9281830ad14e9dc577d8212e5a0, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 1569517200060497260, guid: 5ddfc9281830ad14e9dc577d8212e5a0, type: 3}
       propertyPath: m_Follow
       value: 
@@ -9698,18 +9676,6 @@ PrefabInstance:
       propertyPath: m_LookAt
       value: 
       objectReference: {fileID: 965768974}
-    - target: {fileID: 5394120658868192032, guid: 5ddfc9281830ad14e9dc577d8212e5a0, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -87.4
-      objectReference: {fileID: 0}
-    - target: {fileID: 5394120658868192032, guid: 5ddfc9281830ad14e9dc577d8212e5a0, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 174.79558
-      objectReference: {fileID: 0}
-    - target: {fileID: 5394120658868192032, guid: 5ddfc9281830ad14e9dc577d8212e5a0, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -628.4074
-      objectReference: {fileID: 0}
     - target: {fileID: 6022819828375987916, guid: 5ddfc9281830ad14e9dc577d8212e5a0, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -9761,10 +9727,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 4208217317078278456, guid: 5ddfc9281830ad14e9dc577d8212e5a0, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1178744451}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5ddfc9281830ad14e9dc577d8212e5a0, type: 3}
 --- !u!114 &9026350212741756913 stripped
 MonoBehaviour:
