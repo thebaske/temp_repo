@@ -1,5 +1,6 @@
 using System;
 using _01_Scripts.Gameplay;
+using BasicCore.Helpers.TrackValue;
 using BasicTools;
 using BasicTools.InjectorMaster;
 using GameSystems.LevelBoundingBox;
@@ -54,7 +55,7 @@ namespace GameSystems.SlingShot
         
         
         [Header("DebugForTesting")] public bool EnableDebug = false;
-        [SerializeField][ShowIf("EnableDebug")] [Range(0, 65)] private float d_SlingShot, d_Glider, d_board;
+        [TrackProperty][SerializeField][ShowIf("EnableDebug")] [Range(0, 65)] private float d_SlingShot, d_Glider, d_board;
       
         private void OnEnable()
         {

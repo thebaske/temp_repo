@@ -16,6 +16,7 @@ namespace BasicCore.Helpers.TrackValue.Editor
         }
 
         private readonly List<TrackedMember> tracked = new();
+        private readonly List<TrackedMember> trackedProperties = new();
         private Vector2 scroll;
 
         // COLUMN RESIZING VARIABLES
@@ -43,6 +44,7 @@ namespace BasicCore.Helpers.TrackValue.Editor
             EditorSceneManager.sceneLoaded -= OnSceneLoaded;
             EditorSceneManager.sceneOpened -= OnSceneOpened;
             tracked.Clear();
+            trackedProperties.Clear();
         }
 
         private void OnPlayModeChanged(PlayModeStateChange state) => RequestRefresh();
@@ -58,6 +60,7 @@ namespace BasicCore.Helpers.TrackValue.Editor
         private void PerformRefresh()
         {
             tracked.Clear();
+            trackedProperties.Clear();
 
             var objects = Resources.FindObjectsOfTypeAll<MonoBehaviour>();
 
@@ -75,6 +78,8 @@ namespace BasicCore.Helpers.TrackValue.Editor
                 {
                     if (field.IsDefined(typeof(TrackValueAttribute), true))
                         tracked.Add(new TrackedMember { target = obj, member = field });
+                    if (field.IsDefined(typeof(TrackPropertyAttribute), true))
+                        trackedProperties.Add(new TrackedMember { target = obj, member = field });
                 }
 
                 foreach (var prop in type.GetProperties(flags))
@@ -82,6 +87,8 @@ namespace BasicCore.Helpers.TrackValue.Editor
                     if (!prop.CanRead) continue;
                     if (prop.IsDefined(typeof(TrackValueAttribute), true))
                         tracked.Add(new TrackedMember { target = obj, member = prop });
+                    if (prop.IsDefined(typeof(TrackPropertyAttribute), true))
+                        trackedProperties.Add(new TrackedMember { target = obj, member = prop });
                 }
             }
             Repaint();
@@ -90,7 +97,8 @@ namespace BasicCore.Helpers.TrackValue.Editor
         private void OnGUI()
         {
             int dynamicCount = TrackValue.Entries.Count;
-            int totalCount = tracked.Count + dynamicCount;
+            int propertyCount = trackedProperties.Count;
+            int totalCount = tracked.Count + dynamicCount + propertyCount;
 
             // 1. TOOLBAR
             EditorGUILayout.BeginHorizontal(EditorStyles.toolbar);
@@ -130,6 +138,21 @@ namespace BasicCore.Helpers.TrackValue.Editor
                 foreach (var kvp in TrackValue.Entries)
                 {
                     DrawDynamicRow(kvp.Value);
+                }
+            }
+
+            // Editable properties
+            if (propertyCount > 0)
+            {
+                if (tracked.Count > 0 || dynamicCount > 0)
+                    DrawSeparator("Properties");
+
+                for (int i = 0; i < trackedProperties.Count; i++)
+                {
+                    var entry = trackedProperties[i];
+                    if (entry.target == null) continue;
+
+                    DrawPropertyRow(entry);
                 }
             }
 
@@ -216,6 +239,120 @@ namespace BasicCore.Helpers.TrackValue.Editor
             EditorGUILayout.TextField(entry.value);
 
             EditorGUILayout.EndHorizontal();
+        }
+
+        private void DrawPropertyRow(TrackedMember entry)
+        {
+            EditorGUILayout.BeginHorizontal();
+
+            // 1. BUTTON: Variable Name
+            string varName = entry.member.Name;
+            GUIContent btnContent = new GUIContent(varName, $"Object: {entry.target.name} | Type: {entry.target.GetType().Name}");
+
+            if (GUILayout.Button(btnContent, EditorStyles.miniButton, GUILayout.Width(nameColumnWidth)))
+            {
+                Selection.activeObject = entry.target;
+                EditorGUIUtility.PingObject(entry.target);
+            }
+
+            // 2. EDITABLE VALUE
+            System.Type valueType = GetMemberType(entry.member);
+            object currentValue = GetMemberValue(entry);
+
+            if (currentValue == null)
+            {
+                EditorGUILayout.TextField("null");
+                EditorGUILayout.EndHorizontal();
+                return;
+            }
+
+            // Check for [Range] attribute on the member
+            var rangeAttr = entry.member.GetCustomAttribute<RangeAttribute>();
+
+            EditorGUI.BeginChangeCheck();
+            object newValue = currentValue;
+
+            if (valueType == typeof(float))
+            {
+                float val = (float)currentValue;
+                newValue = rangeAttr != null
+                    ? EditorGUILayout.Slider(val, rangeAttr.min, rangeAttr.max)
+                    : EditorGUILayout.FloatField(val);
+            }
+            else if (valueType == typeof(int))
+            {
+                int val = (int)currentValue;
+                newValue = rangeAttr != null
+                    ? EditorGUILayout.IntSlider(val, (int)rangeAttr.min, (int)rangeAttr.max)
+                    : EditorGUILayout.IntField(val);
+            }
+            else if (valueType == typeof(bool))
+            {
+                newValue = EditorGUILayout.Toggle((bool)currentValue);
+            }
+            else if (valueType == typeof(string))
+            {
+                newValue = EditorGUILayout.TextField((string)currentValue);
+            }
+            else if (valueType == typeof(Vector2))
+            {
+                newValue = EditorGUILayout.Vector2Field(GUIContent.none, (Vector2)currentValue);
+            }
+            else if (valueType == typeof(Vector3))
+            {
+                newValue = EditorGUILayout.Vector3Field(GUIContent.none, (Vector3)currentValue);
+            }
+            else if (valueType == typeof(Color))
+            {
+                newValue = EditorGUILayout.ColorField((Color)currentValue);
+            }
+            else if (valueType.IsEnum)
+            {
+                newValue = EditorGUILayout.EnumPopup((System.Enum)currentValue);
+            }
+            else
+            {
+                // Fallback: read-only display for unsupported types
+                EditorGUILayout.TextField(currentValue.ToString());
+            }
+
+            if (EditorGUI.EndChangeCheck())
+            {
+                Undo.RecordObject(entry.target, "Track Property Change");
+                SetMemberValue(entry, newValue);
+            }
+
+            EditorGUILayout.EndHorizontal();
+        }
+
+        private static System.Type GetMemberType(MemberInfo member)
+        {
+            if (member is FieldInfo f) return f.FieldType;
+            if (member is PropertyInfo p) return p.PropertyType;
+            return typeof(object);
+        }
+
+        private static object GetMemberValue(TrackedMember entry)
+        {
+            try
+            {
+                if (entry.member is FieldInfo f) return f.GetValue(entry.target);
+                if (entry.member is PropertyInfo p) return p.GetValue(entry.target);
+            }
+            catch { }
+            return null;
+        }
+
+        private static void SetMemberValue(TrackedMember entry, object value)
+        {
+            try
+            {
+                if (entry.member is FieldInfo f)
+                    f.SetValue(entry.target, value);
+                else if (entry.member is PropertyInfo p && p.CanWrite)
+                    p.SetValue(entry.target, value);
+            }
+            catch { }
         }
 
         private void DrawSeparator(string label)
