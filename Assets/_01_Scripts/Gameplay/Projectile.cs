@@ -512,12 +512,17 @@ namespace _01_Scripts.Gameplay
             }
 
             bool gliderOpen = projectileAnimationSwitcher.IsGliderAnimationFinished();
-            float currentUpliftTime = isLaunching ? timeUplift : projectileController.GetUpliftTime(false);
+            float currentUpliftTime = isLaunching ? timeUplift : projectileController.GetUpliftTime(isLaunching);
 
             // 2. GLIDER STATE & INITIAL FALL LOGIC
             if (isLaunching)
             {
                 if (gliderState == GliderState.Closed) gliderState = GliderState.Open;
+
+
+                float upliftForce = projectileController.GetUplift(true);
+                givenUpliftForce = BTools.RemapValues(timeUplift, 0f, upliftForce, 0f, straightFlightDuration);
+                _rb.AddForce(Vector3.up * givenUpliftForce, ForceMode.Acceleration);
             }
             else if (!gliderOpen)
             {
