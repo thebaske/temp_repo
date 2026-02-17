@@ -502,6 +502,7 @@ namespace _01_Scripts.Gameplay
 
         private void AirborneHandler(bool grounded, float timeUplift)
         {
+            // 1. GROUNDED RESET
             if (grounded)
             {
                 gliderState = GliderState.Closed;
@@ -511,70 +512,52 @@ namespace _01_Scripts.Gameplay
             }
 
             bool gliderOpen = projectileAnimationSwitcher.IsGliderAnimationFinished();
-
-            // 1. DETERMINE STATE & PARAMETERS
-            // We consolidate the variables so the force logic remains identical regardless of source
             float currentUpliftTime = isLaunching ? timeUplift : projectileController.GetUpliftTime(false);
-            float maxUpliftForce = projectileController.GetUplift(isLaunching);
-            float baseDropForce = projectileController.GetAirborneDropForce();
 
-            // Handle Glider State Transitions
+            // 2. GLIDER STATE & INITIAL FALL LOGIC
             if (isLaunching)
             {
                 if (gliderState == GliderState.Closed) gliderState = GliderState.Open;
             }
             else if (!gliderOpen)
             {
-                // Off-cliff logic: Gentle fall while glider is closed
+                // Gentle initial fall before glider fully deploys
                 gliderState = GliderState.Closed;
                 _closedGliderDropTimer += Time.deltaTime * closedGliderDropLerpSpeed;
-                float t = Mathf.Clamp01(_closedGliderDropTimer);
-                _rb.AddForce(Vector3.down * Mathf.Lerp(0f, baseDropForce, t), ForceMode.Acceleration);
-                return; // Exit early as we aren't in the Uplift/Drop cycle yet
+                float baseDropForce = projectileController.GetAirborneDropForce();
+                _rb.AddForce(Vector3.down * Mathf.Lerp(0f, baseDropForce, Mathf.Clamp01(_closedGliderDropTimer)),
+                    ForceMode.Acceleration);
+                return;
             }
-            else if (gliderState == GliderState.Closed) // Glider JUST opened off-cliff
+            else if (gliderState == GliderState.Closed)
             {
                 gliderState = GliderState.Open;
                 straightFlightDuration = currentUpliftTime;
             }
 
-            // 2. CALCULATE PROGRESS (0 to 1)
-            // Maps straightFlightDuration (+timeUplift to -timeUplift) to a 0-1 range
-            float progress = BTools.RemapValues(currentUpliftTime, -currentUpliftTime, 0f, 1f, straightFlightDuration);
-            float curveStep = projectileController.UpliftDropCurveEvaluation(progress);
+            // 3. CALCULATE CURVE-DRIVEN DROP
+            // Progress maps the full flight duration (Start -> End) to 0.0 -> 1.0
+            float progress = BTools.RemapValues(currentUpliftTime, 0, 0f, 1f, straightFlightDuration);
+            float dropIntensity = projectileController.UpliftDropCurveEvaluation(progress);
+            float test = 0f;
+            
 
-            // 3. CALCULATE UNIFIED FORCE
-            Vector3 appliedForce = Vector3.zero;
+            // Determine what the "Max" potential drop is at this moment
+            float maxPotentialDrop = projectileController.GetAirborneDropForce();
 
-            if (curveStep <= 0.5f)
+            if (!isLaunching)
             {
-                // UPLIFT PHASE: Curve 0.0 -> 0.5 maps to Uplift -> 0
-                float upliftT = BTools.RemapValues(0f, 0.5f, 0f, 1f, curveStep);
-                float currentUplift = Mathf.Lerp(maxUpliftForce, 0f, upliftT);
-                appliedForce = Vector3.up * currentUplift;
+                // Add velocity-based drag/drop penalty for natural gliding
+                float glideFactor = projectileController.GetGlideFactor(launchForce.magnitude, _rb.velocity.magnitude);
+                maxPotentialDrop +=
+                    BTools.RemapValues(1f, 0f, 0f, projectileController.GetAirDropForceMax(), glideFactor);
             }
-            else
-            {
-                // DROP PHASE: Curve 0.5 -> 1.0 maps to 0 -> Max Drop
-                float dropT = BTools.RemapValues(0.5f, 1f, 0f, 1f, curveStep);
-                float finalDropForce = baseDropForce;
 
-                // Apply additional speed-based drop only if NOT launching (as per original logic)
-                if (!isLaunching)
-                {
-                    float mag = _rb.velocity.magnitude;
-                    float glideFactor = projectileController.GetGlideFactor(launchForce.magnitude, mag);
-                    float speedDrop = BTools.RemapValues(1f, 0f, 0f, projectileController.GetAirDropForceMax(),
-                        glideFactor);
-                    finalDropForce += speedDrop;
-                }
-
-                float currentDrop = Mathf.Lerp(0f, finalDropForce, dropT);
-                appliedForce = Vector3.down * currentDrop;
-            }
+            // Direct Lerp: 0 intensity = straight flight (Vector3.zero), 1 intensity = maxPotentialDrop
+            float finalAppliedDrop = Mathf.Lerp(maxPotentialDrop, 0f, dropIntensity);
 
             // 4. APPLY & TICK
-            _rb.AddForce(appliedForce, ForceMode.Acceleration);
+            _rb.AddForce(Vector3.down * finalAppliedDrop, ForceMode.Acceleration);
             straightFlightDuration -= Time.deltaTime;
         }
         // private void AirborneHandler(bool grounded, float timeUplift)
