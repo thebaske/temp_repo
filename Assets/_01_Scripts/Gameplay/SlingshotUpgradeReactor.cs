@@ -4,6 +4,7 @@ using _01_Scripts.GameDataSystemScripts;
 using _01_Scripts.Managers;
 using GameSystems.RopeSystem;
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace _01_Scripts.Gameplay
 {
@@ -20,6 +21,8 @@ namespace _01_Scripts.Gameplay
         private int _currentUpgradeIndex;
         private Material _lastMatToApplyToRopes;
 
+        public UnityEvent OnUpgradeCompletedEvent;
+        
         private void Start()
         {
             _upgradeToReactTo = UpgradesFetcher.Instance.FetchUpgrade(upgradeTypeToReactTo);
@@ -67,6 +70,8 @@ namespace _01_Scripts.Gameplay
                     ropeRenderer.ChangeMaterialInuse(_lastMatToApplyToRopes);
                 }
             }
+            
+            OnUpgradeCompletedEvent?.Invoke();
         }
 
         private void ApplyUpgradesSoFar()
