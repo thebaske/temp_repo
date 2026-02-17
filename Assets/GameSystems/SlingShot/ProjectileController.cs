@@ -46,7 +46,7 @@ namespace GameSystems.SlingShot
         [SerializeField]private Vector2 waterSpendBaseMinMax;
         [SerializeField]private Vector2 sandSpendBaseMinMax;
         [SerializeField]private Vector2 uphillSpendBaseMinMax;
-        [SerializeField] private Vector2 flySpendBaseMinMax;
+        [SerializeField] private Vector2 airSpendBaseMinMax;
         [SerializeField] private float jumpPadForceDuration;
         [SerializeField] private Vector2 jumpPadBoostAngle;
         [Header("Boosting current speed by this percentate ( 0 = 0%, 1 = 100%) of the current speed")]
@@ -173,6 +173,18 @@ namespace GameSystems.SlingShot
             float remapped = BTools.RemapValues(0f, max, 0f, 1f, currentLevel);
             float curveEvaluated = upgradesDistributionAccrosslevels.Evaluate(remapped);
             return BTools.RemapValues(0f, 1f, uplift_Launch_TimeMinMax.x, uplift_Launch_TimeMinMax.y, curveEvaluated);
+        }
+        public float GetAirSpend()
+        {
+            int max = glider.GetMaxLevel();
+            int currentLevel = glider.GetTotalLevels();
+            if (EnableDebug)
+            {
+                currentLevel = (int)d_Glider;
+            }
+            float remapped = BTools.RemapValues(0f, max, 0f, 1f, currentLevel);
+            float curveEvaluated = upgradesDistributionAccrosslevels.Evaluate(remapped);
+            return BTools.RemapValues(0f, 1f, airSpendBaseMinMax.x, airSpendBaseMinMax.y, curveEvaluated);
         }
         public float GetUpliftTime(bool isLaunching = false)
         {

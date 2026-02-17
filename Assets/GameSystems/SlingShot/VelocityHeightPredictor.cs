@@ -242,7 +242,11 @@ namespace GameSystems.SlingShot
             else
             {
                 // Airborne: preserve velocity (no spending), drop is handled by ProjectileDriver
-                return;
+                baseSpendRate = 0f;
+                if (velocityCapacity > 55)
+                {
+                    surfaceMultiplier = projectileController.GetAirSpend();
+                }
             }
             
             // Uphill slopes spend velocity faster
