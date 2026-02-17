@@ -558,7 +558,12 @@ namespace _01_Scripts.Gameplay
             // Clamp velocity
             if (!deathSlowdownStarted)
             {
-                _rb.velocity = Vector3.ClampMagnitude(_rb.velocity, velocityHeightPredictor.VelocityCapacity());
+                float velocityCapacity = velocityHeightPredictor.VelocityCapacity();
+                if (!grounded && velocityCapacity < 50)
+                {
+                    velocityCapacity = Mathf.Lerp(velocityCapacity, 50, Time.deltaTime * 25);
+                }
+                _rb.velocity = Vector3.ClampMagnitude(_rb.velocity, velocityCapacity);
             }
             else
             {
