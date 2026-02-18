@@ -15,7 +15,7 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private LayerMask environmentLayer, waterLayer, groundLayer, airLayer;
         [SerializeField] private float groundOffset = 2f;
         public bool IsGrounded => grounded;
-        [TrackValue]public float GroundDistance => groundDistance;
+        public float GroundDistance => groundDistance;
         public SurfaceTypes Surface { get; private set; }
         public LayerMask CurrentLayer => currentLayer;
         

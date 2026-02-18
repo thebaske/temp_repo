@@ -616,6 +616,54 @@ Transform:
   - {fileID: 1447437833}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: -1.417, y: 0, z: 0}
+--- !u!1 &642461094
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 642461095}
+  - component: {fileID: 642461096}
+  m_Layer: 0
+  m_Name: SpeedToFOV
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &642461095
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 642461094}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1116800799660331895}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &642461096
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 642461094}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09f8be28626dd734db11010ee0d8037e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cmv_FlyCam: {fileID: 1178744450}
+  _rb: {fileID: 8673490106760627527}
+  minMaxFov: {x: 65, y: 80}
+  fovChangeSpeed: 3
 --- !u!114 &871665957 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1430180480995323468, guid: 880ea1418decdd74eafada64144ec690, type: 3}
@@ -1895,6 +1943,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6640396981637916373, guid: 6352e1e4ee6886c47911d30f744ffd1f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 900876396}
+    - targetCorrespondingSourceObject: {fileID: 6640396981637916373, guid: 6352e1e4ee6886c47911d30f744ffd1f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 642461095}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 2683370427011137675, guid: 6352e1e4ee6886c47911d30f744ffd1f, type: 3}
       insertIndex: -1

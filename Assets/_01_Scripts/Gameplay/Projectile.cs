@@ -58,12 +58,12 @@ namespace _01_Scripts.Gameplay
 
         public bool IsLaunched { get; set; }
         public bool HasCrashed { get; private set; }
-        [TrackValue] public Vector3 ProjectileVelocity { get; private set; }
-        [TrackValue] public float ProjectileVelocityMagnitude { get; private set; }
-        [TrackValue] public float RagdollVelocity { get; private set; }
-        [TrackValue] public float HorizontalInput { get; private set; }
+         public Vector3 ProjectileVelocity { get; private set; }
+         public float ProjectileVelocityMagnitude { get; private set; }
+         public float RagdollVelocity { get; private set; }
+         public float HorizontalInput { get; private set; }
 
-        [TrackValue] public Vector3 CurrentMovementForce { get; private set; }
+         public Vector3 CurrentMovementForce { get; private set; }
         public bool IsControlTaken => _controlTaken;
         [SerializeField] bool _usePassiveMode = true;
         [SerializeField] private Vector3 _passiveMovementVelocity;
@@ -217,8 +217,8 @@ namespace _01_Scripts.Gameplay
             }
         }
 
-        [TrackValue] private float deathSlowdownCounter = 0f;
-        [TrackValue] private bool deathSlowdownStarted = false;
+         private float deathSlowdownCounter = 0f;
+         private bool deathSlowdownStarted = false;
 
         private void FixedUpdate()
         {
@@ -369,9 +369,9 @@ namespace _01_Scripts.Gameplay
         private float straightFlightDuration = 2f;
         [SerializeField] private float closedGliderDropLerpSpeed = 1f;
         private float _closedGliderDropTimer;
-        [SerializeField] [TrackValue] private Vector3 driveForce;
-        [TrackValue] private bool isLaunching = false;
-        [TrackValue] private float additionalSpeedBasedDrop;
+        [SerializeField]  private Vector3 driveForce;
+         private bool isLaunching = false;
+         private float additionalSpeedBasedDrop;
 
         private void ProjectileDriver()
         {
@@ -666,7 +666,7 @@ namespace _01_Scripts.Gameplay
         //     }
         // }
 
-        [TrackValue] private float givenUpliftForce;
+        private float givenUpliftForce;
 
         private bool UpliftCondition(bool isLaunchng)
         {
@@ -735,7 +735,7 @@ namespace _01_Scripts.Gameplay
         {
             StartCoroutine(ApplyForceRoutine(force, duration, forceMode, increaseCapacity));
         }
-
+        public bool IsBoosting { get; private set; }
         private IEnumerator ApplyForceRoutine(Vector3 force, float duration, ForceMode forceMode,
             bool increaseCapacity = false)
         {
@@ -750,6 +750,7 @@ namespace _01_Scripts.Gameplay
 
             while (elapsed < duration)
             {
+                IsBoosting = true;
                 _rb.AddForce(force, forceMode);
                 elapsed += Time.fixedDeltaTime;
                 straightFlightDuration = projectileController.GetUpliftTime();
@@ -761,6 +762,8 @@ namespace _01_Scripts.Gameplay
 
                 yield return new WaitForFixedUpdate();
             }
+
+            IsBoosting = false;
         }
 
         public void SetToFinishLineState()
