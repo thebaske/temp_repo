@@ -259,7 +259,15 @@ namespace _01_Scripts.Gameplay
             if (_canCheckCrash && !HasCrashed && _rb.velocity.magnitude < velocityThresholdToActivateRagdoll)
             {
                 //deathSlowdownCounter -= Time.deltaTime;
-                deathSlowdownStarted = true;
+                if (!IsBoosting)
+                {
+                    deathSlowdownStarted = true;
+                }
+                else
+                {
+                    deathSlowdownStarted = false;
+                    deathSlowdownCounter = projectileController.GetDeathVelocityDuration();
+                }
                 //Crash();
             }
 
@@ -511,6 +519,9 @@ namespace _01_Scripts.Gameplay
                 return;
             }
 
+            if (IsBoosting && !isLaunching) return;
+            
+            
             bool gliderOpen = projectileAnimationSwitcher.IsGliderAnimationFinished();
             float currentUpliftTime = isLaunching ? timeUplift : projectileController.GetUpliftTime(isLaunching);
 
@@ -743,6 +754,10 @@ namespace _01_Scripts.Gameplay
             float percentageToAdd = projectileController.GetVelocityBoostPercentage();
             float maxVelocity = velocityHeightPredictor.VelocityCapacity() +
                                 (velocityHeightPredictor.VelocityCapacity() * percentageToAdd);
+            if (maxVelocity < projectileController.GetMinAirSpeed())
+            {
+                maxVelocity = projectileController.GetMinAirSpeed();
+            }
             if (maxVelocity > launchForce.magnitude)
             {
                 maxVelocity = launchForce.magnitude;
@@ -750,11 +765,13 @@ namespace _01_Scripts.Gameplay
 
             while (elapsed < duration)
             {
+                deathSlowdownStarted = false;
+                deathSlowdownCounter = projectileController.GetDeathVelocityDuration();
                 IsBoosting = true;
                 _rb.AddForce(force, forceMode);
                 elapsed += Time.fixedDeltaTime;
                 straightFlightDuration = projectileController.GetUpliftTime();
-                if (increaseCapacity)
+                if (increaseCapacity || velocityHeightPredictor.VelocityCapacity() < projectileController.GetMinAirSpeed())
                 {
                     float clampedMaxVelocity = Mathf.Clamp(_rb.velocity.magnitude, 0, maxVelocity);
                     velocityHeightPredictor.SetVelocityCapacity(clampedMaxVelocity);
