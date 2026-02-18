@@ -100,6 +100,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6640396981637916373}
   - component: {fileID: 1626414087996782975}
+  - component: {fileID: 5326569102819437345}
   m_Layer: 0
   m_Name: GameSystems
   m_TagString: Untagged
@@ -124,6 +125,8 @@ Transform:
   - {fileID: 413623996621110346}
   - {fileID: 1386444431353663368}
   - {fileID: 7436588500926535491}
+  - {fileID: 6955371201469384915}
+  - {fileID: 62834569913759024}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1626414087996782975
@@ -140,6 +143,120 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   dc: {fileID: 11400000, guid: 47276b39c08533748ba80bc71809cbe2, type: 2}
   economyMap: {fileID: 0}
+--- !u!114 &5326569102819437345
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2683370427011137675}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f6468ba40c45e3499f97560efbc09f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  board: 60
+  glider: 60
+  slingshot: 63
+  boardUpgrade: {fileID: 0}
+  slingshotUpgrade: {fileID: 0}
+  gliderUpgrade: {fileID: 0}
+  useDebug: 1
+--- !u!1 &4127901437158723990
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 62834569913759024}
+  - component: {fileID: 2948472948834240300}
+  m_Layer: 0
+  m_Name: SpeedToFOV
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &62834569913759024
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4127901437158723990}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6640396981637916373}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2948472948834240300
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4127901437158723990}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09f8be28626dd734db11010ee0d8037e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cmv_FlyCam: {fileID: 0}
+  _rb: {fileID: 0}
+  minMaxFov: {x: 65, y: 100}
+  boostFovChangeSpeed: 5
+  unBoostFovChangeSpeed: 2
+--- !u!1 &6059102317155279134
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6955371201469384915}
+  - component: {fileID: 6227179024474847254}
+  m_Layer: 0
+  m_Name: GetUITargets
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6955371201469384915
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6059102317155279134}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6640396981637916373}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6227179024474847254
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6059102317155279134}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f0b0cb8dc6277140a702989ce67f53c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  uiTargetCoins: {fileID: 0}
+  uiTargeGems: {fileID: 0}
 --- !u!1001 &1163020253389996991
 PrefabInstance:
   m_ObjectHideFlags: 0
