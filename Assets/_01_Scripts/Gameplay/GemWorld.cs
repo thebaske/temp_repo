@@ -11,7 +11,9 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private MeshRenderer meshRenderer;
         [Header("Settings")]
         [SerializeField] private int amountToAdd;
-        public float rotationSpeed = 9f;
+        [SerializeField] private float rotationSpeed = 9f;
+        [SerializeField] private float collectToPlayerDuration;
+        [SerializeField] private Ease collectToPlayerEase;
         private bool _collected;
         
         public bool IsBeingCollected { get; private set; }
@@ -38,17 +40,17 @@ namespace _01_Scripts.Gameplay
             transform.Rotate(Vector3.up, rotationSpeed * deltaTime);
         }
         
-        public void CollectToPlayer(Transform player, float duration)
+        public void CollectToPlayer(Transform player)
         {
             IsBeingCollected = true;
             
             Vector3 startPos = transform.position;
 
-            DOVirtual.Float(0f, 1f, duration, t =>
+            DOVirtual.Float(0f, 1f, collectToPlayerDuration, t =>
                 {
                     transform.position = Vector3.Lerp(startPos, player.position, t);
                 })
-                .SetEase(Ease.Linear)
+                .SetEase(collectToPlayerEase)
                 .OnComplete(OnCollected);
         }
         

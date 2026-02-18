@@ -619,6 +619,51 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 844f6502d7942e24ba787909102f3792, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &3294179440925696375
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8583656052492944706}
+  - component: {fileID: 1003293488382704655}
+  m_Layer: 0
+  m_Name: Global Particle Player
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8583656052492944706
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3294179440925696375}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8490287968754561570}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1003293488382704655
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3294179440925696375}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b84d56cb1f2ff45408413fa0a1ee75ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  coinCollectParticle: {fileID: 5839838856100471737, guid: 4a52485cd93f1d04da8e156ee8cd33e0, type: 3}
 --- !u!1 &3446374251376342352
 GameObject:
   m_ObjectHideFlags: 0
@@ -777,7 +822,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15a869879b72ee946b25881bdb4e5177, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxLevelsPerTier: 80
+  maxLevelsPerTier: 5
   currencyToUse: 0
   showcaseCamDuration: 2
   showcaseCamDoneDelay: 0.5
@@ -864,8 +909,93 @@ MonoBehaviour:
   - 12.9M
   - 14.8M
   - 17.1M
+  - 19.7M
+  - 22.7M
+  - 26.1M
+  - 30.1M
+  - 34.7M
+  - 40.0M
+  - 46.1M
+  - 53.1M
+  - 61.2M
+  - 70.6M
+  - 81.3M
+  - 93.8M
+  - 108.1M
+  - 124.5M
+  - 143.5M
+  - 165.4M
+  - 190.6M
+  - 219.7M
+  - 253.2M
+  - 291.8M
+  - 336.3M
+  - 387.6M
+  - 446.7M
+  - 514.9M
+  - 593.4M
   tiers:
-  - icon: {fileID: 21300000, guid: 05809a2a90d36574381dee94b6540b92, type: 3}
+  - icon: {fileID: 21300000, guid: d70a0320270b52840ae7828b8d778d9a, type: 3}
+    unlockTierText: 
+    unlockTierLvl2Text: 
+  - icon: {fileID: 21300000, guid: d70a0320270b52840ae7828b8d778d9a, type: 3}
+    unlockTierText: 
+    unlockTierLvl2Text: 
+  - icon: {fileID: 21300000, guid: d70a0320270b52840ae7828b8d778d9a, type: 3}
+    unlockTierText: 
+    unlockTierLvl2Text: 
+  - icon: {fileID: 21300000, guid: d70a0320270b52840ae7828b8d778d9a, type: 3}
+    unlockTierText: 
+    unlockTierLvl2Text: 
+  - icon: {fileID: 21300000, guid: d70a0320270b52840ae7828b8d778d9a, type: 3}
+    unlockTierText: 
+    unlockTierLvl2Text: 
+  - icon: {fileID: 21300000, guid: d70a0320270b52840ae7828b8d778d9a, type: 3}
+    unlockTierText: 
+    unlockTierLvl2Text: 
+  - icon: {fileID: 21300000, guid: d70a0320270b52840ae7828b8d778d9a, type: 3}
+    unlockTierText: 
+    unlockTierLvl2Text: 
+  - icon: {fileID: 21300000, guid: d70a0320270b52840ae7828b8d778d9a, type: 3}
+    unlockTierText: 
+    unlockTierLvl2Text: 
+  - icon: {fileID: 21300000, guid: d70a0320270b52840ae7828b8d778d9a, type: 3}
+    unlockTierText: 
+    unlockTierLvl2Text: 
+  - icon: {fileID: 21300000, guid: d70a0320270b52840ae7828b8d778d9a, type: 3}
+    unlockTierText: 
+    unlockTierLvl2Text: 
+  - icon: {fileID: 21300000, guid: d70a0320270b52840ae7828b8d778d9a, type: 3}
+    unlockTierText: 
+    unlockTierLvl2Text: 
+  - icon: {fileID: 21300000, guid: d70a0320270b52840ae7828b8d778d9a, type: 3}
+    unlockTierText: 
+    unlockTierLvl2Text: 
+  - icon: {fileID: 21300000, guid: d70a0320270b52840ae7828b8d778d9a, type: 3}
+    unlockTierText: 
+    unlockTierLvl2Text: 
+  - icon: {fileID: 21300000, guid: d70a0320270b52840ae7828b8d778d9a, type: 3}
+    unlockTierText: 
+    unlockTierLvl2Text: 
+  - icon: {fileID: 21300000, guid: d70a0320270b52840ae7828b8d778d9a, type: 3}
+    unlockTierText: 
+    unlockTierLvl2Text: 
+  - icon: {fileID: 21300000, guid: d70a0320270b52840ae7828b8d778d9a, type: 3}
+    unlockTierText: 
+    unlockTierLvl2Text: 
+  - icon: {fileID: 21300000, guid: d70a0320270b52840ae7828b8d778d9a, type: 3}
+    unlockTierText: 
+    unlockTierLvl2Text: 
+  - icon: {fileID: 21300000, guid: d70a0320270b52840ae7828b8d778d9a, type: 3}
+    unlockTierText: 
+    unlockTierLvl2Text: 
+  - icon: {fileID: 21300000, guid: d70a0320270b52840ae7828b8d778d9a, type: 3}
+    unlockTierText: 
+    unlockTierLvl2Text: 
+  - icon: {fileID: 21300000, guid: d70a0320270b52840ae7828b8d778d9a, type: 3}
+    unlockTierText: 
+    unlockTierLvl2Text: 
+  - icon: {fileID: 21300000, guid: d70a0320270b52840ae7828b8d778d9a, type: 3}
     unlockTierText: 
     unlockTierLvl2Text: 
   multiplierDefault: 1
@@ -1084,19 +1214,15 @@ MonoBehaviour:
   currencyToUse: 1
   showcaseCamDuration: 1
   showcaseCamDoneDelay: 0.2
-  basePrice: 5
-  basePriceMultiplier: 1.1
+  basePrice: 4
+  basePriceMultiplier: 1.2
   debugPricesPerLevel:
+  - 5.0
   - 6.0
-  - 6.0
-  - 7.0
   - 7.0
   - 8.0
-  - 9.0
   - 10.0
-  - 11.0
   - 12.0
-  - 13.0
   tiers:
   - icon: {fileID: 21300000, guid: 0385c29b2960ba646b37b31ad11802e2, type: 3}
     unlockTierText: SMALL BOOSTER
@@ -1116,24 +1242,12 @@ MonoBehaviour:
   - icon: {fileID: 0}
     unlockTierText: MECHANICAL THRUSTERS
     unlockTierLvl2Text: METAL PLUGS
-  - icon: {fileID: 0}
-    unlockTierText: IMPROVED FUEL CONSUMPTION
-    unlockTierLvl2Text: IMPROVED FUEL USAGE
-  - icon: {fileID: 0}
-    unlockTierText: SIDE FINS
-    unlockTierLvl2Text: EXTENDED FINS
-  - icon: {fileID: 0}
-    unlockTierText: BLASTER ATTACHMENT
-    unlockTierLvl2Text: HEAT RESISTANT ATTACHMENT
-  - icon: {fileID: 0}
-    unlockTierText: SUPER BOOSTER
-    unlockTierLvl2Text: SUPER THRUSTERS
-  baseUpBoost: 40
-  upBoostPerLevel: 3
+  baseUpBoost: 70
+  upBoostPerLevel: 10
   baseForwardBoost: 30
   forwardBoostPerLevel: 12
-  baseUpBoostTime: 1.5
-  upBoostTimePerLevel: 0.1
+  baseUpBoostTime: 2
+  upBoostTimePerLevel: 0.2
 --- !u!1 &8241015555863502658
 GameObject:
   m_ObjectHideFlags: 0
@@ -1186,8 +1300,8 @@ MonoBehaviour:
   validPlayStates: 1
   checkInterval: 5
   shakeDuration: 1
-  shakeStrength: 15
-  shakeVibrato: 15
+  shakeStrength: 5
+  shakeVibrato: 10
   shakeRandomness: 90
 --- !u!1 &8359202337772768378
 GameObject:
@@ -1227,6 +1341,7 @@ Transform:
   - {fileID: 6503906982221491932}
   - {fileID: 1355700811697366672}
   - {fileID: 9090903491732310407}
+  - {fileID: 8583656052492944706}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8361615842325170898
@@ -1288,6 +1403,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a2518d630eec0e468e51d4702579a8b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  chestButton: {fileID: 0}
+  boosterUpgradeUi: {fileID: 0}
 --- !u!1 &9165069499133867443
 GameObject:
   m_ObjectHideFlags: 0

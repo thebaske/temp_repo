@@ -73,7 +73,7 @@ namespace _01_Scripts.Gameplay
                     
                     if (!coin.IsBeingCollected && distance <= autoPickupDistance)
                     {
-                        coin.CollectToPlayer(_projectile.transform, 0.5f);
+                        coin.CollectToPlayer(_projectile.transform);
                     }
                 }
 
