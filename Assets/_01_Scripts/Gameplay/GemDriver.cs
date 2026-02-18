@@ -64,7 +64,7 @@ namespace _01_Scripts.Gameplay
                     
                     if (!gemWorld.IsBeingCollected && distance <= autoPickupDistance)
                     {
-                        gemWorld.CollectToPlayer(_projectile.transform, 0.5f);
+                        gemWorld.CollectToPlayer(_projectile.transform);
                     }
                 }
 

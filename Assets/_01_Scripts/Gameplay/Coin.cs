@@ -13,7 +13,10 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private GameObject childrenHolder;
         [Header("Settings")]
         [SerializeField] private int moneyAmountToAdd;
-        public float rotationSpeed = 9f;
+        [SerializeField] private float rotationSpeed = 9f;
+        [SerializeField] private float collectToPlayerDuration;
+        [SerializeField] private Ease collectToPlayerEase;
+        
         private bool _collected;
         
         private bool _isRendererEnabled;
@@ -47,17 +50,17 @@ namespace _01_Scripts.Gameplay
             transform.Rotate(Vector3.up, rotationSpeed * deltaTime);
         }
 
-        public void CollectToPlayer(Transform player, float duration)
+        public void CollectToPlayer(Transform player)
         {
             IsBeingCollected = true;
             
             Vector3 startPos = transform.position;
 
-            DOVirtual.Float(0f, 1f, duration, t =>
+            DOVirtual.Float(0f, 1f, collectToPlayerDuration, t =>
                 {
                     transform.position = Vector3.Lerp(startPos, player.position, t);
                 })
-                .SetEase(Ease.Linear)
+                .SetEase(collectToPlayerEase)
                 .OnComplete(OnCollected);
         }
         
@@ -73,6 +76,9 @@ namespace _01_Scripts.Gameplay
             CoinSave.Instance.MarkCollected(transform.name);
             
             GameManager.Instance.CurrencyCollectedOnRun(Bank.Currency.Money, moneyAmountToAdd);
+            
+            SoundManager.Instance.PlayCoinCollectSfx();
+            GlobalParticlePlayer.Instance.PlayCoinCollectParticle(transform.position);
             
             gameObject.SetActive(false);
         }
