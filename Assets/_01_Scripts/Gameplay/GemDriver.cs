@@ -11,6 +11,7 @@ namespace _01_Scripts.Gameplay
     {
         [SerializeField] private Vector2 minMaxDistance;
 
+        [SerializeField] private Vector3 minScale, maxScale;
         [SerializeField] private float autoPickupDistance = 30f;
         [SerializeField] private List<GemWorld> allGems;
 
@@ -61,6 +62,11 @@ namespace _01_Scripts.Gameplay
                 if (distance < minMaxDistance.y)
                 {
                     gemWorld.RotateDriver(Time.deltaTime);
+                    
+                    float remapped = BTools.RemapValues(minMaxDistance.x, minMaxDistance.y, 0f, 1f,
+                        Mathf.Clamp(distance, minMaxDistance.x, minMaxDistance.y));
+                    
+                    gemWorld.transform.localScale = Vector3.Lerp(minScale, maxScale, remapped);
                     
                     if (!gemWorld.IsBeingCollected && distance <= autoPickupDistance)
                     {
