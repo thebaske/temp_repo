@@ -35,6 +35,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6888981676466413080}
+  - {fileID: 6714420673962920208}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5481627475929674774
@@ -51,6 +52,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   pullCapacity: 0
   projectile_Player: {fileID: 0}
+  projectileController: {fileID: 0}
   centerAnchor: {fileID: 1133440566669717158}
   upgradeReference: {fileID: 0}
   launcherBrain: {fileID: 4079959559263188871}
@@ -144,6 +146,21 @@ MonoBehaviour:
   ropeUpgrades:
   - {fileID: 11400000, guid: 39e4c7cd7ebcd1348958372626dd0cb6, type: 2}
   - {fileID: 11400000, guid: 7bb0b10841c180d428a5c68407f5e73a, type: 2}
+  OnUpgradeCompletedEvent:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8392501443363205963}
+        m_TargetAssemblyTypeName: UnityEngine.ParticleSystem, UnityEngine
+        m_MethodName: Play
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1001 &445273008823538450
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -308,3 +325,70 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f2b747f6ca2caf47be9e9db00c8268c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1001 &2742799449691334858
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6828436661401003937}
+    m_Modifications:
+    - target: {fileID: 5481946958429362492, guid: 6ad1044a1124e684fa5f888b916169ba, type: 3}
+      propertyPath: m_Name
+      value: Rope_Appear_Effect
+      objectReference: {fileID: 0}
+    - target: {fileID: 8880548254109163994, guid: 6ad1044a1124e684fa5f888b916169ba, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8880548254109163994, guid: 6ad1044a1124e684fa5f888b916169ba, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.59
+      objectReference: {fileID: 0}
+    - target: {fileID: 8880548254109163994, guid: 6ad1044a1124e684fa5f888b916169ba, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.45
+      objectReference: {fileID: 0}
+    - target: {fileID: 8880548254109163994, guid: 6ad1044a1124e684fa5f888b916169ba, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8880548254109163994, guid: 6ad1044a1124e684fa5f888b916169ba, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8880548254109163994, guid: 6ad1044a1124e684fa5f888b916169ba, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8880548254109163994, guid: 6ad1044a1124e684fa5f888b916169ba, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8880548254109163994, guid: 6ad1044a1124e684fa5f888b916169ba, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 8880548254109163994, guid: 6ad1044a1124e684fa5f888b916169ba, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8880548254109163994, guid: 6ad1044a1124e684fa5f888b916169ba, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -90
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 6ad1044a1124e684fa5f888b916169ba, type: 3}
+--- !u!4 &6714420673962920208 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8880548254109163994, guid: 6ad1044a1124e684fa5f888b916169ba, type: 3}
+  m_PrefabInstance: {fileID: 2742799449691334858}
+  m_PrefabAsset: {fileID: 0}
+--- !u!198 &8392501443363205963 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 5938073115914460033, guid: 6ad1044a1124e684fa5f888b916169ba, type: 3}
+  m_PrefabInstance: {fileID: 2742799449691334858}
+  m_PrefabAsset: {fileID: 0}
