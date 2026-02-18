@@ -19,6 +19,7 @@ namespace GameSystems.SlingShot
         [SerializeField] private Vector2 minMaxFillAmount;
         [SerializeField] private Image fillImage;
         [SerializeField] private TMP_ValueSetter actualSpeed;
+        [SerializeField] private AnimationCurve speedDistributionCurve;
         private void OnEnable()
         {
             InjectorMaster.GetDependency<DataManager>(InjectDataCenter);
@@ -47,7 +48,8 @@ namespace GameSystems.SlingShot
                     Mathf.Clamp(value, minMaxSpeed_Actual.x, minMaxSpeed_Actual.y));
                 float zeroToOne = BTools.RemapValues(minMaxSpeed_Display.x, minMaxSpeed_Display.y, 0f, 1f,
                     Mathf.Clamp(actualSPeedRemapped, minMaxSpeed_Display.x, minMaxSpeed_Display.y));
-                fillImage.fillAmount = BTools.RemapValues(0f, 1f, minMaxFillAmount.x, minMaxFillAmount.y, zeroToOne);
+                float curveEvaluated = speedDistributionCurve.Evaluate(zeroToOne);
+                fillImage.fillAmount = BTools.RemapValues(0f, 1f, minMaxFillAmount.x, minMaxFillAmount.y, curveEvaluated);
                 actualSpeed.SetValue(actualSPeedRemapped.ToString("f0"));
             }
         }
