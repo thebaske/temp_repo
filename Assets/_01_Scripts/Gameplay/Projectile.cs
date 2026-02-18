@@ -478,9 +478,9 @@ namespace _01_Scripts.Gameplay
             if (!deathSlowdownStarted)
             {
                 float velocityCapacity = velocityHeightPredictor.VelocityCapacity();
-                if (!grounded && velocityCapacity < 50)
+                if (!grounded && velocityCapacity < projectileController.GetMinAirSpeed())
                 {
-                    velocityCapacity = Mathf.Lerp(velocityCapacity, 50, Time.deltaTime * 25);
+                    velocityCapacity = Mathf.Lerp(velocityCapacity, projectileController.GetMinAirSpeed(), Time.deltaTime * 25);
                 }
 
                 _rb.velocity = Vector3.ClampMagnitude(_rb.velocity, velocityCapacity);
@@ -520,7 +520,7 @@ namespace _01_Scripts.Gameplay
                 if (gliderState == GliderState.Closed) gliderState = GliderState.Open;
 
 
-                float upliftForce = projectileController.GetUplift(true);
+                float upliftForce = projectileController.GetLaunchUplift();
                 givenUpliftForce = BTools.RemapValues(timeUplift, 0f, upliftForce, 0f, straightFlightDuration);
                 _rb.AddForce(Vector3.up * givenUpliftForce, ForceMode.Acceleration);
             }

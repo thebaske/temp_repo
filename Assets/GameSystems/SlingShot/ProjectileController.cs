@@ -39,7 +39,7 @@ namespace GameSystems.SlingShot
         [SerializeField] private float launchAirUpliftMultiplier = 3f;
         
         [SerializeField] private Vector2 uplift_Normal_TimeMinMax;
-        [SerializeField] private Vector2 uplift_Normal_ForceMinMax;
+        //[SerializeField] private Vector2 uplift_Normal_ForceMinMax;
         [SerializeField] private Vector2 uplift_Launch_TimeMinMax;
         [SerializeField] private Vector2 uplift_Launch_ForceMinMax;
         [SerializeField] private Vector2 airDropMinMax;
@@ -51,10 +51,11 @@ namespace GameSystems.SlingShot
         [SerializeField] private float jumpPadForceDuration;
         [SerializeField] private Vector2 jumpPadBoostAngle;
         [Header("Boosting current speed by this percentate ( 0 = 0%, 1 = 100%) of the current speed")]
-        [SerializeField] [Range(0, 1)] private float velocityCapacityAdd; 
+        [SerializeField] [Range(0, 1)] private float velocityCapacityAdd;
+
+        [SerializeField] private float minimumAirSpeed = 70;
         
-        
-        [Header("DebugForTesting")] public bool EnableDebug = false;
+        [TrackProperty][Header("DebugForTesting")] public bool EnableDebug = false;
         [TrackProperty][SerializeField][ShowIf("EnableDebug")] [Range(0, 65)] private float d_SlingShot, d_Glider, d_board;
       
         private void OnEnable()
@@ -98,6 +99,10 @@ namespace GameSystems.SlingShot
             InjectorMaster.GetDependency<StartLine>(InjectStartLine);
         }
 
+        public float GetMinAirSpeed()
+        {
+            return minimumAirSpeed;
+        }
         /// <summary>
         /// Gets the launch power based on slingshot upgrade level.
         /// Formula: Base + (Multiplier × Level)
@@ -144,7 +149,7 @@ namespace GameSystems.SlingShot
         {
             return airDropMinMax.x;
         }
-        public float GetUplift(bool isLaunching = false)
+        public float GetLaunchUplift()
         {
             int max = glider.GetMaxLevel();
             int currentLevel = glider.GetTotalLevels();
@@ -154,14 +159,15 @@ namespace GameSystems.SlingShot
             }
             float remapped = BTools.RemapValues(0f, max, 0f, 1f, currentLevel);
             float curveEvaluated = upgradesDistributionAccrosslevels.Evaluate(remapped);
-            if (!isLaunching)
-            {
-                return BTools.RemapValues(0f, 1f, uplift_Normal_ForceMinMax.x, uplift_Normal_ForceMinMax.y, curveEvaluated);
-            }
-            else
-            {
-                return BTools.RemapValues(0f, 1f, uplift_Launch_ForceMinMax.x, uplift_Launch_ForceMinMax.y, curveEvaluated);
-            }
+            return BTools.RemapValues(0f, 1f, uplift_Launch_ForceMinMax.x, uplift_Launch_ForceMinMax.y, curveEvaluated);
+            // if (!isLaunching)
+            // {
+            //     return BTools.RemapValues(0f, 1f, uplift_Normal_ForceMinMax.x, uplift_Normal_ForceMinMax.y, curveEvaluated);
+            // }
+            // else
+            // {
+            //     
+            // }
         }
         public float GetUpliftLaunchTime()
         {
