@@ -48,7 +48,6 @@ namespace _01_Scripts.Gameplay
             gliderAnimator.SetTrigger(StopIdle);
             
             ApplyAnimationStates(true);
-            _useAnimationSwitcher = true;
             DOVirtual.DelayedCall(LaunchAnimationDelay, () =>
             {
                 _useAnimationSwitcher = true;
@@ -81,6 +80,11 @@ namespace _01_Scripts.Gameplay
 
             _isGliding = shouldGlide;
             ApplyAnimationStates(shouldGlide);
+            UpdateUpliftSent(shouldGlide);
+        }
+
+        private void UpdateUpliftSent(bool shouldGlide)
+        {
             if (shouldGlide && !upliftSent)
             {
                 upliftSent = true;
@@ -92,8 +96,10 @@ namespace _01_Scripts.Gameplay
                 upliftSent = false;
             }
         }
+        
         private readonly int GLIDER_FLY_HASH = Animator.StringToHash("glider_fly");
         private readonly int GLIDER_OPPENING_HASH = Animator.StringToHash("glider_open_up");
+        
         public bool IsGliderAnimationFinished()
         {
             AnimatorStateInfo stateInfo = gliderAnimator.GetCurrentAnimatorStateInfo(0);
@@ -104,6 +110,7 @@ namespace _01_Scripts.Gameplay
             }
             return false;
         }
+        
         private void ApplyAnimationStates(bool isGliding)
         {
             // When gliding: Glider is open (ShouldClose: false), Boost is open - Only if Unlocked - (ShouldClose: false), Board is closed (ShouldClose: true)
