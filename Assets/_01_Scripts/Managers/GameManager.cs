@@ -134,6 +134,7 @@ namespace _01_Scripts.Managers
             Bank.Instance.ResetMoney();
             LevelLoaderManager.Instance.UnlockNextLevel();
             CoinSave.Instance.ResetData();
+            DistanceTracker.Instance.ResetData();
             
             PremiumReward = levelEndGemReward;
             
@@ -147,6 +148,7 @@ namespace _01_Scripts.Managers
                 
                 rewardSpawner.SpawnGemReward(rewardSpawnPos, levelWonGemReward, () =>
                 {
+                    Bank.Instance.ResetMoney();
                     GameFinishLineCanvas.Instance.OpenPanel();
                     GameFinishLineCanvas.Instance.ShowPremiumCurrencyReward(PremiumReward);
                 });

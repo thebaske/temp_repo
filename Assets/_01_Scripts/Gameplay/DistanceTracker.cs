@@ -53,8 +53,12 @@ namespace _01_Scripts.Gameplay
         
         public void ResetData()
         {
+            BestDistance = 0f;
+            BestSliderProgress = 0f;
+            BestPercent = 0;
             ES3.DeleteKey($"{transform.name}_BestDistance");
             ES3.DeleteKey($"{transform.name}_bestSliderProgress");
+            ES3.DeleteKey($"{transform.name}_BestPercent");
         }
         
         private void Start()
