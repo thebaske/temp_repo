@@ -53,7 +53,6 @@ namespace _01_Scripts.Managers
 
         private void Start()
         {
-            Analytics.Instance.CallGameStart();
             
             DistanceTracker.Instance.EnableDistanceTrackerUi(false);
             _multiplierUpgrade = UpgradesFetcher.Instance.FetchUpgrade(UpgradeTypes.Income);
@@ -70,6 +69,8 @@ namespace _01_Scripts.Managers
 
         private void OnLaunched()
         {
+            Analytics.Instance.CallGameStart();
+            
             DistanceTracker.Instance.EnableDistanceTrackerUi(true);
             if (playFlowManagement != null)
             {
@@ -140,6 +141,8 @@ namespace _01_Scripts.Managers
             
             Vector3 rewardSpawnPos = Projectile.Instance.GetRagdollRoot().transform.position;
 
+            Analytics.Instance.CallGameCompleted();
+            
             OnLevelWon?.Invoke();
             
             DOVirtual.DelayedCall(levelEndSpawnRewardDelay, () =>
@@ -153,6 +156,12 @@ namespace _01_Scripts.Managers
                     GameFinishLineCanvas.Instance.ShowPremiumCurrencyReward(PremiumReward);
                 });
             }).SetLink(gameObject);
+        }
+
+        public void RestartLevel()
+        {
+            Analytics.Instance.CallGameEnd();
+            SceneLoaderManager.Instance.LoadScene(SceneLoaderManager.SceneID.Game);
         }
 
         public void CurrencyCollectedOnRun(Bank.Currency currency, int amount)

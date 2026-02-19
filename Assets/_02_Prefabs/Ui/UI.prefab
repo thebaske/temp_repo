@@ -1486,7 +1486,6 @@ GameObject:
   - component: {fileID: 2281614830130100022}
   - component: {fileID: 1148055936567440246}
   - component: {fileID: 8790058798615119017}
-  - component: {fileID: 3198365306942311540}
   m_Layer: 0
   m_Name: Restart Button
   m_TagString: Untagged
@@ -1596,9 +1595,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 3198365306942311540}
-        m_TargetAssemblyTypeName: _01_Scripts.Helpers.UIButtonSceneLoader, Assembly-CSharp
-        m_MethodName: LoadScene
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: _01_Scripts.Managers.GameManager, Assembly-CSharp
+        m_MethodName: RestartLevel
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1608,19 +1607,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &3198365306942311540
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4790670553100962982}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d20e8c9163f9dff4bb90d8e0446d6c7a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  sceneToLoad: 2
 --- !u!1 &4852789636615117927
 GameObject:
   m_ObjectHideFlags: 0

@@ -10,6 +10,10 @@ namespace _01_Scripts.Managers
     {
         public static Analytics Instance { get; private set; }
 
+        private const int LevelsPerCycle = 10;
+        private const int PercentStep = 10;
+        
+        private int _currentLevel;
         private int _noOfChestsOpened;
         
         private void Awake()
@@ -24,6 +28,7 @@ namespace _01_Scripts.Managers
             DontDestroyOnLoad(gameObject);
            // TTPCore.Setup();
            
+           _currentLevel = PlayerPrefs.GetInt("_currentLevel", 1);
            _noOfChestsOpened = PlayerPrefs.GetInt("_noOfChestsOpened", 0);
         }
         public Dictionary<string, object> parameters;
@@ -75,70 +80,75 @@ namespace _01_Scripts.Managers
           //  TTPGameProgression.FirebaseEvents.MissionFailed(parameters);
         }
 
-        // Current game level - We have level 1 or level 2 for now
-        private int _currentLevel;
-        private int _currentStep;
-
-        private bool _hasStarted;
-        
         public void CallGameStart()
         {
-            _currentLevel = LevelLoaderManager.Instance.CurrentLevel;
-            _currentStep = 0;
-            LevelStarted(_currentLevel, _currentStep);
-
-            _hasStarted = true;
-
-            /*int mojlevel = PlayerPrefs.GetInt("mojLevel", 1);
-            CallLevelStarted(mojlevel);
-            Debug.Log("#analytics Game Start mojlevel " + mojlevel);*/
+            LevelStarted(_currentLevel);
         }
 
-        private void Update()
-        {
-            if (!_hasStarted) return;
-            
-            TrackLevelPercent();
-        }
-
-        private void TrackLevelPercent()
-        {
-            int currentPercent = Mathf.FloorToInt(DistanceTracker.Instance.CurrentPercent);
-
-            // Convert percent to 10% step (0, 10, 20, ...)
-            int newStep = (currentPercent / 10) * 10;
-
-            // No change
-            if (newStep <= _currentStep)
-                return;
-
-            // Complete previous step
-            LevelCompleted(_currentLevel, _currentStep);
-
-            // Start new step
-            _currentStep = newStep;
-            LevelStarted(_currentLevel, _currentStep);
-        }
-        
         public void CallGameEnd()
         {
-            /*int mojlevel = PlayerPrefs.GetInt("mojLevel", 1);
+            int requiredPercent = GetRequiredPercent();
 
-            Debug.Log("#analytics Game End mojlevel " + mojlevel);
-            CallLevelCompleted(mojlevel);
-            mojlevel++;
-            PlayerPrefs.SetInt("mojLevel", mojlevel);*/
+            int reachedPercent = Mathf.FloorToInt(DistanceTracker.Instance.CurrentPercent);
             
+            if (reachedPercent >= requiredPercent)
+            {
+                LevelCompleted(_currentLevel);
+                _currentLevel++;
+            }
+            else
+            {
+                LevelFailed(_currentLevel);
+            }
+            
+            PlayerPrefs.SetInt("_currentLevel", _currentLevel);
+            PlayerPrefs.Save();
         }
 
-        private void LevelStarted(int level, int percent)
+        // When level has passed - 100% reached - trigger all not trigger events before 100%
+        public void CallGameCompleted()
         {
-            Debug.Log($"LevelStarted_{level}_{percent}");
+            int startLevel = _currentLevel;
+
+            // Determine cycle boundary (10, 20, 30, etc.)
+            int cycleIndex = (_currentLevel - 1) / LevelsPerCycle;
+            int endOfCycleLevel = (cycleIndex + 1) * LevelsPerCycle;
+
+            for (int level = startLevel; level <= endOfCycleLevel; level++)
+            {
+                // Complete current level
+                LevelCompleted(level);
+
+                // If not the last in cycle start next level
+                if (level < endOfCycleLevel)
+                {
+                    LevelStarted(level + 1);
+                }
+            }
+
+            // Move progression to next level after cycle
+            _currentLevel = endOfCycleLevel + 1;
         }
-        
-        private void LevelCompleted(int level, int percent)
+
+        private int GetRequiredPercent()
         {
-            Debug.Log($"LevelCompleted_{level}_{percent}");
+            int levelInCycle = (_currentLevel - 1) % LevelsPerCycle + 1;
+            return levelInCycle * PercentStep;
+        }
+
+        private void LevelStarted(int level)
+        {
+            Debug.Log($"#analytics LevelStarted: playerLevel={level}");
+        }
+
+        private void LevelCompleted(int level)
+        {
+            Debug.Log($"#analytics LevelCompleted: playerLevel={level}");
+        }
+
+        private void LevelFailed(int level)
+        {
+            Debug.Log($"#analytics LevelFailed: playerLevel={level}");
         }
 
         public void CallChestOpened()
