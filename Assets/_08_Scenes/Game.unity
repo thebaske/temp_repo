@@ -652,11 +652,11 @@ PrefabInstance:
       objectReference: {fileID: 2350088485860619330}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: d_board
-      value: 50
+      value: 45
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: d_Glider
-      value: 50
+      value: 45
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: projectile
@@ -664,11 +664,11 @@ PrefabInstance:
       objectReference: {fileID: 8673490106760627527}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: EnableDebug
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: d_SlingShot
-      value: 50
+      value: 45
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: boardUpgrade
@@ -2036,7 +2036,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: tiers.Array.size
-      value: 6
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: basePriceMultiplier
@@ -2051,8 +2051,32 @@ PrefabInstance:
       value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[4].icon
+      value: 
+      objectReference: {fileID: 21300000, guid: 0385c29b2960ba646b37b31ad11802e2, type: 3}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[5].icon
+      value: 
+      objectReference: {fileID: 21300000, guid: 0385c29b2960ba646b37b31ad11802e2, type: 3}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[6].icon
+      value: 
+      objectReference: {fileID: 21300000, guid: 0385c29b2960ba646b37b31ad11802e2, type: 3}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[7].icon
+      value: 
+      objectReference: {fileID: 21300000, guid: 0385c29b2960ba646b37b31ad11802e2, type: 3}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[8].icon
+      value: 
+      objectReference: {fileID: 21300000, guid: 0385c29b2960ba646b37b31ad11802e2, type: 3}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[9].icon
+      value: 
+      objectReference: {fileID: 21300000, guid: 0385c29b2960ba646b37b31ad11802e2, type: 3}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.size
-      value: 6
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[0]
@@ -2093,6 +2117,78 @@ PrefabInstance:
     - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: debugPricesPerLevel.Array.data[9]
       value: 25.0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[1].unlockTierText
+      value: FLIMSY BOOSTER
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[2].unlockTierText
+      value: REPARED BOOSTER
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[3].unlockTierText
+      value: SMALL BOOSTER
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[4].unlockTierText
+      value: STABLE BOOSTER
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[5].unlockTierText
+      value: IMPROVED BOOSTER
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[6].unlockTierText
+      value: OVERCLOCKED BOOSTER
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[7].unlockTierText
+      value: MECHANICAL THRUSTERS
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[8].unlockTierText
+      value: TURBO BOOSTER
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[9].unlockTierText
+      value: SUPERCHARGED BOOSTER
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[1].unlockTierLvl2Text
+      value: BROKEN BOOSTER
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[2].unlockTierLvl2Text
+      value: PATCHED BOOSTER
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[3].unlockTierLvl2Text
+      value: WEAK BOOSTER
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[4].unlockTierLvl2Text
+      value: SOLID BOOSTER
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[5].unlockTierLvl2Text
+      value: REINFORCED BOOSTER
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[6].unlockTierLvl2Text
+      value: EXTENDED THRUSTERS
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[7].unlockTierLvl2Text
+      value: MECHANICAL THRUSTERS
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[8].unlockTierLvl2Text
+      value: TURBO BOOSTER
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756001369915202198, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
+      propertyPath: tiers.Array.data[9].unlockTierLvl2Text
+      value: SUPERCHARGED BOOSTER
       objectReference: {fileID: 0}
     - target: {fileID: 5140710361679113844, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
       propertyPath: backButton
