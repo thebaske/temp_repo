@@ -42,6 +42,7 @@ namespace _01_Scripts.Gameplay
 
         private void OnCrashed()
         {
+            animator.enabled = false;
             _useAnimation = false;
         }
 
