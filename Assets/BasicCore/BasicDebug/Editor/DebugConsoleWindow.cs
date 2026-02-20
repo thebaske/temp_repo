@@ -70,7 +70,7 @@ namespace BasicCore.BasicDebug.Editor
         // UNITY LIFECYCLE
         // ----------------------------------------------------
 
-        [MenuItem("Basic/Debug")]
+        [MenuItem("CoreTools/Debug Console")]
         public static void ShowWindow()
         {
             var window = GetWindow<DebugConsoleWindow>("Debug Console");

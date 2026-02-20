@@ -24,7 +24,7 @@ namespace BasicCore.Helpers.TrackValue.Editor
         private bool isResizing = false;
         private const float MIN_WIDTH = 50f;
 
-        [MenuItem("Tools/Tracked Values")]
+        [MenuItem("CoreTools/Tracked Values")]
         public static void Open()
         {
             GetWindow<TrackedValuesWindow>("Tracked Values");

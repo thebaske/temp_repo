@@ -5,7 +5,7 @@ namespace BasicCore.BasicTools.DataCenter.Editor
 {
     public static class DataCenterMenu
     {
-        [MenuItem("Clear Data/Clear", priority = 0)]
+        [MenuItem("CoreTools/Clear Data", priority = 0)]
         private static void ClearData()
         {
             if (!EditorUtility.DisplayDialog(

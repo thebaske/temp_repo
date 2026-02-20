@@ -98,7 +98,7 @@ namespace BasicCore.InjectModule.InitiMaster.Editor
         private Initializer initializer;
         private Vector2 scrollPosition; // Scroll position for the scroll view
 
-        [MenuItem("Initialization/InitMono Manager")]
+        [MenuItem("CoreTools/InitMono Manager")]
         public static void ShowWindow()
         {
             GetWindow<InitMonoWindow>("InitMono Manager");
