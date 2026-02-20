@@ -10765,7 +10765,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5283034845071619406, guid: 880ea1418decdd74eafada64144ec690, type: 3}
       propertyPath: minMaxPitch
-      value: 35
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 5283034845071619406, guid: 880ea1418decdd74eafada64144ec690, type: 3}
       propertyPath: useJoystick
@@ -10871,7 +10871,10 @@ MonoBehaviour:
   projectileController: {fileID: 925183068}
   groundRaycaster: {fileID: 871665957}
   velocityCapacity: 0
+  gainedVelocity: 0
   lastSurface: 0
+  currentPitchAngle: 0
+  isStalling: 0
   currentspentamount: 0
   fragilityMultiplier: 0
 --- !u!1001 &9026350212741756912

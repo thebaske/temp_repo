@@ -143,8 +143,61 @@ MonoBehaviour:
     maxSlopeAngle: 45
     downhillBoostPercent: 0.05
     uphillPenaltyPercent: 0.1
-    minMaxDiveBoost: 200
-    verticalForwardExchangeRatioSpeed: 3
+    maxPitchAngle: 20
+    pitchDrainRate: 80
+    pitchRecoveryRate: 60
+    pitchDrainCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    pitchRecoveryCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    stallThreshold: 0.15
+    stallDropForce: 25
+    stallDriveMultiplier: 0.05
+    pitchDeadzone: 0.1
     velocityPreservationCurve:
       serializedVersion: 2
       m_Curve:
