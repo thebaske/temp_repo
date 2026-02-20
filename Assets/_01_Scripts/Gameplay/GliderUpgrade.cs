@@ -1,4 +1,5 @@
 using System.Collections;
+using _01_Scripts.Managers;
 using _01_Scripts.Ui;
 using UnityEngine;
 
@@ -13,6 +14,12 @@ namespace _01_Scripts.Gameplay
         protected override void OnTierChangedInternal()
         {
             StartCoroutine(CamShowcase());
+        }
+
+        protected override void GetGameplaySettings(GameplaySettingsProvider gameplaySettingsProvider)
+        {
+            base.GetGameplaySettings(gameplaySettingsProvider);
+            UpgradeSettings = gameplaySettingsProvider.gameplaySettings.gliderUpgradeSettings;
         }
 
         private IEnumerator CamShowcase()
@@ -30,9 +37,9 @@ namespace _01_Scripts.Gameplay
             
             UpgradeTextCanvas.Instance.OpenPanel();
             UpgradeTextCanvas.Instance.ShowText(GetUnlockTierText());
-            yield return new WaitForSeconds(showcaseCamDuration);
+            yield return new WaitForSeconds(UpgradeSettings.showcaseCamDuration);
             CamController.Instance.UseUpgradeCam();
-            yield return new WaitForSeconds(showcaseCamDoneDelay);
+            yield return new WaitForSeconds(UpgradeSettings.showcaseCamDoneDelay);
             UpgradeTextCanvas.Instance.ClosePanel();
             UpgradesCanvas.Instance.OpenPanel();
         }

@@ -11,14 +11,14 @@ namespace _01_Scripts.Gameplay.Gameplay_Settings
     public class UpgradeSettings
     {
         [Header("Settings")]
-        [SerializeField] private int maxLevelsPerTier = 5;
-        [SerializeField] private Bank.Currency currencyToUse;
-        [SerializeField] protected float showcaseCamDuration = 3f;
-        [SerializeField] protected float showcaseCamDoneDelay = 1f;
+        public int maxLevelsPerTier = 5;
+        public Bank.Currency currencyToUse;
+        public float showcaseCamDuration = 3f;
+        public float showcaseCamDoneDelay = 1f;
         
         [Header("Pricing")]
-        [SerializeField] private int basePrice = 100;
-        [SerializeField] private float basePriceMultiplier = 1.25f;
+        public int basePrice = 100;
+        public float basePriceMultiplier = 1.25f;
         
         [ShowInInspector, ReadOnly]
         [SerializeField][ListDrawerSettings(DefaultExpandedState = false)] private List<string> debugPricesPerLevel = new();
