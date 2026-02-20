@@ -1,0 +1,150 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75ead2b84e81d9543b9cd3df0a1b1810, type: 3}
+  m_Name: GameSettings
+  m_EditorClassIdentifier: 
+  projectileSettings:
+    upgradesDistributionAccrosslevels:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 2
+        outSlope: 2
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    glideToSpeedDistribution:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1.0015717
+        inSlope: -0.51611865
+        outSlope: -0.51611865
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0.03655604
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: -0.14561312
+        outSlope: -0.14561312
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.05290997
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    deathSlowdown:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: -3.6534395
+        outSlope: -3.6534395
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0.024531025
+      - serializedVersion: 3
+        time: 0.33165577
+        value: 0.3361111
+        inSlope: -0.7107701
+        outSlope: -0.7107701
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.03953686
+      - serializedVersion: 3
+        time: 1
+        value: 0.0015869141
+        inSlope: -0.42593354
+        outSlope: -0.42593354
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.049658626
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    upliftToAirDropCurveConnection:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: -0.032493353
+        outSlope: -0.032493353
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0.055555556
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: -3.2219024
+        outSlope: -3.2219024
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.022458613
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    deathSlowdownDuration: 2
+    launchPowerBaseMinMax: {x: 430, y: 145}
+    uplift_Normal_TimeMinMax: {x: 0.5, y: 2}
+    uplift_Launch_TimeMinMax: {x: 3, y: 5}
+    uplift_Launch_ForceMinMax: {x: 60, y: 100}
+    airDropMinMax: {x: 70, y: 90}
+    velocitySpendBaseMinMax: {x: 12, y: 15}
+    waterSpendBaseMinMax: {x: 17, y: 15}
+    sandSpendBaseMinMax: {x: 19, y: 25}
+    uphillSpendBaseMinMax: {x: 60, y: 30}
+    airSpendBaseMinMax: {x: 1, y: 1}
+    jumpPadForceDuration: 1
+    jumpPadBoostAngle: {x: 40, y: 55}
+    velocityCapacityAdd: 0.5
+    minimumAirSpeed: 170
+    EnableDebug: 1
+    d_SlingShot: 29.9
+    d_Glider: 30.1
+    d_board: 31.2
+  velocityUsageSettings:
+    maxSlopeAngle: 45
+    downhillBoostPercent: 0.05
+    uphillPenaltyPercent: 0.1
+    heightFloatOffset: 0
+    velocityPreservationCurve:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4

@@ -1,4 +1,5 @@
 using System;
+using _00_Scriptables.Gameplay.GameplaySettings;
 using _01_Scripts.Gameplay;
 using BasicCore.Helpers.TrackValue;
 using BasicTools;
@@ -23,10 +24,7 @@ namespace GameSystems.SlingShot
         [SerializeField] private SlingshotUpgrade slingShotUpgrade;
         [SerializeField] private BoardUpgrade boardUpgrade;
         [SerializeField] private GliderUpgrade glider;
-        [SerializeField] private FinishLine finishLine;
-        [SerializeField] private StartLine startLine;
-        [SerializeField] private Transform startObject, finishObject;
-        [SerializeField] private Projectile projectile;
+        [SerializeField] private GameplaySettings gameSettings;
         [SerializeField] private AnimationCurve upgradesDistributionAccrosslevels;
         [SerializeField] private AnimationCurve glideToSpeedDistribution;
         [SerializeField] private AnimationCurve deathSlowdown;
@@ -36,10 +34,9 @@ namespace GameSystems.SlingShot
         private Vector2 launchPowerBaseMinMax;
 
         [Header("Min value is at max level - least influence on initial speed, max value is at start")] 
-        [SerializeField] private float launchAirUpliftMultiplier = 3f;
+        
         
         [SerializeField] private Vector2 uplift_Normal_TimeMinMax;
-        //[SerializeField] private Vector2 uplift_Normal_ForceMinMax;
         [SerializeField] private Vector2 uplift_Launch_TimeMinMax;
         [SerializeField] private Vector2 uplift_Launch_ForceMinMax;
         [SerializeField] private Vector2 airDropMinMax;
@@ -88,13 +85,13 @@ namespace GameSystems.SlingShot
         }
         private void InjectStartLine(StartLine obj)
         {
-            startLine = obj;
+            
             //startObject.transform.position = startLine.transform.position.FlattenedXZ();
         }
         
         private void InjectFinishLine(FinishLine obj)
         {
-            finishLine = obj;
+            
             //finishObject.transform.position = finishLine.transform.position.FlattenedXZ();
             InjectorMaster.GetDependency<StartLine>(InjectStartLine);
         }
