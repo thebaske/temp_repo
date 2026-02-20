@@ -27,7 +27,7 @@ namespace GameSystems.SlingShot
         private Rigidbody rb;
         [TrackValue][SerializeField]private float velocityCapacity;
       
-        [SerializeField] private SurfaceTypes lastSurface;
+        [TrackValue][SerializeField] private SurfaceTypes lastSurface;
       
         [SerializeField] private float currentspentamount;
         private void Awake()
