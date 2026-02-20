@@ -62,7 +62,7 @@ namespace _01_Scripts.Gameplay
          public float ProjectileVelocityMagnitude { get; private set; }
          public float RagdollVelocity { get; private set; }
          public float HorizontalInput { get; private set; }
-
+         public float VerticalInput { get; private set; }
          public Vector3 CurrentMovementForce { get; private set; }
         public bool IsControlTaken => _controlTaken;
         [SerializeField] bool _usePassiveMode = true;
@@ -324,14 +324,17 @@ namespace _01_Scripts.Gameplay
         {
             _rb.velocity += modifier;
         }
-
+        
         // Player-controlled flight: turn and tilt visually based on drag input
         private void PlayerControlFlying()
         {
             // 1) Read input left/right
             Vector2 currentPressPos = _inputManager.ScreenPosition;
             float deltaX = currentPressPos.x - _startPressPos.x;
-
+            float deltaY = currentPressPos.y - _startPressPos.y;
+            VerticalInput = deltaY / maxDragDistance;
+            VerticalInput = Mathf.Clamp(VerticalInput, -1f, 1f);
+            
             HorizontalInput = deltaX / maxDragDistance;
             HorizontalInput = Mathf.Clamp(HorizontalInput, -1f, 1f);
 
@@ -357,7 +360,7 @@ namespace _01_Scripts.Gameplay
         {
             // Return steer toward neutral
             HorizontalInput = Mathf.MoveTowards(HorizontalInput, 0f, rotationReturnSpeed * Time.fixedDeltaTime);
-
+            VerticalInput = Mathf.MoveTowards(VerticalInput, 0f, rotationReturnSpeed * Time.fixedDeltaTime);
             // Rotate model back to velocity direction when not controlling, if enabled
             if (useModelReturnOnNoControl)
             {
@@ -381,6 +384,8 @@ namespace _01_Scripts.Gameplay
          private bool isLaunching = false;
          private float additionalSpeedBasedDrop;
 
+         public float VerticalVector;
+         
         private void ProjectileDriver()
         {
             if (_usePassiveMode)
@@ -388,6 +393,7 @@ namespace _01_Scripts.Gameplay
                 Vector3 pasiveForce = _passiveMovementVelocity;
                 _rb.AddForce(pasiveForce, ForceMode.Acceleration);
                 _rb.velocity = Vector3.ClampMagnitude(_rb.velocity, velocityHeightPredictor.VelocityCapacity());
+                VerticalVector = 0f;
                 return;
             }
 
@@ -411,12 +417,19 @@ namespace _01_Scripts.Gameplay
                 // 2. Lateral Force (Side Push)
                 if (_controlTaken && Mathf.Abs(HorizontalInput) > 0.01f)
                 {
+                    
+                    
                     // Multiply by Z velocity magnitude so turning feels consistent at speed
                     float sideForceMagnitude = HorizontalInput * Mathf.Abs(_rb.velocity.z) * moveHorizontalStrength;
                     Vector3 sideForce = new Vector3(sideForceMagnitude, 0f, 0f);
                     _rb.AddForce(sideForce, ForceMode.Acceleration);
                 }
 
+                if (_controlTaken && VerticalVector > 0.01f)
+                {
+                    Vector3 verticalFOrce = new Vector3(0f, VerticalVector, 0f);
+                    _rb.AddForce(verticalFOrce, ForceMode.Acceleration);
+                }
                 // 3. Forward Drive (Just push forward)
                 driveForce = baseForward * _launchForceMagnitude;
                 _rb.AddForce(driveForce, ForceMode.Acceleration);
@@ -472,7 +485,7 @@ namespace _01_Scripts.Gameplay
             velocity = _rb.velocity;
 
             // Apply horizontal steering force (from CalculateMovementForce)
-            _rb.AddForce(CurrentMovementForce, ForceMode.Acceleration);
+            //_rb.AddForce(CurrentMovementForce, ForceMode.Acceleration);
             float launchTime = projectileController.GetUpliftLaunchTime();
             isLaunching = Time.time - launchTimeStamp < launchTime;
             float timeUplift = projectileController.GetUpliftTime(isLaunching);

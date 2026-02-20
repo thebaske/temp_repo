@@ -14,8 +14,12 @@ namespace _00_Scriptables.Gameplay.GameplaySettings
         public float uphillPenaltyPercent = 0.10f;
         // [Tooltip("Slope detection distance")]
         // public float slopeDetectionDistance = 3f;
-        
-        [SerializeField] private float heightFloatOffset;
+
+        [Header("Air DiveSettings")] 
+        [SerializeField]public float minMaxDiveBoost;
+        [SerializeField] public float verticalForwardExchangeRatioSpeed = 3f;
+
+
         [Header("Velocity Preservation Curve")]
         [Tooltip(
             "Curve defining how velocity preservation changes based on current speed.\nX: Velocity ratio (0-1, where 1 = initial launch speed)\nY: Preservation coefficient (1 = normal spend, 0 = max spend)\nExample: At high speed (X=1), Y should be ~1 (preserve well). At low speed (X=0.1), Y should be ~0.2 (spend fast)")]

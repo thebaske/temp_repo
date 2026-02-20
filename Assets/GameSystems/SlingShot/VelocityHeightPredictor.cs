@@ -5,6 +5,7 @@ using _01_Scripts.Gameplay;
 using BasicCore.Helpers.TrackValue;
 using BasicTools;
 using BasicTools.InjectorMaster;
+using GameSystems.OnScreenJoystick;
 using UnityEngine;
 
 namespace GameSystems.SlingShot
@@ -21,12 +22,11 @@ namespace GameSystems.SlingShot
         [Header("References")]
         [SerializeField] private Projectile myProjectile;
         [SerializeField] private ProjectileController projectileController;
-
         [SerializeField] private GroundRaycaster groundRaycaster;
         // Private
         private Rigidbody rb;
         [TrackValue][SerializeField]private float velocityCapacity;
-      
+        [SerializeField] private float gainedVelocity = 0f;
         [SerializeField] private SurfaceTypes lastSurface;
       
         [SerializeField] private float currentspentamount;
@@ -51,7 +51,7 @@ namespace GameSystems.SlingShot
 
         public float VelocityCapacity()
         {
-            return velocityCapacity;
+            return velocityCapacity + gainedVelocity;
         }
 
         public void SetVelocityCapacity(float newCapacity)
@@ -59,7 +59,11 @@ namespace GameSystems.SlingShot
             velocityCapacity = newCapacity;
         }
        
-     
+     /// <summary>
+     /// based on the angle of the model, we either take or add to velocity capacity, and we either increase or decrease upward vector force in projectile, so there shoudl be vectorup force if boost
+     /// if going upward but this will reduce final speed capacity and will feel like slowdown, and if we move downward that will increase the velocity capacity and we'll be moving downward if gliding forward all good
+     /// but airdrop will take over vithout vertical input force... 
+     /// </summary>
         void FixedUpdate()
         {
             if (!myProjectile.IsLaunched)
@@ -77,8 +81,37 @@ namespace GameSystems.SlingShot
             if (!myProjectile.IsLaunched || myProjectile.HasCrashed) return;
             SpendVelocityCapacity();
             ApplySlopeVelocityBonus();
+            MeasureDiveAngle();
         }
-        
+
+     private void MeasureDiveAngle()
+     {
+         
+         float forceRemapped = BTools.RemapValues(-1f, 1f, gameplaySettings.velocityUsageSettings.minMaxDiveBoost,
+             -gameplaySettings.velocityUsageSettings.minMaxDiveBoost * 5, OnScreenFloatingJoystick.JoystickValue.y);
+         TrackValue.TrackDynamic("DiveForce", forceRemapped.ToString("F"));
+         myProjectile.VerticalVector = forceRemapped;
+         float maxMin = myProjectile.GetLaunchForceMagnitude * 0.5f;
+         gainedVelocity = BTools.RemapValues(-1f, 1f, -maxMin, maxMin, OnScreenFloatingJoystick.JoystickValue.y);
+         
+         // if (OnScreenFloatingJoystick.JoystickValue.y > 0.2f )
+         // {
+         //     velocityCapacity = Mathf.Lerp(velocityCapacity, 0f,
+         //     gameplaySettings.velocityUsageSettings.verticalForwardExchangeRatioSpeed * Time.deltaTime);
+         //     velocityCapacity = Mathf.Clamp(velocityCapacity, 50, myProjectile.GetLaunchForceMagnitude);
+         // }
+         // else if (OnScreenFloatingJoystick.JoystickValue.y < -0.2f)
+         // {
+         //     velocityCapacity = Mathf.Lerp(velocityCapacity, myProjectile.GetLaunchForceMagnitude * 1.5f,
+         //         gameplaySettings.velocityUsageSettings.verticalForwardExchangeRatioSpeed * Time.deltaTime);
+         // }
+         
+         //while it goes up it spends up the velocity, if you overdo the angle it drops even further to minimum air capacity, but no force  upwards, so we must treat 
+         //velocity capacity to fuel the upward force, meaning that upward force momentum will be spent based on velocity capacity, percentage or something, so if you spend it it would simply start falling downward
+         //you can regenerate it by diving all this based on the joystick vertical input to simulate the glider flight
+         //velocityCapacity = Mathf.Lerp(velocityCapacity, myProjectile.GetLaunchForceMagnitude - forceRemapped,
+           //  gameplaySettings.velocityUsageSettings.verticalForwardExchangeRatioSpeed * Time.deltaTime);
+     }
         /// <summary>
         /// Detects what surface the projectile is currently on
         /// </summary>
