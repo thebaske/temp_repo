@@ -50,6 +50,8 @@ namespace GameSystems.SlingShot
         [SerializeField] private Vector2 airSpendBaseMinMax;
         [SerializeField] private float jumpPadForceDuration;
         [SerializeField] private Vector2 jumpPadBoostAngle;
+        [SerializeField] private float geyserForceDuration;
+        [SerializeField] private Vector2 geyserBoostAngle;
         [Header("Boosting current speed by this percentate ( 0 = 0%, 1 = 100%) of the current speed")]
         [SerializeField] [Range(0, 1)] private float velocityCapacityAdd;
 
@@ -86,6 +88,17 @@ namespace GameSystems.SlingShot
         {
             return jumpPadForceDuration;
         }
+
+        public Vector2 GetGeyserForce()
+        {
+            return geyserBoostAngle;
+        }
+        
+        public float GetGeyserDuration()
+        {
+            return geyserForceDuration;
+        }
+        
         private void InjectStartLine(StartLine obj)
         {
             startLine = obj;

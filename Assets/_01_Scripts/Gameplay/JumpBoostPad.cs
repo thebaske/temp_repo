@@ -49,7 +49,7 @@ namespace _01_Scripts.Gameplay
             pControler = obj;
         }
 
-        private ProjectileController pControler;
+        protected ProjectileController pControler;
         private void Start()
         {
             if (targetRenderer != null)

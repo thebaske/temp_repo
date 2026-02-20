@@ -29,8 +29,21 @@ namespace _01_Scripts.Gameplay
 
             SoundManager.Instance.PlayGeyserSfx();
             
+            float forceForward = 1;
+            float forceUpward = 1f;
+            
+            float duration = 2;
+            if (pControler != null)
+            {
+                forceForward = pControler.GetGeyserForce().x;
+                forceUpward = pControler.GetGeyserForce().y;
+                duration = pControler.GetGeyserDuration();
+            }
+            
             Vector3 worldDirection = transform.TransformDirection(localForceDirection.normalized);
-            Projectile.Instance.ApplyOutsideForce(worldDirection * forceStrength);
+            Vector3 forwardForce = worldDirection.normalized * forceForward;
+            Vector3 upwardFOrce = Vector3.up * forceUpward;
+            Projectile.Instance.ApplyOutsideTimedForce((forwardForce + upwardFOrce), duration, ForceMode.Acceleration, true);
         }
 
         private void OnTriggerExit(Collider other)
