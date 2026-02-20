@@ -10822,19 +10822,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8fb69ef3cff50dc45ba4fe7bb60430c2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 257
-  waterLayer:
-    serializedVersion: 2
-    m_Bits: 16
-  sandLayer:
-    serializedVersion: 2
-    m_Bits: 257
   maxSlopeAngle: 45
   downhillBoostPercent: 0.05
   uphillPenaltyPercent: 0.1
-  slopeDetectionDistance: 3
   heightFloatOffset: 0
   velocityPreservationCurve:
     serializedVersion: 2
@@ -10862,7 +10852,9 @@ MonoBehaviour:
     m_RotationOrder: 4
   myProjectile: {fileID: 8673490106760627527}
   projectileController: {fileID: 925183068}
+  groundRaycaster: {fileID: 871665957}
   velocityCapacity: 0
+  lastSurface: 0
   currentspentamount: 0
   fragilityMultiplier: 0
 --- !u!1001 &9026350212741756912
