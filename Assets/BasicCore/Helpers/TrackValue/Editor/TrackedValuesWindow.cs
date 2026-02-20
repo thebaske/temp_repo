@@ -11,7 +11,8 @@ namespace BasicCore.Helpers.TrackValue.Editor
     {
         private struct TrackedMember
         {
-            public MonoBehaviour target;
+            public Object root;       // Unity Object for Undo, Selection, Ping
+            public object instance;   // Actual object owning the member (may be a nested [Serializable] class)
             public MemberInfo member;
         }
 
@@ -24,7 +25,9 @@ namespace BasicCore.Helpers.TrackValue.Editor
         private bool isResizing = false;
         private const float MIN_WIDTH = 50f;
 
-        [MenuItem("Tools/Tracked Values")]
+        private const int MAX_NESTING_DEPTH = 5;
+
+        [MenuItem("CoreTools/Tracked Values")]
         public static void Open()
         {
             GetWindow<TrackedValuesWindow>("Tracked Values");
@@ -62,36 +65,75 @@ namespace BasicCore.Helpers.TrackValue.Editor
             tracked.Clear();
             trackedProperties.Clear();
 
-            var objects = Resources.FindObjectsOfTypeAll<MonoBehaviour>();
-
-            foreach (var obj in objects)
+            // Scan MonoBehaviours in the scene
+            foreach (var obj in Resources.FindObjectsOfTypeAll<MonoBehaviour>())
             {
                 if (obj == null) continue;
                 if (obj.hideFlags == HideFlags.NotEditable || obj.hideFlags == HideFlags.HideAndDontSave) continue;
                 if (EditorUtility.IsPersistent(obj.transform.root.gameObject)) continue;
                 if (!obj.gameObject.scene.IsValid()) continue;
 
-                var type = obj.GetType();
-                var flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+                ScanMembers(obj, obj, 0);
+            }
 
-                foreach (var field in type.GetFields(flags))
-                {
-                    if (field.IsDefined(typeof(TrackValueAttribute), true))
-                        tracked.Add(new TrackedMember { target = obj, member = field });
-                    if (field.IsDefined(typeof(TrackPropertyAttribute), true))
-                        trackedProperties.Add(new TrackedMember { target = obj, member = field });
-                }
+            // Scan ScriptableObjects (assets and runtime instances)
+            foreach (var so in Resources.FindObjectsOfTypeAll<ScriptableObject>())
+            {
+                if (so == null) continue;
+                if (so.hideFlags == HideFlags.NotEditable || so.hideFlags == HideFlags.HideAndDontSave) continue;
 
-                foreach (var prop in type.GetProperties(flags))
+                // Skip built-in Unity editor ScriptableObjects
+                var type = so.GetType();
+                if (type.Namespace != null && type.Namespace.StartsWith("UnityEditor")) continue;
+
+                ScanMembers(so, so, 0);
+            }
+
+            Repaint();
+        }
+
+        private void ScanMembers(Object root, object instance, int depth)
+        {
+            if (instance == null || depth > MAX_NESTING_DEPTH) return;
+
+            var type = instance.GetType();
+            var flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+
+            foreach (var field in type.GetFields(flags))
+            {
+                if (field.IsDefined(typeof(TrackValueAttribute), true))
+                    tracked.Add(new TrackedMember { root = root, instance = instance, member = field });
+                if (field.IsDefined(typeof(TrackPropertyAttribute), true))
+                    trackedProperties.Add(new TrackedMember { root = root, instance = instance, member = field });
+
+                // Recurse into [Serializable] class fields
+                if (IsSerializableNestedType(field.FieldType))
                 {
-                    if (!prop.CanRead) continue;
-                    if (prop.IsDefined(typeof(TrackValueAttribute), true))
-                        tracked.Add(new TrackedMember { target = obj, member = prop });
-                    if (prop.IsDefined(typeof(TrackPropertyAttribute), true))
-                        trackedProperties.Add(new TrackedMember { target = obj, member = prop });
+                    try
+                    {
+                        var nested = field.GetValue(instance);
+                        if (nested != null)
+                            ScanMembers(root, nested, depth + 1);
+                    }
+                    catch { }
                 }
             }
-            Repaint();
+
+            foreach (var prop in type.GetProperties(flags))
+            {
+                if (!prop.CanRead) continue;
+                if (prop.IsDefined(typeof(TrackValueAttribute), true))
+                    tracked.Add(new TrackedMember { root = root, instance = instance, member = prop });
+                if (prop.IsDefined(typeof(TrackPropertyAttribute), true))
+                    trackedProperties.Add(new TrackedMember { root = root, instance = instance, member = prop });
+            }
+        }
+
+        private static bool IsSerializableNestedType(System.Type type)
+        {
+            if (type == null || type.IsPrimitive || type == typeof(string) || type.IsEnum) return false;
+            if (typeof(Object).IsAssignableFrom(type)) return false;
+            return type.IsClass && type.IsDefined(typeof(System.SerializableAttribute), true);
         }
 
         private void OnGUI()
@@ -124,7 +166,7 @@ namespace BasicCore.Helpers.TrackValue.Editor
             for (int i = 0; i < tracked.Count; i++)
             {
                 var entry = tracked[i];
-                if (entry.target == null) continue;
+                if (entry.root == null) continue;
 
                 DrawResizableRow(entry);
             }
@@ -150,7 +192,7 @@ namespace BasicCore.Helpers.TrackValue.Editor
                 for (int i = 0; i < trackedProperties.Count; i++)
                 {
                     var entry = trackedProperties[i];
-                    if (entry.target == null) continue;
+                    if (entry.root == null) continue;
 
                     DrawPropertyRow(entry);
                 }
@@ -199,13 +241,13 @@ namespace BasicCore.Helpers.TrackValue.Editor
 
             // 1. BUTTON: Variable Name (Variable Width based on resize)
             string varName = entry.member.Name;
-            GUIContent btnContent = new GUIContent(varName, $"Object: {entry.target.name} | Type: {entry.target.GetType().Name}");
+            GUIContent btnContent = new GUIContent(varName, GetTooltip(entry));
 
             // We enforce the width here
             if (GUILayout.Button(btnContent, EditorStyles.miniButton, GUILayout.Width(nameColumnWidth)))
             {
-                Selection.activeObject = entry.target;
-                EditorGUIUtility.PingObject(entry.target);
+                Selection.activeObject = entry.root;
+                EditorGUIUtility.PingObject(entry.root);
             }
 
             // 2. VALUE: Takes up remaining space
@@ -247,12 +289,12 @@ namespace BasicCore.Helpers.TrackValue.Editor
 
             // 1. BUTTON: Variable Name
             string varName = entry.member.Name;
-            GUIContent btnContent = new GUIContent(varName, $"Object: {entry.target.name} | Type: {entry.target.GetType().Name}");
+            GUIContent btnContent = new GUIContent(varName, GetTooltip(entry));
 
             if (GUILayout.Button(btnContent, EditorStyles.miniButton, GUILayout.Width(nameColumnWidth)))
             {
-                Selection.activeObject = entry.target;
-                EditorGUIUtility.PingObject(entry.target);
+                Selection.activeObject = entry.root;
+                EditorGUIUtility.PingObject(entry.root);
             }
 
             // 2. EDITABLE VALUE
@@ -318,7 +360,7 @@ namespace BasicCore.Helpers.TrackValue.Editor
 
             if (EditorGUI.EndChangeCheck())
             {
-                Undo.RecordObject(entry.target, "Track Property Change");
+                Undo.RecordObject(entry.root, "Track Property Change");
                 SetMemberValue(entry, newValue);
             }
 
@@ -336,8 +378,8 @@ namespace BasicCore.Helpers.TrackValue.Editor
         {
             try
             {
-                if (entry.member is FieldInfo f) return f.GetValue(entry.target);
-                if (entry.member is PropertyInfo p) return p.GetValue(entry.target);
+                if (entry.member is FieldInfo f) return f.GetValue(entry.instance);
+                if (entry.member is PropertyInfo p) return p.GetValue(entry.instance);
             }
             catch { }
             return null;
@@ -348,9 +390,9 @@ namespace BasicCore.Helpers.TrackValue.Editor
             try
             {
                 if (entry.member is FieldInfo f)
-                    f.SetValue(entry.target, value);
+                    f.SetValue(entry.instance, value);
                 else if (entry.member is PropertyInfo p && p.CanWrite)
-                    p.SetValue(entry.target, value);
+                    p.SetValue(entry.instance, value);
             }
             catch { }
         }
@@ -367,13 +409,22 @@ namespace BasicCore.Helpers.TrackValue.Editor
             EditorGUILayout.Space(2);
         }
 
+        private static string GetTooltip(TrackedMember entry)
+        {
+            string kind = entry.root is ScriptableObject ? "Asset" : "Object";
+            string ownerType = entry.instance.GetType().Name;
+            // Show the nested type when the member lives inside a sub-object
+            string nested = entry.instance != (object)entry.root ? $" ({ownerType})" : "";
+            return $"{kind}: {entry.root.name}{nested} | Type: {entry.root.GetType().Name}";
+        }
+
         private string GetValueSafe(TrackedMember entry)
         {
             try
             {
                 object val = null;
-                if (entry.member is FieldInfo f) val = f.GetValue(entry.target);
-                else if (entry.member is PropertyInfo p) val = p.GetValue(entry.target);
+                if (entry.member is FieldInfo f) val = f.GetValue(entry.instance);
+                else if (entry.member is PropertyInfo p) val = p.GetValue(entry.instance);
                 return val != null ? val.ToString() : "null";
             }
             catch { return "Error"; }

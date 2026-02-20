@@ -1,4 +1,5 @@
 using System;
+using _00_Scriptables.Gameplay.GameplaySettings;
 using _01_Scripts.Gameplay;
 using BasicCore.Helpers.TrackValue;
 using BasicTools;
@@ -23,42 +24,36 @@ namespace GameSystems.SlingShot
         [SerializeField] private SlingshotUpgrade slingShotUpgrade;
         [SerializeField] private BoardUpgrade boardUpgrade;
         [SerializeField] private GliderUpgrade glider;
-        [SerializeField] private FinishLine finishLine;
-        [SerializeField] private StartLine startLine;
-        [SerializeField] private Transform startObject, finishObject;
-        [SerializeField] private Projectile projectile;
-        [SerializeField] private AnimationCurve upgradesDistributionAccrosslevels;
-        [SerializeField] private AnimationCurve glideToSpeedDistribution;
-        [SerializeField] private AnimationCurve deathSlowdown;
-        [SerializeField] private AnimationCurve upliftToAirDropCurveConnection;
-        [SerializeField] private float deathSlowdownDuration;
-        [Header("Slingshot - Launch Power, min = lvl. 0 max = lvl max")] [SerializeField]
-        private Vector2 launchPowerBaseMinMax;
+        [SerializeField] private GameplaySettings gameSettings;
+        // [SerializeField] private AnimationCurve upgradesDistributionAccrosslevels;
+        // [SerializeField] private AnimationCurve glideToSpeedDistribution;
+        // [SerializeField] private AnimationCurve deathSlowdown;
+        // [SerializeField] private AnimationCurve upliftToAirDropCurveConnection;
+        // [SerializeField] private float deathSlowdownDuration;
+        // [Header("Slingshot - Launch Power, min = lvl. 0 max = lvl max")] [SerializeField]
+        // private Vector2 launchPowerBaseMinMax;
+        //
+        // [Header("Min value is at max level - least influence on initial speed, max value is at start")] 
+        //
+        //
+        // [SerializeField] private Vector2 uplift_Normal_TimeMinMax;
+        // [SerializeField] private Vector2 uplift_Launch_TimeMinMax;
+        // [SerializeField] private Vector2 uplift_Launch_ForceMinMax;
+        // [SerializeField] private Vector2 airDropMinMax;
+        // [SerializeField]private Vector2 velocitySpendBaseMinMax;
+        // [SerializeField]private Vector2 waterSpendBaseMinMax;
+        // [SerializeField]private Vector2 sandSpendBaseMinMax;
+        // [SerializeField]private Vector2 uphillSpendBaseMinMax;
+        // [SerializeField] private Vector2 airSpendBaseMinMax;
+        // [SerializeField] private float jumpPadForceDuration;
+        // [SerializeField] private Vector2 jumpPadBoostAngle;
+        // [Header("Boosting current speed by this percentate ( 0 = 0%, 1 = 100%) of the current speed")]
+        // [SerializeField] [Range(0, 1)] private float velocityCapacityAdd;
 
-        [Header("Min value is at max level - least influence on initial speed, max value is at start")] 
-        [SerializeField] private float launchAirUpliftMultiplier = 3f;
+        //[SerializeField] private float minimumAirSpeed = 70;
         
-        [SerializeField] private Vector2 uplift_Normal_TimeMinMax;
-        //[SerializeField] private Vector2 uplift_Normal_ForceMinMax;
-        [SerializeField] private Vector2 uplift_Launch_TimeMinMax;
-        [SerializeField] private Vector2 uplift_Launch_ForceMinMax;
-        [SerializeField] private Vector2 airDropMinMax;
-        [SerializeField]private Vector2 velocitySpendBaseMinMax;
-        [SerializeField]private Vector2 waterSpendBaseMinMax;
-        [SerializeField]private Vector2 sandSpendBaseMinMax;
-        [SerializeField]private Vector2 uphillSpendBaseMinMax;
-        [SerializeField] private Vector2 airSpendBaseMinMax;
-        [SerializeField] private float jumpPadForceDuration;
-        [SerializeField] private Vector2 jumpPadBoostAngle;
-        [SerializeField] private float geyserForceDuration;
-        [SerializeField] private Vector2 geyserBoostAngle;
-        [Header("Boosting current speed by this percentate ( 0 = 0%, 1 = 100%) of the current speed")]
-        [SerializeField] [Range(0, 1)] private float velocityCapacityAdd;
-
-        [SerializeField] private float minimumAirSpeed = 70;
-        
-        [TrackProperty][Header("DebugForTesting")] public bool EnableDebug = false;
-        [TrackProperty][SerializeField][ShowIf("EnableDebug")] [Range(0, 65)] private float d_SlingShot, d_Glider, d_board;
+        // [TrackProperty][Header("DebugForTesting")] public bool EnableDebug = false;
+        // [TrackProperty][SerializeField][ShowIf("EnableDebug")] [Range(0, 65)] private float d_SlingShot, d_Glider, d_board;
       
         private void OnEnable()
         {
@@ -73,48 +68,37 @@ namespace GameSystems.SlingShot
         /// <returns></returns>
         public float UpliftDropCurveEvaluation(float counter)
         {
-            return upliftToAirDropCurveConnection.Evaluate(Mathf.Clamp(counter, 0f, 1f));
+            return gameSettings.projectileSettings.upliftToAirDropCurveConnection.Evaluate(Mathf.Clamp(counter, 0f, 1f));
         }
         public float GetVelocityBoostPercentage()
         {
-            return velocityCapacityAdd;
+            return gameSettings.projectileSettings.velocityCapacityAdd;
         }
         public Vector2 GetJumpPadForce()
         {
-            return jumpPadBoostAngle;
+            return gameSettings.projectileSettings.jumpPadBoostAngle;
         }
 
         public float GetJumpPadDuration()
         {
-            return jumpPadForceDuration;
+            return gameSettings.projectileSettings.jumpPadForceDuration;
         }
-
-        public Vector2 GetGeyserForce()
-        {
-            return geyserBoostAngle;
-        }
-        
-        public float GetGeyserDuration()
-        {
-            return geyserForceDuration;
-        }
-        
         private void InjectStartLine(StartLine obj)
         {
-            startLine = obj;
+            
             //startObject.transform.position = startLine.transform.position.FlattenedXZ();
         }
         
         private void InjectFinishLine(FinishLine obj)
         {
-            finishLine = obj;
+            
             //finishObject.transform.position = finishLine.transform.position.FlattenedXZ();
             InjectorMaster.GetDependency<StartLine>(InjectStartLine);
         }
 
         public float GetMinAirSpeed()
         {
-            return minimumAirSpeed;
+            return gameSettings.projectileSettings.minimumAirSpeed;
         }
         /// <summary>
         /// Gets the launch power based on slingshot upgrade level.
@@ -124,19 +108,19 @@ namespace GameSystems.SlingShot
         {
             int max = slingShotUpgrade.GetMaxLevel();
             int currentLevel = slingShotUpgrade.GetTotalLevels();
-            if (EnableDebug)
+            if (gameSettings.projectileSettings.EnableDebug)
             {
-                currentLevel = (int)d_SlingShot;
+                currentLevel = (int)gameSettings.projectileSettings.d_SlingShot;
             }
             float remapped = BTools.RemapValues(0f, max, 0f, 1f, currentLevel);
-            float curveEvaluated = upgradesDistributionAccrosslevels.Evaluate(remapped);
-            return BTools.RemapValues(0, 1, launchPowerBaseMinMax.y, launchPowerBaseMinMax.x, curveEvaluated);
+            float curveEvaluated = gameSettings.projectileSettings.upgradesDistributionAccrosslevels.Evaluate(remapped);
+            return BTools.RemapValues(0, 1, gameSettings.projectileSettings.launchPowerBaseMinMax.y, gameSettings.projectileSettings.launchPowerBaseMinMax.x, curveEvaluated);
         }
 
         public float GetGlideFactor(float maxSpeed, float currentSpeed)
         {
             float remapped = BTools.RemapValues(maxSpeed, 0f, 0f, 1f, currentSpeed);
-            float evaluated = glideToSpeedDistribution.Evaluate(remapped);
+            float evaluated = gameSettings.projectileSettings.glideToSpeedDistribution.Evaluate(remapped);
             return evaluated;
         }
         /// <summary>
@@ -148,31 +132,31 @@ namespace GameSystems.SlingShot
         {
             int max = glider.GetMaxLevel();
             int currentLevel = glider.GetTotalLevels();
-            if (EnableDebug)
+            if (gameSettings.projectileSettings.EnableDebug)
             {
-                currentLevel = (int)d_Glider;
+                currentLevel = (int)gameSettings.projectileSettings.d_Glider;
             }
             float remapped = BTools.RemapValues(0f, max, 0f, 1f, currentLevel);
-            float curveEvaluated = upgradesDistributionAccrosslevels.Evaluate(remapped);
-            return BTools.RemapValues(0f, 1f, airDropMinMax.x, airDropMinMax.y, curveEvaluated);
+            float curveEvaluated = gameSettings.projectileSettings.upgradesDistributionAccrosslevels.Evaluate(remapped);
+            return BTools.RemapValues(0f, 1f, gameSettings.projectileSettings.airDropMinMax.x, gameSettings.projectileSettings.airDropMinMax.y, curveEvaluated);
             //return Mathf.Max(airDropMin, airDropBase - (glider.CurrentLevel * airDropMultiplier));
         }
 
         public float GetAirDropForceMax()
         {
-            return airDropMinMax.x;
+            return gameSettings.projectileSettings.airDropMinMax.x;
         }
         public float GetLaunchUplift()
         {
             int max = glider.GetMaxLevel();
             int currentLevel = glider.GetTotalLevels();
-            if (EnableDebug)
+            if (gameSettings.projectileSettings.EnableDebug)
             {
-                currentLevel = (int)d_Glider;
+                currentLevel = (int)gameSettings.projectileSettings.d_Glider;
             }
             float remapped = BTools.RemapValues(0f, max, 0f, 1f, currentLevel);
-            float curveEvaluated = upgradesDistributionAccrosslevels.Evaluate(remapped);
-            return BTools.RemapValues(0f, 1f, uplift_Launch_ForceMinMax.x, uplift_Launch_ForceMinMax.y, curveEvaluated);
+            float curveEvaluated = gameSettings.projectileSettings.upgradesDistributionAccrosslevels.Evaluate(remapped);
+            return BTools.RemapValues(0f, 1f, gameSettings.projectileSettings.uplift_Launch_ForceMinMax.x, gameSettings.projectileSettings.uplift_Launch_ForceMinMax.y, curveEvaluated);
             // if (!isLaunching)
             // {
             //     return BTools.RemapValues(0f, 1f, uplift_Normal_ForceMinMax.x, uplift_Normal_ForceMinMax.y, curveEvaluated);
@@ -186,43 +170,43 @@ namespace GameSystems.SlingShot
         {
             int max = glider.GetMaxLevel();
             int currentLevel = glider.GetTotalLevels();
-            if (EnableDebug)
+            if (gameSettings.projectileSettings.EnableDebug)
             {
-                currentLevel = (int)d_Glider;
+                currentLevel = (int)gameSettings.projectileSettings.d_Glider;
             }
             float remapped = BTools.RemapValues(0f, max, 0f, 1f, currentLevel);
-            float curveEvaluated = upgradesDistributionAccrosslevels.Evaluate(remapped);
-            return BTools.RemapValues(0f, 1f, uplift_Launch_TimeMinMax.x, uplift_Launch_TimeMinMax.y, curveEvaluated);
+            float curveEvaluated = gameSettings.projectileSettings.upgradesDistributionAccrosslevels.Evaluate(remapped);
+            return BTools.RemapValues(0f, 1f, gameSettings.projectileSettings.uplift_Launch_TimeMinMax.x, gameSettings.projectileSettings.uplift_Launch_TimeMinMax.y, curveEvaluated);
         }
         public float GetAirSpend()
         {
             int max = glider.GetMaxLevel();
             int currentLevel = glider.GetTotalLevels();
-            if (EnableDebug)
+            if (gameSettings.projectileSettings.EnableDebug)
             {
-                currentLevel = (int)d_Glider;
+                currentLevel = (int)gameSettings.projectileSettings.d_Glider;
             }
             float remapped = BTools.RemapValues(0f, max, 0f, 1f, currentLevel);
-            float curveEvaluated = upgradesDistributionAccrosslevels.Evaluate(remapped);
-            return BTools.RemapValues(0f, 1f, airSpendBaseMinMax.x, airSpendBaseMinMax.y, curveEvaluated);
+            float curveEvaluated = gameSettings.projectileSettings.upgradesDistributionAccrosslevels.Evaluate(remapped);
+            return BTools.RemapValues(0f, 1f, gameSettings.projectileSettings.airSpendBaseMinMax.x, gameSettings.projectileSettings.airSpendBaseMinMax.y, curveEvaluated);
         }
         public float GetUpliftTime(bool isLaunching = false)
         {
             int max = glider.GetMaxLevel();
             int currentLevel = glider.GetTotalLevels();
-            if (EnableDebug)
+            if (gameSettings.projectileSettings.EnableDebug)
             {
-                currentLevel = (int)d_Glider;
+                currentLevel = (int)gameSettings.projectileSettings.d_Glider;
             }
             float remapped = BTools.RemapValues(0f, max, 0f, 1f, currentLevel);
-            float curveEvaluated = upgradesDistributionAccrosslevels.Evaluate(remapped);
+            float curveEvaluated = gameSettings.projectileSettings.upgradesDistributionAccrosslevels.Evaluate(remapped);
             if (!isLaunching)
             {
-                return BTools.RemapValues(0f, 1f, uplift_Normal_TimeMinMax.x, uplift_Normal_TimeMinMax.y, curveEvaluated);
+                return BTools.RemapValues(0f, 1f, gameSettings.projectileSettings.uplift_Normal_TimeMinMax.x, gameSettings.projectileSettings.uplift_Normal_TimeMinMax.y, curveEvaluated);
             }
             else
             {
-                return BTools.RemapValues(0f, 1f, uplift_Launch_TimeMinMax.x, uplift_Launch_TimeMinMax.y, curveEvaluated);
+                return BTools.RemapValues(0f, 1f, gameSettings.projectileSettings.uplift_Launch_TimeMinMax.x, gameSettings.projectileSettings.uplift_Launch_TimeMinMax.y, curveEvaluated);
             }
         }
         /// <summary>
@@ -234,13 +218,13 @@ namespace GameSystems.SlingShot
         {
             int max = boardUpgrade.GetMaxLevel();
             int currentLevel = boardUpgrade.GetTotalLevels();
-            if (EnableDebug)
+            if (gameSettings.projectileSettings.EnableDebug)
             {
-                currentLevel = (int)d_board;
+                currentLevel = (int)gameSettings.projectileSettings.d_board;
             }
             float remapped = BTools.RemapValues(0f, max, 0f, 1f, currentLevel);
-            float curveEvaluated = upgradesDistributionAccrosslevels.Evaluate(remapped);
-            return BTools.RemapValues(0f, 1f, velocitySpendBaseMinMax.x, velocitySpendBaseMinMax.y, curveEvaluated);
+            float curveEvaluated = gameSettings.projectileSettings.upgradesDistributionAccrosslevels.Evaluate(remapped);
+            return BTools.RemapValues(0f, 1f, gameSettings.projectileSettings.velocitySpendBaseMinMax.x, gameSettings.projectileSettings.velocitySpendBaseMinMax.y, curveEvaluated);
         }
 
         /// <summary>
@@ -253,13 +237,13 @@ namespace GameSystems.SlingShot
         {
             int max = boardUpgrade.GetMaxLevel();
             int currentLevel = boardUpgrade.GetTotalLevels();
-            if (EnableDebug)
+            if (gameSettings.projectileSettings.EnableDebug)
             {
-                currentLevel = (int)d_board;
+                currentLevel = (int)gameSettings.projectileSettings.d_board;
             }
             float remapped = BTools.RemapValues(0f, max, 0f, 1f, currentLevel);
-            float curveEvaluated = upgradesDistributionAccrosslevels.Evaluate(remapped);
-            return BTools.RemapValues(0f, 1f, waterSpendBaseMinMax.x, waterSpendBaseMinMax.y, curveEvaluated);
+            float curveEvaluated = gameSettings.projectileSettings.upgradesDistributionAccrosslevels.Evaluate(remapped);
+            return BTools.RemapValues(0f, 1f, gameSettings.projectileSettings.waterSpendBaseMinMax.x, gameSettings.projectileSettings.waterSpendBaseMinMax.y, curveEvaluated);
             //return Mathf.Max(waterSpendMin, waterSpendBase - (boardUpgrade.CurrentLevel * waterSpendMultiplier));
         }
 
@@ -274,13 +258,13 @@ namespace GameSystems.SlingShot
              
             int max = boardUpgrade.GetMaxLevel();
             int currentLevel = boardUpgrade.GetTotalLevels();
-            if (EnableDebug)
+            if (gameSettings.projectileSettings.EnableDebug)
             {
-                currentLevel = (int)d_board;
+                currentLevel = (int)gameSettings.projectileSettings.d_board;
             }
             float remapped = BTools.RemapValues(0f, max, 0f, 1f, currentLevel);
-            float curveEvaluated = upgradesDistributionAccrosslevels.Evaluate(remapped);
-            return BTools.RemapValues(0f, 1f, sandSpendBaseMinMax.x, sandSpendBaseMinMax.y, curveEvaluated);
+            float curveEvaluated = gameSettings.projectileSettings.upgradesDistributionAccrosslevels.Evaluate(remapped);
+            return BTools.RemapValues(0f, 1f, gameSettings.projectileSettings.sandSpendBaseMinMax.x, gameSettings.projectileSettings.sandSpendBaseMinMax.y, curveEvaluated);
             //return Mathf.Max(sandSpendMin, sandSpendBase - (boardUpgrade.CurrentLevel * sandSpendMultiplier));
         }
         
@@ -293,23 +277,23 @@ namespace GameSystems.SlingShot
         {
             int max = boardUpgrade.GetMaxLevel();
             int currentLevel = boardUpgrade.GetTotalLevels();
-            if (EnableDebug)
+            if (gameSettings.projectileSettings.EnableDebug)
             {
-                currentLevel = (int)d_board;
+                currentLevel = (int)gameSettings.projectileSettings.d_board;
             }
             float remapped = BTools.RemapValues(0f, max, 0f, 1f, currentLevel);
-            float curveEvaluated = upgradesDistributionAccrosslevels.Evaluate(remapped);
-            return BTools.RemapValues(0f, 1f, uphillSpendBaseMinMax.x, uphillSpendBaseMinMax.y, curveEvaluated);
+            float curveEvaluated = gameSettings.projectileSettings.upgradesDistributionAccrosslevels.Evaluate(remapped);
+            return BTools.RemapValues(0f, 1f, gameSettings.projectileSettings.uphillSpendBaseMinMax.x, gameSettings.projectileSettings.uphillSpendBaseMinMax.y, curveEvaluated);
             //return Mathf.Max(uphillSpendMin, uphillSpendBase - (boardUpgrade.CurrentLevel * uphillSpendMultiplier));
         }
 
         public float GetDeathVelocityDuration()
         {
-            return deathSlowdownDuration;
+            return gameSettings.projectileSettings.deathSlowdownDuration;
         }
         public float DeathVelocityDropEvaluate(float counter)
         {
-            return deathSlowdown.Evaluate(BTools.RemapValues(deathSlowdownDuration, 0f, 0f, 1f, counter));
+            return gameSettings.projectileSettings.deathSlowdown.Evaluate(BTools.RemapValues(gameSettings.projectileSettings.deathSlowdownDuration, 0f, 0f, 1f, counter));
         }
         
     }

@@ -27,7 +27,7 @@ namespace ScenePlayControl.Editor
         private double _lastUpdateTime = 0;
         private const float HoldDelay = 0.5f;
 
-        [MenuItem("PlayControl/Play Control Window")]
+        [MenuItem("CoreTools/Play Control")]
         public static void ShowWindow()
         {
             GetWindow<PlayControlWindow>("Play Control");

@@ -12,7 +12,7 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private float groundCriteria;
         
         [SerializeField] private LayerMask currentLayer;
-        [SerializeField] private LayerMask environmentLayer, waterLayer, groundLayer, airLayer;
+        [SerializeField] private LayerMask waterLayer, groundLayer, airLayer;
         [SerializeField] private float groundOffset = 2f;
         public bool IsGrounded => grounded;
         public float GroundDistance => groundDistance;
@@ -22,7 +22,11 @@ namespace _01_Scripts.Gameplay
         public Action<SurfaceTypes> OnSurfaceChanged;
         
         private Projectile _projectile;
-
+        [Header("Slope settings")]
+        [Tooltip("Slope detection distance")]
+        public float slopeDetectionDistance = 3f;
+        private float currentSlopeAngle;
+        public float GetSlopeAngle => currentSlopeAngle;
         private void Start()
         {
             _projectile = Projectile.Instance;
@@ -34,6 +38,7 @@ namespace _01_Scripts.Gameplay
             {
                 GroundChecker();
                 ChangeSurface();
+                CalculateSlope();
             }
         }
         private void ChangeSurface()
@@ -86,6 +91,33 @@ namespace _01_Scripts.Gameplay
                 currentLayer = airLayer;
             }
             return grounded;
+        }
+        /// <summary>
+        /// Calculates the slope angle based on terrain ahead
+        /// </summary>
+        private void CalculateSlope()
+        {
+            if (!IsGrounded) 
+            {
+                currentSlopeAngle = 0f;
+                return;
+            }
+            Vector3 flatDir = new Vector3(_projectile.ProjectileVelocity.x, 0, _projectile.ProjectileVelocity.z).normalized;
+            Vector3 aheadPoint = transform.position + flatDir * slopeDetectionDistance;
+            
+            RaycastHit currentHit, aheadHit;
+            bool currentGrounded = Physics.Raycast(transform.position + Vector3.up, Vector3.down, out currentHit, 5f, groundLayer | waterLayer);
+            bool aheadGrounded = Physics.Raycast(aheadPoint + Vector3.up, Vector3.down, out aheadHit, 5f, groundLayer | waterLayer);
+            
+            if (currentGrounded && aheadGrounded)
+            {
+                Vector3 slopeVec = (aheadHit.point - currentHit.point).normalized;
+                currentSlopeAngle = Vector3.SignedAngle(flatDir, slopeVec, transform.right);
+            }
+            else
+            {
+                currentSlopeAngle = 0f;
+            }
         }
     }
 }

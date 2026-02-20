@@ -652,11 +652,11 @@ PrefabInstance:
       objectReference: {fileID: 2350088485860619330}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: d_board
-      value: 45
+      value: 49.1
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: d_Glider
-      value: 45
+      value: 35.7
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: projectile
@@ -668,12 +668,16 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: d_SlingShot
-      value: 45
+      value: 40.9
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: boardUpgrade
       value: 
       objectReference: {fileID: 2350088485860619329}
+    - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
+      propertyPath: gameSettings
+      value: 
+      objectReference: {fileID: 11400000, guid: 4d8c3214db8e2b5429c4e03520550a65, type: 2}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: jumpPadForce
       value: 20
@@ -10862,19 +10866,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8fb69ef3cff50dc45ba4fe7bb60430c2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 257
-  waterLayer:
-    serializedVersion: 2
-    m_Bits: 16
-  sandLayer:
-    serializedVersion: 2
-    m_Bits: 257
   maxSlopeAngle: 45
   downhillBoostPercent: 0.05
   uphillPenaltyPercent: 0.1
-  slopeDetectionDistance: 3
   heightFloatOffset: 0
   velocityPreservationCurve:
     serializedVersion: 2
@@ -10902,7 +10896,9 @@ MonoBehaviour:
     m_RotationOrder: 4
   myProjectile: {fileID: 8673490106760627527}
   projectileController: {fileID: 925183068}
+  groundRaycaster: {fileID: 871665957}
   velocityCapacity: 0
+  lastSurface: 0
   currentspentamount: 0
   fragilityMultiplier: 0
 --- !u!1001 &9026350212741756912
