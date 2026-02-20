@@ -36,18 +36,16 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private CinemachineVirtualCamera virtualCamFOV;
         [SerializeField] private float hapticPlayIntervals;
         
-        // ---- Public ----
-        public bool CanLaunch { get; set; }
-
         // ---- Private ----
-        private Camera _mainCamera;
         private Projectile _projectile;
         private Transform _projectileTrans;
         private Vector3 _projectileStartPos;
         private Vector2 _pressStartPos;
+        private bool _canLaunch;
         private bool _isDragging;
         private bool _isProjectileLaunched;
         private InputManager _inputManager;
+        private GameManager _gameManager;
         
         private Coroutine _hapticCoroutine;
 
@@ -62,6 +60,18 @@ namespace _01_Scripts.Gameplay
             _inputManager.OnPressEnd += OnPressEnd;
             InjectorMaster.GetDependency<PlayFlowManagement>(InjectPlayFlowManagement);
             InjectorMaster.GetDependency<ProjectileController>(InjectProjectileControler);
+            InjectorMaster.GetDependency<GameManager>(InjectGameManager);
+        }
+
+        private void InjectGameManager(GameManager obj)
+        {
+            _gameManager = obj;
+            _gameManager.OnLaunchReady += OnLaunchReady;
+        }
+
+        private void OnLaunchReady()
+        {
+            _canLaunch = true;
         }
 
         private void InjectProjectileControler(ProjectileController obj)
@@ -78,7 +88,9 @@ namespace _01_Scripts.Gameplay
         {
             _inputManager.OnPressStart -= OnPressStart;
             _inputManager.OnPressEnd -= OnPressEnd;
+            _gameManager.OnLaunchReady -= OnLaunchReady;
         }
+        
         [SerializeField] private PlayState playState;
         private void SetActiveState(PlayState state)
         {
@@ -87,7 +99,7 @@ namespace _01_Scripts.Gameplay
         private void OnPressStart(Vector2 value)
         {
             if (playState != PlayState.Launch) return;
-            if (!CanLaunch || _isProjectileLaunched) return;
+            if (!_canLaunch || _isProjectileLaunched) return;
 
             OnInputTap(value);
         }
@@ -105,7 +117,6 @@ namespace _01_Scripts.Gameplay
 
         private void Start()
         {
-            _mainCamera = Camera.main;
             _projectile = Projectile.Instance;
             _projectileTrans = _projectile.transform;
             _projectileStartPos = _projectileTrans.position;

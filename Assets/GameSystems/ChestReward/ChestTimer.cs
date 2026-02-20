@@ -44,12 +44,14 @@ namespace GameSystems.ChestReward
         // Key for saving data to PlayerPrefs
         private const string ChestSaveKey = "Chest_LastOpened_Ticks";
         private PlayFlowManagement playFlow;
+        private RewardSpawner _rewardSpawner;
         
         private void OnEnable()
         {
             if(chestButtonUI != null) chestButtonUI.SetActive(false);
             InjectorMaster.GetDependency<DataManager>(InjectDataManager);
             InjectorMaster.GetDependency<PlayFlowManagement>(InjectPlayFlow);
+            InjectorMaster.GetDependency<RewardSpawner>(spawner => _rewardSpawner = spawner);
             StartCoroutine(AwaitReference());
         }
 
@@ -217,7 +219,7 @@ namespace GameSystems.ChestReward
 
         public void SpawnReward()
         {
-            RewardSpawner.Instance.SpawnCoinReward(transform.position, chestCoinReward);
+            _rewardSpawner.SpawnCoinReward(transform.position, chestCoinReward);
             Invoke(nameof(ShowTrippleIt), 2f);
         }
         
@@ -241,7 +243,7 @@ namespace GameSystems.ChestReward
             trippleIt.SetActive(false);
             Vector3 screenPosOfUI = coinUiTarget.GetCoinUiTarget().position;
             screenPosOfUI.z = 10f;
-            RewardSpawner.Instance.MoveAllSpawnedCoins(Camera.main.ScreenToWorldPoint(screenPosOfUI));
+            _rewardSpawner.MoveAllSpawnedCoins(Camera.main.ScreenToWorldPoint(screenPosOfUI));
             DOVirtual.DelayedCall(5f, () =>
             {
                 chestAnimation.SetBool("Open", false);

@@ -1,6 +1,7 @@
 using System;
 using _01_Scripts.Gameplay;
 using _01_Scripts.Managers;
+using BasicTools.InjectorMaster;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
@@ -19,6 +20,8 @@ namespace _01_Scripts.Ui
         [SerializeField] private Image coinImage;
         [SerializeField] private float coinFillUpDuration;
 
+        private RewardSpawner _rewardSpawner;
+        
         private bool _isCollected;
         
         public static GameEndCanvas Instance { get; private set; }
@@ -26,6 +29,11 @@ namespace _01_Scripts.Ui
         private void Awake()
         {
             Instance = this;
+        }
+
+        private void OnEnable()
+        {
+            InjectorMaster.GetDependency<RewardSpawner>(spawner => _rewardSpawner = spawner);
         }
 
         public void OpenPanel()
@@ -90,7 +98,7 @@ namespace _01_Scripts.Ui
 
             int noOfFinished = 0;
             
-            RewardSpawner.Instance.MoveAllSpawnedCoins(Camera.main.ScreenToWorldPoint(screenPosOfUI), () =>
+            _rewardSpawner.MoveAllSpawnedCoins(Camera.main.ScreenToWorldPoint(screenPosOfUI), () =>
             {
                 Bank.Instance.AddMoney(GameManager.Instance.TotalReward + AirTimeDisplay.Instance.TotalReward);
                 noOfFinished++;
@@ -102,7 +110,7 @@ namespace _01_Scripts.Ui
             screenPosOfUI = gemCurrencyIcon.position;
             screenPosOfUI.z = 10f;
 
-            RewardSpawner.Instance.MoveAllSpawnedGems(Camera.main.ScreenToWorldPoint(screenPosOfUI), () =>
+            _rewardSpawner.MoveAllSpawnedGems(Camera.main.ScreenToWorldPoint(screenPosOfUI), () =>
             {
                 // Gems are already collected in the bank as soon as they are picked up,
                 // here we will just update the value to current state

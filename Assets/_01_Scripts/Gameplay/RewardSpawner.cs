@@ -2,6 +2,9 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using _01_Scripts.GameDataSystemScripts;
+using _01_Scripts.Gameplay.Gameplay_Settings;
+using _01_Scripts.Managers;
+using BasicTools.InjectorMaster;
 using DG.Tweening;
 using UnityEngine;
 
@@ -9,18 +12,24 @@ namespace _01_Scripts.Gameplay
 {
     public class RewardSpawner : MonoBehaviour
     {
-        [Header("Game end reward spawn")] 
-        [SerializeField] private float moveToUiDuration;
-        [SerializeField] private Ease movetoUiEase;
-        
         private List<RewardCoin> _spawnedCoins = new List<RewardCoin>();
         private List<RewardCoin> _spawnedGems = new List<RewardCoin>();
-        
-        public static RewardSpawner Instance { get; private set; } 
+
+        private RewardSettings _rewardSettings;
         
         private void Awake()
         {
-            Instance = this;
+            InjectorMaster.CreateDependency(this);
+        }
+
+        private void OnEnable()
+        {
+            InjectorMaster.GetDependency<GameplaySettingsProvider>(InjectGameplaySettings);
+        }
+
+        private void InjectGameplaySettings(GameplaySettingsProvider obj)
+        {
+            _rewardSettings = obj.gameplaySettings.rewardSettings;
         }
 
         public void SpawnCoinReward(Vector3 spawnPos, RewardSpawnSettingsSo rewardSpawnSettingsSo, Action onComplete = null)
@@ -80,12 +89,12 @@ namespace _01_Scripts.Gameplay
             foreach (RewardCoin rewardCoin in _spawnedCoins)
             {
                 rewardCoin.EnableCollider(false);
-                rewardCoin.transform.DOMove(targetPos, moveToUiDuration).SetEase(movetoUiEase)
+                rewardCoin.transform.DOMove(targetPos, _rewardSettings.moveToUiDuration).SetEase(_rewardSettings.movetoUiEase)
                     .SetLink(gameObject)
                     .OnComplete(() => rewardCoin.gameObject.SetActive(false));
             }
 
-            DOVirtual.DelayedCall(moveToUiDuration, () => onComplete?.Invoke()).SetLink(gameObject);
+            DOVirtual.DelayedCall(_rewardSettings.moveToUiDuration, () => onComplete?.Invoke()).SetLink(gameObject);
         }
 
         public void MoveAllSpawnedGems(Vector3 targetPos, Action onComplete = null)
@@ -93,12 +102,12 @@ namespace _01_Scripts.Gameplay
             foreach (RewardCoin rewardCoin in _spawnedGems)
             {
                 rewardCoin.EnableCollider(false);
-                rewardCoin.transform.DOMove(targetPos, moveToUiDuration).SetEase(movetoUiEase)
+                rewardCoin.transform.DOMove(targetPos, _rewardSettings.moveToUiDuration).SetEase(_rewardSettings.movetoUiEase)
                     .SetLink(gameObject)
                     .OnComplete(() => rewardCoin.gameObject.SetActive(false));
             }
 
-            DOVirtual.DelayedCall(moveToUiDuration, () => onComplete?.Invoke()).SetLink(gameObject);
+            DOVirtual.DelayedCall(_rewardSettings.moveToUiDuration, () => onComplete?.Invoke()).SetLink(gameObject);
         }
     }
 }

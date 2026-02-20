@@ -1,6 +1,6 @@
 using System;
-using _01_Scripts.GameDataSystemScripts;
 using _01_Scripts.Gameplay;
+using _01_Scripts.Gameplay.Gameplay_Settings;
 using _01_Scripts.Ui;
 using BasicTools.InjectorMaster;
 using DG.Tweening;
@@ -11,29 +11,16 @@ namespace _01_Scripts.Managers
 {
     public class GameManager : MonoBehaviour
     {
-        [Header("References")]
-        [SerializeField] private SlingshotController slingshotController;
-        [SerializeField] private RewardSpawner rewardSpawner;
-        [SerializeField] private RewardSpawnSettingsSo crashCoinReward;
-        [SerializeField] private RewardSpawnSettingsSo crashGemReward;
-        [SerializeField] private RewardSpawnSettingsSo levelWonGemReward;
-
-        [Header("Settings")] 
-        [SerializeField] private int rewardPerMeter;
-        [SerializeField] private float launchControlsDelay;
-        
-        [Header("Level end settings")]
-        [SerializeField] private int levelEndGemReward;
-        [SerializeField] private float levelEndSpawnRewardDelay;
-        
-        private PlayFlowManagement playFlowManagement;
         public int TotalReward { get; private set; }
         public int PremiumReward { get; private set; }
         
         public int CoinAmountCollectedDuringRun { get; private set; }
         public int GemAmountCollectedDuringRun { get; private set; }
         
+        private PlayFlowManagement _playFlowManagement;
         private UpgradeProgress _multiplierUpgrade;
+        private RewardSettings _rewardSettings;
+        private RewardSpawner _rewardSpawner;
 
         public Action OnLevelWon;
         public Action OnLaunchReady;
@@ -43,17 +30,18 @@ namespace _01_Scripts.Managers
         private void Awake()
         {
             Instance = this;
-            InjectorMaster.GetDependency<PlayFlowManagement>(InjectPfm);
+            InjectorMaster.CreateDependency(this);
         }
-        
-        private void InjectPfm(PlayFlowManagement obj)
+
+        private void OnEnable()
         {
-            playFlowManagement = obj;
+            InjectorMaster.GetDependency<PlayFlowManagement>(management => _playFlowManagement = management);
+            InjectorMaster.GetDependency<GameplaySettingsProvider>(provider => _rewardSettings = provider.gameplaySettings.rewardSettings);
+            InjectorMaster.GetDependency<RewardSpawner>(spawner => _rewardSpawner = spawner);
         }
 
         private void Start()
         {
-            
             DistanceTracker.Instance.EnableDistanceTrackerUi(false);
             _multiplierUpgrade = UpgradesFetcher.Instance.FetchUpgrade(UpgradeTypes.Income);
             
@@ -72,17 +60,17 @@ namespace _01_Scripts.Managers
             Analytics.Instance.CallGameStart();
             
             DistanceTracker.Instance.EnableDistanceTrackerUi(true);
-            if (playFlowManagement != null)
+            if (_playFlowManagement != null)
             {
-                playFlowManagement.SetState(PlayState.Play);
+                _playFlowManagement.SetState(PlayState.Play);
             }
         }
 
         private void OnCrashStopped()
         {
-            TotalReward = (int)((DistanceTracker.Instance.CurrentDistance * rewardPerMeter) * _multiplierUpgrade.GetValue());
+            TotalReward = (int)((DistanceTracker.Instance.CurrentDistance * _rewardSettings.rewardPerMeter) * _multiplierUpgrade.GetValue());
 
-            rewardSpawner.SpawnCoinReward(Projectile.Instance.GetRagdollRoot().transform.position, crashCoinReward, () =>
+            _rewardSpawner.SpawnCoinReward(Projectile.Instance.GetRagdollRoot().transform.position, _rewardSettings.crashCoinRewardSettings, () =>
             {
                 GameEndCanvas.Instance.OpenPanel();
                 GameEndCanvas.Instance.SetRewardText(TotalReward);
@@ -95,14 +83,14 @@ namespace _01_Scripts.Managers
                 // In ui set the gems amount to current amount - GemAmountCollectedDuringRun. So that when particles get collected we update it to current amount
                 CurrencyCanvas.Instance.gemsValueSetter.SetValueText((Bank.Instance.GetGemsAmount() - GemAmountCollectedDuringRun).ToString());
                 
-                rewardSpawner.SpawnGemReward(Projectile.Instance.GetRagdollRoot().transform.position, crashGemReward);
+                _rewardSpawner.SpawnGemReward(Projectile.Instance.GetRagdollRoot().transform.position, _rewardSettings.crashGemRewardSettings);
                 GameEndCanvas.Instance.ShowPremiumCurrencyReward(GemAmountCollectedDuringRun);
             }
             
             Analytics.Instance.CallGameEnd();
-            if (playFlowManagement != null)
+            if (_playFlowManagement != null)
             {
-                playFlowManagement.SetState(PlayState.Finish);
+                _playFlowManagement.SetState(PlayState.Finish);
             }
         }
 
@@ -112,22 +100,17 @@ namespace _01_Scripts.Managers
             UpgradesCanvas.Instance.ClosePanel();
             CurrencyCanvas.Instance.ClosePanel();
             
-            if (playFlowManagement != null)
+            if (_playFlowManagement != null)
             {
-                playFlowManagement.SetState(PlayState.Launch);
+                _playFlowManagement.SetState(PlayState.Launch);
             }
-            
-            DOVirtual.DelayedCall(launchControlsDelay, () =>
-            {
-                slingshotController.CanLaunch = true;
-            }, false).SetLink(gameObject);
         }
 
         public void CallLevelFinished()
         {
-            if (playFlowManagement != null)
+            if (_playFlowManagement != null)
             {
-                playFlowManagement.SetState(PlayState.Finish);
+                _playFlowManagement.SetState(PlayState.Finish);
             }
             
             Projectile.Instance.SetToPassiveMode();
@@ -137,7 +120,7 @@ namespace _01_Scripts.Managers
             CoinSave.Instance.ResetData();
             DistanceTracker.Instance.ResetData();
             
-            PremiumReward = levelEndGemReward;
+            PremiumReward = _rewardSettings.levelEndGemReward;
             
             Vector3 rewardSpawnPos = Projectile.Instance.GetRagdollRoot().transform.position;
 
@@ -145,11 +128,11 @@ namespace _01_Scripts.Managers
             
             OnLevelWon?.Invoke();
             
-            DOVirtual.DelayedCall(levelEndSpawnRewardDelay, () =>
+            DOVirtual.DelayedCall(_rewardSettings.levelEndSpawnRewardDelay, () =>
             {
                 CurrencyCanvas.Instance.OpenPanel();
                 
-                rewardSpawner.SpawnGemReward(rewardSpawnPos, levelWonGemReward, () =>
+                _rewardSpawner.SpawnGemReward(rewardSpawnPos, _rewardSettings.levelWonGemRewardSettings, () =>
                 {
                     Bank.Instance.ResetMoney();
                     GameFinishLineCanvas.Instance.OpenPanel();

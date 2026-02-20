@@ -1,5 +1,7 @@
+using System;
 using _01_Scripts.Gameplay;
 using _01_Scripts.Managers;
+using BasicTools.InjectorMaster;
 using TMPro;
 using UnityEngine;
 
@@ -15,6 +17,8 @@ namespace _01_Scripts.Ui
         [SerializeField] private GameObject newSledHolder;
 
         private bool _isCollected;
+        private RewardSpawner _rewardSpawner;
+        
         
         public static GameFinishLineCanvas Instance { get; private set; }
         
@@ -24,6 +28,11 @@ namespace _01_Scripts.Ui
             
             premiumCurrencyRewardHolder.SetActive(false);
             newSledHolder.SetActive(false);
+        }
+
+        private void OnEnable()
+        {
+            InjectorMaster.GetDependency<RewardSpawner>(spawner => _rewardSpawner = spawner);
         }
 
         public void OpenPanel()
@@ -63,7 +72,7 @@ namespace _01_Scripts.Ui
             Vector3 screenPosOfUI = gemCurrencyIcon.position;
             screenPosOfUI.z = 10f;
 
-            RewardSpawner.Instance.MoveAllSpawnedGems(Camera.main.ScreenToWorldPoint(screenPosOfUI), () =>
+            _rewardSpawner.MoveAllSpawnedGems(Camera.main.ScreenToWorldPoint(screenPosOfUI), () =>
             {
                 Bank.Instance.AddGems(GameManager.Instance.PremiumReward);
                 

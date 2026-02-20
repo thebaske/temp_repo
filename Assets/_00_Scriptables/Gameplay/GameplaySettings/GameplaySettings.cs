@@ -10,6 +10,7 @@ namespace _00_Scriptables.Gameplay.GameplaySettings
     {
         public ProjectileSettings projectileSettings;
         public VelocityUsageSettings velocityUsageSettings;
+        public RewardSettings rewardSettings;
         
         [Space] 
         [FoldoutGroup("Upgrades")] public UpgradeSettings slingshotUpgradeSettings;
