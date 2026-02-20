@@ -6,10 +6,6 @@ namespace _01_Scripts.Gameplay
 {
     public class SlingshotUpgrade : UpgradeProgress
     {
-        [SerializeField] private float launchPowerDefault;
-        [SerializeField] private float launchPowerIncrement;
-        [SerializeField] private float launchPowerMax;
-        
         protected override void OnLevelChangedInternal()
         {
         }
@@ -40,7 +36,5 @@ namespace _01_Scripts.Gameplay
             UpgradeTextCanvas.Instance.ClosePanel();
             UpgradesCanvas.Instance.OpenPanel();
         }
-        
-        public float GetLaunchPower() => Mathf.Min(launchPowerDefault + launchPowerIncrement * GetTotalLevels(), launchPowerMax);
     }
 }

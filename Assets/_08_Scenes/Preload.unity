@@ -166,6 +166,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2211b2fe29dc0f444a10f25e4f0bca18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  gameplaySettings: {fileID: 11400000, guid: 4d8c3214db8e2b5429c4e03520550a65, type: 2}
   useLogging: 1
   useInGameConsole: 0
   inGameConsole: {fileID: 1362533801}
@@ -730,6 +731,51 @@ MonoBehaviour:
   m_PointerBehavior: 0
   m_CursorLockBehavior: 0
   m_ScrollDeltaPerTick: 6
+--- !u!1 &891058224
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 891058225}
+  - component: {fileID: 891058226}
+  m_Layer: 0
+  m_Name: Gameplay Settings Provider - DDOL
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &891058225
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 891058224}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &891058226
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 891058224}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72f07483fb197a245aa6d53d8871049b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gameplaySettings: {fileID: 11400000, guid: 4d8c3214db8e2b5429c4e03520550a65, type: 2}
 --- !u!1 &915957855
 GameObject:
   m_ObjectHideFlags: 0
@@ -1767,6 +1813,7 @@ SceneRoots:
   - {fileID: 2041549082745998455}
   - {fileID: 3081189678170945784}
   - {fileID: 915957856}
+  - {fileID: 891058225}
   - {fileID: 1161416226}
   - {fileID: 44950717}
   - {fileID: 1773149756}

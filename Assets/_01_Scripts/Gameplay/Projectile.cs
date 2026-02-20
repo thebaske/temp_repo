@@ -292,8 +292,6 @@ namespace _01_Scripts.Gameplay
 
             CamController.Instance.ChangeFollowSource(GetRagdollRoot());
 
-            _rb.drag = _boardUpgrade.GetBaseSurfaceDrag();
-
             AirTimeDisplay.Instance.StopDisplay();
 
             HasCrashed = true;

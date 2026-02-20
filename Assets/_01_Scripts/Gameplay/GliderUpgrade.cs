@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using _01_Scripts.Ui;
 using UnityEngine;
@@ -7,23 +6,6 @@ namespace _01_Scripts.Gameplay
 {
     public class GliderUpgrade : UpgradeProgress
     {
-        [Header("Airborne Forward Boost")]
-        [SerializeField][Tooltip("Default forward boost force amount")] private float airborneForwardBoost = 0.3f;
-        [SerializeField][Tooltip("Forward boost amount per increment")] private float airborneBoostPerLevel = 0.5f;
-        [SerializeField][Tooltip("X = level, Y = reduction percent (0..100)")] private AnimationCurve reductionCurve;
-        
-        [Header("Uplift")]
-        [SerializeField][Tooltip("Default up boost force amount")] private float baseLift;
-        [SerializeField][Tooltip("Up boost amount per increment")] private float liftPerLevel;
-        
-        [Header("Airborne Up Boost Timed (When launched)")]
-        [SerializeField] private float baseUpBoost;
-        [SerializeField] private float upBoostPerLevel;
-        [SerializeField] private float baseUpBoostTime;
-        [SerializeField] private float upBoostTimePerLevel;
-
-        private float _timer;
-        
         protected override void OnLevelChangedInternal()
         {
         }
@@ -36,7 +18,6 @@ namespace _01_Scripts.Gameplay
         private IEnumerator CamShowcase()
         {
             UpgradesCanvas.Instance.ClosePanel();
-            
             bool finished = false;
             
             CamController.Instance.UseGliderUpgradeCam(() =>
@@ -54,60 +35,6 @@ namespace _01_Scripts.Gameplay
             yield return new WaitForSeconds(showcaseCamDoneDelay);
             UpgradeTextCanvas.Instance.ClosePanel();
             UpgradesCanvas.Instance.OpenPanel();
-        }
-        
-        private void OnDisable()
-        {
-            Projectile.Instance.OnLaunched -= OnLaunched;
-        }
-
-        protected override void Start()
-        {
-            base.Start();
-            
-            Projectile.Instance.OnLaunched += OnLaunched;
-        }
-
-        private void OnLaunched()
-        {
-            StartCoroutine(TimerCoroutine());
-        }
-
-        private IEnumerator TimerCoroutine()
-        {
-            _timer = baseUpBoostTime + upBoostTimePerLevel * GetTotalLevels();
-
-            while (_timer > 0f)
-            {
-                _timer -= Time.deltaTime;
-                yield return null;
-            }
-
-            _timer = 0f;
-        }
-
-        public float GetAirborneForwardBoost()
-        {
-            return airborneForwardBoost + airborneBoostPerLevel * GetTotalLevels();
-        }
-        
-        /// <summary>
-        /// Returns reduction percent (0..100)
-        /// </summary>
-        public float GetForwardBoostReductionPercent()
-        {
-            int level = Mathf.Max(0, GetTotalLevels());
-
-            float percent = reductionCurve.Evaluate(level);
-            return Mathf.Clamp(percent, 0f, 100f);
-        }
-
-        public float GetUplift() => baseLift + liftPerLevel * GetTotalLevels();
-
-        public float GetAirborneTimedBoost()
-        {
-            if (_timer > 0f) return baseUpBoost + upBoostPerLevel * GetTotalLevels();
-            return 0f;
         }
     }
 }

@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
+using _00_Scriptables.Gameplay.GameplaySettings;
 using _01_Scripts.Interfaces;
 using _01_Scripts.Managers;
 using BasicTools;
+using BasicTools.InjectorMaster;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -11,14 +13,14 @@ namespace _01_Scripts.Gameplay
     public abstract class UpgradeProgress : MonoBehaviour, ISaveData
     {
         [Header("Settings")]
-        [SerializeField] private int maxLevelsPerTier = 5;
-        [SerializeField] private Bank.Currency currencyToUse;
-        [SerializeField] protected float showcaseCamDuration = 3f;
-        [SerializeField] protected float showcaseCamDoneDelay = 1f;
+        [SerializeField] public int maxLevelsPerTier = 5;
+        [SerializeField] public Bank.Currency currencyToUse;
+        [SerializeField] public float showcaseCamDuration = 3f;
+        [SerializeField] public float showcaseCamDoneDelay = 1f;
         
         [Header("Pricing")]
-        [SerializeField] private int basePrice = 100;
-        [SerializeField] private float basePriceMultiplier = 1.25f;
+        [SerializeField] public int basePrice = 100;
+        [SerializeField] public float basePriceMultiplier = 1.25f;
         
         [ShowInInspector, ReadOnly]
         [SerializeField] private List<string> debugPricesPerLevel = new();
@@ -79,10 +81,19 @@ namespace _01_Scripts.Gameplay
             RecalculatePrice();
         }
 
+        protected GameplaySettings _gameplaySettings;
+        
         protected virtual void Start()
         {
+            InjectorMaster.GetDependency<GameplaySettingsProvider>(Callback);
+            
             SaveCaller.Instance.AddSaver(this);
             GameManager.Instance.OnLevelWon += OnLevelWon;
+        }
+
+        private void Callback(GameplaySettingsProvider obj)
+        {
+            _gameplaySettings = obj.gameplaySettings;
         }
 
         private void OnDisable()
