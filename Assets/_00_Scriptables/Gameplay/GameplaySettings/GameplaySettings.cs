@@ -19,6 +19,8 @@ namespace _00_Scriptables.Gameplay.GameplaySettings
         [FoldoutGroup("Upgrades")] public UpgradeSettings boosterUpgradeSettings;
         [FoldoutGroup("Upgrades")] public UpgradeSettings multiplierUpgradeSettings;
         [Space]
+        [FoldoutGroup("Upgrades")] public UpgradesShakerSettings upgradesShakerSettings;
+        [Space]
         
         [FoldoutGroup("Ages")] public List<AgeTextsData> ages;
         

@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using _01_Scripts.Gameplay.Gameplay_Settings;
 using _01_Scripts.Managers;
 using BasicTools.InjectorMaster;
 using DG.Tweening;
@@ -13,26 +14,18 @@ namespace _01_Scripts.Gameplay
     {
         [Header("Upgrades")]
         [SerializeField] private List<UpgradeUi> upgrades;
-        [SerializeField] private PlayState validPlayStates;
-
-        [Header("Timing")]
-        [SerializeField] private float checkInterval;
-
-        [Header("Shake Settings")]
-        [SerializeField] private float shakeDuration;
-        [SerializeField] private float shakeStrength;
-        [SerializeField] private int shakeVibrato;
-        [SerializeField] private float shakeRandomness;
 
         private Coroutine _loopRoutine;
         private Tween _currentTween;
         private int _lastShakenIndex = -1;
         private bool _stopRequested;
         private PlayFlowManagement _playFlow;
+        private UpgradesShakerSettings _upgradesShakerSettings;
         
         private void OnEnable()
         {
             InjectorMaster.GetDependency<PlayFlowManagement>(InjectPlayFlow);
+            InjectorMaster.GetDependency<GameplaySettingsProvider>(provider => _upgradesShakerSettings = provider.gameplaySettings.upgradesShakerSettings);
         }
 
         private void InjectPlayFlow(PlayFlowManagement obj)
@@ -44,7 +37,7 @@ namespace _01_Scripts.Gameplay
         
         private void HandlePlayStateChanged(PlayState ps)
         {
-            if ((validPlayStates & ps) == ps)
+            if ((_upgradesShakerSettings.validPlayStates & ps) == ps)
                 StartShaking();
             else
                 StopShaking();
@@ -82,7 +75,7 @@ namespace _01_Scripts.Gameplay
         {
             while (!_stopRequested)
             {
-                yield return new WaitForSeconds(checkInterval);
+                yield return new WaitForSeconds(_upgradesShakerSettings.checkInterval);
 
                 var affordable = GetAffordableUpgradeIndices();
                 if (affordable.Count == 0)
@@ -101,13 +94,13 @@ namespace _01_Scripts.Gameplay
                 _currentTween.Complete();
 
             _currentTween = rect.DOShakeAnchorPos(
-                shakeDuration,
-                shakeStrength,
-                shakeVibrato,
-                shakeRandomness,
+                _upgradesShakerSettings.shakeDuration,
+                _upgradesShakerSettings.shakeStrength,
+                _upgradesShakerSettings.shakeVibrato,
+                _upgradesShakerSettings.shakeRandomness,
                 false,
                 true
-            );
+            ).SetEase(_upgradesShakerSettings.shakeEase);
         }
         
         private List<int> GetAffordableUpgradeIndices()
