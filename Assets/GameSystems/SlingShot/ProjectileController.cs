@@ -79,6 +79,15 @@ namespace GameSystems.SlingShot
             return gameSettings.projectileSettings.jumpPadBoostAngle;
         }
 
+        public float GetGeyserDuration()
+        {
+            return gameSettings.projectileSettings.jumpPadForceDuration;
+        }
+        public Vector2 GetGeyserForce()
+        {
+            return gameSettings.projectileSettings.jumpPadBoostAngle;
+        }
+
         public float GetJumpPadDuration()
         {
             return gameSettings.projectileSettings.jumpPadForceDuration;

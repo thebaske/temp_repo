@@ -29,6 +29,8 @@ namespace _00_Scriptables.Gameplay.GameplaySettings
         [SerializeField] public Vector2 airSpendBaseMinMax;
         [SerializeField] public float jumpPadForceDuration;
         [SerializeField] public Vector2 jumpPadBoostAngle;
+        [SerializeField] private float geyserForceDuration;
+        [SerializeField] private Vector2 geyserBoostAngle;
         [Header("Boosting current speed by this percentate ( 0 = 0%, 1 = 100%) of the current speed")]
         [SerializeField] [Range(0, 1)] public float velocityCapacityAdd;
 
