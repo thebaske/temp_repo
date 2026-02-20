@@ -10769,7 +10769,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5283034845071619406, guid: 880ea1418decdd74eafada64144ec690, type: 3}
       propertyPath: useJoystick
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5283034845071619406, guid: 880ea1418decdd74eafada64144ec690, type: 3}
       propertyPath: leanDuration
@@ -10866,34 +10866,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8fb69ef3cff50dc45ba4fe7bb60430c2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxSlopeAngle: 45
-  downhillBoostPercent: 0.05
-  uphillPenaltyPercent: 0.1
-  heightFloatOffset: 0
-  velocityPreservationCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0.029365113
-      outSlope: 0.029365113
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0.06146572
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: -2.9847383
-      outSlope: -2.9847383
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.026004732
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
+  gameplaySettings: {fileID: 11400000, guid: 4d8c3214db8e2b5429c4e03520550a65, type: 2}
   myProjectile: {fileID: 8673490106760627527}
   projectileController: {fileID: 925183068}
   groundRaycaster: {fileID: 871665957}

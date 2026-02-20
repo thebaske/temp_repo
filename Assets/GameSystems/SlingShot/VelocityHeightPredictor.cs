@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using _00_Scriptables.Gameplay.GameplaySettings;
 using _01_Scripts.Gameplay;
 using BasicCore.Helpers.TrackValue;
 using BasicTools;
@@ -15,23 +16,8 @@ namespace GameSystems.SlingShot
         // public LayerMask groundLayer;
         // public LayerMask waterLayer;
         // public LayerMask sandLayer;
-        
-        [Header("Slope Settings")]
-        [Tooltip("Maximum slope angle for velocity bonus/penalty")]
-        public float maxSlopeAngle = 45f;
-        [Tooltip("Percentage bonus when going downhill (0.05 = 5%)")]
-        public float downhillBoostPercent = 0.05f;
-        [Tooltip("Percentage penalty when going uphill (0.10 = 10%)")]
-        public float uphillPenaltyPercent = 0.10f;
-        // [Tooltip("Slope detection distance")]
-        // public float slopeDetectionDistance = 3f;
-        
-        [SerializeField] private float heightFloatOffset;
-        [Header("Velocity Preservation Curve")]
-        [Tooltip(
-            "Curve defining how velocity preservation changes based on current speed.\nX: Velocity ratio (0-1, where 1 = initial launch speed)\nY: Preservation coefficient (1 = normal spend, 0 = max spend)\nExample: At high speed (X=1), Y should be ~1 (preserve well). At low speed (X=0.1), Y should be ~0.2 (spend fast)")]
-        public AnimationCurve velocityPreservationCurve;
-        
+        [SerializeField] private GameplaySettings gameplaySettings;
+               
         [Header("References")]
         [SerializeField] private Projectile myProjectile;
         [SerializeField] private ProjectileController projectileController;
@@ -40,12 +26,9 @@ namespace GameSystems.SlingShot
         // Private
         private Rigidbody rb;
         [TrackValue][SerializeField]private float velocityCapacity;
-       // private float currentSlopeAngle;
-        //private string lastState = "";
+      
         [SerializeField] private SurfaceTypes lastSurface;
-        // private bool isOnWater;
-        // private bool isOnSand;
-        // private bool isOnGround;
+      
         [SerializeField] private float currentspentamount;
         private void Awake()
         {
@@ -76,46 +59,7 @@ namespace GameSystems.SlingShot
             velocityCapacity = newCapacity;
         }
        
-        // private void HeightCorrectionOnLaunch()
-        // {
-        //     float lookAheadDistance = 3f; // Distance to look ahead for slope calculation
-        //     LayerMask combinedMask = groundLayer | waterLayer | sandLayer;
-        //
-        //     // 1. Get current speed to preserve it later
-        //     float currentSpeed = rb.velocity.magnitude;
-        //     //if (currentSpeed < 0.01f) return;
-        //
-        //     // 2. Raycast 1: Directly below the object to find the start of the slope
-        //     RaycastHit currentPosHit;
-        //     Vector3 currentRayOrigin = transform.position + Vector3.up * 5f; // Start high to ensure we hit
-        //     bool hitCurrent = Physics.Raycast(currentRayOrigin, Vector3.down, out currentPosHit, 15f, combinedMask);
-        //     Debug.DrawRay(currentPosHit.point, Vector3.right, Color.black, 2f);
-        //             Debug.DrawRay(currentPosHit.point, Vector3.left, Color.black, 2f);
-        //             Debug.DrawRay(currentPosHit.point, Vector3.forward, Color.black, 2f);
-        //             Debug.DrawRay(currentPosHit.point, Vector3.back, Color.black, 2f);
-        //     //3. Raycast 2: Forward position to find the end of the slope
-        //     RaycastHit forwardPosHit;
-        //     Vector3 forwardDir = rb.velocity.normalized;
-        //     Vector3 forwardRayOrigin = (transform.position + forwardDir * lookAheadDistance) + Vector3.up * 5f;
-        //     bool hitForward = Physics.Raycast(forwardRayOrigin, Vector3.down, out forwardPosHit, 15f, combinedMask);
-        //     Debug.DrawRay(forwardPosHit.point, Vector3.right, Color.yellow, 2f);
-        //     Debug.DrawRay(forwardPosHit.point, Vector3.left, Color.yellow, 2f);
-        //     Debug.DrawRay(forwardPosHit.point, Vector3.forward, Color.yellow, 2f);
-        //     Debug.DrawRay(forwardPosHit.point, Vector3.back, Color.yellow, 2f);
-        //     // 4. Calculate Direction and Apply
-        //     if (hitCurrent && hitForward)
-        //     {
-        //         // This creates a vector that perfectly matches the terrain inclination between the two points
-        //         Vector3 slopeDirection = (forwardPosHit.point - currentPosHit.point).normalized;
-        //
-        //         // Redirect velocity along this slope, strictly preserving magnitude
-        //         rb.velocity = slopeDirection * currentSpeed;
-        //         rb.transform.position = new Vector3(rb.transform.position.x, currentPosHit.point.y + heightFloatOffset,
-        //             rb.transform.position.z);
-        //         // Debug visualization
-        //         Debug.DrawLine(currentPosHit.point, forwardPosHit.point, Color.green * 50, 10f);
-        //     }
-        // }
+     
         void FixedUpdate()
         {
             if (!myProjectile.IsLaunched)
@@ -140,62 +84,10 @@ namespace GameSystems.SlingShot
         /// </summary>
         private void DetectSurface()
         {
-           
-            // isOnWater = false;
-            // isOnSand = false;
-            // isOnGround = false;
             UpdateSurface(groundRaycaster.Surface);
-            // if (Physics.Raycast(rayOrigin, Vector3.down, out hit, 9f, waterLayer))
-            // {
-            //     isOnWater = true;
-            //     UpdateState("On Water");
-            // }
-            // else if (Physics.Raycast(rayOrigin, Vector3.down, out hit, 9f, sandLayer))
-            // {
-            //     isOnSand = true;
-            //     UpdateState("On Sand");
-            // }
-            // else if (Physics.Raycast(rayOrigin, Vector3.down, out hit, 9f, groundLayer))
-            // {
-            //     isOnGround = true;
-            //     UpdateState("On Ground");
-            // }
-            // else
-            // {
-            //     UpdateState("Airborne");
-            // }
+          
         }
-        
-        // /// <summary>
-        // /// Calculates the slope angle based on terrain ahead
-        // /// </summary>
-        // private void CalculateSlope()
-        // {
-        //     if (lastSurface == SurfaceTypes.Air) 
-        //     {
-        //         currentSlopeAngle = 0f;
-        //         return;
-        //     }
-        //
-        //     currentSlopeAngle = groundRaycaster.GetSlopeAngle;
-        //     // Vector3 flatDir = new Vector3(rb.velocity.x, 0, rb.velocity.z).normalized;
-        //     // Vector3 aheadPoint = transform.position + flatDir * slopeDetectionDistance;
-        //     //
-        //     // RaycastHit currentHit, aheadHit;
-        //     // bool currentGrounded = Physics.Raycast(transform.position + Vector3.up, Vector3.down, out currentHit, 5f, groundLayer | sandLayer);
-        //     // bool aheadGrounded = Physics.Raycast(aheadPoint + Vector3.up, Vector3.down, out aheadHit, 5f, groundLayer | sandLayer);
-        //     //
-        //     // if (currentGrounded && aheadGrounded)
-        //     // {
-        //     //     Vector3 slopeVec = (aheadHit.point - currentHit.point).normalized;
-        //     //     currentSlopeAngle = Vector3.SignedAngle(flatDir, slopeVec, transform.right);
-        //     // }
-        //     // else
-        //     // {
-        //     //     currentSlopeAngle = 0f;
-        //     // }
-        // }
-
+       
         [TrackValue]private float spendAmount = 0;
         [TrackValue][SerializeField] private float fragilityMultiplier;
         /// <summary>
@@ -209,16 +101,9 @@ namespace GameSystems.SlingShot
             // Calculate how much velocity we have left relative to launch speed
             float velocityRatio =
                 BTools.RemapValues(myProjectile.GetLaunchForceMagnitude, 0f, 0f, 1f, velocityCapacity);
-            //float velocityRatio = Mathf.Clamp01(velocityCapacity / myProjectile.GetLaunchForceMagnitude);
-            
-            // Sample the fragility curve - this determines how well we preserve velocity
-            // At velocityRatio = 1 (full speed), curve value ~1.0 (well preserved, normal spend)
-            // At velocityRatio = 0.1 (low speed), curve value ~0.1 (fragile, spend 10x faster)
-            float preservationCoefficient = velocityPreservationCurve.Evaluate(velocityRatio);
-            
-            // Convert preservation coefficient to spend multiplier
-            // preservationCoefficient = 1.0 → fragilityMultiplier = 1.0 (normal spend)
-            // preservationCoefficient = 0.1 → fragilityMultiplier = 10.0 (spend 10x faster)
+          
+            float preservationCoefficient = gameplaySettings.velocityUsageSettings.velocityPreservationCurve.Evaluate(velocityRatio);
+         
             fragilityMultiplier = Mathf.Max(1f, 1f / Mathf.Max(0.01f, preservationCoefficient));
             
             float baseSpendRate;
@@ -281,7 +166,7 @@ namespace GameSystems.SlingShot
             if (groundRaycaster.GetSlopeAngle < -5f)
             {
                 // Downhill - add percentage bonus to current speed
-                float boostPercent = downhillBoostPercent * (Mathf.Abs(groundRaycaster.GetSlopeAngle) / maxSlopeAngle);
+                float boostPercent = gameplaySettings.velocityUsageSettings.downhillBoostPercent * (Mathf.Abs(groundRaycaster.GetSlopeAngle) / gameplaySettings.velocityUsageSettings.maxSlopeAngle);
                 float boostAmount = rb.velocity.magnitude * boostPercent * Time.fixedDeltaTime;
                 rb.velocity += flatDir * boostAmount;
                 
@@ -291,7 +176,7 @@ namespace GameSystems.SlingShot
             {
                 // Uphill - penalty is already handled by faster velocity spending
                 // But we can also reduce velocity slightly here
-                float penaltyPercent = uphillPenaltyPercent * (groundRaycaster.GetSlopeAngle / maxSlopeAngle);
+                float penaltyPercent = gameplaySettings.velocityUsageSettings.uphillPenaltyPercent * (groundRaycaster.GetSlopeAngle / gameplaySettings.velocityUsageSettings.maxSlopeAngle);
                 float penaltyAmount = rb.velocity.magnitude * penaltyPercent * Time.fixedDeltaTime;
                 rb.velocity -= flatDir * penaltyAmount;
                 

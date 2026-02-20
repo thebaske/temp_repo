@@ -136,9 +136,9 @@ MonoBehaviour:
     velocityCapacityAdd: 0
     minimumAirSpeed: 170
     EnableDebug: 1
-    d_SlingShot: 38.8
-    d_Glider: 45.1
-    d_board: 36.3
+    d_SlingShot: 65
+    d_Glider: 65
+    d_board: 65
   velocityUsageSettings:
     maxSlopeAngle: 45
     downhillBoostPercent: 0.05
@@ -146,7 +146,25 @@ MonoBehaviour:
     heightFloatOffset: 0
     velocityPreservationCurve:
       serializedVersion: 2
-      m_Curve: []
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0.029365113
+        outSlope: 0.029365113
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0.06146572
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: -2.9847383
+        outSlope: -2.9847383
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.026004732
+        outWeight: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
