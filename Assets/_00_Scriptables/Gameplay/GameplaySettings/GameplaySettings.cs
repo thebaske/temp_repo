@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using _01_Scripts.Gameplay.Gameplay_Settings;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -16,6 +17,10 @@ namespace _00_Scriptables.Gameplay.GameplaySettings
         [FoldoutGroup("Upgrades")] public UpgradeSettings boardUpgradeSettings;
         [FoldoutGroup("Upgrades")] public UpgradeSettings boosterUpgradeSettings;
         [FoldoutGroup("Upgrades")] public UpgradeSettings multiplierUpgradeSettings;
+        [Space]
+        
+        [FoldoutGroup("Ages")] public List<AgeTextsData> ages;
+        
         
 #if UNITY_EDITOR
         private void OnValidate()

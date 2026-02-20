@@ -1,4 +1,5 @@
 using _01_Scripts.GameDataSystemScripts;
+using _01_Scripts.Gameplay;
 using _01_Scripts.Managers;
 using DG.Tweening;
 using IngameDebugConsole;
@@ -51,6 +52,11 @@ namespace GameSystems.Cheats
          
             CoinSave.Instance.ResetData();
             SceneLoaderManager.Instance.LoadScene(sceneToLoad);
+        }
+
+        public void CompleteLevel()
+        {
+            GameManager.Instance.CallLevelFinished();
         }
 
         public void ToggleConsole()
