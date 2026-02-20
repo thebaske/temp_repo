@@ -28,6 +28,16 @@ namespace GameSystems.SlingShot
         [TrackValue][SerializeField]private float velocityCapacity;
         [SerializeField] private float gainedVelocity = 0f;
         [SerializeField] private SurfaceTypes lastSurface;
+
+        // Pitch flight model state
+        [Header("Pitch Flight State (Read Only)")]
+        [SerializeField] private float currentPitchAngle;
+        [SerializeField] private bool isStalling;
+        /// <summary> Whether the player is actively pitching (joystick Y beyond deadzone) </summary>
+        public bool IsActivelyPitching { get; private set; }
+        public float CurrentPitchAngle => currentPitchAngle;
+        public bool IsStalling => isStalling;
+        public float StallDriveMultiplier => gameplaySettings.velocityUsageSettings.stallDriveMultiplier;
       
         [SerializeField] private float currentspentamount;
         private void Awake()
@@ -81,36 +91,99 @@ namespace GameSystems.SlingShot
             if (!myProjectile.IsLaunched || myProjectile.HasCrashed) return;
             SpendVelocityCapacity();
             ApplySlopeVelocityBonus();
-            MeasureDiveAngle();
+            ApplyPitchPhysics();
         }
 
-     private void MeasureDiveAngle()
+     /// <summary>
+     /// Pitch-based energy exchange: nose up drains momentum capacity (trade speed for height),
+     /// nose down recovers it (trade height for speed). Stall when capacity is too low.
+     /// </summary>
+     private void ApplyPitchPhysics()
      {
-         
-         float forceRemapped = BTools.RemapValues(-1f, 1f, gameplaySettings.velocityUsageSettings.minMaxDiveBoost,
-             -gameplaySettings.velocityUsageSettings.minMaxDiveBoost * 5, OnScreenFloatingJoystick.JoystickValue.y);
-         TrackValue.TrackDynamic("DiveForce", forceRemapped.ToString("F"));
-         myProjectile.VerticalVector = forceRemapped;
-         float maxMin = myProjectile.GetLaunchForceMagnitude * 0.5f;
-         gainedVelocity = BTools.RemapValues(-1f, 1f, -maxMin, maxMin, OnScreenFloatingJoystick.JoystickValue.y);
-         
-         // if (OnScreenFloatingJoystick.JoystickValue.y > 0.2f )
-         // {
-         //     velocityCapacity = Mathf.Lerp(velocityCapacity, 0f,
-         //     gameplaySettings.velocityUsageSettings.verticalForwardExchangeRatioSpeed * Time.deltaTime);
-         //     velocityCapacity = Mathf.Clamp(velocityCapacity, 50, myProjectile.GetLaunchForceMagnitude);
-         // }
-         // else if (OnScreenFloatingJoystick.JoystickValue.y < -0.2f)
-         // {
-         //     velocityCapacity = Mathf.Lerp(velocityCapacity, myProjectile.GetLaunchForceMagnitude * 1.5f,
-         //         gameplaySettings.velocityUsageSettings.verticalForwardExchangeRatioSpeed * Time.deltaTime);
-         // }
-         
-         //while it goes up it spends up the velocity, if you overdo the angle it drops even further to minimum air capacity, but no force  upwards, so we must treat 
-         //velocity capacity to fuel the upward force, meaning that upward force momentum will be spent based on velocity capacity, percentage or something, so if you spend it it would simply start falling downward
-         //you can regenerate it by diving all this based on the joystick vertical input to simulate the glider flight
-         //velocityCapacity = Mathf.Lerp(velocityCapacity, myProjectile.GetLaunchForceMagnitude - forceRemapped,
-           //  gameplaySettings.velocityUsageSettings.verticalForwardExchangeRatioSpeed * Time.deltaTime);
+         var settings = gameplaySettings.velocityUsageSettings;
+         float joystickY = OnScreenFloatingJoystick.JoystickValue.y;
+         float launchMag = myProjectile.GetLaunchForceMagnitude;
+
+         // Only apply pitch when airborne
+         if (lastSurface != SurfaceTypes.Air)
+         {
+             currentPitchAngle = 0f;
+             IsActivelyPitching = false;
+             gainedVelocity = 0f;
+
+             // Exit stall when grounded
+             if (isStalling) isStalling = false;
+             myProjectile.VerticalVector = 0f;
+             return;
+         }
+
+         // Deadzone check
+         bool pitching = Mathf.Abs(joystickY) > settings.pitchDeadzone;
+         IsActivelyPitching = pitching;
+
+         // Map joystick directly to pitch angle (forces already correct in ProjectileDriver)
+         // Joystick Y=-1 → pitch=-30 (nose up, climb), Y=+1 → pitch=+30 (nose down, dive)
+         float targetPitch = pitching ? joystickY * settings.maxPitchAngle : 0f;
+         currentPitchAngle = Mathf.Lerp(currentPitchAngle, targetPitch, 8f * Time.fixedDeltaTime);
+
+         // Pitch intensity normalized 0-1 for curve evaluation
+         float pitchIntensity = Mathf.Abs(currentPitchAngle) / settings.maxPitchAngle;
+
+         // Stall detection: capacity ratio below threshold
+         float capacityRatio = launchMag > 0 ? velocityCapacity / launchMag : 0f;
+
+         if (currentPitchAngle < 0f) // Negative pitch = nose up (climb) — drain capacity
+         {
+             float curveMultiplier = settings.pitchDrainCurve.Evaluate(pitchIntensity);
+             float drain = settings.pitchDrainRate * curveMultiplier * Time.fixedDeltaTime;
+             velocityCapacity = Mathf.Max(0f, velocityCapacity - drain);
+
+             // Enter stall if capacity drops too low while climbing
+             if (capacityRatio < settings.stallThreshold)
+             {
+                 isStalling = true;
+             }
+         }
+         else if (currentPitchAngle > 0f) // Positive pitch = nose down (dive) — recover capacity
+         {
+             float curveMultiplier = settings.pitchRecoveryCurve.Evaluate(pitchIntensity);
+
+             // Recovery scales with how fast we're actually falling (reward committed dives)
+             float downwardSpeed = Mathf.Max(0f, -rb.velocity.y);
+             float downwardFactor = Mathf.Clamp01(downwardSpeed / 20f);
+
+             float recovery = settings.pitchRecoveryRate * curveMultiplier * (0.3f + 0.7f * downwardFactor) * Time.fixedDeltaTime;
+             velocityCapacity = Mathf.Min(launchMag, velocityCapacity + recovery);
+
+             // Exit stall once capacity recovers past threshold
+             if (capacityRatio > settings.stallThreshold * 1.5f)
+             {
+                 isStalling = false;
+             }
+         }
+         else // Level — no pitch drain/recovery, stall can still recover passively if nose is level
+         {
+             if (isStalling && capacityRatio > settings.stallThreshold * 1.2f)
+             {
+                 isStalling = false;
+             }
+         }
+
+         // Stall overrides: heavy drop, near-zero forward drive
+         if (isStalling)
+         {
+             myProjectile.VerticalVector = -settings.stallDropForce;
+             gainedVelocity = 0f;
+             TrackValue.TrackDynamic("PitchState", $"STALL cap:{velocityCapacity:F0}");
+             return;
+         }
+
+         // Normal pitch: set VerticalVector for ProjectileDriver to use as pitch-rotated force
+         // VerticalVector is used in ProjectileDriver to rotate the drive direction
+         myProjectile.VerticalVector = currentPitchAngle;
+         gainedVelocity = 0f; // No longer using instant offset — capacity changes handle everything
+
+         TrackValue.TrackDynamic("PitchState", $"Pitch:{currentPitchAngle:F1}° Cap:{velocityCapacity:F0} Stall:{isStalling}");
      }
         /// <summary>
         /// Detects what surface the projectile is currently on
@@ -247,7 +320,16 @@ namespace GameSystems.SlingShot
             // Visualize velocity capacity
             Gizmos.color = Color.cyan;
             Gizmos.DrawRay(transform.position, rb.velocity.normalized * 3f);
-            
+
+            // Draw pitch direction when airborne
+            if (lastSurface == SurfaceTypes.Air && Mathf.Abs(currentPitchAngle) > 1f)
+            {
+                Gizmos.color = isStalling ? Color.red : (currentPitchAngle > 0 ? Color.yellow : Color.green);
+                Vector3 flatForward = new Vector3(rb.velocity.x, 0, rb.velocity.z).normalized;
+                Vector3 pitchedDir = Quaternion.AngleAxis(-currentPitchAngle, Vector3.Cross(flatForward, Vector3.up)) * flatForward;
+                Gizmos.DrawRay(transform.position, pitchedDir * 4f);
+            }
+
             // Draw slope direction
             if (Mathf.Abs(groundRaycaster.GetSlopeAngle) > 2f)
             {
