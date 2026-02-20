@@ -14,10 +14,7 @@ namespace _00_Scriptables.Gameplay.GameplaySettings
         public float uphillPenaltyPercent = 0.10f;
         // [Tooltip("Slope detection distance")]
         // public float slopeDetectionDistance = 3f;
-
-        [Header("Air DiveSettings")]
-        [SerializeField]public float minMaxDiveBoost;
-        [SerializeField] public float verticalForwardExchangeRatioSpeed = 3f;
+       
 
         [Header("Pitch Flight Model")]
         [Tooltip("Maximum pitch angle in degrees (nose up/down)")]

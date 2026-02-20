@@ -129,53 +129,47 @@ namespace GameSystems.SlingShot
          // Pitch intensity normalized 0-1 for curve evaluation
          float pitchIntensity = Mathf.Abs(currentPitchAngle) / settings.maxPitchAngle;
 
-         // Stall detection: capacity ratio below threshold
+         // Capacity ratio for stall check
          float capacityRatio = launchMag > 0 ? velocityCapacity / launchMag : 0f;
 
-         if (currentPitchAngle < 0f) // Negative pitch = nose up (climb) — drain capacity
-         {
-             float curveMultiplier = settings.pitchDrainCurve.Evaluate(pitchIntensity);
-             float drain = settings.pitchDrainRate * curveMultiplier * Time.fixedDeltaTime;
-             velocityCapacity = Mathf.Max(0f, velocityCapacity - drain);
+         // Stall = depleted capacity AND still nose up. Not a latched state —
+         // the moment you stop pointing up, stall ends and normal physics resume.
+         isStalling = capacityRatio < settings.stallThreshold && currentPitchAngle < 0f;
 
-             // Enter stall if capacity drops too low while climbing
-             if (capacityRatio < settings.stallThreshold)
-             {
-                 isStalling = true;
-             }
-         }
-         else if (currentPitchAngle > 0f) // Positive pitch = nose down (dive) — recover capacity
-         {
-             float curveMultiplier = settings.pitchRecoveryCurve.Evaluate(pitchIntensity);
-
-             // Recovery scales with how fast we're actually falling (reward committed dives)
-             float downwardSpeed = Mathf.Max(0f, -rb.velocity.y);
-             float downwardFactor = Mathf.Clamp01(downwardSpeed / 20f);
-
-             float recovery = settings.pitchRecoveryRate * curveMultiplier * (0.3f + 0.7f * downwardFactor) * Time.fixedDeltaTime;
-             velocityCapacity = Mathf.Min(launchMag, velocityCapacity + recovery);
-
-             // Exit stall once capacity recovers past threshold
-             if (capacityRatio > settings.stallThreshold * 1.5f)
-             {
-                 isStalling = false;
-             }
-         }
-         else // Level — no pitch drain/recovery, stall can still recover passively if nose is level
-         {
-             if (isStalling && capacityRatio > settings.stallThreshold * 1.2f)
-             {
-                 isStalling = false;
-             }
-         }
-
-         // Stall overrides: heavy drop, near-zero forward drive
          if (isStalling)
          {
+             // Stalling: nose up with no capacity left — drop hard, near-zero drive
              myProjectile.VerticalVector = -settings.stallDropForce;
              gainedVelocity = 0f;
              TrackValue.TrackDynamic("PitchState", $"STALL cap:{velocityCapacity:F0}");
              return;
+         }
+
+         // Normal pitch handling (including right after exiting stall by dropping nose)
+         if (currentPitchAngle < 0f) // Nose up — drain capacity
+         {
+             float curveMultiplier = settings.pitchDrainCurve.Evaluate(pitchIntensity);
+             float drain = settings.pitchDrainRate * curveMultiplier * Time.fixedDeltaTime;
+             velocityCapacity = Mathf.Max(0f, velocityCapacity - drain);
+         }
+         else // Level or nose down — recover capacity from any downward velocity
+         {
+             float downwardSpeed = Mathf.Max(0f, -rb.velocity.y);
+             float downwardFactor = Mathf.Clamp01(downwardSpeed / 20f);
+
+             if (currentPitchAngle > 0f)
+             {
+                 // Active nose down: full recovery rate scaled by pitch curve + fall speed
+                 float curveMultiplier = settings.pitchRecoveryCurve.Evaluate(pitchIntensity);
+                 float recovery = settings.pitchRecoveryRate * curveMultiplier * (0.3f + 0.7f * downwardFactor) * Time.fixedDeltaTime;
+                 velocityCapacity = Mathf.Min(launchMag, velocityCapacity + recovery);
+             }
+             else if (downwardSpeed > 0.5f)
+             {
+                 // Neutral/level but falling — passive recovery purely from fall speed
+                 float recovery = settings.pitchRecoveryRate * 0.5f * downwardFactor * Time.fixedDeltaTime;
+                 velocityCapacity = Mathf.Min(launchMag, velocityCapacity + recovery);
+             }
          }
 
          // Normal pitch: set VerticalVector for ProjectileDriver to use as pitch-rotated force
