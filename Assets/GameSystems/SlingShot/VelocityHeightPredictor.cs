@@ -132,9 +132,10 @@ namespace GameSystems.SlingShot
          // Capacity ratio for stall check
          float capacityRatio = launchMag > 0 ? velocityCapacity / launchMag : 0f;
 
-         // Stall = depleted capacity AND still nose up. Not a latched state —
-         // the moment you stop pointing up, stall ends and normal physics resume.
-         isStalling = capacityRatio < settings.stallThreshold && currentPitchAngle < 0f;
+         // Stall = depleted capacity AND actively holding nose up.
+         // Uses raw joystick input (not lerped pitch) so releasing the joystick exits stall instantly.
+         bool holdingNoseUp = joystickY < -settings.pitchDeadzone;
+         isStalling = capacityRatio < settings.stallThreshold && holdingNoseUp;
 
          if (isStalling)
          {
