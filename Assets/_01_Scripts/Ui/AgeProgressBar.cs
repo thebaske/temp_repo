@@ -34,6 +34,14 @@ namespace _01_Scripts.Ui
 
             int nextLevel = LevelLoaderManager.Instance.GetNextLevelValue();
 
+            // Hack to display level 3 text on level 2 when there is only 2 levels
+            // TODO Remove whene there is more than 2 levels
+            if (LevelLoaderManager.Instance.CurrentLevel == 2 && nextLevel == 1)
+            {
+                ageText.text = _gameplaySettings.ages[2].ageText;
+                return;
+            }
+            
             foreach (AgeTextsData ageTextsData in _gameplaySettings.ages)
             {
                 if (ageTextsData.forLevel == nextLevel)
