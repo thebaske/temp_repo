@@ -39,7 +39,8 @@ namespace GameSystems.ChestReward
         [SerializeField] private string defaultText = "OPEN";
         [SerializeField] private TMP_ValueSetter rewardGiven; 
         [SerializeField] private TMP_Text buttonText;
-
+        [SerializeField] private GameObject lockedCover;
+        
         [SerializeField] private CoinUiTarget coinUiTarget;
         // Key for saving data to PlayerPrefs
         private const string ChestSaveKey = "Chest_LastOpened_Ticks";
@@ -130,6 +131,7 @@ namespace GameSystems.ChestReward
                 Debug.Log($"Chest on cooldown. Remaining: {remainingTime} seconds.");
                 // Use a Coroutine for the wait so we don't block the main thread
                 // and it's cleaner than Invoke for long durations
+                lockedCover.SetActive(true);
                 StartCoroutine(WaitLoop(remainingTime));
             }
         }
@@ -156,6 +158,7 @@ namespace GameSystems.ChestReward
 
             graphicRaycaster.enabled = true;
             buttonText.text = "OPEN";
+            lockedCover.SetActive(false);
             ShowChestButton();
         }
         private void ShowChestButton()
