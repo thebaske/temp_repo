@@ -52,10 +52,14 @@ namespace GameSystems.ChestReward
             if(chestButtonUI != null) chestButtonUI.SetActive(false);
             InjectorMaster.GetDependency<DataManager>(InjectDataManager);
             InjectorMaster.GetDependency<PlayFlowManagement>(InjectPlayFlow);
-            InjectorMaster.GetDependency<RewardSpawner>(spawner => _rewardSpawner = spawner);
+            InjectorMaster.GetDependency<RewardSpawner>(InjectRewardSpawner);
             StartCoroutine(AwaitReference());
         }
 
+        private void InjectRewardSpawner(RewardSpawner spawner)
+        {
+            _rewardSpawner = spawner;
+        }
         IEnumerator AwaitReference()
         {
             while (LevelLoaderManager.Instance == null)
