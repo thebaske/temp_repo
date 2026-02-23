@@ -34,7 +34,6 @@ namespace _01_Scripts.Gameplay
         
         protected virtual void Start()
         {
-            RecalculatePrice();
             SaveCaller.Instance.AddSaver(this);
             GameManager.Instance.OnLevelWon += OnLevelWon;
         }
