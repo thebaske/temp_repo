@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using _01_Scripts.Gameplay.Gameplay_Settings;
+using BasicCore.Helpers.TrackValue;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -11,7 +12,7 @@ namespace _00_Scriptables.Gameplay.GameplaySettings
         public ProjectileSettings projectileSettings;
         public VelocityUsageSettings velocityUsageSettings;
         public RewardSettings rewardSettings;
-        
+        [TrackProperty]public bool UseJoystickNavigation;
         [Space] 
         [FoldoutGroup("Upgrades")] public UpgradeSettings slingshotUpgradeSettings;
         [FoldoutGroup("Upgrades")] public UpgradeSettings gliderUpgradeSettings;

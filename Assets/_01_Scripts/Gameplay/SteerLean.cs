@@ -1,4 +1,5 @@
 using System;
+using _00_Scriptables.Gameplay.GameplaySettings;
 using BasicTools;
 using DG.Tweening;
 using GameSystems.OnScreenJoystick;
@@ -8,6 +9,7 @@ namespace _01_Scripts.Gameplay
 {
     public class SteerLean : MonoBehaviour
     {
+        [SerializeField] private GameplaySettings settings;
         [SerializeField] private Transform modelRoot;
         [SerializeField] private Transform boardAndGliderRoot;
         public float maxLeanAngle = 25f;
@@ -78,9 +80,13 @@ namespace _01_Scripts.Gameplay
                 targetPitchX = 0;
                 lerpSpeedX *= 15f; // The "5 times faster" requirement
             }
-            else if (useJoystick)
+            else if (settings.UseJoystickNavigation)
             {
                 targetPitchX = BTools.RemapValues(-1, 1, -minMaxPitch, minMaxPitch, OnScreenFloatingJoystick.JoystickValue.y);
+            }
+            else
+            {
+                targetPitchX = 0;
             }
 
             // 3. Smooth components independently

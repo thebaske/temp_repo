@@ -1,6 +1,8 @@
+using _00_Scriptables.Gameplay.GameplaySettings;
 using _01_Scripts.GameDataSystemScripts;
 using _01_Scripts.Gameplay;
 using _01_Scripts.Managers;
+using BasicTools;
 using DG.Tweening;
 using IngameDebugConsole;
 using UnityEngine;
@@ -17,12 +19,37 @@ namespace GameSystems.Cheats
         [SerializeField] private GameObject cheatPanel;
         [SerializeField] private Bank bank;
         [SerializeField] private int moneyAmountToGive;
-        
+        [SerializeField] private GameplaySettings settings;
         public void AddMoney()
         {
             bank.AddMoney(moneyAmountToGive);
         }
 
+        public void HandleSlingShotUpgrade(float value)
+        {
+            float level = BTools.RemapValues(0f, 1f, 0f, 65, value);
+            settings.projectileSettings.d_SlingShot = level;
+        }
+        public void HandleGliderUpgrade(float value)
+        {
+            float level = BTools.RemapValues(0f, 1f, 0f, 65, value);
+            settings.projectileSettings.d_Glider = level;
+        }
+        public void HandleBoardUpgrade(float value)
+        {
+            float level = BTools.RemapValues(0f, 1f, 0f, 65, value);
+            settings.projectileSettings.d_board = level;
+        }
+
+        public void UseDebug(bool value)
+        {
+            settings.projectileSettings.EnableDebug = value;
+        }
+
+        public void UseJoystick(bool joystick)
+        {
+            settings.UseJoystickNavigation = joystick;
+        }
         public void AddGems()
         {
             bank.AddGems(20);
