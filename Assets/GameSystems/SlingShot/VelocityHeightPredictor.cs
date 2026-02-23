@@ -234,10 +234,10 @@ namespace GameSystems.SlingShot
             }
             
             // Uphill slopes spend velocity faster
-            if (groundRaycaster.GetSlopeAngle > 5f)
+            if (groundRaycaster.GetSlopeAngle > 5f && lastSurface != SurfaceTypes.Water) 
             {
                 float uphillMultiplier = projectileController.GetUphillSlopeRate();
-                surfaceMultiplier *= uphillMultiplier;
+                surfaceMultiplier += uphillMultiplier;
             }
             
             // Combine all multipliers: surface + fragility
