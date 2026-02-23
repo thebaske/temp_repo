@@ -35,9 +35,9 @@ namespace _01_Scripts.Managers
 
         private void OnEnable()
         {
-            InjectorMaster.GetDependency<PlayFlowManagement>(InjectPlayFlow);
-            InjectorMaster.GetDependency<GameplaySettingsProvider>(InjectGameplaySettingsProvider);
-            InjectorMaster.GetDependency<RewardSpawner>(InjectRewardSpawner);
+            InjectorMaster.GetDependency<PlayFlowManagement>(management => _playFlowManagement = management);
+            InjectorMaster.GetDependency<GameplaySettingsProvider>(provider => _rewardSettings = provider.gameplaySettings.rewardSettings);
+            InjectorMaster.GetDependency<RewardSpawner>(spawner => _rewardSpawner = spawner);
         }
 
         private void Start()
@@ -49,18 +49,6 @@ namespace _01_Scripts.Managers
             Projectile.Instance.OnCrashStopped += OnCrashStopped;
         }
 
-        private void InjectPlayFlow(PlayFlowManagement management)
-        {
-            _playFlowManagement = management;
-        }
-        private void InjectGameplaySettingsProvider(GameplaySettingsProvider provider)
-        {
-            _rewardSettings = provider.gameplaySettings.rewardSettings;
-        }
-        private void InjectRewardSpawner(RewardSpawner spawner)
-        {
-            _rewardSpawner = spawner;
-        }
         private void OnDisable()
         {
             Projectile.Instance.OnLaunched -= OnLaunched;

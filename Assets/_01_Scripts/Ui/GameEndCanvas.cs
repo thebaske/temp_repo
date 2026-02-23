@@ -33,12 +33,9 @@ namespace _01_Scripts.Ui
 
         private void OnEnable()
         {
-            InjectorMaster.GetDependency<RewardSpawner>(InjectRewardSpawner);
+            InjectorMaster.GetDependency<RewardSpawner>(spawner => _rewardSpawner = spawner);
         }
-        private void InjectRewardSpawner(RewardSpawner spawner)
-        {
-            _rewardSpawner = spawner;
-        }
+
         public void OpenPanel()
         {
             panelHolder.SetActive(true);

@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using _01_Scripts.Gameplay;
 using _01_Scripts.Interfaces;
 using GameSystems;
@@ -21,15 +20,6 @@ namespace _01_Scripts.Managers
 
         private void Start()
         {
-            StartCoroutine(AwaitInstance());
-        }
-
-        IEnumerator AwaitInstance()
-        {
-            while (SaveCaller.Instance == null)
-            {
-                yield return null;
-            }
             SaveCaller.Instance.AddSaver(this);
             
             if (_isOnboardCompleted)
@@ -37,6 +27,7 @@ namespace _01_Scripts.Managers
             else
                 StartOnboard();
         }
+
         private void OnDisable()
         {
             Projectile.Instance.OnLaunched -= OnLaunched;   
