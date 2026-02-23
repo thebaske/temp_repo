@@ -20,6 +20,7 @@ namespace _01_Scripts.Gameplay
         {
             base.GetGameplaySettings(gameplaySettingsProvider);
             UpgradeSettings = gameplaySettingsProvider.gameplaySettings.boardUpgradeSettings;
+            RecalculatePrice();
         }
 
         private IEnumerator CamShowcase()
