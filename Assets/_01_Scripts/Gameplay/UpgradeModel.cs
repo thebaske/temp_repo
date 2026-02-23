@@ -100,12 +100,15 @@ namespace _01_Scripts.Gameplay
                 for (var i = 0; i < _rigidBodiesToActivate.Count; i++)
                 {
                     _rigidBodiesToActivate[i].transform.parent = null;
-                    _rigidBodiesToActivate[i].isKinematic = false;
+                    
+                    if (_rigidBodiesToActivate[i].transform.localScale != Vector3.zero)
+                        _rigidBodiesToActivate[i].isKinematic = false;
                 }
 
                 for (int i = 0; i < _collidersToActivate.Count; i++)
                 {
-                    _collidersToActivate[i].enabled = true;
+                    if (_collidersToActivate[i].transform.localScale != Vector3.zero)
+                        _collidersToActivate[i].enabled = true;
                 }
             }
         }
