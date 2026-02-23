@@ -24,8 +24,13 @@ namespace _01_Scripts.Gameplay
         
         private void OnEnable()
         {
+            InjectorMaster.GetDependency<GameplaySettingsProvider>(InjectUpgradeSettings);
+        }
+
+        private void InjectUpgradeSettings(GameplaySettingsProvider gameplaySettingsProvider)
+        {
+            _upgradesShakerSettings = gameplaySettingsProvider.gameplaySettings.upgradesShakerSettings;
             InjectorMaster.GetDependency<PlayFlowManagement>(InjectPlayFlow);
-            InjectorMaster.GetDependency<GameplaySettingsProvider>(provider => _upgradesShakerSettings = provider.gameplaySettings.upgradesShakerSettings);
         }
 
         private void InjectPlayFlow(PlayFlowManagement obj)
