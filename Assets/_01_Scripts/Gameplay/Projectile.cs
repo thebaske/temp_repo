@@ -383,6 +383,8 @@ namespace _01_Scripts.Gameplay
         {
             if (_usePassiveMode)
             {
+                _rb.velocity = _passiveMovementVelocity;
+                return;
                 Vector3 pasiveForce = _passiveMovementVelocity;
                 _rb.AddForce(pasiveForce, ForceMode.Acceleration);
                 _rb.velocity = Vector3.ClampMagnitude(_rb.velocity, velocityHeightPredictor.VelocityCapacity());
@@ -817,6 +819,7 @@ namespace _01_Scripts.Gameplay
             _usePassiveMode = true;
             projectileCollider.enabled = false;
             _passiveMovementVelocity = _rb.velocity;
+            _passiveMovementVelocity.y = 0f;
         }
 
         private IEnumerator UpliftRoutine()
