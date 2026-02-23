@@ -62,7 +62,7 @@ namespace _01_Scripts.Gameplay
          public float ProjectileVelocityMagnitude { get; private set; }
          public float RagdollVelocity { get; private set; }
          public float HorizontalInput { get; private set; }
-
+         public float VerticalInput { get; private set; }
          public Vector3 CurrentMovementForce { get; private set; }
         public bool IsControlTaken => _controlTaken;
         [SerializeField] bool _usePassiveMode = true;
@@ -322,14 +322,17 @@ namespace _01_Scripts.Gameplay
         {
             _rb.velocity += modifier;
         }
-
+        
         // Player-controlled flight: turn and tilt visually based on drag input
         private void PlayerControlFlying()
         {
             // 1) Read input left/right
             Vector2 currentPressPos = _inputManager.ScreenPosition;
             float deltaX = currentPressPos.x - _startPressPos.x;
-
+            float deltaY = currentPressPos.y - _startPressPos.y;
+            VerticalInput = deltaY / maxDragDistance;
+            VerticalInput = Mathf.Clamp(VerticalInput, -1f, 1f);
+            
             HorizontalInput = deltaX / maxDragDistance;
             HorizontalInput = Mathf.Clamp(HorizontalInput, -1f, 1f);
 
@@ -355,7 +358,7 @@ namespace _01_Scripts.Gameplay
         {
             // Return steer toward neutral
             HorizontalInput = Mathf.MoveTowards(HorizontalInput, 0f, rotationReturnSpeed * Time.fixedDeltaTime);
-
+            VerticalInput = Mathf.MoveTowards(VerticalInput, 0f, rotationReturnSpeed * Time.fixedDeltaTime);
             // Rotate model back to velocity direction when not controlling, if enabled
             if (useModelReturnOnNoControl)
             {
@@ -379,6 +382,8 @@ namespace _01_Scripts.Gameplay
          private bool isLaunching = false;
          private float additionalSpeedBasedDrop;
 
+         public float VerticalVector;
+         
         private void ProjectileDriver()
         {
             if (_usePassiveMode)
@@ -386,6 +391,7 @@ namespace _01_Scripts.Gameplay
                 Vector3 pasiveForce = _passiveMovementVelocity;
                 _rb.AddForce(pasiveForce, ForceMode.Acceleration);
                 _rb.velocity = Vector3.ClampMagnitude(_rb.velocity, velocityHeightPredictor.VelocityCapacity());
+                VerticalVector = 0f;
                 return;
             }
 
@@ -393,11 +399,19 @@ namespace _01_Scripts.Gameplay
             //  BRANCHED STEERING LOGIC
             // =========================================================
 
+            // Get pitch state from VelocityHeightPredictor
+            float pitchAngle = velocityHeightPredictor.CurrentPitchAngle;
+            bool stalling = velocityHeightPredictor.IsStalling;
+
+            // During stall: severely reduce drive force (near-zero forward push)
+            float driveMagnitude = stalling
+                ? _launchForceMagnitude * velocityHeightPredictor.StallDriveMultiplier
+                : _launchForceMagnitude;
+
             if (useLateralSteering)
             {
                 // =========================================================
                 // METHOD 1: LATERAL FORCE STEER (Side Push)
-                // Behavior: Adds forces to the X axis relative to velocity.
                 // =========================================================
 
                 // 1. Base Forward (Locked to current velocity)
@@ -409,22 +423,27 @@ namespace _01_Scripts.Gameplay
                 // 2. Lateral Force (Side Push)
                 if (_controlTaken && Mathf.Abs(HorizontalInput) > 0.01f)
                 {
-                    // Multiply by Z velocity magnitude so turning feels consistent at speed
                     float sideForceMagnitude = HorizontalInput * Mathf.Abs(_rb.velocity.z) * moveHorizontalStrength;
                     Vector3 sideForce = new Vector3(sideForceMagnitude, 0f, 0f);
                     _rb.AddForce(sideForce, ForceMode.Acceleration);
                 }
 
-                // 3. Forward Drive (Just push forward)
-                driveForce = baseForward * _launchForceMagnitude;
+                // 3. Forward Drive — rotated by pitch angle when airborne
+                Vector3 driveDirection = baseForward;
+                if (!groundRaycaster.IsGrounded && Mathf.Abs(pitchAngle) > 1f && !stalling)
+                {
+                    // Rotate drive direction by pitch: positive pitch = nose up
+                    Vector3 pitchAxis = Vector3.Cross(baseForward, Vector3.up).normalized;
+                    driveDirection = Quaternion.AngleAxis(-pitchAngle, pitchAxis) * baseForward;
+                }
+
+                driveForce = driveDirection * driveMagnitude;
                 _rb.AddForce(driveForce, ForceMode.Acceleration);
             }
             else
             {
                 // =========================================================
                 // METHOD 2: PERFECT ROTATIONAL STEER (Velocity Rotation)
-                // Behavior: Rotates the DRIVE vector relative to current velocity.
-                // Advantage: No drift. Locks direction on release.
                 // =========================================================
 
                 // 1. Get Base Forward direction (From current velocity)
@@ -433,35 +452,37 @@ namespace _01_Scripts.Gameplay
                 if (baseForward.sqrMagnitude > 0.001f)
                     baseForward.Normalize();
                 else
-                    baseForward = transform.forward; // fallback if velocity is 0
+                    baseForward = transform.forward;
 
-                // 2. Handle Steering using your requested Logic
+                // 2. Handle horizontal Steering
                 float rotationOffset = 0f;
 
                 if (_controlTaken)
                 {
-                    // Calculate target steering angle based on input (using your requested 30f multiplier)
                     float targetSteeringAngle = HorizontalInput * 30f;
-
-                    // Smoothly interpolate current steering angle
                     _currentSteeringAngle = Mathf.Lerp(_currentSteeringAngle, targetSteeringAngle,
                         rotationReturnSpeed * Time.fixedDeltaTime);
-
                     rotationOffset = _currentSteeringAngle;
                 }
                 else
                 {
-                    // LOCK VELOCITY: 
-                    // We reset the angle to 0. 
                     _currentSteeringAngle = 0f;
                     rotationOffset = 0f;
                 }
 
-                // 3. Calculate Drive Direction
+                // 3. Calculate Drive Direction (yaw first, then pitch)
                 Vector3 horizontalDirection = Quaternion.Euler(0f, rotationOffset, 0f) * baseForward;
 
+                Vector3 driveDirection = horizontalDirection;
+                if (!groundRaycaster.IsGrounded && Mathf.Abs(pitchAngle) > 1f && !stalling)
+                {
+                    // Rotate drive direction by pitch: positive pitch = nose up
+                    Vector3 pitchAxis = Vector3.Cross(horizontalDirection, Vector3.up).normalized;
+                    driveDirection = Quaternion.AngleAxis(-pitchAngle, pitchAxis) * horizontalDirection;
+                }
+
                 // 4. Apply Forward Force
-                driveForce = horizontalDirection * _launchForceMagnitude;
+                driveForce = driveDirection * driveMagnitude;
                 _rb.AddForce(driveForce, ForceMode.Acceleration);
             }
 
@@ -470,7 +491,7 @@ namespace _01_Scripts.Gameplay
             velocity = _rb.velocity;
 
             // Apply horizontal steering force (from CalculateMovementForce)
-            _rb.AddForce(CurrentMovementForce, ForceMode.Acceleration);
+            //_rb.AddForce(CurrentMovementForce, ForceMode.Acceleration);
             float launchTime = projectileController.GetUpliftLaunchTime();
             isLaunching = Time.time - launchTimeStamp < launchTime;
             float timeUplift = projectileController.GetUpliftTime(isLaunching);
@@ -518,17 +539,29 @@ namespace _01_Scripts.Gameplay
             }
 
             if (IsBoosting && !isLaunching) return;
-            
-            
+
+            // 2. PITCH SYSTEM OVERRIDE — when player is actively pitching or stalling,
+            //    the pitch system in VelocityHeightPredictor owns vertical forces.
+            //    We still track glider state but skip applying uplift/drop forces.
+            bool pitchOwnsVertical = velocityHeightPredictor.IsActivelyPitching || velocityHeightPredictor.IsStalling;
+
+            // During stall, apply the stall drop force (set via VerticalVector by pitch system)
+            if (velocityHeightPredictor.IsStalling)
+            {
+                _rb.AddForce(Vector3.up * VerticalVector, ForceMode.Acceleration);
+                straightFlightDuration -= Time.deltaTime;
+                return;
+            }
+
             bool gliderOpen = projectileAnimationSwitcher.IsGliderAnimationFinished();
             float currentUpliftTime = isLaunching ? timeUplift : projectileController.GetUpliftTime(isLaunching);
 
-            // 2. GLIDER STATE & INITIAL FALL LOGIC
+            // 3. GLIDER STATE & INITIAL FALL LOGIC
             if (isLaunching)
             {
                 if (gliderState == GliderState.Closed) gliderState = GliderState.Open;
 
-
+                // Launch uplift still applies even when pitching — it's the initial slingshot arc
                 float upliftForce = projectileController.GetLaunchUplift();
                 givenUpliftForce = BTools.RemapValues(timeUplift, 0f, upliftForce, 0f, straightFlightDuration);
                 _rb.AddForce(Vector3.up * givenUpliftForce, ForceMode.Acceleration);
@@ -547,6 +580,14 @@ namespace _01_Scripts.Gameplay
             {
                 gliderState = GliderState.Open;
                 straightFlightDuration = currentUpliftTime;
+            }
+
+            // If pitch system owns vertical, skip the passive uplift/drop curve — the
+            // drive force rotation in ProjectileDriver handles climb/dive already.
+            if (pitchOwnsVertical)
+            {
+                straightFlightDuration -= Time.deltaTime;
+                return;
             }
 
             // 3. CALCULATE CURVE-DRIVEN DROP
