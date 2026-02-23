@@ -40,7 +40,7 @@ namespace GameSystems.ChestReward
         [SerializeField] private TMP_ValueSetter rewardGiven; 
         [SerializeField] private TMP_Text buttonText;
         [SerializeField] private GameObject lockedCover;
-        
+        [SerializeField] private float chestRewardMultiplier;
         [SerializeField] private CoinUiTarget coinUiTarget;
         // Key for saving data to PlayerPrefs
         private const string ChestSaveKey = "Chest_LastOpened_Ticks";
@@ -277,7 +277,7 @@ namespace GameSystems.ChestReward
             UpgradeProgress incom = UpgradesFetcher.Instance.FetchUpgrade(UpgradeTypes.Income);
             UpgradeProgress board = UpgradesFetcher.Instance.FetchUpgrade(UpgradeTypes.Board);
             ulong total = slingshot.CurrentPrice + glider.CurrentPrice + incom.CurrentPrice + board.CurrentPrice;
-            return total / 4;
+            return (total / 4) * (ulong)chestRewardMultiplier;
         }
 
         private void ResetTimer()
