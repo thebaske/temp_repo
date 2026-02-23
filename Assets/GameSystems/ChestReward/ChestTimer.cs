@@ -116,7 +116,7 @@ namespace GameSystems.ChestReward
         }
         private void InjectDataManager(DataManager obj)
         {
-            dataCenter = obj.GetDataCenter();
+            //dataCenter = obj.GetDataCenter();
             StartChestCycle();
         }
 

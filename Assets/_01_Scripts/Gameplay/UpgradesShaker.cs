@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using _00_Scriptables.Gameplay.GameplaySettings;
 using _01_Scripts.Gameplay.Gameplay_Settings;
 using _01_Scripts.Managers;
 using BasicTools.InjectorMaster;
@@ -25,7 +26,22 @@ namespace _01_Scripts.Gameplay
         private void OnEnable()
         {
             InjectorMaster.GetDependency<PlayFlowManagement>(InjectPlayFlow);
-            InjectorMaster.GetDependency<GameplaySettingsProvider>(provider => _upgradesShakerSettings = provider.gameplaySettings.upgradesShakerSettings);
+            InjectorMaster.GetDependency<GameplaySettingsProvider>(InjectGameplaySettingsProvider);
+            // try
+            // {
+            //     InjectorMaster.GetDependency<GameplaySettingsProvider>(provider => _upgradesShakerSettings = provider.gameplaySettings.upgradesShakerSettings);
+            // }
+            // catch (Exception e)
+            // {
+            //     
+            //     
+            //     
+            // }
+        }
+
+        private void InjectGameplaySettingsProvider(GameplaySettingsProvider obj)
+        {
+            _upgradesShakerSettings = obj.gameplaySettings.upgradesShakerSettings;
         }
 
         private void InjectPlayFlow(PlayFlowManagement obj)
