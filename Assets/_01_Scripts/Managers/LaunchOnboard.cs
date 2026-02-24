@@ -1,6 +1,9 @@
 using System;
+using _00_Scriptables.Gameplay.GameplaySettings;
 using _01_Scripts.Gameplay;
 using _01_Scripts.Interfaces;
+using BasicTools.InjectorMaster;
+using DG.Tweening;
 using GameSystems;
 using UnityEngine;
 
@@ -12,6 +15,7 @@ namespace _01_Scripts.Managers
         [SerializeField] private GameObject backButton;
         
         private bool _isOnboardCompleted;
+        private GameplaySettings _gameplaySettings;
 
         private void Awake()
         {
@@ -28,6 +32,11 @@ namespace _01_Scripts.Managers
                 StartOnboard();
         }
 
+        private void OnEnable()
+        {
+            InjectorMaster.GetDependency<GameplaySettingsProvider>(provider => _gameplaySettings = provider.gameplaySettings);
+        }
+
         private void OnDisable()
         {
             Projectile.Instance.OnLaunched -= OnLaunched;   
@@ -37,7 +46,13 @@ namespace _01_Scripts.Managers
         {
             GameManager.Instance.PrepareForLaunch();
             backButton.SetActive(false);
-            LoadingCanvasManager.Instance.ShowLoadingCanvas(false);
+
+            float delay = _gameplaySettings.otherSetting.launchOnboardLoadingScreenHideDelay;
+
+            DOVirtual.DelayedCall(delay, () =>
+            {
+                LoadingCanvasManager.Instance.ShowLoadingCanvas(false);
+            }, false);
             
             Projectile.Instance.OnLaunched += OnLaunched;
         }
