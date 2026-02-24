@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using _01_Scripts.Managers;
+using DG.Tweening;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -61,7 +62,7 @@ namespace _01_Scripts.Gameplay
 
         private void OnLaunched()
         {
-            _shouldUpdateVolume = true;
+            DOVirtual.DelayedCall(1f, () => _shouldUpdateVolume = true, false);
         }
 
         private void OnCrashed()

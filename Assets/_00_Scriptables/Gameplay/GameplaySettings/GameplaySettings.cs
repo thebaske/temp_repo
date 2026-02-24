@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using _01_Scripts.Gameplay.Gameplay_Settings;
 using BasicCore.Helpers.TrackValue;
@@ -24,6 +25,13 @@ namespace _00_Scriptables.Gameplay.GameplaySettings
         [Space]
         
         [FoldoutGroup("Ages")] public List<AgeTextsData> ages;
+        [FoldoutGroup("Other")] public OtherSetting otherSetting;
+
+        [Serializable]
+        public class OtherSetting
+        {
+            public float launchOnboardLoadingScreenHideDelay;
+        }
         
         
 #if UNITY_EDITOR

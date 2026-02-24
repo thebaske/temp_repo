@@ -43,7 +43,7 @@ namespace _01_Scripts.Gameplay
         }
         private void ChangeSurface()
         {
-            if (currentLayer == groundLayer)
+            if ((currentLayer.value & groundLayer.value) != 0)
             {
                 if (Surface != SurfaceTypes.Sand)
                 {
