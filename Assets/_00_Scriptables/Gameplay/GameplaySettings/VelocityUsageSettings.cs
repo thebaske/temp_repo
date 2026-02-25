@@ -17,8 +17,11 @@ namespace _00_Scriptables.Gameplay.GameplaySettings
        
 
         [Header("Pitch Flight Model")]
-        [Tooltip("Maximum pitch angle in degrees (nose up/down)")]
+        [Tooltip("Maximum nose-up angle in degrees (climb — trades speed for height)")]
         public float maxPitchAngle = 30f;
+
+        [Tooltip("Maximum nose-down angle in degrees (dive — trades height for speed)")]
+        public float maxDiveAngle = 30f;
 
         [Tooltip("How fast momentum capacity drains per second when pitching up at max angle")]
         public float pitchDrainRate = 80f;

@@ -151,12 +151,15 @@ namespace GameSystems.SlingShot
          IsActivelyPitching = pitching;
 
          // Map joystick directly to pitch angle (forces already correct in ProjectileDriver)
-         // Joystick Y=-1 → pitch=-30 (nose up, climb), Y=+1 → pitch=+30 (nose down, dive)
-         float targetPitch = pitching ? joystickY * settings.maxPitchAngle : 0f;
+         // Joystick Y=-1 → nose up (climb, capped by maxPitchAngle)
+         // Joystick Y=+1 → nose down (dive, capped by maxDiveAngle)
+         float maxAngle = pitching ? (joystickY < 0f ? settings.maxPitchAngle : settings.maxDiveAngle) : settings.maxPitchAngle;
+         float targetPitch = pitching ? joystickY * maxAngle : 0f;
          currentPitchAngle = Mathf.Lerp(currentPitchAngle, targetPitch, 8f * Time.fixedDeltaTime);
 
-         // Pitch intensity normalized 0-1 for curve evaluation
-         float pitchIntensity = Mathf.Abs(currentPitchAngle) / settings.maxPitchAngle;
+         // Pitch intensity normalized 0-1 for curve evaluation (use the correct max for current direction)
+         float activeMax = currentPitchAngle < 0f ? settings.maxPitchAngle : settings.maxDiveAngle;
+         float pitchIntensity = Mathf.Abs(currentPitchAngle) / activeMax;
 
          // Capacity ratio for stall check
          float capacityRatio = launchMag > 0 ? velocityCapacity / launchMag : 0f;
