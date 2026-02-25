@@ -100,6 +100,8 @@ namespace GameSystems.SlingShot
      /// <summary>
      /// Pitch-based energy exchange: nose up drains momentum capacity (trade speed for height),
      /// nose down recovers it (trade height for speed). Stall when capacity is too low.
+     /// Stall acts as a "pitch lock" — while stalling, input is ignored (behaves as no-input)
+     /// and the normal airborne drop curve takes over. Stall clears only when joystick is released.
      /// </summary>
      private void ApplyPitchPhysics()
      {
@@ -122,6 +124,30 @@ namespace GameSystems.SlingShot
 
          // Deadzone check
          bool pitching = Mathf.Abs(joystickY) > settings.pitchDeadzone;
+
+         // --- STALL LOCK ---
+         // While stalling, ignore pitch input entirely (behave as "no input").
+         // The normal airborne drop curve in AirborneHandler takes over vertical forces.
+         // Stall only clears once the player fully releases the joystick.
+         if (isStalling)
+         {
+             if (!pitching)
+             {
+                 // Input released → exit stall, allow another pitch attempt
+                 isStalling = false;
+             }
+             else
+             {
+                 // Still holding input → act as no-input (same as letting go)
+                 IsActivelyPitching = false;
+                 currentPitchAngle = Mathf.Lerp(currentPitchAngle, 0f, 8f * Time.fixedDeltaTime);
+                 myProjectile.VerticalVector = 0f;
+                 gainedVelocity = 0f;
+                 TrackValue.TrackDynamic("PitchState", $"STALL(locked) cap:{velocityCapacity:F0}");
+                 return;
+             }
+         }
+
          IsActivelyPitching = pitching;
 
          // Map joystick directly to pitch angle (forces already correct in ProjectileDriver)
@@ -135,21 +161,22 @@ namespace GameSystems.SlingShot
          // Capacity ratio for stall check
          float capacityRatio = launchMag > 0 ? velocityCapacity / launchMag : 0f;
 
-         // Stall = depleted capacity AND actively holding nose up.
-         // Uses raw joystick input (not lerped pitch) so releasing the joystick exits stall instantly.
+         // Enter stall: depleted capacity AND actively holding nose up.
+         // Uses raw joystick input (not lerped pitch) so the transition is immediate.
          bool holdingNoseUp = joystickY < -settings.pitchDeadzone;
-         isStalling = capacityRatio < settings.stallThreshold && holdingNoseUp;
-
-         if (isStalling)
+         if (capacityRatio < settings.stallThreshold && holdingNoseUp)
          {
-             // Stalling: nose up with no capacity left — drop hard, near-zero drive
-             myProjectile.VerticalVector = -settings.stallDropForce;
+             isStalling = true;
+             // Immediately switch to no-input behavior — let airborne handler own vertical
+             IsActivelyPitching = false;
+             currentPitchAngle = Mathf.Lerp(currentPitchAngle, 0f, 8f * Time.fixedDeltaTime);
+             myProjectile.VerticalVector = 0f;
              gainedVelocity = 0f;
-             TrackValue.TrackDynamic("PitchState", $"STALL cap:{velocityCapacity:F0}");
+             TrackValue.TrackDynamic("PitchState", $"STALL(enter) cap:{velocityCapacity:F0}");
              return;
          }
 
-         // Normal pitch handling (including right after exiting stall by dropping nose)
+         // Normal pitch handling (including right after exiting stall by releasing input)
          if (currentPitchAngle < 0f) // Nose up — drain capacity
          {
              float curveMultiplier = settings.pitchDrainCurve.Evaluate(pitchIntensity);

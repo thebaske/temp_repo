@@ -403,12 +403,10 @@ namespace _01_Scripts.Gameplay
 
             // Get pitch state from VelocityHeightPredictor
             float pitchAngle = velocityHeightPredictor.CurrentPitchAngle;
-            bool stalling = velocityHeightPredictor.IsStalling;
 
-            // During stall: severely reduce drive force (near-zero forward push)
-            float driveMagnitude = stalling
-                ? _launchForceMagnitude * velocityHeightPredictor.StallDriveMultiplier
-                : _launchForceMagnitude;
+            // Stall no longer reduces drive — it acts as "no input", so full drive applies.
+            // Velocity is already clamped to capacity, which naturally limits speed when stalling.
+            float driveMagnitude = _launchForceMagnitude;
 
             if (useLateralSteering)
             {
@@ -432,7 +430,7 @@ namespace _01_Scripts.Gameplay
 
                 // 3. Forward Drive — rotated by pitch angle when airborne
                 Vector3 driveDirection = baseForward;
-                if (!groundRaycaster.IsGrounded && Mathf.Abs(pitchAngle) > 1f && !stalling)
+                if (!groundRaycaster.IsGrounded && Mathf.Abs(pitchAngle) > 1f)
                 {
                     // Rotate drive direction by pitch: positive pitch = nose up
                     Vector3 pitchAxis = Vector3.Cross(baseForward, Vector3.up).normalized;
@@ -476,7 +474,7 @@ namespace _01_Scripts.Gameplay
                 Vector3 horizontalDirection = Quaternion.Euler(0f, rotationOffset, 0f) * baseForward;
 
                 Vector3 driveDirection = horizontalDirection;
-                if (!groundRaycaster.IsGrounded && Mathf.Abs(pitchAngle) > 1f && !stalling)
+                if (!groundRaycaster.IsGrounded && Mathf.Abs(pitchAngle) > 1f)
                 {
                     // Rotate drive direction by pitch: positive pitch = nose up
                     Vector3 pitchAxis = Vector3.Cross(horizontalDirection, Vector3.up).normalized;
@@ -542,18 +540,11 @@ namespace _01_Scripts.Gameplay
 
             if (IsBoosting && !isLaunching) return;
 
-            // 2. PITCH SYSTEM OVERRIDE — when player is actively pitching or stalling,
+            // 2. PITCH SYSTEM OVERRIDE — when player is actively pitching,
             //    the pitch system in VelocityHeightPredictor owns vertical forces.
-            //    We still track glider state but skip applying uplift/drop forces.
-            bool pitchOwnsVertical = velocityHeightPredictor.IsActivelyPitching || velocityHeightPredictor.IsStalling;
-
-            // During stall, apply the stall drop force (set via VerticalVector by pitch system)
-            if (velocityHeightPredictor.IsStalling)
-            {
-                _rb.AddForce(Vector3.up * VerticalVector, ForceMode.Acceleration);
-                straightFlightDuration -= Time.deltaTime;
-                return;
-            }
+            //    Stalling no longer owns vertical — it acts as "no input" so the
+            //    normal airborne drop curve takes over naturally.
+            bool pitchOwnsVertical = velocityHeightPredictor.IsActivelyPitching;
 
             bool gliderOpen = projectileAnimationSwitcher.IsGliderAnimationFinished();
             float currentUpliftTime = isLaunching ? timeUplift : projectileController.GetUpliftTime(isLaunching);
