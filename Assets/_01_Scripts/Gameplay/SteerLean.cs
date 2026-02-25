@@ -4,6 +4,7 @@ using BasicTools;
 using DG.Tweening;
 using GameSystems.OnScreenJoystick;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace _01_Scripts.Gameplay
 {
@@ -14,7 +15,8 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private Transform boardAndGliderRoot;
         [SerializeField] private Transform pivot;
         public float maxLeanAngle = 25f;
-        public float leanSmoothing = 8f;
+        public float leanSmoothingXaxis = 8f;
+         public float leanSmoothingZaxis = 3f;
         [SerializeField] private Rigidbody projectileRigidBody;
         [SerializeField] private float minMaxPitch = 35;
         [SerializeField] private GroundRaycaster groundRaycaster;
@@ -76,8 +78,8 @@ namespace _01_Scripts.Gameplay
             float targetPitchX = BTools.RemapValues(-1, 1, -minMaxPitch, minMaxPitch, dot);
 
             // 2. Define Independent Speeds
-            float lerpSpeedZ = leanSmoothing;
-            float lerpSpeedX = leanSmoothing;
+            float lerpSpeedZ = leanSmoothingZaxis;
+            float lerpSpeedX = leanSmoothingXaxis;
 
             if (groundRaycaster.IsGrounded)
             {
