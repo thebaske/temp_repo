@@ -588,7 +588,8 @@ namespace _01_Scripts.Gameplay
             // drive force rotation in ProjectileDriver handles climb/dive already.
             if (pitchOwnsVertical)
             {
-                straightFlightDuration -= Time.deltaTime;
+                //straightFlightDuration -= Time.deltaTime;
+                straightFlightDuration = currentUpliftTime;
                 return;
             }
 
