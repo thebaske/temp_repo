@@ -126,19 +126,20 @@ namespace GameSystems.SlingShot
          bool pitching = Mathf.Abs(joystickY) > settings.pitchDeadzone;
 
          // --- STALL LOCK ---
-         // While stalling, ignore pitch input entirely (behave as "no input").
-         // The normal airborne drop curve in AirborneHandler takes over vertical forces.
-         // Stall only clears once the player fully releases the joystick.
+         // While stalling, ignore nose-up input (behave as "no input").
+         // Stall clears when the player releases the joystick OR pushes nose down (dive),
+         // since diving is the natural recovery action.
          if (isStalling)
          {
-             if (!pitching)
+             bool stillHoldingNoseUp = joystickY < -settings.pitchDeadzone;
+             if (!stillHoldingNoseUp)
              {
-                 // Input released → exit stall, allow another pitch attempt
+                 // Released input or switched to dive → exit stall, resume normal pitch
                  isStalling = false;
              }
              else
              {
-                 // Still holding input → act as no-input (same as letting go)
+                 // Still holding nose up → act as no-input (same as letting go)
                  IsActivelyPitching = false;
                  currentPitchAngle = Mathf.Lerp(currentPitchAngle, 0f, settings.pitchReturnSpeed * Time.fixedDeltaTime);
                  myProjectile.VerticalVector = 0f;
