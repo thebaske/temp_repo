@@ -140,7 +140,7 @@ namespace GameSystems.SlingShot
              {
                  // Still holding input → act as no-input (same as letting go)
                  IsActivelyPitching = false;
-                 currentPitchAngle = Mathf.Lerp(currentPitchAngle, 0f, 8f * Time.fixedDeltaTime);
+                 currentPitchAngle = Mathf.Lerp(currentPitchAngle, 0f, settings.pitchReturnSpeed * Time.fixedDeltaTime);
                  myProjectile.VerticalVector = 0f;
                  gainedVelocity = 0f;
                  TrackValue.TrackDynamic("PitchState", $"STALL(locked) cap:{velocityCapacity:F0}");
@@ -155,7 +155,8 @@ namespace GameSystems.SlingShot
          // Joystick Y=+1 → nose down (dive, capped by maxDiveAngle)
          float maxAngle = pitching ? (joystickY < 0f ? settings.maxPitchAngle : settings.maxDiveAngle) : settings.maxPitchAngle;
          float targetPitch = pitching ? joystickY * maxAngle : 0f;
-         currentPitchAngle = Mathf.Lerp(currentPitchAngle, targetPitch, 8f * Time.fixedDeltaTime);
+         float lerpSpeed = pitching ? (joystickY < 0f ? settings.pitchUpSpeed : settings.diveSpeed) : settings.pitchReturnSpeed;
+         currentPitchAngle = Mathf.Lerp(currentPitchAngle, targetPitch, lerpSpeed * Time.fixedDeltaTime);
 
          // Pitch intensity normalized 0-1 for curve evaluation (use the correct max for current direction)
          float activeMax = currentPitchAngle < 0f ? settings.maxPitchAngle : settings.maxDiveAngle;
@@ -172,7 +173,7 @@ namespace GameSystems.SlingShot
              isStalling = true;
              // Immediately switch to no-input behavior — let airborne handler own vertical
              IsActivelyPitching = false;
-             currentPitchAngle = Mathf.Lerp(currentPitchAngle, 0f, 8f * Time.fixedDeltaTime);
+             currentPitchAngle = Mathf.Lerp(currentPitchAngle, 0f, settings.pitchReturnSpeed * Time.fixedDeltaTime);
              myProjectile.VerticalVector = 0f;
              gainedVelocity = 0f;
              TrackValue.TrackDynamic("PitchState", $"STALL(enter) cap:{velocityCapacity:F0}");

@@ -23,6 +23,15 @@ namespace _00_Scriptables.Gameplay.GameplaySettings
         [Tooltip("Maximum nose-down angle in degrees (dive — trades height for speed)")]
         public float maxDiveAngle = 30f;
 
+        [Tooltip("How fast the nose pitches up when holding joystick up (higher = snappier)")]
+        public float pitchUpSpeed = 8f;
+
+        [Tooltip("How fast the nose dives down when holding joystick down (higher = snappier)")]
+        public float diveSpeed = 8f;
+
+        [Tooltip("How fast the nose returns to level flight when the joystick is released (higher = snappier)")]
+        public float pitchReturnSpeed = 8f;
+
         [Tooltip("How fast momentum capacity drains per second when pitching up at max angle")]
         public float pitchDrainRate = 80f;
 
