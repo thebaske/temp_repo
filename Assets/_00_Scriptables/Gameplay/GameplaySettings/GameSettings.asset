@@ -119,37 +119,37 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
     deathSlowdownDuration: 2
-    launchPowerBaseMinMax: {x: 430, y: 145}
+    launchPowerBaseMinMax: {x: 550, y: 145}
     uplift_Normal_TimeMinMax: {x: 0.5, y: 2}
     uplift_Launch_TimeMinMax: {x: 3, y: 5}
     uplift_Launch_ForceMinMax: {x: 60, y: 100}
-    airDropMinMax: {x: 70, y: 90}
+    airDropMinMax: {x: 80, y: 100}
     velocitySpendBaseMinMax: {x: 12, y: 12}
     waterSpendBaseMinMax: {x: 17, y: 13}
     sandSpendBaseMinMax: {x: 19, y: 25}
     uphillSpendBaseMinMax: {x: 60, y: 30}
-    airSpendBaseMinMax: {x: 8, y: 1}
+    airSpendBaseMinMax: {x: 20, y: 12}
     jumpPadForceDuration: 1
     jumpPadBoostAngle: {x: 40, y: 55}
     geyserForceDuration: 0.3
     geyserBoostAngle: {x: 0, y: 500}
-    velocityCapacityAdd: 0.35
+    velocityCapacityAdd: 0.25
     minimumAirSpeed: 185
-    EnableDebug: 0
-    d_SlingShot: 5
-    d_Glider: 5
-    d_board: 5
+    EnableDebug: 1
+    d_SlingShot: 43
+    d_Glider: 43
+    d_board: 43
   velocityUsageSettings:
     maxSlopeAngle: 45
     downhillBoostPercent: 0.5
     uphillPenaltyPercent: 0.1
-    maxPitchAngle: 10
+    maxPitchAngle: 7
     maxDiveAngle: 35
     pitchUpSpeed: 2
     diveSpeed: 2
     pitchReturnSpeed: 0.05
-    pitchDrainRate: 100
-    pitchRecoveryRate: 200
+    pitchDrainRate: 15
+    pitchRecoveryRate: 10
     pitchDrainCurve:
       serializedVersion: 2
       m_Curve:
@@ -180,18 +180,18 @@ MonoBehaviour:
       - serializedVersion: 3
         time: 0
         value: 0
-        inSlope: 1
-        outSlope: 1
-        tangentMode: 34
+        inSlope: 2
+        outSlope: 2
+        tangentMode: 0
         weightedMode: 0
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
         time: 1
         value: 1
-        inSlope: 1
-        outSlope: 1
-        tangentMode: 34
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
         weightedMode: 0
         inWeight: 0
         outWeight: 0
@@ -199,7 +199,7 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
     stallThreshold: 0.15
-    stallDropForce: 0
+    stallDropForce: 4014.1
     stallDriveMultiplier: 0.05
     pitchDeadzone: 0.1
     velocityPreservationCurve:
