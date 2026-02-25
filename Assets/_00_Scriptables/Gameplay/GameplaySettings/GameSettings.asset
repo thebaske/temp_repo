@@ -141,29 +141,29 @@ MonoBehaviour:
     d_board: 65
   velocityUsageSettings:
     maxSlopeAngle: 45
-    downhillBoostPercent: 0.05
-    uphillPenaltyPercent: 0.1
-    maxPitchAngle: 30
-    pitchDrainRate: 80
-    pitchRecoveryRate: 60
+    downhillBoostPercent: 5
+    uphillPenaltyPercent: 5
+    maxPitchAngle: 25
+    pitchDrainRate: 200
+    pitchRecoveryRate: 200
     pitchDrainCurve:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3
         time: 0
         value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
+        inSlope: 1
+        outSlope: 1
+        tangentMode: 34
         weightedMode: 0
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
         time: 1
         value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
+        inSlope: 1
+        outSlope: 1
+        tangentMode: 34
         weightedMode: 0
         inWeight: 0
         outWeight: 0
@@ -176,18 +176,18 @@ MonoBehaviour:
       - serializedVersion: 3
         time: 0
         value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
+        inSlope: 1
+        outSlope: 1
+        tangentMode: 34
         weightedMode: 0
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
         time: 1
         value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
+        inSlope: 1
+        outSlope: 1
+        tangentMode: 34
         weightedMode: 0
         inWeight: 0
         outWeight: 0
@@ -195,7 +195,7 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
     stallThreshold: 0.15
-    stallDropForce: 25
+    stallDropForce: 0
     stallDriveMultiplier: 0.05
     pitchDeadzone: 0.1
     velocityPreservationCurve:
