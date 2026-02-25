@@ -17,6 +17,8 @@ namespace _01_Scripts.Gameplay
         public float maxLeanAngle = 25f;
         public float leanSmoothingXaxis = 8f;
          public float leanSmoothingZaxis = 3f;
+         public float leanReturnSpeedXaxis = 2;
+         public float leanReturnSpeedZaxis = 2;
         [SerializeField] private Rigidbody projectileRigidBody;
         [SerializeField] private float minMaxPitch = 35;
         [SerializeField] private GroundRaycaster groundRaycaster;
@@ -78,21 +80,26 @@ namespace _01_Scripts.Gameplay
             float targetPitchX = BTools.RemapValues(-1, 1, -minMaxPitch, minMaxPitch, dot);
 
             // 2. Define Independent Speeds
-            float lerpSpeedZ = leanSmoothingZaxis;
-            float lerpSpeedX = leanSmoothingXaxis;
+            // Use smoothing speed when there's active input, return speed when releasing to neutral
+            bool hasSteerInput = Mathf.Abs(steerInput) > 0.01f;
+            float lerpSpeedZ = hasSteerInput ? leanSmoothingZaxis : leanReturnSpeedZaxis;
+            float lerpSpeedX;
 
             if (groundRaycaster.IsGrounded)
             {
                 targetPitchX = 0;
-                lerpSpeedX *= 15f; // The "5 times faster" requirement
+                lerpSpeedX = leanReturnSpeedXaxis * 15f;
             }
             else if (settings.UseJoystickNavigation)
             {
+                bool hasPitchInput = Mathf.Abs(OnScreenFloatingJoystick.JoystickValue.y) > 0.01f;
+                lerpSpeedX = hasPitchInput ? leanSmoothingXaxis : leanReturnSpeedXaxis;
                 targetPitchX = BTools.RemapValues(-1, 1, -minMaxPitch, minMaxPitch, OnScreenFloatingJoystick.JoystickValue.y);
             }
             else
             {
                 targetPitchX = 0;
+                lerpSpeedX = leanReturnSpeedXaxis;
             }
 
             // 3. Smooth components independently
