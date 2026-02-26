@@ -64,7 +64,11 @@ namespace _00_Scriptables.Gameplay.GameplaySettings
         [Tooltip(
             "Curve defining how velocity preservation changes based on current speed.\nX: Velocity ratio (0-1, where 1 = initial launch speed)\nY: Preservation coefficient (1 = normal spend, 0 = max spend)\nExample: At high speed (X=1), Y should be ~1 (preserve well). At low speed (X=0.1), Y should be ~0.2 (spend fast)")]
         public AnimationCurve velocityPreservationCurve;
-        
-        
+
+        [Header("Fragility Lerp")]
+        [Tooltip("How fast the fragility multiplier lerps toward the curve target after landing. Higher = faster ramp-up.")]
+        public float fragilityLerpSpeed = 2f;
+
+
     }
 }

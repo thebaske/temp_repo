@@ -226,22 +226,52 @@ namespace GameSystems.SlingShot
        
         [TrackValue]private float spendAmount = 0;
         [TrackValue][SerializeField] private float fragilityMultiplier;
+        private float lerpedFragilityMultiplier = 1f;
+        private bool wasAirborne = true;
         /// <summary>
         /// Spends velocity capacity based on surface type, upgrades, and velocity fragility curve.
         /// Higher velocity = better preservation (less spend). Lower velocity = fragile (more spend).
         /// </summary>
         private void SpendVelocityCapacity()
         {
+            if (wasAirborne && lastSurface != SurfaceTypes.Air)
+            {
+                SetVelocityCapacity(myProjectile.GetProjectileVelocity()); 
+            }
             if (velocityCapacity <= 0 || myProjectile.GetLaunchForceMagnitude <= 0) return;
             
             // Calculate how much velocity we have left relative to launch speed
             float velocityRatio =
                 BTools.RemapValues(myProjectile.GetLaunchForceMagnitude, 0f, 0f, 1f, velocityCapacity);
-          
+            if (lastSurface == SurfaceTypes.Air)
+            {
+                velocityRatio = 0;
+            }
             float preservationCoefficient = gameplaySettings.velocityUsageSettings.velocityPreservationCurve.Evaluate(velocityRatio);
-         
-            fragilityMultiplier = Mathf.Max(1f, 1f / Mathf.Max(0.01f, preservationCoefficient));
             
+            fragilityMultiplier = Mathf.Max(1f, 1f / Mathf.Max(0.01f, preservationCoefficient));
+
+            // Lerped fragility: resets to 1 when airborne, ramps toward curve target when grounded
+            if (lastSurface == SurfaceTypes.Air)
+            {
+                lerpedFragilityMultiplier = 1f;
+                wasAirborne = true;
+            }
+            else
+            {
+                if (wasAirborne)
+                {
+                    wasAirborne = false;
+                    
+                }
+                    
+
+                lerpedFragilityMultiplier = Mathf.Lerp(
+                    lerpedFragilityMultiplier,
+                    fragilityMultiplier,
+                    gameplaySettings.velocityUsageSettings.fragilityLerpSpeed * Time.fixedDeltaTime);
+            }
+
             float baseSpendRate;
             float surfaceMultiplier = 1f;
             
@@ -275,14 +305,14 @@ namespace GameSystems.SlingShot
                 surfaceMultiplier += uphillMultiplier;
             }
             
-            // Combine all multipliers: surface + fragility
-            float finalSpendRate = (baseSpendRate + surfaceMultiplier) * fragilityMultiplier;
+            // Combine all multipliers: surface + lerped fragility
+            float finalSpendRate = (baseSpendRate + surfaceMultiplier) * lerpedFragilityMultiplier;
             currentspentamount = finalSpendRate;
             spendAmount = finalSpendRate * Time.fixedDeltaTime;
             velocityCapacity = Mathf.Max(0, velocityCapacity - spendAmount);
             
             // Debug visualization of fragility
-            if (velocityRatio < 0.5f && fragilityMultiplier > 2f)
+            if (velocityRatio < 0.5f && lerpedFragilityMultiplier > 2f)
             {
                 //UpdateState($"Fragile! Ratio: {velocityRatio:P0} | Mult: {fragilityMultiplier:F1}x");
             }
