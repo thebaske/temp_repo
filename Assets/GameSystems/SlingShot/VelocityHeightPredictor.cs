@@ -238,7 +238,7 @@ namespace GameSystems.SlingShot
             {
                 SetVelocityCapacity(myProjectile.GetProjectileVelocity()); 
             }
-            if (velocityCapacity <= 0 || myProjectile.GetLaunchForceMagnitude <= 0) return;
+            if (velocityCapacity <= 0 || myProjectile.GetLaunchForceMagnitude <= 0 || myProjectile.IsBoosting) return;
             
             // Calculate how much velocity we have left relative to launch speed
             float velocityRatio =
