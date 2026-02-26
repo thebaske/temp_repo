@@ -105,6 +105,17 @@ namespace GameSystems.SlingShot
      /// </summary>
      private void ApplyPitchPhysics()
      {
+         if (myProjectile.IsBoosting)
+         {
+             // Clear stall so player isn't stall-locked after boost ends
+             if (isStalling) isStalling = false;
+             // Reset pitch state so drive force aims straight during boost
+             currentPitchAngle = 0f;
+             IsActivelyPitching = false;
+             myProjectile.VerticalVector = 0f;
+             gainedVelocity = 0f;
+             return;
+         }
          var settings = gameplaySettings.velocityUsageSettings;
          float joystickY = OnScreenFloatingJoystick.JoystickValue.y;
          float launchMag = myProjectile.GetLaunchForceMagnitude;

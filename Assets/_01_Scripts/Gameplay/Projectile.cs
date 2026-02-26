@@ -501,8 +501,14 @@ namespace _01_Scripts.Gameplay
             // =========================================================
             AirborneHandler(grounded, timeUplift);
 
-            // Clamp velocity
-            if (!deathSlowdownStarted)
+            // Clamp velocity — during boost allow capacity + boost percentage overhead
+            if (IsBoosting)
+            {
+                float boostCap = velocityHeightPredictor.VelocityCapacity();
+                boostCap += boostCap * projectileController.GetVelocityBoostPercentage();
+                _rb.velocity = Vector3.ClampMagnitude(_rb.velocity, boostCap);
+            }
+            else if (!deathSlowdownStarted)
             {
                 float velocityCapacity = velocityHeightPredictor.VelocityCapacity();
                 if (!grounded && velocityCapacity < projectileController.GetMinAirSpeed())
