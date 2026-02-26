@@ -136,10 +136,12 @@ namespace GameSystems.SlingShot
          // Deadzone check
          bool pitching = Mathf.Abs(joystickY) > settings.pitchDeadzone;
 
-         // --- STALL LOCK ---
-         // While stalling, ignore nose-up input (behave as "no input").
-         // Stall clears when the player releases the joystick OR pushes nose down (dive),
-         // since diving is the natural recovery action.
+         // Capacity ratio — used for pitch-up limiting and stall
+         float capacityRatio = launchMag > 0 ? velocityCapacity / launchMag : 0f;
+
+         // --- STALL HANDLING ---
+         // During stall, override input to a nose-down dive so the dino naturally
+         // recovers speed by trading height. Stall clears when joystick is released.
          if (isStalling)
          {
              bool stillHoldingNoseUp = joystickY < -settings.pitchDeadzone;
@@ -150,47 +152,43 @@ namespace GameSystems.SlingShot
              }
              else
              {
-                 // Still holding nose up → act as no-input (same as letting go)
-                 IsActivelyPitching = false;
-                 currentPitchAngle = Mathf.Lerp(currentPitchAngle, 0f, settings.pitchReturnSpeed * Time.fixedDeltaTime);
-                 myProjectile.VerticalVector = 0f;
-                 gainedVelocity = 0f;
-                 TrackValue.TrackDynamic("PitchState", $"STALL(locked) cap:{velocityCapacity:F0}");
-                 return;
+                 // Override: treat as full dive so model pitches down and recovers
+                 joystickY = 1f;
+                 pitching = true;
+             }
+         }
+         else
+         {
+             // Enter stall: depleted capacity AND actively holding nose up
+             bool holdingNoseUp = joystickY < -settings.pitchDeadzone;
+             if (capacityRatio < settings.stallThreshold && holdingNoseUp)
+             {
+                 isStalling = true;
+                 // Override to dive immediately
+                 joystickY = 1f;
+                 pitching = true;
+                 TrackValue.TrackDynamic("PitchState", $"STALL(enter) cap:{velocityCapacity:F0}");
              }
          }
 
          IsActivelyPitching = pitching;
 
+         // Limit nose-up angle based on remaining capacity: full angle when far from stall,
+         // fades to 0 as capacity approaches stallThreshold so the dino levels out before stalling.
+         float pitchUpAllowance = Mathf.Clamp01((capacityRatio - settings.stallThreshold) / settings.pitchAngleFadeRange);
+         float effectiveMaxPitchAngle = settings.maxPitchAngle * pitchUpAllowance;
+
          // Map joystick directly to pitch angle (forces already correct in ProjectileDriver)
-         // Joystick Y=-1 → nose up (climb, capped by maxPitchAngle)
+         // Joystick Y=-1 → nose up (climb, capped by effectiveMaxPitchAngle)
          // Joystick Y=+1 → nose down (dive, capped by maxDiveAngle)
-         float maxAngle = pitching ? (joystickY < 0f ? settings.maxPitchAngle : settings.maxDiveAngle) : settings.maxPitchAngle;
+         float maxAngle = pitching ? (joystickY < 0f ? effectiveMaxPitchAngle : settings.maxDiveAngle) : effectiveMaxPitchAngle;
          float targetPitch = pitching ? joystickY * maxAngle : 0f;
          float lerpSpeed = pitching ? (joystickY < 0f ? settings.pitchUpSpeed : settings.diveSpeed) : settings.pitchReturnSpeed;
          currentPitchAngle = Mathf.Lerp(currentPitchAngle, targetPitch, lerpSpeed * Time.fixedDeltaTime);
 
          // Pitch intensity normalized 0-1 for curve evaluation (use the correct max for current direction)
-         float activeMax = currentPitchAngle < 0f ? settings.maxPitchAngle : settings.maxDiveAngle;
+         float activeMax = currentPitchAngle < 0f ? Mathf.Max(0.01f, effectiveMaxPitchAngle) : settings.maxDiveAngle;
          float pitchIntensity = Mathf.Abs(currentPitchAngle) / activeMax;
-
-         // Capacity ratio for stall check
-         float capacityRatio = launchMag > 0 ? velocityCapacity / launchMag : 0f;
-
-         // Enter stall: depleted capacity AND actively holding nose up.
-         // Uses raw joystick input (not lerped pitch) so the transition is immediate.
-         bool holdingNoseUp = joystickY < -settings.pitchDeadzone;
-         if (capacityRatio < settings.stallThreshold && holdingNoseUp)
-         {
-             isStalling = true;
-             // Immediately switch to no-input behavior — let airborne handler own vertical
-             IsActivelyPitching = false;
-             currentPitchAngle = Mathf.Lerp(currentPitchAngle, 0f, settings.pitchReturnSpeed * Time.fixedDeltaTime);
-             myProjectile.VerticalVector = 0f;
-             gainedVelocity = 0f;
-             TrackValue.TrackDynamic("PitchState", $"STALL(enter) cap:{velocityCapacity:F0}");
-             return;
-         }
 
          // Normal pitch handling (including right after exiting stall by releasing input)
          if (currentPitchAngle < 0f) // Nose up — drain capacity
