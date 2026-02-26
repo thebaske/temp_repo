@@ -135,10 +135,10 @@ MonoBehaviour:
     geyserBoostAngle: {x: 0, y: 500}
     velocityCapacityAdd: 0.25
     minimumAirSpeed: 185
-    EnableDebug: 1
-    d_SlingShot: 20
-    d_Glider: 20
-    d_board: 20
+    EnableDebug: 0
+    d_SlingShot: 5
+    d_Glider: 5
+    d_board: 5
   velocityUsageSettings:
     maxSlopeAngle: 45
     downhillBoostPercent: 0.1
@@ -202,6 +202,7 @@ MonoBehaviour:
     stallDropForce: 0
     stallDriveMultiplier: 0.05
     pitchDeadzone: 0.1
+    pitchAngleFadeRange: 0.3
     velocityPreservationCurve:
       serializedVersion: 2
       m_Curve:
