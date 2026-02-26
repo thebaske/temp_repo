@@ -141,15 +141,15 @@ MonoBehaviour:
     d_board: 20
   velocityUsageSettings:
     maxSlopeAngle: 45
-    downhillBoostPercent: 0.5
-    uphillPenaltyPercent: 0.1
-    maxPitchAngle: 7
+    downhillBoostPercent: 0.1
+    uphillPenaltyPercent: 0.5
+    maxPitchAngle: 15
     maxDiveAngle: 35
     pitchUpSpeed: 2
     diveSpeed: 2
     pitchReturnSpeed: 0.05
-    pitchDrainRate: 15
-    pitchRecoveryRate: 10
+    pitchDrainRate: 75
+    pitchRecoveryRate: 100
     pitchDrainCurve:
       serializedVersion: 2
       m_Curve:
@@ -180,18 +180,18 @@ MonoBehaviour:
       - serializedVersion: 3
         time: 0
         value: 0
-        inSlope: 2
-        outSlope: 2
-        tangentMode: 0
+        inSlope: 1
+        outSlope: 1
+        tangentMode: 34
         weightedMode: 0
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
         time: 1
         value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
+        inSlope: 1
+        outSlope: 1
+        tangentMode: 34
         weightedMode: 0
         inWeight: 0
         outWeight: 0
@@ -226,6 +226,7 @@ MonoBehaviour:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
+    fragilityLerpSpeed: 2
   rewardSettings:
     rewardPerMeter: 1
     levelEndGemReward: 10
