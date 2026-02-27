@@ -1,6 +1,8 @@
 using System;
 using _01_Scripts.Managers;
+using BasicTools.InjectorMaster;
 using DG.Tweening;
+using GameSystems;
 using UnityEngine;
 
 namespace _01_Scripts.Gameplay
@@ -33,6 +35,12 @@ namespace _01_Scripts.Gameplay
             Projectile.Instance.OnCrashed += OnCrashed;
 
             _boosterUpgradeReference = (BoosterUpgrade)UpgradesFetcher.Instance.FetchUpgrade(UpgradeTypes.Booster);
+            InjectorMaster.GetDependency<PlayFlowManagement>(InjectPlayFlow);
+        }
+        private PlayFlowManagement playFlow;
+        private void InjectPlayFlow(PlayFlowManagement pfm)
+        {
+            playFlow = pfm;
         }
 
         private void OnDisable()

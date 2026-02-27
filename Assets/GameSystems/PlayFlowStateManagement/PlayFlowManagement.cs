@@ -13,10 +13,22 @@ namespace GameSystems
         Play    = 1 << 2,
         Finish  = 1 << 3
     }
+    [Flags]
+    public enum PlayerState
+    {
+        Surfing    = 0,
+        Flying     = 1 << 0,
+        AirBorne   = 1 << 1,
+        Launching  = 1 << 2,
+        Crashed    = 1 << 3,
+        Passive    = 1 << 4
+    }
     public class PlayFlowManagement : MonoBehaviour
     {
         public Action<PlayState> OnPlayStateChanged;
         [SerializeField] private PlayState currentCurrentPlayState;
+        public Action<PlayerState> OnPlayerStateChanged;
+        [SerializeField] private PlayerState currentPlayerState;
 
         public PlayState CurrentPlayState => currentCurrentPlayState;
 
@@ -51,6 +63,17 @@ namespace GameSystems
         {
             currentCurrentPlayState = PlayState.Finish;
             OnPlayStateChanged?.Invoke(currentCurrentPlayState);
+        }
+
+        public PlayerState GetPlayerState() => currentPlayerState;
+
+        public void SetPlayerState(PlayerState state)
+        {
+            if (state != currentPlayerState)
+            {
+                currentPlayerState = state;
+                OnPlayerStateChanged?.Invoke(currentPlayerState);
+            }
         }
     }
 }

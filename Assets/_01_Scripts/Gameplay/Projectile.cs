@@ -5,6 +5,7 @@ using BasicCore.Helpers.TrackValue;
 using BasicTools;
 using BasicTools.InjectorMaster;
 using DG.Tweening;
+using GameSystems;
 using GameSystems.SlingShot;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -102,7 +103,7 @@ namespace _01_Scripts.Gameplay
 
         public static Projectile Instance { get; private set; }
         [SerializeField] private float additionalCapacity;
-
+        
         public float GetVelocityCapacity()
         {
             return velocityHeightPredictor.VelocityCapacity();
@@ -115,8 +116,13 @@ namespace _01_Scripts.Gameplay
             _inputManager = InputManager.Instance;
             _rb = GetComponent<Rigidbody>();
             InjectorMaster.CreateDependency(this);
+            InjectorMaster.GetDependency<PlayFlowManagement>(InjectPlayFlow);
         }
-
+        private PlayFlowManagement playFlow;
+        private void InjectPlayFlow(PlayFlowManagement pfm)
+        {
+            playFlow = pfm;
+        }
         private void Start()
         {
             SetToKinematic(true);
@@ -408,83 +414,31 @@ namespace _01_Scripts.Gameplay
             // Velocity is already clamped to capacity, which naturally limits speed when stalling.
             float driveMagnitude = _launchForceMagnitude;
 
-            if (useLateralSteering)
+            // 1. Base Forward (Locked to current velocity)
+            Vector3 baseForward = _rb.velocity;
+            baseForward.y = 0f;
+            if (baseForward.sqrMagnitude > 0.001f) baseForward.Normalize();
+            else baseForward = transform.forward;
+
+            // 2. Lateral Force (Side Push)
+            if (_controlTaken && Mathf.Abs(HorizontalInput) > 0.01f)
             {
-                // =========================================================
-                // METHOD 1: LATERAL FORCE STEER (Side Push)
-                // =========================================================
-
-                // 1. Base Forward (Locked to current velocity)
-                Vector3 baseForward = _rb.velocity;
-                baseForward.y = 0f;
-                if (baseForward.sqrMagnitude > 0.001f) baseForward.Normalize();
-                else baseForward = transform.forward;
-
-                // 2. Lateral Force (Side Push)
-                if (_controlTaken && Mathf.Abs(HorizontalInput) > 0.01f)
-                {
-                    float sideForceMagnitude = HorizontalInput * Mathf.Abs(_rb.velocity.z) * moveHorizontalStrength;
-                    Vector3 sideForce = new Vector3(sideForceMagnitude, 0f, 0f);
-                    _rb.AddForce(sideForce, ForceMode.Acceleration);
-                }
-
-                // 3. Forward Drive — rotated by pitch angle when airborne
-                Vector3 driveDirection = baseForward;
-                if (!groundRaycaster.IsGrounded && Mathf.Abs(pitchAngle) > 1f)
-                {
-                    // Rotate drive direction by pitch: positive pitch = nose up
-                    Vector3 pitchAxis = Vector3.Cross(baseForward, Vector3.up).normalized;
-                    driveDirection = Quaternion.AngleAxis(-pitchAngle, pitchAxis) * baseForward;
-                }
-
-                driveForce = driveDirection * driveMagnitude;
-                _rb.AddForce(driveForce, ForceMode.Acceleration);
+                float sideForceMagnitude = HorizontalInput * Mathf.Abs(_rb.velocity.z) * moveHorizontalStrength;
+                Vector3 sideForce = new Vector3(sideForceMagnitude, 0f, 0f);
+                _rb.AddForce(sideForce, ForceMode.Acceleration);
             }
-            else
+
+            // 3. Forward Drive — rotated by pitch angle when airborne
+            Vector3 driveDirection = baseForward;
+            if (!groundRaycaster.IsGrounded && Mathf.Abs(pitchAngle) > 1f)
             {
-                // =========================================================
-                // METHOD 2: PERFECT ROTATIONAL STEER (Velocity Rotation)
-                // =========================================================
-
-                // 1. Get Base Forward direction (From current velocity)
-                Vector3 baseForward = _rb.velocity;
-                baseForward.y = 0f;
-                if (baseForward.sqrMagnitude > 0.001f)
-                    baseForward.Normalize();
-                else
-                    baseForward = transform.forward;
-
-                // 2. Handle horizontal Steering
-                float rotationOffset = 0f;
-
-                if (_controlTaken)
-                {
-                    float targetSteeringAngle = HorizontalInput * 30f;
-                    _currentSteeringAngle = Mathf.Lerp(_currentSteeringAngle, targetSteeringAngle,
-                        rotationReturnSpeed * Time.fixedDeltaTime);
-                    rotationOffset = _currentSteeringAngle;
-                }
-                else
-                {
-                    _currentSteeringAngle = 0f;
-                    rotationOffset = 0f;
-                }
-
-                // 3. Calculate Drive Direction (yaw first, then pitch)
-                Vector3 horizontalDirection = Quaternion.Euler(0f, rotationOffset, 0f) * baseForward;
-
-                Vector3 driveDirection = horizontalDirection;
-                if (!groundRaycaster.IsGrounded && Mathf.Abs(pitchAngle) > 1f)
-                {
-                    // Rotate drive direction by pitch: positive pitch = nose up
-                    Vector3 pitchAxis = Vector3.Cross(horizontalDirection, Vector3.up).normalized;
-                    driveDirection = Quaternion.AngleAxis(-pitchAngle, pitchAxis) * horizontalDirection;
-                }
-
-                // 4. Apply Forward Force
-                driveForce = driveDirection * driveMagnitude;
-                _rb.AddForce(driveForce, ForceMode.Acceleration);
+                // Rotate drive direction by pitch: positive pitch = nose up
+                Vector3 pitchAxis = Vector3.Cross(baseForward, Vector3.up).normalized;
+                driveDirection = Quaternion.AngleAxis(-pitchAngle, pitchAxis) * baseForward;
             }
+
+            driveForce = driveDirection * driveMagnitude;
+            _rb.AddForce(driveForce, ForceMode.Acceleration);
 
             // --- COMMON FORCE APPLICATION ---
 

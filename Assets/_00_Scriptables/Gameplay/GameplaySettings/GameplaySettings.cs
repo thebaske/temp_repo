@@ -26,6 +26,7 @@ namespace _00_Scriptables.Gameplay.GameplaySettings
         
         [FoldoutGroup("Ages")] public List<AgeTextsData> ages;
         [FoldoutGroup("Other")] public OtherSetting otherSetting;
+        public bool UseGlideDistance = false;
 
         [Serializable]
         public class OtherSetting
