@@ -45,11 +45,7 @@ namespace GameSystems.Cheats
         {
             settings.projectileSettings.EnableDebug = value;
         }
-
-        public void UseJoystick(bool joystick)
-        {
-            settings.UseJoystickNavigation = joystick;
-        }
+        
         public void AddGems()
         {
             bank.AddGems(20);

@@ -47,7 +47,7 @@ namespace _01_Scripts.Managers
             GameManager.Instance.PrepareForLaunch();
             backButton.SetActive(false);
 
-            float delay = _gameplaySettings.generalDelaysAndIntervals.launchOnboardLoadingScreenHideDelay;
+            float delay = _gameplaySettings.generalGameplaySettings.launchOnboardLoadingScreenHideDelay;
 
             DOVirtual.DelayedCall(delay, () =>
             {

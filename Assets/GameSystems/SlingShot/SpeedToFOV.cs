@@ -1,28 +1,41 @@
 using System;
+using _00_Scriptables.Gameplay.GameplaySettings;
 using _01_Scripts.Gameplay;
-using BasicCore.Helpers.TrackValue;
+using _01_Scripts.Managers;
+using BasicTools.InjectorMaster;
 using Cinemachine;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace GameSystems.SlingShot
 {
     public class SpeedToFOV : MonoBehaviour
     {
         [SerializeField] private CinemachineVirtualCamera cmv_FlyCam;
-        [SerializeField] private Projectile _rb;
-        [SerializeField] private Vector2 minMaxFov;
-        [SerializeField] private float boostFovChangeSpeed;
-        [SerializeField] private float unBoostFovChangeSpeed;
+
+        private Projectile _projectile;
+        private GameplaySettings.GeneralGameplaySettings _generalGameplaySettings;
+        private Vector2 _minMaxFov;
+        private float _boostFovChangeSpeed;
+        private float _unBoostFovChangeSpeed;
+        
+        private void Start()
+        {
+            InjectorMaster.GetDependency<Projectile>(projectile => _projectile = projectile);
+            InjectorMaster.GetDependency<GameplaySettingsProvider>(provider => _generalGameplaySettings = provider.gameplaySettings.generalGameplaySettings);
+            _minMaxFov = _generalGameplaySettings.speedFovMinMaxFov;
+            _boostFovChangeSpeed = _generalGameplaySettings.speedFovBoostChangeSpeed;
+            _unBoostFovChangeSpeed = _generalGameplaySettings.speedFovUnBoostChangeSpeed;
+        }
+
         private void Update()
         {
-            if (_rb.IsBoosting)
+            if (_projectile.IsBoosting)
             {
-                cmv_FlyCam.m_Lens.FieldOfView = Mathf.Lerp(cmv_FlyCam.m_Lens.FieldOfView, minMaxFov.y, boostFovChangeSpeed * Time.deltaTime);
+                cmv_FlyCam.m_Lens.FieldOfView = Mathf.Lerp(cmv_FlyCam.m_Lens.FieldOfView, _minMaxFov.y, _boostFovChangeSpeed * Time.deltaTime);
             }
-            else if (cmv_FlyCam.m_Lens.FieldOfView > minMaxFov.x)
+            else if (cmv_FlyCam.m_Lens.FieldOfView > _minMaxFov.x)
             {
-                cmv_FlyCam.m_Lens.FieldOfView = Mathf.Lerp(cmv_FlyCam.m_Lens.FieldOfView, minMaxFov.x, unBoostFovChangeSpeed * Time.deltaTime);
+                cmv_FlyCam.m_Lens.FieldOfView = Mathf.Lerp(cmv_FlyCam.m_Lens.FieldOfView, _minMaxFov.x, _unBoostFovChangeSpeed * Time.deltaTime);
             }
             
         }

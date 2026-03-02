@@ -91,10 +91,7 @@ namespace GameSystems.SlingShot
             if (!myProjectile.IsLaunched || myProjectile.HasCrashed) return;
             SpendVelocityCapacity();
             ApplySlopeVelocityBonus();
-            if (gameplaySettings.UseJoystickNavigation)
-            {
-                ApplyPitchPhysics();
-            }
+            ApplyPitchPhysics();
         }
 
      /// <summary>

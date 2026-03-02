@@ -12,7 +12,7 @@ namespace _01_Scripts.Gameplay
         [Header("References")]
         [SerializeField] private GroundRaycaster groundRaycaster;
         
-        private GameplaySettings.GeneralDelaysAndIntervals _generalDelaysAndIntervals;
+        private GameplaySettings.GeneralGameplaySettings _generalGameplaySettings;
         private Coroutine _sandHapticCoroutine;
         
         private void Start()
@@ -25,7 +25,7 @@ namespace _01_Scripts.Gameplay
 
         private void InjectGameplaySettings(GameplaySettingsProvider gameplaySettingsProvider)
         {
-            _generalDelaysAndIntervals = gameplaySettingsProvider.gameplaySettings.generalDelaysAndIntervals;
+            _generalGameplaySettings = gameplaySettingsProvider.gameplaySettings.generalGameplaySettings;
         }
 
         private void OnDisable()
@@ -83,7 +83,7 @@ namespace _01_Scripts.Gameplay
             while (true)
             {
                 HapticCaller.Instance.PlayLightHaptic();
-                yield return new WaitForSeconds(_generalDelaysAndIntervals.sandHapticPlayInterval);
+                yield return new WaitForSeconds(_generalGameplaySettings.sandHapticPlayInterval);
             }
         }
     }

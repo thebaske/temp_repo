@@ -99,16 +99,11 @@ namespace _01_Scripts.Gameplay
                 targetPitchX = 0;
                 lerpSpeedX = leanReturnSpeedXaxis * 15f;
             }
-            else if (settings.UseJoystickNavigation)
+            else
             {
                 bool hasPitchInput = Mathf.Abs(OnScreenFloatingJoystick.JoystickValue.y) > 0.01f;
                 lerpSpeedX = hasPitchInput ? leanSmoothingXaxis : leanReturnSpeedXaxis;
                 targetPitchX = BTools.RemapValues(-1, 1, -minMaxPitch, minMaxPitch, OnScreenFloatingJoystick.JoystickValue.y);
-            }
-            else
-            {
-                targetPitchX = 0;
-                lerpSpeedX = leanReturnSpeedXaxis;
             }
 
             // 3. Smooth components independently

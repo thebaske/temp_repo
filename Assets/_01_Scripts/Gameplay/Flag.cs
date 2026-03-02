@@ -7,9 +7,6 @@ namespace _01_Scripts.Gameplay
 {
     public class Flag : MonoBehaviour, ISaveData
     {
-        [Header("Flag Settings")]
-        [SerializeField] private Vector3 flagOffset = Vector3.zero;
-
         private Vector3 _lastSavedPos;
 
         private void Awake()
@@ -32,7 +29,7 @@ namespace _01_Scripts.Gameplay
         
         public void RaiseFlag()
         {
-            Vector3 flagPos = Projectile.Instance.GetRagdollRoot().position + flagOffset;
+            Vector3 flagPos = Projectile.Instance.GetRagdollRoot().position;
             transform.position = flagPos;
             _lastSavedPos = flagPos;
             

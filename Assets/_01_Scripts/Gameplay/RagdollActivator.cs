@@ -26,7 +26,7 @@ namespace _01_Scripts.Gameplay
             
             SetRagdollState(false);
             
-            InjectorMaster.GetDependency<GameplaySettingsProvider>(provider => _ragdollLaunchForce = provider.gameplaySettings.generalDelaysAndIntervals.ragdollLaunchForce);
+            InjectorMaster.GetDependency<GameplaySettingsProvider>(provider => _ragdollLaunchForce = provider.gameplaySettings.generalGameplaySettings.ragdollLaunchForce);
         }
         
         public void ActivateRagdoll()

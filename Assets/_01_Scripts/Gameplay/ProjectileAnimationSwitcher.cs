@@ -9,23 +9,27 @@ namespace _01_Scripts.Gameplay
 {
     public class ProjectileAnimationSwitcher : MonoBehaviour
     {
-        private static readonly int ShouldClose = Animator.StringToHash("ShouldClose");
-        private static readonly int UseGliding = Animator.StringToHash("UseGliding");
-        private static readonly int StopIdle = Animator.StringToHash("StopIdle");
-
-        private const float LaunchAnimationDelay = 1f;
-
         [Header("References")]
         [SerializeField] private Animator characterAnimator;
         [SerializeField] private Animator boardAnimator;
-        [SerializeField] private Animator gliderAnimator;
-        [SerializeField] private Animator boosterAnimator;
+        private Animator _gliderAnimator;
+        private Animator _boosterAnimator;
 
+        // Private
         private bool _useAnimationSwitcher;
         private bool? _isGliding;
         private BoosterUpgrade _boosterUpgradeReference;
         private PlayerState _currentPlayerState;
+        private PlayFlowManagement _playFlow;
 
+        private const float LaunchAnimationDelay = 1f;
+        
+        private static readonly int ShouldClose = Animator.StringToHash("ShouldClose");
+        private static readonly int UseGliding = Animator.StringToHash("UseGliding");
+        private static readonly int StopIdle = Animator.StringToHash("StopIdle");
+        private static readonly int GliderFlyHash = Animator.StringToHash("glider_fly");
+        private static readonly int GliderOppeningHash = Animator.StringToHash("glider_open_up");
+        
         private void Start()
         {
             Projectile.Instance.OnLaunched += OnLaunched;
@@ -34,11 +38,11 @@ namespace _01_Scripts.Gameplay
             _boosterUpgradeReference = (BoosterUpgrade)UpgradesFetcher.Instance.FetchUpgrade(UpgradeTypes.Booster);
             InjectorMaster.GetDependency<PlayFlowManagement>(InjectPlayFlow);
         }
-        private PlayFlowManagement playFlow;
+        
         private void InjectPlayFlow(PlayFlowManagement pfm)
         {
-            playFlow = pfm;
-            playFlow.OnPlayerStateChanged += OnPlayerStateChanged;
+            _playFlow = pfm;
+            _playFlow.OnPlayerStateChanged += OnPlayerStateChanged;
         }
 
         private void OnPlayerStateChanged(PlayerState state)
@@ -50,15 +54,15 @@ namespace _01_Scripts.Gameplay
         {
             Projectile.Instance.OnLaunched -= OnLaunched;
             Projectile.Instance.OnCrashed -= OnCrashed;
-            if (playFlow != null)
-                playFlow.OnPlayerStateChanged -= OnPlayerStateChanged;
+            if (_playFlow != null)
+                _playFlow.OnPlayerStateChanged -= OnPlayerStateChanged;
         }
 
         private void OnLaunched()
         {
             characterAnimator.SetTrigger(StopIdle);
             boardAnimator.SetTrigger(StopIdle);
-            gliderAnimator.SetTrigger(StopIdle);
+            _gliderAnimator.SetTrigger(StopIdle);
 
             ApplyAnimationStates(true);
             DOVirtual.DelayedCall(LaunchAnimationDelay, () =>
@@ -78,7 +82,6 @@ namespace _01_Scripts.Gameplay
             UpdateAnimationStates();
         }
 
-        private bool upliftSent = false;
         private void UpdateAnimationStates()
         {
             if (!_useAnimationSwitcher) return;
@@ -94,31 +97,13 @@ namespace _01_Scripts.Gameplay
 
             _isGliding = shouldGlide;
             ApplyAnimationStates(shouldGlide);
-            UpdateUpliftSent(shouldGlide);
         }
-
-        private void UpdateUpliftSent(bool shouldGlide)
-        {
-            if (shouldGlide && !upliftSent)
-            {
-                upliftSent = true;
-                Projectile.Instance.UpliftCoroutine();
-            }
-
-            if (!shouldGlide)
-            {
-                upliftSent = false;
-            }
-        }
-
-        private readonly int GLIDER_FLY_HASH = Animator.StringToHash("glider_fly");
-        private readonly int GLIDER_OPPENING_HASH = Animator.StringToHash("glider_open_up");
 
         public bool IsGliderAnimationFinished()
         {
-            AnimatorStateInfo stateInfo = gliderAnimator.GetCurrentAnimatorStateInfo(0);
+            AnimatorStateInfo stateInfo = _gliderAnimator.GetCurrentAnimatorStateInfo(0);
 
-            if (stateInfo.shortNameHash == GLIDER_FLY_HASH || stateInfo.shortNameHash == GLIDER_OPPENING_HASH)
+            if (stateInfo.shortNameHash == GliderFlyHash || stateInfo.shortNameHash == GliderOppeningHash)
             {
                 return true;
             }
@@ -129,17 +114,17 @@ namespace _01_Scripts.Gameplay
         {
             // When gliding: Glider is open (ShouldClose: false), Boost is open - Only if Unlocked - (ShouldClose: false), Board is closed (ShouldClose: true)
             // When sliding: Glider is closed (ShouldClose: true), Boost is closed - Only if Unlocked - (ShouldClose: true), Board is open (ShouldClose: false)
-            gliderAnimator.SetBool(ShouldClose, !isGliding);
+            _gliderAnimator.SetBool(ShouldClose, !isGliding);
 
-            if (boosterAnimator != null)
-                boosterAnimator.SetBool(ShouldClose, !isGliding);
+            if (_boosterAnimator != null)
+                _boosterAnimator.SetBool(ShouldClose, !isGliding);
 
             boardAnimator.SetBool(ShouldClose, isGliding);
             characterAnimator.SetBool(UseGliding, isGliding);
         }
 
-        public void SetGliderAnimator(Animator animator) => gliderAnimator = animator;
+        public void SetGliderAnimator(Animator animator) => _gliderAnimator = animator;
 
-        public void SetBoosterAnimator(Animator animator) => boosterAnimator = animator;
+        public void SetBoosterAnimator(Animator animator) => _boosterAnimator = animator;
     }
 }

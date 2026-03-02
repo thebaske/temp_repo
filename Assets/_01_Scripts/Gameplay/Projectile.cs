@@ -652,7 +652,6 @@ namespace _01_Scripts.Gameplay
         public void ApplyOutsideForce(Vector3 force, ForceMode forceMode = ForceMode.Impulse)
         {
             _rb.AddForce(force, forceMode);
-            UpliftCoroutine();
         }
 
         public void ApplyOutsideTimedForce(Vector3 force, float duration, ForceMode forceMode = ForceMode.Acceleration,
@@ -722,13 +721,6 @@ namespace _01_Scripts.Gameplay
             GetModelVisual().localRotation = Quaternion.identity;
         }
 
-        private bool uplifting = false;
-
-        public void UpliftCoroutine()
-        {
-            return;
-        }
-
         public void SetToPassiveMode()
         {
             _usePassiveMode = true;
@@ -736,33 +728,6 @@ namespace _01_Scripts.Gameplay
             _passiveMovementVelocity = _rb.velocity;
             _passiveMovementVelocity.y = 0f;
             playFlow.SetPlayerState(PlayerState.Passive);
-        }
-
-        private IEnumerator UpliftRoutine()
-        {
-            Vector3 initialVelocity = _rb.velocity;
-            float initialMagnitude = initialVelocity.magnitude;
-
-            // Calculate target direction (15-20 degrees above horizon)
-            Vector3 targetDirection = Quaternion.Euler(-12f, 0f, 0f) * initialVelocity.normalized;
-
-            float duration = 2.5f;
-            float elapsed = 0f;
-
-            while (elapsed < duration)
-            {
-                elapsed += Time.fixedDeltaTime;
-                float t = elapsed / duration;
-
-                // Lerp direction
-
-                _rb.AddForce(Vector3.up * 680f, ForceMode.Force);
-                yield return new WaitForFixedUpdate();
-            }
-
-            uplifting = false;
-            // Ensure final velocity has correct magnitude and direction
-            //_rb.velocity = targetDirection * initialMagnitude;
         }
     }
 }

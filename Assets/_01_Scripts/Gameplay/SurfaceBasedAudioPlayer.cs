@@ -36,7 +36,7 @@ namespace _01_Scripts.Gameplay
             GameManager.Instance.OnLevelWon += OnLevelWon;
             
             InjectorMaster.GetDependency<GameplaySettingsProvider>(provider => 
-                _fadeSpeed = provider.gameplaySettings.generalDelaysAndIntervals.surfaceContactAudioFadeSpeed);
+                _fadeSpeed = provider.gameplaySettings.generalGameplaySettings.surfaceContactAudioFadeSpeed);
         }
 
         private void OnDisable()
