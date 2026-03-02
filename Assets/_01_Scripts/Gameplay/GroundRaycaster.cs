@@ -5,6 +5,7 @@ using UnityEngine;
 
 namespace _01_Scripts.Gameplay
 {
+    [DefaultExecutionOrder(-100)]
     public class GroundRaycaster : MonoBehaviour
     {
         [SerializeField] private bool grounded;
