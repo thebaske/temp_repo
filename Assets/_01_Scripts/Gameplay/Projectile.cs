@@ -456,7 +456,8 @@ namespace _01_Scripts.Gameplay
             //_rb.AddForce(CurrentMovementForce, ForceMode.Acceleration);
             isLaunching = _currentPlayerState == PlayerState.Launching;
             float timeUplift = projectileController.GetUpliftTime(isLaunching);
-            bool grounded = _currentPlayerState == PlayerState.Surfing;
+            bool grounded = _currentPlayerState == PlayerState.Surfing
+                         || (isLaunching && groundRaycaster.IsGrounded);
             // =========================================================
             //  AIRBORNE FORCES: Uplift / Straight / Drop
             // =========================================================
