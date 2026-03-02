@@ -438,7 +438,8 @@ namespace _01_Scripts.Gameplay
 
             // 3. Forward Drive — rotated by pitch angle when airborne
             Vector3 driveDirection = baseForward;
-            if (_currentPlayerState != PlayerState.Surfing && Mathf.Abs(pitchAngle) > 1f)
+            if ((_currentPlayerState == PlayerState.Flying || _currentPlayerState == PlayerState.Launching)
+                && Mathf.Abs(pitchAngle) > 1f)
             {
                 // Rotate drive direction by pitch: positive pitch = nose up
                 Vector3 pitchAxis = Vector3.Cross(baseForward, Vector3.up).normalized;
@@ -457,6 +458,7 @@ namespace _01_Scripts.Gameplay
             isLaunching = _currentPlayerState == PlayerState.Launching;
             float timeUplift = projectileController.GetUpliftTime(isLaunching);
             bool grounded = _currentPlayerState == PlayerState.Surfing
+                         || _currentPlayerState == PlayerState.AirBorne
                          || (isLaunching && groundRaycaster.IsGrounded);
             // =========================================================
             //  AIRBORNE FORCES: Uplift / Straight / Drop
@@ -497,6 +499,16 @@ namespace _01_Scripts.Gameplay
 
         private void AirborneHandler(bool grounded, float timeUplift)
         {
+            // AirBorne state: treated like Surfing but with level-0 drop force
+            if (_currentPlayerState == PlayerState.AirBorne)
+            {
+                gliderState = GliderState.Closed;
+                _closedGliderDropTimer = 0f;
+                straightFlightDuration = timeUplift;
+                _rb.AddForce(Vector3.down * projectileController.GetAirDropForceMax(), ForceMode.Acceleration);
+                return;
+            }
+
             // 1. GROUNDED RESET
             if (grounded)
             {
@@ -507,13 +519,6 @@ namespace _01_Scripts.Gameplay
             }
 
             if (IsBoosting && !isLaunching) return;
-
-            // AirBorne state: apply level-0 glider drop force for quick natural fall
-            if (_currentPlayerState == PlayerState.AirBorne)
-            {
-                _rb.AddForce(Vector3.down * projectileController.GetAirDropForceMax(), ForceMode.Acceleration);
-                return;
-            }
 
             // 2. PITCH SYSTEM OVERRIDE — when player is actively pitching,
             //    the pitch system in VelocityHeightPredictor owns vertical forces.

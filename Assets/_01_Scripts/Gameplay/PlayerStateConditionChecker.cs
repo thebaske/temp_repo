@@ -38,6 +38,7 @@ namespace _01_Scripts.Gameplay
 
         private bool _flyLatched;
         private bool _wasBoosting;
+        private bool _wasLaunching;
 
         private void Awake()
         {
@@ -64,10 +65,18 @@ namespace _01_Scripts.Gameplay
             if (isLaunching)
             {
                 _flyLatched = false;
+                _wasLaunching = true;
                 playFlow.SetPlayerState(PlayerState.Launching);
                 UpdateBoosting();
                 return;
             }
+
+            // Launch just ended while still airborne → latch into Flying
+            if (_wasLaunching && !groundRaycaster.IsGrounded)
+            {
+                _flyLatched = true;
+            }
+            _wasLaunching = false;
 
             // EXIT from flying: always IsGrounded
             if (groundRaycaster.IsGrounded)

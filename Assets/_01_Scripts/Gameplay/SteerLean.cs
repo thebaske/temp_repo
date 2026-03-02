@@ -1,7 +1,9 @@
 using System;
 using _00_Scriptables.Gameplay.GameplaySettings;
 using BasicTools;
+using BasicTools.InjectorMaster;
 using DG.Tweening;
+using GameSystems;
 using GameSystems.OnScreenJoystick;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -40,6 +42,8 @@ namespace _01_Scripts.Gameplay
         private Vector3 _boardBaseOffset;
 
         private Projectile _projectile;
+        private PlayFlowManagement _playFlow;
+        private PlayerState _currentPlayerState;
 
         private void Start()
         {
@@ -51,6 +55,11 @@ namespace _01_Scripts.Gameplay
 
             _projectile = Projectile.Instance;
             _projectile.OnCrashed += OnCrashed;
+            InjectorMaster.GetDependency<PlayFlowManagement>(pfm =>
+            {
+                _playFlow = pfm;
+                _playFlow.OnPlayerStateChanged += state => _currentPlayerState = state;
+            });
         }
 
         private void OnDisable()
@@ -85,7 +94,7 @@ namespace _01_Scripts.Gameplay
             float lerpSpeedZ = hasSteerInput ? leanSmoothingZaxis : leanReturnSpeedZaxis;
             float lerpSpeedX;
 
-            if (groundRaycaster.IsGrounded)
+            if (groundRaycaster.IsGrounded || _currentPlayerState == PlayerState.AirBorne)
             {
                 targetPitchX = 0;
                 lerpSpeedX = leanReturnSpeedXaxis * 15f;
