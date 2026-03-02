@@ -1,6 +1,8 @@
 using System;
 using BasicCore.Helpers.TrackValue;
 using BasicTools;
+using BasicTools.InjectorMaster;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace _01_Scripts.Gameplay
@@ -8,29 +10,40 @@ namespace _01_Scripts.Gameplay
     [DefaultExecutionOrder(-100)]
     public class GroundRaycaster : MonoBehaviour
     {
-        [SerializeField] private bool grounded;
-        [SerializeField] private float groundDistance;
+        [Header("Settings")]
         [SerializeField] private float groundCriteria;
-        
         [SerializeField] private LayerMask currentLayer;
         [SerializeField] private LayerMask waterLayer, groundLayer, airLayer;
-        [SerializeField] private float groundOffset = 2f;
-        public bool IsGrounded => grounded;
-        public float GroundDistance => groundDistance;
-        public SurfaceTypes Surface { get; private set; }
-        public LayerMask CurrentLayer => currentLayer;
-        
-        public Action<SurfaceTypes> OnSurfaceChanged;
-        
-        private Projectile _projectile;
+
         [Header("Slope settings")]
         [Tooltip("Slope detection distance")]
         public float slopeDetectionDistance = 3f;
-        private float currentSlopeAngle;
-        public float GetSlopeAngle => currentSlopeAngle;
+        
+        // Private
+        [ShowInInspector, ReadOnly] private bool _grounded;
+        [ShowInInspector, ReadOnly] private float _groundDistance;
+        private float _currentSlopeAngle;
+        private Projectile _projectile;
+        private const float RaycastSphereRadius = 0.6f;
+
+        // Public
+        public bool IsGrounded => _grounded;
+        public float GroundDistance => _groundDistance;
+        public LayerMask CurrentLayer => currentLayer;
+        public float GetSlopeAngle => _currentSlopeAngle;
+        public SurfaceTypes Surface { get; private set; }
+        
+        // Events
+        public Action<SurfaceTypes> OnSurfaceChanged;
+        
         private void Start()
         {
-            _projectile = Projectile.Instance;
+            InjectorMaster.GetDependency<Projectile>(InjectProjectile);
+        }
+
+        private void InjectProjectile(Projectile projectile)
+        {
+            _projectile = projectile;
         }
 
         private void FixedUpdate()
@@ -42,6 +55,7 @@ namespace _01_Scripts.Gameplay
                 CalculateSlope();
             }
         }
+        
         private void ChangeSurface()
         {
             if ((currentLayer.value & groundLayer.value) != 0)
@@ -70,29 +84,29 @@ namespace _01_Scripts.Gameplay
             }
         }
         
-        private bool GroundChecker()
+        private void GroundChecker()
         {
-            if (Physics.SphereCast(transform.position + new Vector3(0f, groundOffset, 0f), 0.6f, Vector3.down,out RaycastHit hitINfo, Mathf.Infinity))
+            if (Physics.SphereCast(transform.position, RaycastSphereRadius, Vector3.down, out RaycastHit hitINfo, Mathf.Infinity))
             {
-                groundDistance = transform.position.y - hitINfo.point.y;
-                if (groundDistance >= groundCriteria)
+                _groundDistance = transform.position.y - hitINfo.point.y;
+                if (_groundDistance >= groundCriteria)
                 {
-                    grounded = false;
+                    _grounded = false;
                     currentLayer = airLayer;
                 }
                 else
                 {
-                    grounded = true;
+                    _grounded = true;
                     currentLayer = BTools.GetLayerMask(hitINfo.transform.gameObject.layer);
                 }
             }
             else
             {
-                grounded = false;
+                _grounded = false;
                 currentLayer = airLayer;
             }
-            return grounded;
         }
+        
         /// <summary>
         /// Calculates the slope angle based on terrain ahead
         /// </summary>
@@ -100,7 +114,7 @@ namespace _01_Scripts.Gameplay
         {
             if (!IsGrounded) 
             {
-                currentSlopeAngle = 0f;
+                _currentSlopeAngle = 0f;
                 return;
             }
             Vector3 flatDir = new Vector3(_projectile.ProjectileVelocity.x, 0, _projectile.ProjectileVelocity.z).normalized;
@@ -113,11 +127,45 @@ namespace _01_Scripts.Gameplay
             if (currentGrounded && aheadGrounded)
             {
                 Vector3 slopeVec = (aheadHit.point - currentHit.point).normalized;
-                currentSlopeAngle = Vector3.SignedAngle(flatDir, slopeVec, transform.right);
+                _currentSlopeAngle = Vector3.SignedAngle(flatDir, slopeVec, transform.right);
             }
             else
             {
-                currentSlopeAngle = 0f;
+                _currentSlopeAngle = 0f;
+            }
+        }
+        
+        private float gizmoMaxDistance = 10f;
+        
+        private void OnDrawGizmosSelected()
+        {
+            Gizmos.color = Color.yellow;
+
+            Vector3 origin = transform.position;
+            Vector3 direction = Vector3.down;
+
+            // Draw start sphere
+            Gizmos.DrawWireSphere(origin, RaycastSphereRadius);
+
+            // Draw cast line (limited distance for editor clarity)
+            Gizmos.DrawLine(origin, origin + direction * gizmoMaxDistance);
+
+            // Draw end sphere (visualizing sweep volume)
+            Gizmos.DrawWireSphere(origin + direction * gizmoMaxDistance, RaycastSphereRadius);
+
+            // Visualize groundCriteria threshold
+            Gizmos.color = Color.cyan;
+            Gizmos.DrawLine(origin, origin - Vector3.up * groundCriteria);
+
+            // If playing, draw hit info
+            if (Application.isPlaying)
+            {
+                if (Physics.SphereCast(origin, RaycastSphereRadius, direction, out RaycastHit hit, gizmoMaxDistance))
+                {
+                    Gizmos.color = Color.green;
+                    Gizmos.DrawSphere(hit.point, 0.1f);
+                    Gizmos.DrawLine(origin, hit.point);
+                }
             }
         }
     }

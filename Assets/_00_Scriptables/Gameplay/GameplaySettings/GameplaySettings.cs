@@ -25,13 +25,16 @@ namespace _00_Scriptables.Gameplay.GameplaySettings
         [Space]
         
         [FoldoutGroup("Ages")] public List<AgeTextsData> ages;
-        [FoldoutGroup("Other")] public OtherSetting otherSetting;
+        [FoldoutGroup("Other")] public GeneralDelaysAndIntervals generalDelaysAndIntervals;
         public bool UseGlideDistance = false;
 
         [Serializable]
-        public class OtherSetting
+        public class GeneralDelaysAndIntervals
         {
             public float launchOnboardLoadingScreenHideDelay;
+            public float surfaceContactAudioFadeSpeed;
+            public float sandHapticPlayInterval;
+            public float ragdollLaunchForce;
         }
         
         

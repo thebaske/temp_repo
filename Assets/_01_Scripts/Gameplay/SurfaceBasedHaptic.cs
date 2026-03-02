@@ -1,6 +1,8 @@
 using System;
 using System.Collections;
+using _00_Scriptables.Gameplay.GameplaySettings;
 using _01_Scripts.Managers;
+using BasicTools.InjectorMaster;
 using UnityEngine;
 
 namespace _01_Scripts.Gameplay
@@ -10,15 +12,20 @@ namespace _01_Scripts.Gameplay
         [Header("References")]
         [SerializeField] private GroundRaycaster groundRaycaster;
         
-        [Header("Settings")]
-        [SerializeField] private float sandHapticPlayIntervals;
-        
+        private GameplaySettings.GeneralDelaysAndIntervals _generalDelaysAndIntervals;
         private Coroutine _sandHapticCoroutine;
         
         private void Start()
         {
             Projectile.Instance.OnCrashed += OnCrashed;
             groundRaycaster.OnSurfaceChanged += OnSurfaceChanged;
+            
+            InjectorMaster.GetDependency<GameplaySettingsProvider>(InjectGameplaySettings);
+        }
+
+        private void InjectGameplaySettings(GameplaySettingsProvider gameplaySettingsProvider)
+        {
+            _generalDelaysAndIntervals = gameplaySettingsProvider.gameplaySettings.generalDelaysAndIntervals;
         }
 
         private void OnDisable()
@@ -76,7 +83,7 @@ namespace _01_Scripts.Gameplay
             while (true)
             {
                 HapticCaller.Instance.PlayLightHaptic();
-                yield return new WaitForSeconds(sandHapticPlayIntervals);
+                yield return new WaitForSeconds(_generalDelaysAndIntervals.sandHapticPlayInterval);
             }
         }
     }

@@ -1,4 +1,6 @@
 ﻿using System.Linq;
+using _01_Scripts.Managers;
+using BasicTools.InjectorMaster;
 using UnityEngine;
 
 namespace _01_Scripts.Gameplay
@@ -7,13 +9,13 @@ namespace _01_Scripts.Gameplay
     {
         [Header("Ragdoll root")]
         public Transform characterRoot;
-        [SerializeField] private float ragdollLaunchForce;
         
         // ----- Private -----
         private Rigidbody[] _ragdollBodies;
         private Rigidbody _rootRb;
         private Collider[] _ragdollColliders;
         private bool _activated;
+        private float _ragdollLaunchForce;
 
         private void Start()
         {
@@ -23,6 +25,8 @@ namespace _01_Scripts.Gameplay
             _rootRb = characterRoot.GetComponent<Rigidbody>();
             
             SetRagdollState(false);
+            
+            InjectorMaster.GetDependency<GameplaySettingsProvider>(provider => _ragdollLaunchForce = provider.gameplaySettings.generalDelaysAndIntervals.ragdollLaunchForce);
         }
         
         public void ActivateRagdoll()
@@ -37,13 +41,12 @@ namespace _01_Scripts.Gameplay
             {
                 rb.isKinematic = false;
                 rb.useGravity = true;
-                //rb.velocity = inheritedVelocity;
             }
 
             foreach (var col in _ragdollColliders)
                 col.enabled = true;
             
-            _rootRb.velocity = characterRoot.forward * ragdollLaunchForce;
+            _rootRb.velocity = characterRoot.forward * _ragdollLaunchForce;
 
             _activated = true;
         }
@@ -64,6 +67,7 @@ namespace _01_Scripts.Gameplay
         {
             SetRagdollState(false);
         }
+        
         public Transform GetPelvis()
         {
             return characterRoot;

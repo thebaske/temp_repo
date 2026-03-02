@@ -12140,6 +12140,9 @@ GameObject:
   - component: {fileID: 1430180480995323468}
   - component: {fileID: 5283034845071619406}
   - component: {fileID: 4181431961470501817}
+  - component: {fileID: 3984969675483738607}
+  - component: {fileID: 5146594463443639956}
+  - component: {fileID: 5781250623855744302}
   m_Layer: 7
   m_Name: Projectile New
   m_TagString: Water
@@ -12208,11 +12211,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ragdollActivator: {fileID: 2197628766431934102}
-  groundRaycaster: {fileID: 1430180480995323468}
-  projectileAnimationSwitcher: {fileID: 4181431961470501817}
   modelVisual: {fileID: 1710800797684117374}
   projectileCollider: {fileID: 3830334254706080950}
   ragdollRootRb: {fileID: 7464036468443763612}
+  velocity: {x: 0, y: 0, z: 0}
   environmentLayer:
     serializedVersion: 2
     m_Bits: 512
@@ -12227,6 +12229,7 @@ MonoBehaviour:
   ragdollStopVelocityThreshold: 1
   upVelocityChangeForBumpAnim: 15
   downVelocityAmountForBumpAnim: -15
+  useLateralSteering: 0
   turnStrength: 50
   tiltAmount: 10
   tiltSpeed: 5
@@ -12234,8 +12237,20 @@ MonoBehaviour:
   returnForce: 15
   rotationReturnSpeed: 4
   maxDragDistance: 200
+  projectileController: {fileID: 0}
   useModelReturnOnNoControl: 1
   modelReturnRotationSpeed: 5
+  _usePassiveMode: 1
+  _passiveMovementVelocity: {x: 0, y: 0, z: 0}
+  groundRaycaster: {fileID: 1430180480995323468}
+  projectileAnimationSwitcher: {fileID: 4181431961470501817}
+  launchForce: {x: 0, y: 0, z: 0}
+  _launchForceMagnitude: 0
+  velocityHeightPredictor: {fileID: 0}
+  additionalCapacity: 0
+  closedGliderDropLerpSpeed: 1
+  driveForce: {x: 0, y: 0, z: 0}
+  VerticalVector: 0
 --- !u!114 &2197628766431934102
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12263,10 +12278,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   groundRaycaster: {fileID: 1430180480995323468}
-  environmentLayer:
-    serializedVersion: 2
-    m_Bits: 512
-  fadeSpeed: 10
 --- !u!114 &3733295463375386442
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12297,7 +12308,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   groundRaycaster: {fileID: 1430180480995323468}
-  sandHapticPlayIntervals: 0.15
 --- !u!114 &1430180480995323468
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12310,25 +12320,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 08170c2b6fa2e7745a5fb824fc001539, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  grounded: 0
-  groundDistance: 0
   groundCriteria: 9
   currentLayer:
     serializedVersion: 2
     m_Bits: 0
-  environmentLayer:
-    serializedVersion: 2
-    m_Bits: 512
   waterLayer:
     serializedVersion: 2
     m_Bits: 16
   groundLayer:
     serializedVersion: 2
-    m_Bits: 256
+    m_Bits: 257
   airLayer:
     serializedVersion: 2
     m_Bits: 0
-  groundOffset: 0
+  slopeDetectionDistance: 3
 --- !u!114 &5283034845071619406
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12341,13 +12346,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d94dd4bf47201fa41a11915a47b4ec31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  settings: {fileID: 0}
   modelRoot: {fileID: 5236775011468973325}
   boardAndGliderRoot: {fileID: 2719977979355536764}
+  pivot: {fileID: 0}
   maxLeanAngle: 35
-  leanSmoothing: 3
-  useTweenInstead: 0
-  leanDuration: 5
-  leanEase: 10
+  leanSmoothingXaxis: 8
+  leanSmoothingZaxis: 3
+  leanReturnSpeedXaxis: 2
+  leanReturnSpeedZaxis: 2
+  projectileRigidBody: {fileID: 0}
+  minMaxPitch: 35
+  groundRaycaster: {fileID: 0}
   steerInput: 0
 --- !u!114 &4181431961470501817
 MonoBehaviour:
@@ -12361,12 +12371,70 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b712a06d1a5d01245a96b6d8e293799d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  groundRaycaster: {fileID: 1430180480995323468}
   characterAnimator: {fileID: 4934385638104323787}
   boardAnimator: {fileID: 8464140449198388509}
   gliderAnimator: {fileID: 0}
   boosterAnimator: {fileID: 0}
-  distanceFromGroundToEnableGlider: 35
+--- !u!114 &3984969675483738607
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7207151983021030093}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae22e5f7c30b3d144a06a81315c730cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  layerToHit:
+    serializedVersion: 2
+    m_Bits: 785
+  levelLegal: 0
+  lastKnownLegalLocation: {x: 0, y: 0, z: 0}
+  drawGizmos: 1
+  projectile: {fileID: 4923224097371705914}
+  crashed: 0
+  pelvis: {fileID: 2197628766431934102}
+--- !u!114 &5146594463443639956
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7207151983021030093}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fb69ef3cff50dc45ba4fe7bb60430c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gameplaySettings: {fileID: 11400000, guid: 4d8c3214db8e2b5429c4e03520550a65, type: 2}
+  myProjectile: {fileID: 4923224097371705914}
+  projectileController: {fileID: 0}
+  groundRaycaster: {fileID: 1430180480995323468}
+  velocityCapacity: 0
+  gainedVelocity: 0
+  lastSurface: 0
+  currentPitchAngle: 0
+  isStalling: 0
+  currentspentamount: 0
+  fragilityMultiplier: 0
+--- !u!114 &5781250623855744302
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7207151983021030093}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68866faeded48b54d8f3e119851dae36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  groundRaycaster: {fileID: 1430180480995323468}
+  projectile: {fileID: 4923224097371705914}
+  flyCondition: 6
+  cliffDistanceCriteria: 9
 --- !u!1 &7623152418532019428
 GameObject:
   m_ObjectHideFlags: 0

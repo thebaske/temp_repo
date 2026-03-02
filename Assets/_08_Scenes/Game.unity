@@ -1268,7 +1268,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1430180480995323468, guid: 880ea1418decdd74eafada64144ec690, type: 3}
   m_PrefabInstance: {fileID: 8673490106760627525}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8673490106760627530}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 08170c2b6fa2e7745a5fb824fc001539, type: 3}
@@ -4059,17 +4059,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 833784335683524395, guid: f3fcc76c48f18bb4f9f0b32a144b87a4, type: 3}
   m_PrefabInstance: {fileID: 5155209828914433385}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &2009360445 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2197628766431934102, guid: 880ea1418decdd74eafada64144ec690, type: 3}
-  m_PrefabInstance: {fileID: 8673490106760627525}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8673490106760627530}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cbb711285507f574884c9518d81da085, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &2039336883
 GameObject:
   m_ObjectHideFlags: 0
@@ -13303,10 +13292,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1430180480995323468, guid: 880ea1418decdd74eafada64144ec690, type: 3}
-      propertyPath: groundLayer.m_Bits
-      value: 257
-      objectReference: {fileID: 0}
     - target: {fileID: 1515250494620569731, guid: 880ea1418decdd74eafada64144ec690, type: 3}
       propertyPath: m_LocalPosition.x
       value: -87.57
@@ -13379,6 +13364,10 @@ PrefabInstance:
       propertyPath: velocityThresholdToActivateRagdoll
       value: 30
       objectReference: {fileID: 0}
+    - target: {fileID: 5146594463443639956, guid: 880ea1418decdd74eafada64144ec690, type: 3}
+      propertyPath: projectileController
+      value: 
+      objectReference: {fileID: 925183068}
     - target: {fileID: 5283034845071619406, guid: 880ea1418decdd74eafada64144ec690, type: 3}
       propertyPath: pivot
       value: 
@@ -13445,16 +13434,7 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1515250494620569731, guid: 880ea1418decdd74eafada64144ec690, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1766149585}
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 7207151983021030093, guid: 880ea1418decdd74eafada64144ec690, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 8673490106760627531}
-    - targetCorrespondingSourceObject: {fileID: 7207151983021030093, guid: 880ea1418decdd74eafada64144ec690, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 8673490106760627532}
-    - targetCorrespondingSourceObject: {fileID: 7207151983021030093, guid: 880ea1418decdd74eafada64144ec690, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 8673490106760627533}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 880ea1418decdd74eafada64144ec690, type: 3}
 --- !u!4 &8673490106760627526 stripped
 Transform:
@@ -13466,7 +13446,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4923224097371705914, guid: 880ea1418decdd74eafada64144ec690, type: 3}
   m_PrefabInstance: {fileID: 8673490106760627525}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8673490106760627530}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 55e17b1a90e19454291a7e748b825391, type: 3}
@@ -13482,71 +13462,17 @@ Rigidbody:
   m_CorrespondingSourceObject: {fileID: 3912277950723579399, guid: 880ea1418decdd74eafada64144ec690, type: 3}
   m_PrefabInstance: {fileID: 8673490106760627525}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &8673490106760627530 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7207151983021030093, guid: 880ea1418decdd74eafada64144ec690, type: 3}
+--- !u!114 &8673490106760627532 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5146594463443639956, guid: 880ea1418decdd74eafada64144ec690, type: 3}
   m_PrefabInstance: {fileID: 8673490106760627525}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &8673490106760627531
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8673490106760627530}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ae22e5f7c30b3d144a06a81315c730cb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  layerToHit:
-    serializedVersion: 2
-    m_Bits: 785
-  levelLegal: 0
-  lastKnownLegalLocation: {x: 0, y: 0, z: 0}
-  drawGizmos: 1
-  projectile: {fileID: 8673490106760627527}
-  crashed: 0
-  pelvis: {fileID: 2009360445}
---- !u!114 &8673490106760627532
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8673490106760627530}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8fb69ef3cff50dc45ba4fe7bb60430c2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gameplaySettings: {fileID: 11400000, guid: 4d8c3214db8e2b5429c4e03520550a65, type: 2}
-  myProjectile: {fileID: 8673490106760627527}
-  projectileController: {fileID: 925183068}
-  groundRaycaster: {fileID: 871665957}
-  velocityCapacity: 0
-  gainedVelocity: 0
-  lastSurface: 0
-  currentPitchAngle: 0
-  isStalling: 0
-  currentspentamount: 0
-  fragilityMultiplier: 0
---- !u!114 &8673490106760627533
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8673490106760627530}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 68866faeded48b54d8f3e119851dae36, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  groundRaycaster: {fileID: 871665957}
-  projectile: {fileID: 8673490106760627527}
-  flyCondition: 6
-  cliffDistanceCriteria: 9
 --- !u!1001 &9026350212741756912
 PrefabInstance:
   m_ObjectHideFlags: 0

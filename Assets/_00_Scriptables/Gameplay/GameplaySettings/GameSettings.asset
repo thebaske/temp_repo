@@ -135,6 +135,7 @@ MonoBehaviour:
     geyserBoostAngle: {x: 0, y: 500}
     velocityCapacityAdd: 0.25
     minimumAirSpeed: 185
+    glideDistanceCriteria: 0
     EnableDebug: 0
     d_SlingShot: 40
     d_Glider: 40
@@ -832,5 +833,9 @@ MonoBehaviour:
     forLevel: 9
   - ageText: SPACE AGE
     forLevel: 10
-  otherSetting:
+  generalDelaysAndIntervals:
     launchOnboardLoadingScreenHideDelay: 2
+    surfaceContactAudioFadeSpeed: 10
+    sandHapticPlayInterval: 0.15
+    ragdollLaunchForce: 150
+  UseGlideDistance: 0
