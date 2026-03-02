@@ -43,6 +43,7 @@ namespace _01_Scripts.Gameplay
             Vector3 worldDirection = transform.TransformDirection(localForceDirection.normalized);
             Vector3 forwardForce = worldDirection.normalized * forceForward;
             Vector3 upwardFOrce = Vector3.up * forceUpward;
+            Projectile.Instance.LastBoostSource = BoostSourceType.Geyser;
             Projectile.Instance.ApplyOutsideTimedForce((forwardForce + upwardFOrce), duration, ForceMode.Acceleration, true);
         }
 

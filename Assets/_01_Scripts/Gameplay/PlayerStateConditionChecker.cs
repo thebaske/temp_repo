@@ -6,7 +6,6 @@ using UnityEngine;
 
 namespace _01_Scripts.Gameplay
 {
-    
     [Flags]
     public enum FlyCondition
     {
@@ -15,19 +14,30 @@ namespace _01_Scripts.Gameplay
         JumpPads          = 1 << 1,
         Booster           = 1 << 2,
         Geysers           = 1 << 3,
-        //Passive           = 1 << 4
     }
+
+    public enum BoostSourceType
+    {
+        None,
+        JumpPad,
+        Booster,
+        Geyser
+    }
+
     [DefaultExecutionOrder(-50)]
     public class PlayerStateConditionChecker : MonoBehaviour
     {
         [SerializeField] private GroundRaycaster groundRaycaster;
         [SerializeField] private Projectile projectile;
 
-        [SerializeField]private FlyCondition flyCondition;
-        [SerializeField] float cliffDistanceCriteria;
+        [SerializeField] private FlyCondition flyCondition;
+        [SerializeField] private float cliffDistanceCriteria;
 
         private ProjectileController projectileController;
         private PlayFlowManagement playFlow;
+
+        private bool _flyLatched;
+        private bool _wasBoosting;
 
         private void Awake()
         {
@@ -42,7 +52,9 @@ namespace _01_Scripts.Gameplay
 
             if (projectile.HasCrashed)
             {
+                _flyLatched = false;
                 playFlow.SetPlayerState(PlayerState.Crashed);
+                UpdateBoosting();
                 return;
             }
 
@@ -51,18 +63,82 @@ namespace _01_Scripts.Gameplay
 
             if (isLaunching)
             {
+                _flyLatched = false;
                 playFlow.SetPlayerState(PlayerState.Launching);
+                UpdateBoosting();
                 return;
             }
 
+            // EXIT from flying: always IsGrounded
             if (groundRaycaster.IsGrounded)
             {
+                _flyLatched = false;
                 playFlow.SetPlayerState(PlayerState.Surfing);
+                UpdateBoosting();
+                return;
+            }
+
+            // Already latched into flying — persist until grounded
+            if (_flyLatched)
+            {
+                playFlow.SetPlayerState(PlayerState.Flying);
+                UpdateBoosting();
+                return;
+            }
+
+            // Evaluate entry conditions for Flying
+            if (EvaluateFlyEntry())
+            {
+                _flyLatched = true;
+                playFlow.SetPlayerState(PlayerState.Flying);
             }
             else
             {
-                playFlow.SetPlayerState(PlayerState.Flying);
+                // Airborne but fly condition not yet met (gap state)
+                playFlow.SetPlayerState(PlayerState.AirBorne);
             }
+
+            UpdateBoosting();
+        }
+
+        private bool EvaluateFlyEntry()
+        {
+            // Default: GroundDistance (flyCondition == 0)
+            // Fly as soon as not grounded (we already know IsGrounded is false here)
+            if (flyCondition == 0)
+                return true;
+
+            // Cliffs: ground distance exceeds cliff criteria
+            if ((flyCondition & FlyCondition.Cliffs) != 0)
+            {
+                if (groundRaycaster.GroundDistance > cliffDistanceCriteria)
+                    return true;
+            }
+
+            // Boost-ended conditions: detect IsBoosting transition true → false
+            bool boostJustEnded = _wasBoosting && !projectile.IsBoosting;
+
+            if (boostJustEnded)
+            {
+                if ((flyCondition & FlyCondition.JumpPads) != 0
+                    && projectile.LastBoostSource == BoostSourceType.JumpPad)
+                    return true;
+
+                if ((flyCondition & FlyCondition.Booster) != 0
+                    && projectile.LastBoostSource == BoostSourceType.Booster)
+                    return true;
+
+                if ((flyCondition & FlyCondition.Geysers) != 0
+                    && projectile.LastBoostSource == BoostSourceType.Geyser)
+                    return true;
+            }
+
+            return false;
+        }
+
+        private void UpdateBoosting()
+        {
+            _wasBoosting = projectile.IsBoosting;
         }
     }
 }

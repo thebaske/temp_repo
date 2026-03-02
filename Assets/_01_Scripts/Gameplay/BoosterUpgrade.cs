@@ -64,6 +64,7 @@ namespace _01_Scripts.Gameplay
         {
             float duration = baseUpBoostTime + upBoostTimePerLevel * GetTotalLevels();
             Vector3 force = new Vector3(0f, baseUpBoost + upBoostPerLevel * GetTotalLevels(), baseForwardBoost + forwardBoostPerLevel * GetTotalLevels());
+            Projectile.Instance.LastBoostSource = BoostSourceType.Booster;
             Projectile.Instance.ApplyOutsideTimedForce(force, duration, ForceMode.Acceleration);
             UsingBooster = false;
             UsingBoosterEvent?.Invoke(true);

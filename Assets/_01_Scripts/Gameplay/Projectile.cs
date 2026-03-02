@@ -507,6 +507,13 @@ namespace _01_Scripts.Gameplay
 
             if (IsBoosting && !isLaunching) return;
 
+            // AirBorne state: apply level-0 glider drop force for quick natural fall
+            if (_currentPlayerState == PlayerState.AirBorne)
+            {
+                _rb.AddForce(Vector3.down * projectileController.GetAirDropForceMax(), ForceMode.Acceleration);
+                return;
+            }
+
             // 2. PITCH SYSTEM OVERRIDE — when player is actively pitching,
             //    the pitch system in VelocityHeightPredictor owns vertical forces.
             //    Stalling no longer owns vertical — it acts as "no input" so the
@@ -648,6 +655,7 @@ namespace _01_Scripts.Gameplay
             StartCoroutine(ApplyForceRoutine(force, duration, forceMode, increaseCapacity));
         }
         public bool IsBoosting { get; private set; }
+        public BoostSourceType LastBoostSource { get; set; }
         private IEnumerator ApplyForceRoutine(Vector3 force, float duration, ForceMode forceMode,
             bool increaseCapacity = false)
         {
