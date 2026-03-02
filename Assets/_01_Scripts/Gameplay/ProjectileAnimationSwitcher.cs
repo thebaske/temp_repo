@@ -12,22 +12,19 @@ namespace _01_Scripts.Gameplay
         private static readonly int ShouldClose = Animator.StringToHash("ShouldClose");
         private static readonly int UseGliding = Animator.StringToHash("UseGliding");
         private static readonly int StopIdle = Animator.StringToHash("StopIdle");
-        
+
         private const float LaunchAnimationDelay = 1f;
 
         [Header("References")]
-        [SerializeField] private GroundRaycaster groundRaycaster;
         [SerializeField] private Animator characterAnimator;
         [SerializeField] private Animator boardAnimator;
         [SerializeField] private Animator gliderAnimator;
         [SerializeField] private Animator boosterAnimator;
 
-        [Header("Settings")]
-        [SerializeField] private float distanceFromGroundToEnableGlider;
-
         private bool _useAnimationSwitcher;
         private bool? _isGliding;
         private BoosterUpgrade _boosterUpgradeReference;
+        private PlayerState _currentPlayerState;
 
         private void Start()
         {
@@ -41,12 +38,20 @@ namespace _01_Scripts.Gameplay
         private void InjectPlayFlow(PlayFlowManagement pfm)
         {
             playFlow = pfm;
+            playFlow.OnPlayerStateChanged += OnPlayerStateChanged;
+        }
+
+        private void OnPlayerStateChanged(PlayerState state)
+        {
+            _currentPlayerState = state;
         }
 
         private void OnDisable()
         {
             Projectile.Instance.OnLaunched -= OnLaunched;
             Projectile.Instance.OnCrashed -= OnCrashed;
+            if (playFlow != null)
+                playFlow.OnPlayerStateChanged -= OnPlayerStateChanged;
         }
 
         private void OnLaunched()
@@ -54,7 +59,7 @@ namespace _01_Scripts.Gameplay
             characterAnimator.SetTrigger(StopIdle);
             boardAnimator.SetTrigger(StopIdle);
             gliderAnimator.SetTrigger(StopIdle);
-            
+
             ApplyAnimationStates(true);
             DOVirtual.DelayedCall(LaunchAnimationDelay, () =>
             {
@@ -78,11 +83,12 @@ namespace _01_Scripts.Gameplay
         {
             if (!_useAnimationSwitcher) return;
 
-            bool shouldGlide = groundRaycaster.GroundDistance > distanceFromGroundToEnableGlider;
+            bool shouldGlide = _currentPlayerState == PlayerState.Flying
+                            || _currentPlayerState == PlayerState.Launching;
 
             if (_boosterUpgradeReference.UsingBooster)
                 shouldGlide = true;
-            
+
             // Only update animators if the state has actually changed
             if (_isGliding == shouldGlide) return;
 
@@ -104,10 +110,10 @@ namespace _01_Scripts.Gameplay
                 upliftSent = false;
             }
         }
-        
+
         private readonly int GLIDER_FLY_HASH = Animator.StringToHash("glider_fly");
         private readonly int GLIDER_OPPENING_HASH = Animator.StringToHash("glider_open_up");
-        
+
         public bool IsGliderAnimationFinished()
         {
             AnimatorStateInfo stateInfo = gliderAnimator.GetCurrentAnimatorStateInfo(0);
@@ -118,22 +124,22 @@ namespace _01_Scripts.Gameplay
             }
             return false;
         }
-        
+
         private void ApplyAnimationStates(bool isGliding)
         {
             // When gliding: Glider is open (ShouldClose: false), Boost is open - Only if Unlocked - (ShouldClose: false), Board is closed (ShouldClose: true)
             // When sliding: Glider is closed (ShouldClose: true), Boost is closed - Only if Unlocked - (ShouldClose: true), Board is open (ShouldClose: false)
             gliderAnimator.SetBool(ShouldClose, !isGliding);
-            
+
             if (boosterAnimator != null)
                 boosterAnimator.SetBool(ShouldClose, !isGliding);
-            
+
             boardAnimator.SetBool(ShouldClose, isGliding);
             characterAnimator.SetBool(UseGliding, isGliding);
         }
-        
+
         public void SetGliderAnimator(Animator animator) => gliderAnimator = animator;
-        
+
         public void SetBoosterAnimator(Animator animator) => boosterAnimator = animator;
     }
 }

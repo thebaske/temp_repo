@@ -77,6 +77,7 @@ namespace _01_Scripts.Gameplay
         private Rigidbody _rb;
         private GliderUpgrade _gliderUpgrade;
         private BoardUpgrade _boardUpgrade;
+        private PlayerState _currentPlayerState;
         private bool _isDragging;
         private bool _canCheckCrash;
         private bool _isOnWater;
@@ -122,6 +123,11 @@ namespace _01_Scripts.Gameplay
         private void InjectPlayFlow(PlayFlowManagement pfm)
         {
             playFlow = pfm;
+            playFlow.OnPlayerStateChanged += OnPlayerStateChanged;
+        }
+        private void OnPlayerStateChanged(PlayerState state)
+        {
+            _currentPlayerState = state;
         }
         private void Start()
         {
@@ -149,6 +155,8 @@ namespace _01_Scripts.Gameplay
         {
             _inputManager.OnPressStart -= OnPressStart;
             _inputManager.OnPressEnd -= OnPressEnd;
+            if (playFlow != null)
+                playFlow.OnPlayerStateChanged -= OnPlayerStateChanged;
         }
 
         private void OnPressStart(Vector2 value)
@@ -430,7 +438,7 @@ namespace _01_Scripts.Gameplay
 
             // 3. Forward Drive — rotated by pitch angle when airborne
             Vector3 driveDirection = baseForward;
-            if (!groundRaycaster.IsGrounded && Mathf.Abs(pitchAngle) > 1f)
+            if (_currentPlayerState != PlayerState.Surfing && Mathf.Abs(pitchAngle) > 1f)
             {
                 // Rotate drive direction by pitch: positive pitch = nose up
                 Vector3 pitchAxis = Vector3.Cross(baseForward, Vector3.up).normalized;
@@ -446,10 +454,9 @@ namespace _01_Scripts.Gameplay
 
             // Apply horizontal steering force (from CalculateMovementForce)
             //_rb.AddForce(CurrentMovementForce, ForceMode.Acceleration);
-            float launchTime = projectileController.GetUpliftLaunchTime();
-            isLaunching = Time.time - launchTimeStamp < launchTime;
+            isLaunching = _currentPlayerState == PlayerState.Launching;
             float timeUplift = projectileController.GetUpliftTime(isLaunching);
-            bool grounded = groundRaycaster.IsGrounded;
+            bool grounded = _currentPlayerState == PlayerState.Surfing;
             // =========================================================
             //  AIRBORNE FORCES: Uplift / Straight / Drop
             // =========================================================
@@ -569,106 +576,7 @@ namespace _01_Scripts.Gameplay
             _rb.AddForce(Vector3.down * finalAppliedDrop, ForceMode.Acceleration);
             straightFlightDuration -= Time.deltaTime;
         }
-        // private void AirborneHandler(bool grounded, float timeUplift)
-        // {
-        //     float remappedZeroToOne = BTools.RemapValues(timeUplift, -timeUplift, 0f, 1f, straightFlightDuration);
-        //     float upliftToDropAnimCurve = projectileController.UpliftDropCurveEvaluation(remappedZeroToOne);
-        //     if (!grounded)
-        //     {
-        //         bool gliderOpen = projectileAnimationSwitcher.IsGliderAnimationFinished();
-        //
-        //         if (isLaunching)
-        //         {
-        //             // --- LAUNCHED (slingshot): glider is considered open from the start ---
-        //             if (gliderState == GliderState.Closed)
-        //             {
-        //                 gliderState = GliderState.Open;
-        //                 // straightFlightDuration was already set in LaunchProjectile with launch timeUplift
-        //             }
-        //
-        //             // Uplift → straight → drop cycle with launch values
-        //             if (straightFlightDuration < 0f)
-        //             {
-        //                 // Drop phase: lerp air drop force from 0 to full
-        //                 float absTimer = Mathf.Clamp(Mathf.Abs(straightFlightDuration), 0f, timeUplift);
-        //                 float airDropForce = projectileController.GetAirborneDropForce();
-        //                 float usableAirDropForce = Mathf.Lerp(0f, airDropForce,
-        //                     BTools.RemapValues(0f, timeUplift, 0f, 1f, absTimer));
-        //                 _rb.AddForce(Vector3.down * usableAirDropForce, ForceMode.Acceleration);
-        //             }
-        //             else
-        //             {
-        //                 // Uplift phase: strong uplift that fades to 0 over time
-        //                 float upliftForce = projectileController.GetUplift(true);
-        //                 givenUpliftForce = BTools.RemapValues(timeUplift, 0f, upliftForce, 0f, straightFlightDuration);
-        //                 _rb.AddForce(Vector3.up * givenUpliftForce, ForceMode.Acceleration);
-        //             }
-        //
-        //             straightFlightDuration -= Time.deltaTime;
-        //         }
-        //         else
-        //         {
-        //             // --- OFF A CLIFF (not launching): glider starts closed ---
-        //             if (!gliderOpen)
-        //             {
-        //                 // Glider is CLOSED: slowly lerp into air drop force (gentle fall)
-        //                 gliderState = GliderState.Closed;
-        //                 _closedGliderDropTimer += Time.deltaTime * closedGliderDropLerpSpeed;
-        //                 float t = Mathf.Clamp01(_closedGliderDropTimer);
-        //                 float airDropForce = projectileController.GetAirborneDropForce();
-        //                 float usableAirDropForce = Mathf.Lerp(0f, airDropForce, t);
-        //                 _rb.AddForce(Vector3.down * usableAirDropForce, ForceMode.Acceleration);
-        //             }
-        //             else
-        //             {
-        //                 // Glider just OPENED: initialize uplift cycle with normal values
-        //                 if (gliderState == GliderState.Closed)
-        //                 {
-        //                     gliderState = GliderState.Open;
-        //                     float normalTimeUplift = projectileController.GetUpliftTime(false);
-        //                     straightFlightDuration = normalTimeUplift;
-        //                 }
-        //
-        //                 float normalTimeUpliftCurrent = projectileController.GetUpliftTime(false);
-        //                 // Uplift → straight → drop cycle with normal values
-        //                 if (straightFlightDuration < 0f)
-        //                 {
-        //                     // Drop phase
-        //                     float absTimer = Mathf.Clamp(Mathf.Abs(straightFlightDuration), 0f, normalTimeUpliftCurrent);
-        //                     float airDropForce = projectileController.GetAirborneDropForce();
-        //                     float usableAirDropForce = Mathf.Lerp(0f, airDropForce,
-        //                         BTools.RemapValues(0f, normalTimeUpliftCurrent, 0f, 1f, absTimer));
-        //
-        //                     float mappedVelocityPercentage =
-        //                         projectileController.GetGlideFactor(launchForce.magnitude,
-        //                             _rb.velocity.magnitude);
-        //
-        //                     additionalSpeedBasedDrop = usableAirDropForce +
-        //                                                BTools.RemapValues(1f, 0f, 0f, projectileController.GetAirDropForceMax(),
-        //                                                    mappedVelocityPercentage);
-        //                     _rb.AddForce(Vector3.down * additionalSpeedBasedDrop, ForceMode.Acceleration);
-        //                 }
-        //                 else
-        //                 {
-        //                     // Uplift phase: glider catches air
-        //                     float upliftForce = projectileController.GetUplift(false);
-        //                     givenUpliftForce = BTools.RemapValues(normalTimeUpliftCurrent, 0f, upliftForce, 0f,
-        //                         straightFlightDuration);
-        //                     _rb.AddForce(Vector3.up * givenUpliftForce, ForceMode.Acceleration);
-        //                 }
-        //
-        //                 straightFlightDuration -= Time.deltaTime;
-        //             }
-        //         }
-        //     }
-        //     else
-        //     {
-        //         // On ground: reset everything for next airborne phase
-        //         gliderState = GliderState.Closed;
-        //         _closedGliderDropTimer = 0f;
-        //         straightFlightDuration = timeUplift;
-        //     }
-        // }
+        
 
         private float givenUpliftForce;
 
@@ -679,12 +587,12 @@ namespace _01_Scripts.Gameplay
                 return true;
             }
 
-            if (groundRaycaster.IsGrounded)
+            if (_currentPlayerState == PlayerState.Surfing)
             {
                 return false;
             }
 
-            if (!groundRaycaster.IsGrounded)
+            if (_currentPlayerState != PlayerState.Surfing)
             {
                 if (projectileAnimationSwitcher.IsGliderAnimationFinished())
                 {
@@ -813,6 +721,7 @@ namespace _01_Scripts.Gameplay
             projectileCollider.enabled = false;
             _passiveMovementVelocity = _rb.velocity;
             _passiveMovementVelocity.y = 0f;
+            playFlow.SetPlayerState(PlayerState.Passive);
         }
 
         private IEnumerator UpliftRoutine()
