@@ -21,19 +21,20 @@ namespace _01_Scripts.Gameplay
 
         private void OnEnable()
         {
+            _allCoins = new List<Coin>();
             InjectorMaster.CreateDependency(this);
             InjectorMaster.GetDependency<PlayFlowManagement>(InjectPlayFlow);
             InjectorMaster.GetDependency<Projectile>(projectile => _projectile = projectile);
-            InjectorMaster.GetDependency<GameplaySettingsProvider>(InjectGemDriverSettings);
+            InjectorMaster.GetDependency<GameplaySettingsProvider>(InjectCoinDriverSettings);
         }
         
-        private void InjectGemDriverSettings(GameplaySettingsProvider gameplaySettingsProvider)
+        private void InjectCoinDriverSettings(GameplaySettingsProvider gameplaySettingsProvider)
         {
-            CoinDriverSettings gemDriverSettings = gameplaySettingsProvider.gameplaySettings.gemDriverSettings;
-            _minMaxDistance = gemDriverSettings.minMaxDistance;
-            _minScale = gemDriverSettings.minScale;
-            _maxScale = gemDriverSettings.maxScale;
-            _autoPickupDistance = gemDriverSettings.autoPickupDistance;
+            CoinDriverSettings coinDriverSettings = gameplaySettingsProvider.gameplaySettings.coinDriverSettings;
+            _minMaxDistance = coinDriverSettings.minMaxDistance;
+            _minScale = coinDriverSettings.minScale;
+            _maxScale = coinDriverSettings.maxScale;
+            _autoPickupDistance = coinDriverSettings.autoPickupDistance;
         }
 
         private void InjectPlayFlow(PlayFlowManagement obj)

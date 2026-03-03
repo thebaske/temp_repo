@@ -21,6 +21,7 @@ namespace _01_Scripts.Gameplay
 
         private void OnEnable()
         {
+            _allGems = new List<GemWorld>();
             InjectorMaster.CreateDependency(this);
             InjectorMaster.GetDependency<PlayFlowManagement>(InjectPlayFlow);
             InjectorMaster.GetDependency<Projectile>(projectile => _projectile = projectile);
