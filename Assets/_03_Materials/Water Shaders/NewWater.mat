@@ -13,7 +13,7 @@ Material:
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
   - _ENVIRONMENTREFLECTIONS_OFF
-  - _NORMALMAP
+  - _FOAM
   - _RECEIVE_SHADOWS_OFF
   - _SHARP_INERSECTION
   - _SPECULARHIGHLIGHTS_OFF
@@ -66,7 +66,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _FoamTex:
-        m_Texture: {fileID: 2800000, guid: 6a4aa5aa1ed7b9e4e9204a95f56f4d29, type: 3}
+        m_Texture: {fileID: 2800000, guid: 532c9e2e0905df744860e5e5c36ada26, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _FoamTexDynamic:
@@ -148,7 +148,7 @@ Material:
     - _CausticsTiling: 0.14
     - _ColorAbsorption: 0
     - _CrossPan_IntersectionOn: 1
-    - _Cull: 0
+    - _Cull: 2
     - _Cutoff: 0.5
     - _Depth: 0.84
     - _DepthExp: 1
@@ -165,13 +165,13 @@ Material:
     - _EnvironmentReflectionsOn: 0
     - _FlatShadingOn: 0
     - _FlowSpeed: 1
-    - _FoamBaseAmount: 0.424
-    - _FoamClipping: 0
-    - _FoamDistortion: 0.08
-    - _FoamOn: 0
+    - _FoamBaseAmount: 0.201
+    - _FoamClipping: 0.894
+    - _FoamDistortion: 0
+    - _FoamOn: 1
     - _FoamOpacity: 0.081
     - _FoamSize: 0.46
-    - _FoamSpeed: 0.1
+    - _FoamSpeed: 5
     - _FoamSpeedDynamic: 0.1
     - _FoamSubSpeed: -0.25
     - _FoamSubSpeedDynamic: -0.1
@@ -203,7 +203,7 @@ Material:
     - _Metallicness: 0.1
     - _NORMALMAPOn: 1
     - _NormalMap: 1
-    - _NormalMapOn: 1
+    - _NormalMapOn: 0
     - _NormalSpeed: 1.9999999
     - _NormalStrength: 0
     - _NormalSubSpeed: -2.0000002
@@ -293,7 +293,7 @@ Material:
     - _Direction: {r: -1, g: -0.2, b: 0, a: 0}
     - _DistanceNormalsFadeDist: {r: 0, g: 300, b: 0, a: 0}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
-    - _FoamColor: {r: 1, g: 1, b: 1, a: 1}
+    - _FoamColor: {r: 2, g: 2, b: 2, a: 1}
     - _FoamTiling: {r: 0.1, g: 0.1, b: 0, a: 0}
     - _HorizonColor: {r: 0.4117647, g: 0.7176471, b: 1, a: 0}
     - _IntersectionColor: {r: 1, g: 1, b: 1, a: 1}
