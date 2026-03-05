@@ -153,7 +153,7 @@ namespace GameSystems.SlingShot
 
         public float GetAirDropForceMax()
         {
-            return gameSettings.projectileSettings.airDropMinMax.x;
+            return gameSettings.projectileSettings.airDropMinMax.y;
         }
         public float GetLaunchUplift()
         {
@@ -304,7 +304,11 @@ namespace GameSystems.SlingShot
         {
             return gameSettings.projectileSettings.deathSlowdown.Evaluate(BTools.RemapValues(gameSettings.projectileSettings.deathSlowdownDuration, 0f, 0f, 1f, counter));
         }
-        
+
+        public float GetAirDropAccumulationSpeed()
+        {
+            return gameSettings.projectileSettings.airdropAccumulationSpeed;
+        }
     }
    
 }

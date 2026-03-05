@@ -36,7 +36,7 @@ namespace _00_Scriptables.Gameplay.GameplaySettings
 
         [SerializeField] public float minimumAirSpeed = 70;
         [SerializeField] public float glideDistanceCriteria;
-
+        [SerializeField] public float airdropAccumulationSpeed = 1.5f;
         [TrackProperty][Header("DebugForTesting")] public bool EnableDebug = false;
         [TrackProperty][SerializeField][ShowIf("EnableDebug")] [Range(0, 65)] public float d_SlingShot, d_Glider, d_board;
     }
