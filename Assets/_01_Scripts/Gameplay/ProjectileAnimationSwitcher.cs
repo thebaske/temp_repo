@@ -12,9 +12,11 @@ namespace _01_Scripts.Gameplay
         [Header("References")]
         [SerializeField] private Animator characterAnimator;
         [SerializeField] private Animator boardAnimator;
+        [SerializeField] private SurfaceBasedAudioPlayer bounceSource;
         private Animator _gliderAnimator;
         private Animator _boosterAnimator;
 
+        
         // Private
         private bool _useAnimationSwitcher;
         private bool? _isGliding;
@@ -29,16 +31,27 @@ namespace _01_Scripts.Gameplay
         private static readonly int StopIdle = Animator.StringToHash("StopIdle");
         private static readonly int GliderFlyHash = Animator.StringToHash("glider_fly");
         private static readonly int GliderOppeningHash = Animator.StringToHash("glider_open_up");
+        private static readonly int Bounce = Animator.StringToHash("character_sliding_bump");
+        private static readonly int AirBorne = Animator.StringToHash("AirTime");
         
         private void Start()
         {
             Projectile.Instance.OnLaunched += OnLaunched;
             Projectile.Instance.OnCrashed += OnCrashed;
-
+            bounceSource.OnBounce += PlayBounce;
             _boosterUpgradeReference = (BoosterUpgrade)UpgradesFetcher.Instance.FetchUpgrade(UpgradeTypes.Booster);
             InjectorMaster.GetDependency<PlayFlowManagement>(InjectPlayFlow);
         }
-        
+
+        private void PlayBounce()
+        {
+            characterAnimator.CrossFade(Bounce, 0.2f);
+        }
+
+        private void PlayAirTime(bool value)
+        {
+            characterAnimator.SetBool(AirBorne, value);
+        }
         private void InjectPlayFlow(PlayFlowManagement pfm)
         {
             _playFlow = pfm;
@@ -48,6 +61,7 @@ namespace _01_Scripts.Gameplay
         private void OnPlayerStateChanged(PlayerState state)
         {
             _currentPlayerState = state;
+            PlayAirTime(state == PlayerState.AirBorne);
         }
 
         private void OnDisable()

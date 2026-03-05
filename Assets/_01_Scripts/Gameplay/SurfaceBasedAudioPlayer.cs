@@ -2,13 +2,14 @@ using _01_Scripts.Managers;
 using BasicTools.InjectorMaster;
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace _01_Scripts.Gameplay
 {
     public class SurfaceBasedAudioPlayer : MonoBehaviour
     {
         [SerializeField] private GroundRaycaster groundRaycaster;
-        
+        public UnityAction OnBounce;
         private float _fadeSpeed;
         private float _waterVol;
         private float _sandVol;
@@ -105,6 +106,7 @@ namespace _01_Scripts.Gameplay
             if (groundRaycaster.Surface == SurfaceTypes.Sand)
             {
                 _soundManager.PlayGroundHitSfx();
+                OnBounce?.Invoke();
             }
             if (groundRaycaster.Surface == SurfaceTypes.Water)
             {
