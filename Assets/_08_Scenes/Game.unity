@@ -616,17 +616,6 @@ Transform:
   - {fileID: 1447437833}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: -1.417, y: 0, z: 0}
---- !u!114 &871665957 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1430180480995323468, guid: 880ea1418decdd74eafada64144ec690, type: 3}
-  m_PrefabInstance: {fileID: 8673490106760627525}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 08170c2b6fa2e7745a5fb824fc001539, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &900876397 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6227179024474847254, guid: 6352e1e4ee6886c47911d30f744ffd1f, type: 3}
@@ -1586,37 +1575,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!1 &1766149584
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1766149585}
-  m_Layer: 7
-  m_Name: Pivot
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1766149585
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1766149584}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.79, z: 1.08}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 8673490106760627526}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1990628067 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3488985545741428158, guid: 5ddfc9281830ad14e9dc577d8212e5a0, type: 3}
@@ -10903,116 +10861,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4181431961470501817, guid: 880ea1418decdd74eafada64144ec690, type: 3}
-      propertyPath: distanceFromGroundToEnableGlider
-      value: 12
-      objectReference: {fileID: 0}
-    - target: {fileID: 4923224097371705914, guid: 880ea1418decdd74eafada64144ec690, type: 3}
-      propertyPath: _usePassiveMode
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4923224097371705914, guid: 880ea1418decdd74eafada64144ec690, type: 3}
-      propertyPath: groundLayer.m_Bits
-      value: 257
-      objectReference: {fileID: 0}
-    - target: {fileID: 4923224097371705914, guid: 880ea1418decdd74eafada64144ec690, type: 3}
-      propertyPath: useLateralSteering
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4923224097371705914, guid: 880ea1418decdd74eafada64144ec690, type: 3}
-      propertyPath: rotationReturnSpeed
-      value: 9
-      objectReference: {fileID: 0}
     - target: {fileID: 4923224097371705914, guid: 880ea1418decdd74eafada64144ec690, type: 3}
       propertyPath: projectileController
       value: 
       objectReference: {fileID: 925183068}
-    - target: {fileID: 4923224097371705914, guid: 880ea1418decdd74eafada64144ec690, type: 3}
-      propertyPath: velocityHeightPredictor
-      value: 
-      objectReference: {fileID: 8673490106760627532}
-    - target: {fileID: 4923224097371705914, guid: 880ea1418decdd74eafada64144ec690, type: 3}
-      propertyPath: velocityThresholdToActivateRagdoll
-      value: 30
-      objectReference: {fileID: 0}
     - target: {fileID: 5146594463443639956, guid: 880ea1418decdd74eafada64144ec690, type: 3}
       propertyPath: projectileController
       value: 
       objectReference: {fileID: 925183068}
-    - target: {fileID: 5283034845071619406, guid: 880ea1418decdd74eafada64144ec690, type: 3}
-      propertyPath: pivot
-      value: 
-      objectReference: {fileID: 1766149585}
-    - target: {fileID: 5283034845071619406, guid: 880ea1418decdd74eafada64144ec690, type: 3}
-      propertyPath: leanEase
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 5283034845071619406, guid: 880ea1418decdd74eafada64144ec690, type: 3}
-      propertyPath: settings
-      value: 
-      objectReference: {fileID: 11400000, guid: 4d8c3214db8e2b5429c4e03520550a65, type: 2}
-    - target: {fileID: 5283034845071619406, guid: 880ea1418decdd74eafada64144ec690, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5283034845071619406, guid: 880ea1418decdd74eafada64144ec690, type: 3}
-      propertyPath: minMaxPitch
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 5283034845071619406, guid: 880ea1418decdd74eafada64144ec690, type: 3}
-      propertyPath: useJoystick
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5283034845071619406, guid: 880ea1418decdd74eafada64144ec690, type: 3}
-      propertyPath: leanDuration
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5283034845071619406, guid: 880ea1418decdd74eafada64144ec690, type: 3}
-      propertyPath: groundRaycaster
-      value: 
-      objectReference: {fileID: 871665957}
-    - target: {fileID: 5283034845071619406, guid: 880ea1418decdd74eafada64144ec690, type: 3}
-      propertyPath: pitchOnJoystick
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5283034845071619406, guid: 880ea1418decdd74eafada64144ec690, type: 3}
-      propertyPath: leanSmoothingXaxis
-      value: 9
-      objectReference: {fileID: 0}
-    - target: {fileID: 5283034845071619406, guid: 880ea1418decdd74eafada64144ec690, type: 3}
-      propertyPath: leanSmoothingZaxis
-      value: 9
-      objectReference: {fileID: 0}
-    - target: {fileID: 5283034845071619406, guid: 880ea1418decdd74eafada64144ec690, type: 3}
-      propertyPath: projectileRigidBody
-      value: 
-      objectReference: {fileID: 8673490106760627529}
-    - target: {fileID: 5283034845071619406, guid: 880ea1418decdd74eafada64144ec690, type: 3}
-      propertyPath: leanReturnSpeedXaxis
-      value: 1.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5283034845071619406, guid: 880ea1418decdd74eafada64144ec690, type: 3}
-      propertyPath: leanReturnSpeedZaxis
-      value: 1.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5781250623855744302, guid: 880ea1418decdd74eafada64144ec690, type: 3}
-      propertyPath: flyCondition
-      value: 15
-      objectReference: {fileID: 0}
-    - target: {fileID: 5781250623855744302, guid: 880ea1418decdd74eafada64144ec690, type: 3}
-      propertyPath: cliffDistanceCriteria
-      value: 150
-      objectReference: {fileID: 0}
     - target: {fileID: 7207151983021030093, guid: 880ea1418decdd74eafada64144ec690, type: 3}
       propertyPath: m_Name
       value: Projectile New
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 1515250494620569731, guid: 880ea1418decdd74eafada64144ec690, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1766149585}
+    m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 880ea1418decdd74eafada64144ec690, type: 3}
 --- !u!4 &8673490106760627526 stripped
@@ -11041,17 +10904,6 @@ Rigidbody:
   m_CorrespondingSourceObject: {fileID: 3912277950723579399, guid: 880ea1418decdd74eafada64144ec690, type: 3}
   m_PrefabInstance: {fileID: 8673490106760627525}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &8673490106760627532 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5146594463443639956, guid: 880ea1418decdd74eafada64144ec690, type: 3}
-  m_PrefabInstance: {fileID: 8673490106760627525}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8fb69ef3cff50dc45ba4fe7bb60430c2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &9026350212741756912
 PrefabInstance:
   m_ObjectHideFlags: 0

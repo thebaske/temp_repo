@@ -11458,6 +11458,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 7713866885816745952}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &4897361248683866107
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1678483423148676777}
+  m_Layer: 7
+  m_Name: Pivot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1678483423148676777
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4897361248683866107}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.79, z: 1.08}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1515250494620569731}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5127291977330795253
 GameObject:
   m_ObjectHideFlags: 0
@@ -12169,6 +12200,7 @@ Transform:
   - {fileID: 1161038155774257733}
   - {fileID: 7204694359380092652}
   - {fileID: 7515224164800486528}
+  - {fileID: 1678483423148676777}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &3912277950723579399
@@ -12223,30 +12255,30 @@ MonoBehaviour:
     m_Bits: 16
   groundLayer:
     serializedVersion: 2
-    m_Bits: 256
+    m_Bits: 257
   flyCamActivateDelayAfterLaunch: 0
-  velocityThresholdToActivateRagdoll: 10
+  velocityThresholdToActivateRagdoll: 30
   ragdollStopVelocityThreshold: 1
   upVelocityChangeForBumpAnim: 15
   downVelocityAmountForBumpAnim: -15
-  useLateralSteering: 0
+  useLateralSteering: 1
   turnStrength: 50
   tiltAmount: 10
   tiltSpeed: 5
   moveHorizontalStrength: 1
   returnForce: 15
-  rotationReturnSpeed: 4
+  rotationReturnSpeed: 9
   maxDragDistance: 200
   projectileController: {fileID: 0}
   useModelReturnOnNoControl: 1
   modelReturnRotationSpeed: 5
-  _usePassiveMode: 1
+  _usePassiveMode: 0
   _passiveMovementVelocity: {x: 0, y: 0, z: 0}
   groundRaycaster: {fileID: 1430180480995323468}
   projectileAnimationSwitcher: {fileID: 4181431961470501817}
   launchForce: {x: 0, y: 0, z: 0}
   _launchForceMagnitude: 0
-  velocityHeightPredictor: {fileID: 0}
+  velocityHeightPredictor: {fileID: 5146594463443639956}
   additionalCapacity: 0
   closedGliderDropLerpSpeed: 1
   driveForce: {x: 0, y: 0, z: 0}
@@ -12264,7 +12296,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   characterRoot: {fileID: 8735026918016793943}
-  ragdollLaunchForce: 150
 --- !u!114 &4040713025253017879
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12346,18 +12377,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d94dd4bf47201fa41a11915a47b4ec31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  settings: {fileID: 0}
+  settings: {fileID: 11400000, guid: 4d8c3214db8e2b5429c4e03520550a65, type: 2}
   modelRoot: {fileID: 5236775011468973325}
   boardAndGliderRoot: {fileID: 2719977979355536764}
-  pivot: {fileID: 0}
+  pivot: {fileID: 1678483423148676777}
   maxLeanAngle: 35
-  leanSmoothingXaxis: 8
-  leanSmoothingZaxis: 3
-  leanReturnSpeedXaxis: 2
-  leanReturnSpeedZaxis: 2
-  projectileRigidBody: {fileID: 0}
-  minMaxPitch: 35
-  groundRaycaster: {fileID: 0}
+  leanSmoothingXaxis: 9
+  leanSmoothingZaxis: 9
+  leanReturnSpeedXaxis: 1.5
+  leanReturnSpeedZaxis: 1.5
+  projectileRigidBody: {fileID: 3912277950723579399}
+  minMaxPitch: 30
+  groundRaycaster: {fileID: 1430180480995323468}
   steerInput: 0
 --- !u!114 &4181431961470501817
 MonoBehaviour:
@@ -12373,8 +12404,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   characterAnimator: {fileID: 4934385638104323787}
   boardAnimator: {fileID: 8464140449198388509}
-  gliderAnimator: {fileID: 0}
-  boosterAnimator: {fileID: 0}
 --- !u!114 &3984969675483738607
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12390,12 +12419,9 @@ MonoBehaviour:
   layerToHit:
     serializedVersion: 2
     m_Bits: 785
-  levelLegal: 0
-  lastKnownLegalLocation: {x: 0, y: 0, z: 0}
-  drawGizmos: 1
   projectile: {fileID: 4923224097371705914}
-  crashed: 0
   pelvis: {fileID: 2197628766431934102}
+  drawGizmos: 1
 --- !u!114 &5146594463443639956
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12433,8 +12459,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   groundRaycaster: {fileID: 1430180480995323468}
   projectile: {fileID: 4923224097371705914}
-  flyCondition: 6
-  cliffDistanceCriteria: 9
+  flyCondition: 15
+  cliffDistanceCriteria: 150
 --- !u!1 &7623152418532019428
 GameObject:
   m_ObjectHideFlags: 0
