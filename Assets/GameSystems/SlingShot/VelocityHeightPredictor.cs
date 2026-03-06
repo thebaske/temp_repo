@@ -52,8 +52,15 @@ namespace GameSystems.SlingShot
                 velocityCapacity = myProjectile.GetLaunchForceMagnitude;
             };
             InjectorMaster.GetDependency<ProjectileController>(InjectProjectileControler);
+            InjectorMaster.GetDependency<PlayFlowManagement>(InjectPlayFlow);
         }
 
+        private PlayFlowManagement playFlowManagement;
+        private void InjectPlayFlow(PlayFlowManagement p)
+        {
+            playFlowManagement = p;
+            
+        }
         private void InjectProjectileControler(ProjectileController obj)
         {
             projectileController = obj;
@@ -118,7 +125,7 @@ namespace GameSystems.SlingShot
          float launchMag = myProjectile.GetLaunchForceMagnitude;
 
          // Only apply pitch when airborne
-         if (lastSurface != SurfaceTypes.Air)
+         if (lastSurface != SurfaceTypes.Air || playFlowManagement.GetPlayerState() == PlayerState.AirBorne)
          {
              currentPitchAngle = 0f;
              IsActivelyPitching = false;
@@ -130,6 +137,7 @@ namespace GameSystems.SlingShot
              return;
          }
 
+        
          // Deadzone check
          bool pitching = Mathf.Abs(joystickY) > settings.pitchDeadzone;
 
