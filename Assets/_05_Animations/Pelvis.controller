@@ -74,6 +74,31 @@ AnimatorState:
   m_MirrorParameter: 
   m_CycleOffsetParameter: 
   m_TimeParameter: 
+--- !u!1101 &-6317249771427169971
+AnimatorStateTransition:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_Conditions:
+  - m_ConditionMode: 1
+    m_ConditionEvent: UseGliding
+    m_EventTreshold: 0
+  m_DstStateMachine: {fileID: 0}
+  m_DstState: {fileID: -1436831040900370326}
+  m_Solo: 0
+  m_Mute: 0
+  m_IsExit: 0
+  serializedVersion: 3
+  m_TransitionDuration: 0.1
+  m_TransitionOffset: 0
+  m_ExitTime: 0
+  m_HasExitTime: 1
+  m_HasFixedDuration: 1
+  m_InterruptionSource: 0
+  m_OrderedInterruption: 1
+  m_CanTransitionToSelf: 1
 --- !u!1101 &-5930637930843246379
 AnimatorStateTransition:
   m_ObjectHideFlags: 1
@@ -194,8 +219,8 @@ AnimatorStateTransition:
   serializedVersion: 3
   m_TransitionDuration: 0.25
   m_TransitionOffset: 0
-  m_ExitTime: 0
-  m_HasExitTime: 0
+  m_ExitTime: 0.25
+  m_HasExitTime: 1
   m_HasFixedDuration: 1
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
@@ -236,7 +261,7 @@ AnimatorStateMachine:
     m_Position: {x: 20, y: 140, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -4718970450897723680}
-    m_Position: {x: -380, y: 300, z: 0}
+    m_Position: {x: -310, y: 310, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -1436831040900370326}
     m_Position: {x: -270, y: 140, z: 0}
@@ -245,10 +270,10 @@ AnimatorStateMachine:
     m_Position: {x: -530, y: 140, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 4662491862112613015}
-    m_Position: {x: -650, y: 300, z: 0}
+    m_Position: {x: -650, y: 310, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 857027297643198703}
-    m_Position: {x: -380, y: 450, z: 0}
+    m_Position: {x: -310, y: 450, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -1645642518548114739}
     m_Position: {x: -650, y: 450, z: 0}
@@ -276,6 +301,7 @@ AnimatorState:
   - {fileID: -7744581779836121539}
   - {fileID: 919112171824970484}
   - {fileID: -5319013676263925934}
+  - {fileID: -6317249771427169971}
   m_StateMachineBehaviours: []
   m_Position: {x: 50, y: 50, z: 0}
   m_IKOnFeet: 0
@@ -335,7 +361,7 @@ AnimatorStateTransition:
   m_Mute: 0
   m_IsExit: 0
   serializedVersion: 3
-  m_TransitionDuration: 0.25
+  m_TransitionDuration: 0.1
   m_TransitionOffset: 0
   m_ExitTime: 0
   m_HasExitTime: 0
@@ -481,7 +507,7 @@ AnimatorStateTransition:
   m_Mute: 0
   m_IsExit: 0
   serializedVersion: 3
-  m_TransitionDuration: 0.25
+  m_TransitionDuration: 0.1
   m_TransitionOffset: 0
   m_ExitTime: 0
   m_HasExitTime: 0
