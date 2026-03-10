@@ -100,7 +100,7 @@ namespace GameSystems.SlingShot
             ApplySlopeVelocityBonus();
             ApplyPitchPhysics();
         }
-
+        public bool IsHoldingUp { get; private set; }
      /// <summary>
      /// Pitch-based energy exchange: nose up drains momentum capacity (trade speed for height),
      /// nose down recovers it (trade height for speed). Stall when capacity is too low.
@@ -150,6 +150,7 @@ namespace GameSystems.SlingShot
          if (isStalling)
          {
              bool stillHoldingNoseUp = joystickY < -settings.pitchDeadzone;
+             IsHoldingUp = stillHoldingNoseUp;
              if (!stillHoldingNoseUp)
              {
                  // Released input or switched to dive → exit stall, resume normal pitch
