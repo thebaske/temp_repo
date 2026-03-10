@@ -5790,8 +5790,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 80503833290245452}
+  - component: {fileID: 5223304150411736487}
   m_Layer: 0
-  m_Name: Part 1 Gems
+  m_Name: Part_1_Gems
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5822,9 +5823,21 @@ Transform:
   - {fileID: 582233974653057238}
   - {fileID: 3922499200628244517}
   - {fileID: 8870492004846218972}
-  - {fileID: 2530251954644257783}
   m_Father: {fileID: 2230589268303462998}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5223304150411736487
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 978861781399705571}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fdbc4111cdcc2c439d992a510027020, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  renameSuffix: Gem_World
 --- !u!1 &979087193466023142
 GameObject:
   m_ObjectHideFlags: 0
@@ -8027,8 +8040,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2530251954644257783}
+  - component: {fileID: 5353535924701978883}
   m_Layer: 0
-  m_Name: Part 3 Gems
+  m_Name: Part_2_Gems
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8042,7 +8056,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1235584059371095214}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: -1299, z: 11033}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -8066,8 +8080,21 @@ Transform:
   - {fileID: 2137672389283407723}
   - {fileID: 5520902018001539024}
   - {fileID: 6456654566367661637}
-  m_Father: {fileID: 80503833290245452}
+  m_Father: {fileID: 2230589268303462998}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5353535924701978883
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1235584059371095214}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fdbc4111cdcc2c439d992a510027020, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  renameSuffix: Gem_World
 --- !u!1 &1240694863025463368
 GameObject:
   m_ObjectHideFlags: 0
@@ -32265,6 +32292,7 @@ Transform:
   - {fileID: 3750899575901907992}
   - {fileID: 5622728531359423699}
   - {fileID: 80503833290245452}
+  - {fileID: 2530251954644257783}
   m_Father: {fileID: 6255076547367397646}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2786350424225075734
@@ -46807,6 +46835,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5020404928336535556}
+  - component: {fileID: 1665694717509300585}
   m_Layer: 0
   m_Name: Part03_coins
   m_TagString: Untagged
@@ -46893,6 +46922,19 @@ Transform:
   - {fileID: 2417568675853034956}
   m_Father: {fileID: 2230589268303462998}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1665694717509300585
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3678203721870556166}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fdbc4111cdcc2c439d992a510027020, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  renameSuffix: Coin
 --- !u!1 &3696565107022854900
 GameObject:
   m_ObjectHideFlags: 0
@@ -47220,6 +47262,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 61744175007506299}
+  - component: {fileID: 2707088781798421304}
   m_Layer: 0
   m_Name: Part01_coins
   m_TagString: Untagged
@@ -47306,6 +47349,19 @@ Transform:
   - {fileID: 6340512186136110819}
   m_Father: {fileID: 2230589268303462998}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2707088781798421304
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3754083307026228483}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fdbc4111cdcc2c439d992a510027020, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  renameSuffix: Coin
 --- !u!1 &3794176732497300153
 GameObject:
   m_ObjectHideFlags: 0
@@ -47315,6 +47371,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3839829194423446059}
+  - component: {fileID: 5962323993854376841}
   m_Layer: 0
   m_Name: Part04_coins
   m_TagString: Untagged
@@ -47401,6 +47458,19 @@ Transform:
   - {fileID: 3192185723570568824}
   m_Father: {fileID: 2230589268303462998}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5962323993854376841
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3794176732497300153}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fdbc4111cdcc2c439d992a510027020, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  renameSuffix: Coin
 --- !u!1 &3795855695427468742
 GameObject:
   m_ObjectHideFlags: 0
@@ -53799,6 +53869,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3750899575901907992}
+  - component: {fileID: 6014860458084948232}
   m_Layer: 0
   m_Name: Part05_coins
   m_TagString: Untagged
@@ -53895,6 +53966,19 @@ Transform:
   - {fileID: 6610277495638096648}
   m_Father: {fileID: 2230589268303462998}
   m_LocalEulerAnglesHint: {x: 0, y: -0.919, z: 0}
+--- !u!114 &6014860458084948232
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4050947213036722987}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fdbc4111cdcc2c439d992a510027020, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  renameSuffix: Coin
 --- !u!1 &4071556228010551312
 GameObject:
   m_ObjectHideFlags: 0
@@ -114334,6 +114418,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5622728531359423699}
+  - component: {fileID: 5790872575898927196}
   m_Layer: 0
   m_Name: Part06_coins
   m_TagString: Untagged
@@ -114442,6 +114527,19 @@ Transform:
   - {fileID: 1687575677486282454}
   m_Father: {fileID: 2230589268303462998}
   m_LocalEulerAnglesHint: {x: 0, y: -0.919, z: 0}
+--- !u!114 &5790872575898927196
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7223946457829546887}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fdbc4111cdcc2c439d992a510027020, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  renameSuffix: Coin
 --- !u!1 &7224763852696066701
 GameObject:
   m_ObjectHideFlags: 0
@@ -133974,7 +134072,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 652534492148019796}
-  - {fileID: 4575027883541915448}
   - {fileID: 7455627123206242152}
   - {fileID: 1075217697777911750}
   - {fileID: 5277317152235852557}
@@ -151378,6 +151475,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4360534718015554965}
+  - component: {fileID: 1151267574098464587}
   m_Layer: 0
   m_Name: Part02_coins
   m_TagString: Untagged
@@ -151466,6 +151564,19 @@ Transform:
   - {fileID: 3501507300448313304}
   m_Father: {fileID: 2230589268303462998}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1151267574098464587
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9211796367278788793}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fdbc4111cdcc2c439d992a510027020, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  renameSuffix: Coin
 --- !u!1 &9217033179097853228
 GameObject:
   m_ObjectHideFlags: 0
@@ -151768,7 +151879,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_20
+      value: Part01_coins_Coin_20
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -151866,7 +151977,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_255
+      value: Part05_coins_Coin_61
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -152397,7 +152508,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_283
+      value: Part06_coins_Coin_15
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -152619,7 +152730,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (36)
+      value: Part04_coins_Coin_47
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -152717,7 +152828,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_277
+      value: Part06_coins_Coin_9
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -152815,7 +152926,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_239
+      value: Part05_coins_Coin_45
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -152905,7 +153016,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_49
+      value: Part01_coins_Coin_49
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -153711,7 +153822,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (40)
+      value: Part04_coins_Coin_51
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -154049,7 +154160,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (31)
+      value: Part04_coins_Coin_42
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -154151,7 +154262,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: c29b1b6da6aa88f4589dfaf179484a5c, type: 3}
       propertyPath: m_Name
-      value: Gem World (27)
+      value: Part_2_Gems_Gem_World_13
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -154502,7 +154613,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_35
+      value: Part01_coins_Coin_35
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -154892,7 +155003,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (18)
+      value: Part04_coins_Coin_29
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -155196,7 +155307,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_250
+      value: Part05_coins_Coin_56
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -155500,7 +155611,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_72
+      value: Part02_coins_Coin_8
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -155804,7 +155915,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_309
+      value: Part06_coins_Coin_41
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -157253,7 +157364,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_6
+      value: Part01_coins_Coin_6
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -157561,7 +157672,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_276
+      value: Part06_coins_Coin_8
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -157659,7 +157770,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_102
+      value: Part02_coins_Coin_38
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -158502,7 +158613,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: c29b1b6da6aa88f4589dfaf179484a5c, type: 3}
       propertyPath: m_Name
-      value: Gem World (15)
+      value: Part_2_Gems_Gem_World_10
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -158611,7 +158722,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_87
+      value: Part02_coins_Coin_23
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -158919,7 +159030,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_75
+      value: Part02_coins_Coin_11
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -159141,7 +159252,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_326
+      value: Part06_coins_Coin_58
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -159317,7 +159428,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1
+      value: Part01_coins_Coin_1
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -159617,7 +159728,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_4
+      value: Part01_coins_Coin_4
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -159839,7 +159950,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_224
+      value: Part05_coins_Coin_30
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -159937,7 +160048,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_201
+      value: Part05_coins_Coin_7
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -160151,7 +160262,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_187
+      value: Part03_coins_Coin_57
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -160579,7 +160690,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_119
+      value: Part02_coins_Coin_55
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -161241,7 +161352,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (17)
+      value: Part04_coins_Coin_28
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -161339,7 +161450,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_209
+      value: Part05_coins_Coin_15
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -161891,7 +162002,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_132
+      value: Part03_coins_Coin_2
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -162071,7 +162182,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (3)
+      value: Part04_coins_Coin_17
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -162541,7 +162652,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_270
+      value: Part06_coins_Coin_2
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -162709,99 +162820,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9908866a68fad99449b2b3f3788dc295, type: 3}
   m_PrefabInstance: {fileID: 723739829351745001}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &725325079047760559
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 8774140665348211979}
-    m_Modifications:
-    - target: {fileID: 3849764935602474391, guid: 20ae4767ecbe5ba48850d3a82580e436, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 3.8558006
-      objectReference: {fileID: 0}
-    - target: {fileID: 3849764935602474391, guid: 20ae4767ecbe5ba48850d3a82580e436, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -262
-      objectReference: {fileID: 0}
-    - target: {fileID: 3849764935602474391, guid: 20ae4767ecbe5ba48850d3a82580e436, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -1502
-      objectReference: {fileID: 0}
-    - target: {fileID: 3849764935602474391, guid: 20ae4767ecbe5ba48850d3a82580e436, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 16013
-      objectReference: {fileID: 0}
-    - target: {fileID: 3849764935602474391, guid: 20ae4767ecbe5ba48850d3a82580e436, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.7070699
-      objectReference: {fileID: 0}
-    - target: {fileID: 3849764935602474391, guid: 20ae4767ecbe5ba48850d3a82580e436, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0.70706916
-      objectReference: {fileID: 0}
-    - target: {fileID: 3849764935602474391, guid: 20ae4767ecbe5ba48850d3a82580e436, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0.0072612083
-      objectReference: {fileID: 0}
-    - target: {fileID: 3849764935602474391, guid: 20ae4767ecbe5ba48850d3a82580e436, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0.0072612017
-      objectReference: {fileID: 0}
-    - target: {fileID: 3849764935602474391, guid: 20ae4767ecbe5ba48850d3a82580e436, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: -90
-      objectReference: {fileID: 0}
-    - target: {fileID: 3849764935602474391, guid: 20ae4767ecbe5ba48850d3a82580e436, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3849764935602474391, guid: 20ae4767ecbe5ba48850d3a82580e436, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: -1.177
-      objectReference: {fileID: 0}
-    - target: {fileID: 6111784394388612663, guid: 20ae4767ecbe5ba48850d3a82580e436, type: 3}
-      propertyPath: m_Name
-      value: FinishLine
-      objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 8010206509111425015, guid: 20ae4767ecbe5ba48850d3a82580e436, type: 3}
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6111784394388612663, guid: 20ae4767ecbe5ba48850d3a82580e436, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 6148090872228264182}
-  m_SourcePrefab: {fileID: 100100000, guid: 20ae4767ecbe5ba48850d3a82580e436, type: 3}
---- !u!4 &4575027883541915448 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 3849764935602474391, guid: 20ae4767ecbe5ba48850d3a82580e436, type: 3}
-  m_PrefabInstance: {fileID: 725325079047760559}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &6412739415385419909 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 5975854306902104618, guid: 20ae4767ecbe5ba48850d3a82580e436, type: 3}
-  m_PrefabInstance: {fileID: 725325079047760559}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &6827937347328134296 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6111784394388612663, guid: 20ae4767ecbe5ba48850d3a82580e436, type: 3}
-  m_PrefabInstance: {fileID: 725325079047760559}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &6148090872228264182
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6827937347328134296}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a62e46fab647dca468026adbb36a8e1a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  finishLineMeshRenderer: {fileID: 6412739415385419909}
 --- !u!1001 &727052980139225864
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -163066,7 +163084,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (63)
+      value: Part04_coins_Coin_14
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -163328,7 +163346,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_89
+      value: Part02_coins_Coin_25
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -163586,7 +163604,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_37
+      value: Part01_coins_Coin_37
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -163972,7 +163990,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_282
+      value: Part06_coins_Coin_14
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -164148,7 +164166,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_13
+      value: Part01_coins_Coin_13
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -164246,7 +164264,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_251
+      value: Part05_coins_Coin_57
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -164344,7 +164362,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_170
+      value: Part03_coins_Coin_40
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -164690,7 +164708,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_3
+      value: Part01_coins_Coin_3
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -164788,7 +164806,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_238
+      value: Part05_coins_Coin_44
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -164886,7 +164904,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_341
+      value: Part06_coins_Coin_73
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -165148,7 +165166,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_275
+      value: Part06_coins_Coin_7
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -165452,7 +165470,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_246
+      value: Part05_coins_Coin_52
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -165718,7 +165736,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_308
+      value: Part06_coins_Coin_40
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -165898,7 +165916,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_313
+      value: Part06_coins_Coin_45
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -165992,7 +166010,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_17
+      value: Part01_coins_Coin_17
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -166090,7 +166108,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_100
+      value: Part02_coins_Coin_36
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -166188,7 +166206,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_197
+      value: Part05_coins_Coin_3
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -166492,7 +166510,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (59)
+      value: Part04_coins_Coin_10
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -167006,7 +167024,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_237
+      value: Part05_coins_Coin_43
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -167224,7 +167242,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_19
+      value: Part01_coins_Coin_19
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -167400,7 +167418,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_5
+      value: Part01_coins_Coin_5
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -167622,7 +167640,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_211
+      value: Part05_coins_Coin_17
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -167926,7 +167944,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_18
+      value: Part01_coins_Coin_18
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -168098,7 +168116,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_43
+      value: Part01_coins_Coin_43
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -168526,7 +168544,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_184
+      value: Part03_coins_Coin_54
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -168624,7 +168642,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_302
+      value: Part06_coins_Coin_34
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -168928,7 +168946,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (23)
+      value: Part04_coins_Coin_34
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -169026,7 +169044,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_181
+      value: Part03_coins_Coin_51
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -169471,7 +169489,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (57)
+      value: Part04_coins_Coin_8
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -169573,7 +169591,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: c29b1b6da6aa88f4589dfaf179484a5c, type: 3}
       propertyPath: m_Name
-      value: Gem World (11)
+      value: Part_2_Gems_Gem_World_6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -170012,7 +170030,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_99
+      value: Part02_coins_Coin_35
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -170110,7 +170128,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_325
+      value: Part06_coins_Coin_57
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -170492,7 +170510,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (7)
+      value: Part04_coins_Coin_62
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -170882,7 +170900,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_101
+      value: Part02_coins_Coin_37
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -170980,7 +170998,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (15)
+      value: Part04_coins_Coin_26
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -171230,7 +171248,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_214
+      value: Part05_coins_Coin_20
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -171452,7 +171470,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_131
+      value: Part03_coins_Coin_1
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -172408,7 +172426,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_113
+      value: Part02_coins_Coin_49
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -172754,7 +172772,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_171
+      value: Part03_coins_Coin_41
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -172964,7 +172982,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (2)
+      value: Part04_coins_Coin_16
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -173304,7 +173322,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_334
+      value: Part06_coins_Coin_66
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -173530,7 +173548,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: c29b1b6da6aa88f4589dfaf179484a5c, type: 3}
       propertyPath: m_Name
-      value: Gem World (9)
+      value: Part_1_Gems_Gem_World_12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -174386,7 +174404,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (55)
+      value: Part04_coins_Coin_6
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -174690,7 +174708,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (60)
+      value: Part04_coins_Coin_11
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -174788,7 +174806,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_311
+      value: Part06_coins_Coin_43
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -175010,7 +175028,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_202
+      value: Part05_coins_Coin_8
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -175108,7 +175126,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_106
+      value: Part02_coins_Coin_42
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -175490,7 +175508,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_22
+      value: Part01_coins_Coin_22
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -175588,7 +175606,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (37)
+      value: Part04_coins_Coin_48
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -175686,7 +175704,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_82
+      value: Part02_coins_Coin_18
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -176574,7 +176592,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_44
+      value: Part01_coins_Coin_44
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -176672,7 +176690,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_256
+      value: Part05_coins_Coin_62
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -176770,7 +176788,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_335
+      value: Part06_coins_Coin_67
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -177074,7 +177092,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_70
+      value: Part02_coins_Coin_6
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -177378,7 +177396,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_281
+      value: Part06_coins_Coin_13
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -177810,7 +177828,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_196
+      value: Part05_coins_Coin_2
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -177908,7 +177926,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_164
+      value: Part03_coins_Coin_34
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -178080,7 +178098,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_188
+      value: Part03_coins_Coin_58
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -178552,7 +178570,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_259
+      value: Part05_coins_Coin_65
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -178732,7 +178750,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_305
+      value: Part06_coins_Coin_37
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -178834,7 +178852,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: c29b1b6da6aa88f4589dfaf179484a5c, type: 3}
       propertyPath: m_Name
-      value: Gem World (26)
+      value: Part_2_Gems_Gem_World_12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -179067,7 +179085,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_247
+      value: Part05_coins_Coin_53
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -179165,7 +179183,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_315
+      value: Part06_coins_Coin_47
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -179757,7 +179775,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_147
+      value: Part03_coins_Coin_17
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -180348,7 +180366,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_155
+      value: Part03_coins_Coin_25
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -180446,7 +180464,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_338
+      value: Part06_coins_Coin_70
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -180750,7 +180768,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_73
+      value: Part02_coins_Coin_9
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -181260,7 +181278,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_319
+      value: Part06_coins_Coin_51
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -181358,7 +181376,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (12)
+      value: Part04_coins_Coin_23
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -181684,7 +181702,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_125
+      value: Part02_coins_Coin_61
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -183320,7 +183338,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_269
+      value: Part06_coins_Coin_1
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -183418,7 +183436,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_118
+      value: Part02_coins_Coin_54
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -184265,7 +184283,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_213
+      value: Part05_coins_Coin_19
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -184550,7 +184568,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_233
+      value: Part05_coins_Coin_39
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -184812,7 +184830,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (25)
+      value: Part04_coins_Coin_36
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -185354,7 +185372,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_172
+      value: Part03_coins_Coin_42
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -185534,7 +185552,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_260
+      value: Part05_coins_Coin_66
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -185916,7 +185934,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_16
+      value: Part01_coins_Coin_16
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -186014,7 +186032,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_236
+      value: Part05_coins_Coin_42
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -186112,7 +186130,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_234
+      value: Part05_coins_Coin_40
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -186634,7 +186652,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: c29b1b6da6aa88f4589dfaf179484a5c, type: 3}
       propertyPath: m_Name
-      value: Gem World (19)
+      value: Part_2_Gems_Gem_World_18
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -187365,7 +187383,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_294
+      value: Part06_coins_Coin_26
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -187459,7 +187477,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_9
+      value: Part01_coins_Coin_9
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -187549,7 +187567,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_264
+      value: Part05_coins_Coin_70
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -187759,7 +187777,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_144
+      value: Part03_coins_Coin_14
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -187857,7 +187875,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_173
+      value: Part03_coins_Coin_43
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -188491,7 +188509,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_160
+      value: Part03_coins_Coin_30
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -188589,7 +188607,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (38)
+      value: Part04_coins_Coin_49
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -188691,7 +188709,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: c29b1b6da6aa88f4589dfaf179484a5c, type: 3}
       propertyPath: m_Name
-      value: Gem World (5)
+      value: Part_1_Gems_Gem_World_8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -188928,7 +188946,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: c29b1b6da6aa88f4589dfaf179484a5c, type: 3}
       propertyPath: m_Name
-      value: Gem World (16)
+      value: Part_2_Gems_Gem_World_11
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -189037,7 +189055,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_95
+      value: Part02_coins_Coin_31
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -189345,7 +189363,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_208
+      value: Part05_coins_Coin_14
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -191361,7 +191379,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_177
+      value: Part03_coins_Coin_47
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -191665,7 +191683,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_324
+      value: Part06_coins_Coin_56
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -192097,7 +192115,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_225
+      value: Part05_coins_Coin_31
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -192359,7 +192377,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_210
+      value: Part05_coins_Coin_16
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -192581,7 +192599,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (27)
+      value: Part04_coins_Coin_38
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -192679,7 +192697,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_91
+      value: Part02_coins_Coin_27
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -192777,7 +192795,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_117
+      value: Part02_coins_Coin_53
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -192999,7 +193017,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_111
+      value: Part02_coins_Coin_47
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -193261,7 +193279,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_156
+      value: Part03_coins_Coin_26
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -194101,7 +194119,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_104
+      value: Part02_coins_Coin_40
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -194199,7 +194217,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (58)
+      value: Part04_coins_Coin_9
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -194379,7 +194397,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (47)
+      value: Part04_coins_Coin_58
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -194477,7 +194495,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (11)
+      value: Part04_coins_Coin_22
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -194657,7 +194675,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_304
+      value: Part06_coins_Coin_36
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -194755,7 +194773,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_79
+      value: Part02_coins_Coin_15
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -194853,7 +194871,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_293
+      value: Part06_coins_Coin_25
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -195460,7 +195478,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: c29b1b6da6aa88f4589dfaf179484a5c, type: 3}
       propertyPath: m_Name
-      value: Gem World (14)
+      value: Part_2_Gems_Gem_World_9
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -195569,7 +195587,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_63
+      value: Part01_coins_Coin_63
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -195749,7 +195767,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_182
+      value: Part03_coins_Coin_52
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -195851,7 +195869,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: c29b1b6da6aa88f4589dfaf179484a5c, type: 3}
       propertyPath: m_Name
-      value: Gem World (8)
+      value: Part_2_Gems_Gem_World_3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -196084,7 +196102,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_228
+      value: Part05_coins_Coin_34
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -196182,7 +196200,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (26)
+      value: Part04_coins_Coin_37
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -196644,7 +196662,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_331
+      value: Part06_coins_Coin_63
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -196742,7 +196760,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_142
+      value: Part03_coins_Coin_12
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -198378,7 +198396,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (13)
+      value: Part04_coins_Coin_24
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -198722,7 +198740,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_58
+      value: Part01_coins_Coin_58
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -199018,7 +199036,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_265
+      value: Part05_coins_Coin_71
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -199116,7 +199134,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_60
+      value: Part01_coins_Coin_60
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -199296,7 +199314,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (49)
+      value: Part04_coins_Coin_60
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -199394,7 +199412,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_292
+      value: Part06_coins_Coin_24
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -199620,7 +199638,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_96
+      value: Part02_coins_Coin_32
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -199838,7 +199856,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_52
+      value: Part01_coins_Coin_52
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -200010,7 +200028,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_126
+      value: Part02_coins_Coin_62
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -200190,7 +200208,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_243
+      value: Part05_coins_Coin_49
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -200540,7 +200558,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_217
+      value: Part05_coins_Coin_23
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -200712,7 +200730,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_267
+      value: Part05_coins_Coin_73
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -200810,7 +200828,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_178
+      value: Part03_coins_Coin_48
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -200990,7 +201008,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_85
+      value: Part02_coins_Coin_21
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -201088,7 +201106,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_349
+      value: Part06_coins_Coin_81
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -201268,7 +201286,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_59
+      value: Part01_coins_Coin_59
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -201898,7 +201916,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_280
+      value: Part06_coins_Coin_12
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -202120,7 +202138,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_288
+      value: Part06_coins_Coin_20
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -202218,7 +202236,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (30)
+      value: Part04_coins_Coin_41
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -202312,7 +202330,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_36
+      value: Part01_coins_Coin_36
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -202492,7 +202510,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_327
+      value: Part06_coins_Coin_59
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -202586,7 +202604,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_15
+      value: Part01_coins_Coin_15
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -203552,7 +203570,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_78
+      value: Part02_coins_Coin_14
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -203856,7 +203874,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (34)
+      value: Part04_coins_Coin_45
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -204580,7 +204598,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_337
+      value: Part06_coins_Coin_69
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -205132,7 +205150,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_253
+      value: Part05_coins_Coin_59
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -205518,7 +205536,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_317
+      value: Part06_coins_Coin_49
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -206151,7 +206169,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_47
+      value: Part01_coins_Coin_47
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -206579,7 +206597,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_244
+      value: Part05_coins_Coin_50
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -206669,7 +206687,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_268
+      value: Part05_coins_Coin_74
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -206771,7 +206789,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: c29b1b6da6aa88f4589dfaf179484a5c, type: 3}
       propertyPath: m_Name
-      value: Gem World (9)
+      value: Part_2_Gems_Gem_World_2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -206876,7 +206894,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_23
+      value: Part01_coins_Coin_23
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -208007,7 +208025,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_332
+      value: Part06_coins_Coin_64
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -208187,7 +208205,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_148
+      value: Part03_coins_Coin_18
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -208285,7 +208303,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_61
+      value: Part01_coins_Coin_61
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -208383,7 +208401,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_175
+      value: Part03_coins_Coin_45
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -208687,7 +208705,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_245
+      value: Part05_coins_Coin_51
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -208789,7 +208807,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: c29b1b6da6aa88f4589dfaf179484a5c, type: 3}
       propertyPath: m_Name
-      value: Gem World (10)
+      value: Part_2_Gems_Gem_World_1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -208972,7 +208990,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_48
+      value: Part01_coins_Coin_48
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -209194,7 +209212,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_199
+      value: Part05_coins_Coin_5
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -209540,7 +209558,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_107
+      value: Part02_coins_Coin_43
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -209766,7 +209784,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: c29b1b6da6aa88f4589dfaf179484a5c, type: 3}
       propertyPath: m_Name
-      value: Gem World (20)
+      value: Part_2_Gems_Gem_World_19
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -209953,7 +209971,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_33
+      value: Part01_coins_Coin_33
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -210051,7 +210069,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_231
+      value: Part05_coins_Coin_37
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -210149,7 +210167,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_149
+      value: Part03_coins_Coin_19
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -210329,7 +210347,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_206
+      value: Part05_coins_Coin_12
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -210427,7 +210445,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_218
+      value: Part05_coins_Coin_24
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -211027,7 +211045,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_185
+      value: Part03_coins_Coin_55
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -211249,7 +211267,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_41
+      value: Part01_coins_Coin_41
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -211993,7 +212011,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_74
+      value: Part02_coins_Coin_10
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -212091,7 +212109,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_64
+      value: Part01_coins_Coin_64
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -212313,7 +212331,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_105
+      value: Part02_coins_Coin_41
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -212823,7 +212841,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_168
+      value: Part03_coins_Coin_38
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -213511,7 +213529,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: c29b1b6da6aa88f4589dfaf179484a5c, type: 3}
       propertyPath: m_Name
-      value: Gem World (2)
+      value: Part_1_Gems_Gem_World_5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -213950,7 +213968,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_183
+      value: Part03_coins_Coin_53
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -214698,7 +214716,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_67
+      value: Part02_coins_Coin_3
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -215048,7 +215066,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_240
+      value: Part05_coins_Coin_46
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -215209,7 +215227,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_112
+      value: Part02_coins_Coin_48
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -215769,7 +215787,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (44)
+      value: Part04_coins_Coin_55
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -216237,7 +216255,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_241
+      value: Part05_coins_Coin_47
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -216718,7 +216736,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (46)
+      value: Part04_coins_Coin_57
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -217108,7 +217126,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_176
+      value: Part03_coins_Coin_46
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -217330,7 +217348,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_134
+      value: Part03_coins_Coin_4
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -217510,7 +217528,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_232
+      value: Part05_coins_Coin_38
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -217686,7 +217704,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_8
+      value: Part01_coins_Coin_8
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -217866,7 +217884,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_271
+      value: Part06_coins_Coin_3
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -217964,7 +217982,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_351
+      value: Part06_coins_Coin_83
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -218331,7 +218349,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (1)
+      value: Part04_coins_Coin_15
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -218574,7 +218592,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_93
+      value: Part02_coins_Coin_29
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -218796,7 +218814,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_174
+      value: Part03_coins_Coin_44
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -218894,7 +218912,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_219
+      value: Part05_coins_Coin_25
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -218984,7 +219002,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_189
+      value: Part03_coins_Coin_59
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -219082,7 +219100,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_273
+      value: Part06_coins_Coin_5
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -220078,7 +220096,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_124
+      value: Part02_coins_Coin_60
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -220258,7 +220276,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_279
+      value: Part06_coins_Coin_11
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -220480,7 +220498,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_207
+      value: Part05_coins_Coin_13
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -220570,7 +220588,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_192
+      value: Part03_coins_Coin_62
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -220873,7 +220891,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_242
+      value: Part05_coins_Coin_48
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -220971,7 +220989,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (24)
+      value: Part04_coins_Coin_35
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -221069,7 +221087,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_216
+      value: Part05_coins_Coin_22
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -221291,7 +221309,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (43)
+      value: Part04_coins_Coin_54
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -222289,7 +222307,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_152
+      value: Part03_coins_Coin_22
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -222379,7 +222397,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_261
+      value: Part05_coins_Coin_67
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -222721,7 +222739,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_262
+      value: Part05_coins_Coin_68
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -223149,7 +223167,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_329
+      value: Part06_coins_Coin_61
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -224280,7 +224298,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_296
+      value: Part06_coins_Coin_28
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -224588,7 +224606,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_322
+      value: Part06_coins_Coin_54
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -225724,7 +225742,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_290
+      value: Part06_coins_Coin_22
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -225938,7 +225956,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_128
+      value: Part02_coins_Coin_64
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -226028,7 +226046,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_191
+      value: Part03_coins_Coin_61
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -226130,7 +226148,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: c29b1b6da6aa88f4589dfaf179484a5c, type: 3}
       propertyPath: m_Name
-      value: Gem World (24)
+      value: Part_2_Gems_Gem_World_5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -226363,7 +226381,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (9)
+      value: Part04_coins_Coin_64
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -226621,7 +226639,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_10
+      value: Part01_coins_Coin_10
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -226801,7 +226819,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_135
+      value: Part03_coins_Coin_5
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -227145,7 +227163,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_291
+      value: Part06_coins_Coin_23
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -227495,7 +227513,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_278
+      value: Part06_coins_Coin_10
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -228051,7 +228069,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (45)
+      value: Part04_coins_Coin_56
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -228149,7 +228167,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_220
+      value: Part05_coins_Coin_26
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -228411,7 +228429,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_195
+      value: Part05_coins_Coin_1
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -229035,7 +229053,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_110
+      value: Part02_coins_Coin_46
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -229215,7 +229233,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_163
+      value: Part03_coins_Coin_33
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -229313,7 +229331,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_321
+      value: Part06_coins_Coin_53
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -229812,7 +229830,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_307
+      value: Part06_coins_Coin_39
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -230112,7 +230130,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_2
+      value: Part01_coins_Coin_2
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -230210,7 +230228,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_221
+      value: Part05_coins_Coin_27
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -230976,7 +230994,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_143
+      value: Part03_coins_Coin_13
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -231074,7 +231092,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_227
+      value: Part05_coins_Coin_33
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -231172,7 +231190,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_103
+      value: Part02_coins_Coin_39
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -231756,7 +231774,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_333
+      value: Part06_coins_Coin_65
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -231936,7 +231954,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_344
+      value: Part06_coins_Coin_76
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -232980,7 +232998,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_129
+      value: Part02_coins_Coin_65
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -233160,7 +233178,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_328
+      value: Part06_coins_Coin_60
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -233340,7 +233358,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (6)
+      value: Part04_coins_Coin_20
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -233644,7 +233662,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_320
+      value: Part06_coins_Coin_52
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -233824,7 +233842,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_339
+      value: Part06_coins_Coin_71
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -234330,7 +234348,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_38
+      value: Part01_coins_Coin_38
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -234420,7 +234438,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_266
+      value: Part05_coins_Coin_72
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -234976,7 +234994,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_301
+      value: Part06_coins_Coin_33
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -235074,7 +235092,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (19)
+      value: Part04_coins_Coin_30
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -235460,7 +235478,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_252
+      value: Part05_coins_Coin_58
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -236098,7 +236116,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_166
+      value: Part03_coins_Coin_36
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -236196,7 +236214,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_303
+      value: Part06_coins_Coin_35
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -236294,7 +236312,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (50)
+      value: Part04_coins_Coin_61
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -236512,7 +236530,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_194
+      value: Part03_coins_Coin_64
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -236692,7 +236710,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_56
+      value: Part01_coins_Coin_56
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -236790,7 +236808,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (5)
+      value: Part04_coins_Coin_19
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -238656,7 +238674,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_165
+      value: Part03_coins_Coin_35
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -238882,7 +238900,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_108
+      value: Part02_coins_Coin_44
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -239232,7 +239250,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_122
+      value: Part02_coins_Coin_58
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -239626,7 +239644,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: c29b1b6da6aa88f4589dfaf179484a5c, type: 3}
       propertyPath: m_Name
-      value: Gem World (22)
+      value: Part_1_Gems_Gem_World_3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -239735,7 +239753,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_312
+      value: Part06_coins_Coin_44
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -239833,7 +239851,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_137
+      value: Part03_coins_Coin_7
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -240713,7 +240731,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_272
+      value: Part06_coins_Coin_4
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -241204,7 +241222,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_306
+      value: Part06_coins_Coin_38
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -241916,7 +241934,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_14
+      value: Part01_coins_Coin_14
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -242714,7 +242732,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_29
+      value: Part01_coins_Coin_29
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -242936,7 +242954,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_229
+      value: Part05_coins_Coin_35
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -243116,7 +243134,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_77
+      value: Part02_coins_Coin_13
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -243214,7 +243232,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (53)
+      value: Part04_coins_Coin_4
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -243518,7 +243536,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_336
+      value: Part06_coins_Coin_68
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -244561,7 +244579,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: c29b1b6da6aa88f4589dfaf179484a5c, type: 3}
       propertyPath: m_Name
-      value: Gem World (12)
+      value: Part_2_Gems_Gem_World_7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -244876,7 +244894,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_21
+      value: Part01_coins_Coin_21
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -244974,7 +244992,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_153
+      value: Part03_coins_Coin_23
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -245154,7 +245172,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_114
+      value: Part02_coins_Coin_50
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -245416,7 +245434,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_138
+      value: Part03_coins_Coin_8
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -245638,7 +245656,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_203
+      value: Part05_coins_Coin_9
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -245736,7 +245754,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_223
+      value: Part05_coins_Coin_29
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -245834,7 +245852,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_316
+      value: Part06_coins_Coin_48
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -246014,7 +246032,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_146
+      value: Part03_coins_Coin_16
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -246652,7 +246670,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_150
+      value: Part03_coins_Coin_20
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -246742,7 +246760,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_46
+      value: Part01_coins_Coin_46
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -246926,7 +246944,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: c29b1b6da6aa88f4589dfaf179484a5c, type: 3}
       propertyPath: m_Name
-      value: Gem World (17)
+      value: Part_2_Gems_Gem_World_16
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -247035,7 +247053,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (48)
+      value: Part04_coins_Coin_59
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -247399,7 +247417,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_286
+      value: Part06_coins_Coin_18
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -247497,7 +247515,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_97
+      value: Part02_coins_Coin_33
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -248631,7 +248649,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: c29b1b6da6aa88f4589dfaf179484a5c, type: 3}
       propertyPath: m_Name
-      value: Gem World (3)
+      value: Part_1_Gems_Gem_World_6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -249312,7 +249330,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (51)
+      value: Part04_coins_Coin_2
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -249410,7 +249428,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_248
+      value: Part05_coins_Coin_54
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -249500,7 +249518,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_51
+      value: Part01_coins_Coin_51
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -249590,7 +249608,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_193
+      value: Part03_coins_Coin_63
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -249688,7 +249706,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_40
+      value: Part01_coins_Coin_40
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -249786,7 +249804,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_121
+      value: Part02_coins_Coin_57
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -249888,7 +249906,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: c29b1b6da6aa88f4589dfaf179484a5c, type: 3}
       propertyPath: m_Name
-      value: Gem World (8)
+      value: Part_1_Gems_Gem_World_11
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -250121,7 +250139,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_300
+      value: Part06_coins_Coin_32
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -250791,7 +250809,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (16)
+      value: Part04_coins_Coin_27
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -251135,7 +251153,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_318
+      value: Part06_coins_Coin_50
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -251225,7 +251243,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_50
+      value: Part01_coins_Coin_50
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -251571,7 +251589,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_180
+      value: Part03_coins_Coin_50
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -251833,7 +251851,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_346
+      value: Part06_coins_Coin_78
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -251931,7 +251949,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (28)
+      value: Part04_coins_Coin_39
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -252111,7 +252129,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1
+      value: Part04_coins_Coin_1
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -252354,7 +252372,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_284
+      value: Part06_coins_Coin_16
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -252452,7 +252470,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_274
+      value: Part06_coins_Coin_6
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -252550,7 +252568,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_162
+      value: Part03_coins_Coin_32
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -252812,7 +252830,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_205
+      value: Part05_coins_Coin_11
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -252992,7 +253010,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_94
+      value: Part02_coins_Coin_30
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -253569,7 +253587,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_230
+      value: Part05_coins_Coin_36
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -253795,7 +253813,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_159
+      value: Part03_coins_Coin_29
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -254935,7 +254953,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_130
+      value: Part02_coins_Coin_66
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -255119,7 +255137,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_68
+      value: Part02_coins_Coin_4
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -255465,7 +255483,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (56)
+      value: Part04_coins_Coin_7
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -255832,7 +255850,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_145
+      value: Part03_coins_Coin_15
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -256174,7 +256192,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_7
+      value: Part01_coins_Coin_7
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -256636,7 +256654,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_92
+      value: Part02_coins_Coin_28
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -256734,7 +256752,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_249
+      value: Part05_coins_Coin_55
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -257202,7 +257220,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_116
+      value: Part02_coins_Coin_52
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -257300,7 +257318,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_54
+      value: Part01_coins_Coin_54
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -258303,7 +258321,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_39
+      value: Part01_coins_Coin_39
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -258525,7 +258543,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_109
+      value: Part02_coins_Coin_45
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -258627,7 +258645,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: c29b1b6da6aa88f4589dfaf179484a5c, type: 3}
       propertyPath: m_Name
-      value: Gem World (23)
+      value: Part_2_Gems_Gem_World_15
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -258810,7 +258828,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_123
+      value: Part02_coins_Coin_59
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -258990,7 +259008,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_55
+      value: Part01_coins_Coin_55
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -259088,7 +259106,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_140
+      value: Part03_coins_Coin_10
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -259602,7 +259620,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_257
+      value: Part05_coins_Coin_63
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -259763,7 +259781,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_71
+      value: Part02_coins_Coin_7
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -260067,7 +260085,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: c29b1b6da6aa88f4589dfaf179484a5c, type: 3}
       propertyPath: m_Name
-      value: Gem World (13)
+      value: Part_2_Gems_Gem_World_8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -260176,7 +260194,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (14)
+      value: Part04_coins_Coin_25
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -260274,7 +260292,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_345
+      value: Part06_coins_Coin_77
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -260450,7 +260468,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_12
+      value: Part01_coins_Coin_12
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -260758,7 +260776,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (20)
+      value: Part04_coins_Coin_31
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -260856,7 +260874,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_254
+      value: Part05_coins_Coin_60
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -260954,7 +260972,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (8)
+      value: Part04_coins_Coin_63
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -261216,7 +261234,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_141
+      value: Part03_coins_Coin_11
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -261314,7 +261332,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_289
+      value: Part06_coins_Coin_21
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -261412,7 +261430,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_204
+      value: Part05_coins_Coin_10
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -262276,7 +262294,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_263
+      value: Part05_coins_Coin_69
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -262374,7 +262392,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_186
+      value: Part03_coins_Coin_56
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -262472,7 +262490,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_133
+      value: Part03_coins_Coin_3
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -262854,7 +262872,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_27
+      value: Part01_coins_Coin_27
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -262952,7 +262970,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_42
+      value: Part01_coins_Coin_42
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -263050,7 +263068,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (4)
+      value: Part04_coins_Coin_18
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -263230,7 +263248,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_76
+      value: Part02_coins_Coin_12
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -264009,7 +264027,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_295
+      value: Part06_coins_Coin_27
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -264111,7 +264129,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: c29b1b6da6aa88f4589dfaf179484a5c, type: 3}
       propertyPath: m_Name
-      value: Gem World (6)
+      value: Part_1_Gems_Gem_World_9
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -264216,7 +264234,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_28
+      value: Part01_coins_Coin_28
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -264725,7 +264743,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_84
+      value: Part02_coins_Coin_20
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -264827,7 +264845,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: c29b1b6da6aa88f4589dfaf179484a5c, type: 3}
       propertyPath: m_Name
-      value: Gem World (7)
+      value: Part_1_Gems_Gem_World_10
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -265018,7 +265036,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_157
+      value: Part03_coins_Coin_27
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -265404,7 +265422,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (21)
+      value: Part04_coins_Coin_32
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -265626,7 +265644,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_323
+      value: Part06_coins_Coin_55
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -266590,7 +266608,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_80
+      value: Part02_coins_Coin_16
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -266692,7 +266710,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: c29b1b6da6aa88f4589dfaf179484a5c, type: 3}
       propertyPath: m_Name
-      value: Gem World
+      value: Part_1_Gems_Gem_World_1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -267053,7 +267071,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_179
+      value: Part03_coins_Coin_49
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -267143,7 +267161,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_190
+      value: Part03_coins_Coin_60
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -267327,7 +267345,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: c29b1b6da6aa88f4589dfaf179484a5c, type: 3}
       propertyPath: m_Name
-      value: Gem World (4)
+      value: Part_1_Gems_Gem_World_7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -267436,7 +267454,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (22)
+      value: Part04_coins_Coin_33
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -267534,7 +267552,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_98
+      value: Part02_coins_Coin_34
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -268942,7 +268960,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_287
+      value: Part06_coins_Coin_19
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -270204,7 +270222,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_299
+      value: Part06_coins_Coin_31
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -270384,7 +270402,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_158
+      value: Part03_coins_Coin_28
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -270478,7 +270496,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_31
+      value: Part01_coins_Coin_31
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -271236,7 +271254,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_25
+      value: Part01_coins_Coin_25
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -271498,7 +271516,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_298
+      value: Part06_coins_Coin_30
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -272000,7 +272018,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_53
+      value: Part01_coins_Coin_53
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -272180,7 +272198,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (39)
+      value: Part04_coins_Coin_50
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -272936,7 +272954,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (41)
+      value: Part04_coins_Coin_52
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -273414,7 +273432,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_66
+      value: Part02_coins_Coin_2
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -274596,7 +274614,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_169
+      value: Part03_coins_Coin_39
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -274694,7 +274712,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_342
+      value: Part06_coins_Coin_74
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -274956,7 +274974,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_330
+      value: Part06_coins_Coin_62
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -275170,7 +275188,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_57
+      value: Part01_coins_Coin_57
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -275350,7 +275368,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_310
+      value: Part06_coins_Coin_42
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -275448,7 +275466,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_353
+      value: Part06_coins_Coin_85
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -275546,7 +275564,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_90
+      value: Part02_coins_Coin_26
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -275648,7 +275666,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: c29b1b6da6aa88f4589dfaf179484a5c, type: 3}
       propertyPath: m_Name
-      value: Gem World (18)
+      value: Part_2_Gems_Gem_World_17
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -275757,7 +275775,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_352
+      value: Part06_coins_Coin_84
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -275979,7 +275997,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (35)
+      value: Part04_coins_Coin_46
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -276469,7 +276487,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_347
+      value: Part06_coins_Coin_79
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -277002,7 +277020,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_151
+      value: Part03_coins_Coin_21
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -277104,7 +277122,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: c29b1b6da6aa88f4589dfaf179484a5c, type: 3}
       propertyPath: m_Name
-      value: Gem World (25)
+      value: Part_2_Gems_Gem_World_4
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -277543,7 +277561,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_83
+      value: Part02_coins_Coin_19
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -277765,7 +277783,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_285
+      value: Part06_coins_Coin_17
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -277945,7 +277963,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_136
+      value: Part03_coins_Coin_6
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -278039,7 +278057,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_32
+      value: Part01_coins_Coin_32
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -278425,7 +278443,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_167
+      value: Part03_coins_Coin_37
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -278771,7 +278789,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_314
+      value: Part06_coins_Coin_46
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -278869,7 +278887,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (33)
+      value: Part04_coins_Coin_44
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -278967,7 +278985,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_161
+      value: Part03_coins_Coin_31
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -279143,7 +279161,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_11
+      value: Part01_coins_Coin_11
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -279241,7 +279259,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (42)
+      value: Part04_coins_Coin_53
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -279421,7 +279439,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_62
+      value: Part01_coins_Coin_62
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -279807,7 +279825,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_215
+      value: Part05_coins_Coin_21
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -280042,7 +280060,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_24
+      value: Part01_coins_Coin_24
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -280140,7 +280158,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_212
+      value: Part05_coins_Coin_18
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -280362,7 +280380,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_81
+      value: Part02_coins_Coin_17
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -280460,7 +280478,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_120
+      value: Part02_coins_Coin_56
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -280558,7 +280576,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_354
+      value: Part06_coins_Coin_86
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -280660,7 +280678,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: c29b1b6da6aa88f4589dfaf179484a5c, type: 3}
       propertyPath: m_Name
-      value: Gem World (1)
+      value: Part_1_Gems_Gem_World_4
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -281099,7 +281117,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (61)
+      value: Part04_coins_Coin_12
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -281485,7 +281503,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_343
+      value: Part06_coins_Coin_75
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -281583,7 +281601,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (54)
+      value: Part04_coins_Coin_5
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -281681,7 +281699,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_350
+      value: Part06_coins_Coin_82
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -281779,7 +281797,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_222
+      value: Part05_coins_Coin_28
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -281877,7 +281895,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_297
+      value: Part06_coins_Coin_29
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -282095,7 +282113,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_34
+      value: Part01_coins_Coin_34
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -282275,7 +282293,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_154
+      value: Part03_coins_Coin_24
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -282373,7 +282391,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_198
+      value: Part05_coins_Coin_4
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -282677,7 +282695,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_200
+      value: Part05_coins_Coin_6
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -282857,7 +282875,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_86
+      value: Part02_coins_Coin_22
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -283037,7 +283055,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_65
+      value: Part02_coins_Coin_1
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -283329,7 +283347,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (52)
+      value: Part04_coins_Coin_3
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -283948,7 +283966,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_26
+      value: Part01_coins_Coin_26
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -284042,7 +284060,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_30
+      value: Part01_coins_Coin_30
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -284140,7 +284158,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_235
+      value: Part05_coins_Coin_41
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -284238,7 +284256,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (29)
+      value: Part04_coins_Coin_40
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -284336,7 +284354,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_69
+      value: Part02_coins_Coin_5
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -285134,7 +285152,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_115
+      value: Part02_coins_Coin_51
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -285904,7 +285922,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: c29b1b6da6aa88f4589dfaf179484a5c, type: 3}
       propertyPath: m_Name
-      value: Gem World (21)
+      value: Part_1_Gems_Gem_World_2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -286013,7 +286031,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_258
+      value: Part05_coins_Coin_64
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -286239,7 +286257,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_139
+      value: Part03_coins_Coin_9
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -286341,7 +286359,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: c29b1b6da6aa88f4589dfaf179484a5c, type: 3}
       propertyPath: m_Name
-      value: Gem World (28)
+      value: Part_2_Gems_Gem_World_14
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -286532,7 +286550,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_348
+      value: Part06_coins_Coin_80
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -286630,7 +286648,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (32)
+      value: Part04_coins_Coin_43
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -286810,7 +286828,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_226
+      value: Part05_coins_Coin_32
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -286990,7 +287008,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (10)
+      value: Part04_coins_Coin_21
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -287212,7 +287230,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_1 (62)
+      value: Part04_coins_Coin_13
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -287384,7 +287402,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_127
+      value: Part02_coins_Coin_63
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -287474,7 +287492,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_45
+      value: Part01_coins_Coin_45
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -287695,7 +287713,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_88
+      value: Part02_coins_Coin_24
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId
@@ -287793,7 +287811,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8656546537753259923, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: m_Name
-      value: Coin_340
+      value: Part06_coins_Coin_72
       objectReference: {fileID: 0}
     - target: {fileID: 8768533085156421142, guid: ad73d629029558c47be036d8624cce2f, type: 3}
       propertyPath: coinId

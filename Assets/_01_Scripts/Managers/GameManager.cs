@@ -106,8 +106,14 @@ namespace _01_Scripts.Managers
             }
         }
 
+        private bool _levelFinishedCalled;
+
         public void CallLevelFinished()
         {
+            if (_levelFinishedCalled) return;
+
+            _levelFinishedCalled = true;
+            
             if (_playFlowManagement != null)
             {
                 _playFlowManagement.SetState(PlayState.Finish);
