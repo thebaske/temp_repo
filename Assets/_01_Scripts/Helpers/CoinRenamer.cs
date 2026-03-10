@@ -8,8 +8,10 @@ namespace _01_Scripts.Helpers
 {
     public class CoinRenamer : MonoBehaviour
     {
-        [SerializeField] private List<Coin> coinsInHierarchyOrder = new List<Coin>();
-        [SerializeField] private List<Coin> invalidCoins = new List<Coin>();
+        //[SerializeField] 
+        private List<Coin> coinsInHierarchyOrder = new List<Coin>();
+        //[SerializeField] 
+        private List<Coin> invalidCoins = new List<Coin>();
 
         private const string BaseName = "Coin";
         private int _highestIndex = 0;
@@ -31,7 +33,6 @@ namespace _01_Scripts.Helpers
             }
         }
 
-        [Button]
         public void FindInvalidCoins()
         {
             invalidCoins.Clear();
@@ -73,7 +74,6 @@ namespace _01_Scripts.Helpers
             if (invalidCoins.Count == 0) Debug.Log("No invalid coins found");
         }
 
-        [Button]
         public void RenameInvalidCoins()
         {
             if (_highestIndex == 0)
@@ -106,6 +106,22 @@ namespace _01_Scripts.Helpers
             for (int i = 0; i < parent.childCount; i++)
             {
                 TraverseHierarchy(parent.GetChild(i));
+            }
+        }
+
+
+        public string renameSuffix;
+        [Button]
+        public void RenameCoins()
+        {
+            string parentName = transform.name;
+
+            int index = 1;
+
+            foreach (Transform child in transform)
+            {
+                child.name = $"{parentName}_{renameSuffix}_{index}";
+                index++;
             }
         }
     }
