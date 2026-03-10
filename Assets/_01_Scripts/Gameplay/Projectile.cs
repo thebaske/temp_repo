@@ -502,7 +502,7 @@ namespace _01_Scripts.Gameplay
         private void AirborneHandler(bool grounded, float timeUplift)
         {
             // AirBorne state: treated like Surfing but with level-0 drop force
-            if (_currentPlayerState == PlayerState.AirBorne)
+            if (_currentPlayerState == PlayerState.AirBorne && !IsBoosting)
             {
                 gliderState = GliderState.Closed;
                 _closedGliderDropTimer = 0f;
