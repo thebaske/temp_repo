@@ -572,7 +572,7 @@ namespace _01_Scripts.Gameplay
             if (pitchOwnsVertical)
             {
                 //straightFlightDuration -= Time.deltaTime;
-                //straightFlightDuration = currentUpliftTime;
+                straightFlightDuration = 0f;
                 //straightFlightDuration = projectileController.GetUpliftTime(isLaunching);
                 return;
             }
