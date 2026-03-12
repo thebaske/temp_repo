@@ -8,7 +8,7 @@ namespace _01_Scripts.Gameplay.Gameplay_Settings
     [Serializable]
     public class RewardSettings
     {
-        public int rewardPerMeter;
+        public float rewardPerMeter;
         public int levelEndGemReward;
         public float levelEndSpawnRewardDelay;
         public float moveToUiDuration;
