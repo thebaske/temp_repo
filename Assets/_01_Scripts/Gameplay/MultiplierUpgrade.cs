@@ -7,7 +7,8 @@ namespace _01_Scripts.Gameplay
     {
         [SerializeField] private float multiplierDefault;
         [SerializeField] private float multiplierIncrement;
-        
+        [SerializeField] private float multiplierTierIncrement;
+
         protected override void OnLevelChangedInternal()
         {
         }
@@ -28,7 +29,29 @@ namespace _01_Scripts.Gameplay
             return GetMultiplier();
         }
 
-        public float GetMultiplier() => multiplierDefault + multiplierIncrement * GetTotalLevels();
+        //public float GetMultiplier() => multiplierDefault + multiplierIncrement * GetTotalLevels();
         
+        public float GetMultiplier()
+        {
+            int totalLevels = GetTotalLevels();
+    
+            float multiplier = multiplierDefault;
+    
+            for (int level = 1; level <= totalLevels; level++)
+            {
+                // Check if this level is a tier change level (6, 11, 16, etc.)
+                // These are levels where (level - 1) is a multiple of 5, but starting from level 6
+                if (level >= 6 && (level - 6) % (UpgradeSettings.maxLevelsPerTier) == 0)
+                {
+                    multiplier += multiplierTierIncrement;
+                }
+                else
+                {
+                    multiplier += multiplierIncrement;
+                }
+            }
+    
+            return multiplier;
+        }
     }
 }
