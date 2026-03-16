@@ -599,7 +599,7 @@ namespace _01_Scripts.Gameplay
             float finalAppliedDrop = Mathf.Lerp(maxPotentialDrop, 0f, dropIntensity);
             TrackValue.TrackDynamic($"Final applied force down", finalAppliedDrop.ToString());
             // 4. APPLY & TICK
-            Debug.LogWarning($"Final drop: AD: {finalAppliedDrop} | {straightFlightDuration} | {maxPotentialDrop} | {currentUpliftTime} | {dropIntensity}");
+            //Debug.LogWarning($"Final drop: AD: {finalAppliedDrop} | {straightFlightDuration} | {maxPotentialDrop} | {currentUpliftTime} | {dropIntensity}");
             _rb.AddForce(Vector3.down * finalAppliedDrop, ForceMode.Acceleration);
             straightFlightDuration -= Time.deltaTime;
             if (straightFlightDuration < 0)

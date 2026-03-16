@@ -1,6 +1,7 @@
 using System;
 using _01_Scripts.Gameplay;
 using _01_Scripts.Managers;
+using BasicTools;
 using BasicTools.InjectorMaster;
 using DG.Tweening;
 using TMPro;
@@ -62,7 +63,7 @@ namespace _01_Scripts.Ui
                 x =>
                 {
                     currentValue = x;
-                    rewardTxt.text = currentValue.ToString();
+                    rewardTxt.text = BTools.NumberFormat(currentValue, currentValue < 1000 ? 0 : 1);
                 },
                 rewardAmount,
                 coinFillUpDuration
