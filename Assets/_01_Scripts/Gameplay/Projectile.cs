@@ -79,6 +79,11 @@ namespace _01_Scripts.Gameplay
         private float _preCollisionSpeed;
         public float PreCollisionSpeed => _preCollisionSpeed;
 
+        // Deferred landing fix — applied at start of next FixedUpdate so physics solver doesn't overwrite it
+        private bool _pendingLandingFix;
+        private Vector3 _pendingLandingVelocity;
+        private float _pendingNoInterventionSpeed;
+
         // Private
         private InputManager _inputManager;
         private Rigidbody _rb;
@@ -249,17 +254,11 @@ namespace _01_Scripts.Gameplay
             // Preserved velocity: direction from projection, magnitude from pre-collision speed
             Vector3 preservedVelocity = projected.normalized * _preCollisionSpeed * landingVelocityPreservation;
 
-            // Track diagnostics
-            float noInterventionSpeed = _rb.velocity.magnitude;
-            TrackValue.TrackDynamic("PreCollisionSpeed", _preCollisionSpeed.ToString("F1"));
-            TrackValue.TrackDynamic("NoCollisionFixSpeed", noInterventionSpeed.ToString("F1"));
-            TrackValue.TrackDynamic("VelocityDelta", (_preCollisionSpeed - noInterventionSpeed).ToString("F1"));
-
-            // Override Unity's collision response with preserved velocity
-            _rb.velocity = preservedVelocity;
-
-            TrackValue.TrackDynamic("PostCollisionSpeed", preservedVelocity.magnitude.ToString("F1"));
-            TrackValue.TrackDynamic("RealSpeed", _rb.velocity.magnitude.ToString("F1"));
+            // Defer the velocity override to next FixedUpdate — setting rb.velocity mid-collision
+            // can be overwritten by the physics solver on device builds (IL2CPP/PhysX timing)
+            _pendingLandingFix = true;
+            _pendingLandingVelocity = preservedVelocity;
+            _pendingNoInterventionSpeed = _rb.velocity.magnitude;
         }
 
         private void OnCollisionExit(Collision collision)
@@ -285,6 +284,24 @@ namespace _01_Scripts.Gameplay
         private void FixedUpdate()
         {
             if (!IsLaunched) return;
+
+            // Apply deferred landing velocity fix BEFORE physics runs again
+            // This must happen here (start of FixedUpdate) because setting rb.velocity
+            // inside OnCollisionEnter can be overwritten by the physics solver on device builds
+            if (_pendingLandingFix)
+            {
+                _pendingLandingFix = false;
+
+                float noInterventionSpeed = _rb.velocity.magnitude;
+                TrackValue.TrackDynamic("PreCollisionSpeed", _preCollisionSpeed.ToString("F1"));
+                TrackValue.TrackDynamic("NoCollisionFixSpeed", _pendingNoInterventionSpeed.ToString("F1"));
+                TrackValue.TrackDynamic("VelocityDelta", (_preCollisionSpeed - noInterventionSpeed).ToString("F1"));
+
+                _rb.velocity = _pendingLandingVelocity;
+
+                TrackValue.TrackDynamic("PostCollisionSpeed", _pendingLandingVelocity.magnitude.ToString("F1"));
+                TrackValue.TrackDynamic("RealSpeed", _rb.velocity.magnitude.ToString("F1"));
+            }
 
             // Capture pre-collision velocity every physics step (before Unity resolves collisions next step)
             _preCollisionVelocity = _rb.velocity;
