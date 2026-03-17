@@ -299,6 +299,11 @@ namespace _01_Scripts.Gameplay
 
                 _rb.velocity = _pendingLandingVelocity;
 
+                // Force VHP to update capacity NOW, before ProjectileDriver clamps velocity.
+                // This eliminates the FixedUpdate execution order race condition between
+                // Projectile and VelocityHeightPredictor on device builds.
+                velocityHeightPredictor.ForceSetLandingCapacity(_preCollisionSpeed);
+
                 TrackValue.TrackDynamic("PostCollisionSpeed", _pendingLandingVelocity.magnitude.ToString("F1"));
                 TrackValue.TrackDynamic("RealSpeed", _rb.velocity.magnitude.ToString("F1"));
             }

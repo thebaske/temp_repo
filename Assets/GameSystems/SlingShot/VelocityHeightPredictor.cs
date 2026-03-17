@@ -75,6 +75,18 @@ namespace GameSystems.SlingShot
         {
             velocityCapacity = newCapacity;
         }
+
+        /// <summary>
+        /// Called by Projectile during deferred landing fix to ensure capacity is updated
+        /// before ProjectileDriver clamps velocity — eliminates FixedUpdate order dependency.
+        /// </summary>
+        public void ForceSetLandingCapacity(float landingSpeed)
+        {
+            slidingLaunch = landingSpeed;
+            velocityCapacity = landingSpeed;
+            lerpedFragilityMultiplier = 1f;
+            wasAirborne = false;
+        }
        
      /// <summary>
      /// based on the angle of the model, we either take or add to velocity capacity, and we either increase or decrease upward vector force in projectile, so there shoudl be vectorup force if boost
