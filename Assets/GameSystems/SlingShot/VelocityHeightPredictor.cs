@@ -243,6 +243,7 @@ namespace GameSystems.SlingShot
         [TrackValue][SerializeField] private float fragilityMultiplier;
         private float lerpedFragilityMultiplier = 1f;
         private bool wasAirborne = true;
+        [SerializeField] private float slidingLaunch;
         /// <summary>
         /// Spends velocity capacity based on surface type, upgrades, and velocity fragility curve.
         /// Higher velocity = better preservation (less spend). Lower velocity = fragile (more spend).
@@ -251,13 +252,18 @@ namespace GameSystems.SlingShot
         {
             if (wasAirborne && lastSurface != SurfaceTypes.Air)
             {
-                SetVelocityCapacity(myProjectile.GetProjectileVelocity()); 
+                // Use pre-collision speed to avoid Unity's collision response eating velocity
+                float landingSpeed = myProjectile.PreCollisionSpeed > 0f
+                    ? myProjectile.PreCollisionSpeed
+                    : myProjectile.GetProjectileVelocity();
+                slidingLaunch = landingSpeed;
+                SetVelocityCapacity(landingSpeed);
             }
             if (velocityCapacity <= 0 || myProjectile.GetLaunchForceMagnitude <= 0 || myProjectile.IsBoosting) return;
             
             // Calculate how much velocity we have left relative to launch speed
             float velocityRatio =
-                BTools.RemapValues(myProjectile.GetLaunchForceMagnitude, 0f, 0f, 1f, velocityCapacity);
+                BTools.RemapValues(slidingLaunch, 0f, 0f, 1f, velocityCapacity);
             if (lastSurface == SurfaceTypes.Air)
             {
                 velocityRatio = 0;

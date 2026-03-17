@@ -72,6 +72,13 @@ namespace _01_Scripts.Gameplay
 
         public ProjectileAnimationSwitcher projectileAnimationSwitcher;
 
+        // Landing velocity preservation
+        [Header("Landing Settings")]
+        [SerializeField, Range(0f, 1f)] private float landingVelocityPreservation = 1f;
+        private Vector3 _preCollisionVelocity;
+        private float _preCollisionSpeed;
+        public float PreCollisionSpeed => _preCollisionSpeed;
+
         // Private
         private InputManager _inputManager;
         private Rigidbody _rb;
@@ -186,6 +193,9 @@ namespace _01_Scripts.Gameplay
             }
             else if (collision.gameObject.layer.IsInMask(waterLayer))
             {
+                if (!_isOnWater && !_isOnGround)
+                    PreserveLandingVelocity(collision);
+
                 _isOnWater = true;
                 _canCheckCrash = true;
 
@@ -200,6 +210,9 @@ namespace _01_Scripts.Gameplay
             }
             else if (collision.gameObject.layer.IsInMask(groundLayer))
             {
+                if (!_isOnWater && !_isOnGround)
+                    PreserveLandingVelocity(collision);
+
                 _isOnGround = true;
                 _canCheckCrash = true;
 
@@ -212,6 +225,41 @@ namespace _01_Scripts.Gameplay
                 _rbYVelocityUp = false;
                 AirTimeDisplay.Instance.StopDisplay();
             }
+        }
+
+        private void PreserveLandingVelocity(Collision collision)
+        {
+            if (HasCrashed || IsBoosting) return;
+            if (_preCollisionSpeed < 0.1f) return;
+
+            // Get surface normal from collision contact
+            Vector3 contactNormal = collision.GetContact(0).normal;
+
+            // Project pre-collision velocity onto the surface plane
+            Vector3 projected = Vector3.ProjectOnPlane(_preCollisionVelocity, contactNormal);
+
+            // Fallback for near-vertical impacts where projection is tiny
+            if (projected.sqrMagnitude < 0.01f)
+            {
+                Vector3 flatForward = _preCollisionVelocity;
+                flatForward.y = 0f;
+                projected = flatForward.sqrMagnitude > 0.01f ? flatForward.normalized : transform.forward;
+            }
+
+            // Preserved velocity: direction from projection, magnitude from pre-collision speed
+            Vector3 preservedVelocity = projected.normalized * _preCollisionSpeed * landingVelocityPreservation;
+
+            // Track diagnostics
+            float noInterventionSpeed = _rb.velocity.magnitude;
+            TrackValue.TrackDynamic("PreCollisionSpeed", _preCollisionSpeed.ToString("F1"));
+            TrackValue.TrackDynamic("NoCollisionFixSpeed", noInterventionSpeed.ToString("F1"));
+            TrackValue.TrackDynamic("VelocityDelta", (_preCollisionSpeed - noInterventionSpeed).ToString("F1"));
+
+            // Override Unity's collision response with preserved velocity
+            _rb.velocity = preservedVelocity;
+
+            TrackValue.TrackDynamic("PostCollisionSpeed", preservedVelocity.magnitude.ToString("F1"));
+            TrackValue.TrackDynamic("RealSpeed", _rb.velocity.magnitude.ToString("F1"));
         }
 
         private void OnCollisionExit(Collision collision)
@@ -237,10 +285,11 @@ namespace _01_Scripts.Gameplay
         private void FixedUpdate()
         {
             if (!IsLaunched) return;
-            // if (Time.time - launchTimeStamp < 1f)
-            // {
-            //     return;
-            // }
+
+            // Capture pre-collision velocity every physics step (before Unity resolves collisions next step)
+            _preCollisionVelocity = _rb.velocity;
+            _preCollisionSpeed = _rb.velocity.magnitude;
+
             ProjectileVelocity = _rb.velocity;
             ProjectileVelocityMagnitude = _rb.velocity.magnitude;
             RagdollVelocity = ragdollRootRb.velocity.magnitude;
