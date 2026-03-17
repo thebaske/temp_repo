@@ -27,22 +27,32 @@ namespace _01_Scripts.Gameplay.Gameplay_Settings
         public class TierData
         {
             public Sprite icon;
-            public string unlockTierText;
-            public string unlockTierLvl2Text;
+            public string unlockTierDisplayText;
+        }
+
+        [Serializable]
+        public class TierDataForLevel
+        {
+            public List<TierData> tierDatas;
         }
         
         [Header("Tier Setup")]
-        public TierData[] tiers;
+        public List<TierDataForLevel> tierDataForLevels;
 
+        public int GetTiersCount()
+        {
+            return tierDataForLevels[0].tierDatas.Count;
+        }
+        
         public void ReactToOnValidate()
         {
-            if (tiers == null || tiers.Length == 0 || maxLevelsPerTier <= 0)
+            if (tierDataForLevels.Count == 0 || tierDataForLevels[0].tierDatas.Count == 0 || maxLevelsPerTier <= 0)
             {
                 debugPricesPerLevel.Clear();
                 return;
             }
 
-            int totalLevels = tiers.Length * maxLevelsPerTier;
+            int totalLevels = tierDataForLevels[0].tierDatas.Count * maxLevelsPerTier;
 
             debugPricesPerLevel.Clear();
             debugPricesPerLevel.Capacity = totalLevels;

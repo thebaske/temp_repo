@@ -15,7 +15,8 @@ namespace _00_Scriptables.Gameplay.GameplaySettings
         public CoinDriverSettings coinDriverSettings;
         public CoinDriverSettings gemDriverSettings;
         [Space] 
-        [FoldoutGroup("Upgrades")] public UpgradeSettings slingshotUpgradeSettings;
+        [FoldoutGroup("Upgrades")] public RopeUpgradeSettings slingshotUpgradeSettings;
+        [FoldoutGroup("Upgrades")] public UpgradeSettings slingshotUpgradeSettings2;
         [FoldoutGroup("Upgrades")] public UpgradeSettings gliderUpgradeSettings;
         [FoldoutGroup("Upgrades")] public UpgradeSettings boardUpgradeSettings;
         [FoldoutGroup("Upgrades")] public UpgradeSettings boosterUpgradeSettings;

@@ -5,6 +5,7 @@ using _01_Scripts.Gameplay;
 using _01_Scripts.Managers;
 using BasicCore.BasicTools.DataCenter;
 using BasicCore.BasicTools.ValueSetters;
+using BasicTools;
 using BasicTools.InjectorMaster; // Needed for Coroutines
 using Cinemachine;
 using DG.Tweening;
@@ -229,7 +230,7 @@ namespace GameSystems.ChestReward
         private void ShowTrippleIt()
         {
             DDBDbug.LogCritical($"If add is available show tripple it, else show notification window");
-            rewardGiven.SetValue(initialRewardGiven.ToString());
+            rewardGiven.SetValue(BTools.NumberFormat(initialRewardGiven, initialRewardGiven < 1000 ? 0 : 1));
             trippleIt.SetActive(true);
         }
         public void TrippleItHandler()

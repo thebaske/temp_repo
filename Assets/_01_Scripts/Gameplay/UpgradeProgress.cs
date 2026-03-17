@@ -18,7 +18,7 @@ namespace _01_Scripts.Gameplay
         public string CurrentPriceText => BTools.NumberFormat(CurrentPrice, CurrentPrice < 1000 ? 0 : 1);
 
         public bool IsMaxLevelOfTier => CurrentLevel >= UpgradeSettings.maxLevelsPerTier;
-        public bool HasNextTier => CurrentTier < UpgradeSettings.tiers.Length - 1;
+        public bool HasNextTier => CurrentTier < UpgradeSettings.GetTiersCount() - 1;
 
         // Events
         public event Action<UpgradeProgress, int> OnTierChanged;
@@ -111,12 +111,15 @@ namespace _01_Scripts.Gameplay
 
         protected string GetUnlockTierText()
         {
-            return LevelLoaderManager.Instance.CurrentLevel switch
+            int currentLevel = LevelLoaderManager.Instance.CurrentLevel;
+            return UpgradeSettings.tierDataForLevels[currentLevel - 1].tierDatas[CurrentTier].unlockTierDisplayText;
+            
+            /*return LevelLoaderManager.Instance.CurrentLevel switch
             {
                 1 => UpgradeSettings.tiers[CurrentTier].unlockTierText,
                 2 => UpgradeSettings.tiers[CurrentTier].unlockTierLvl2Text,
                 _ => UpgradeSettings.tiers[CurrentTier].unlockTierText
-            };
+            };*/
         }
         
         public int GetTotalLevels()
@@ -129,12 +132,15 @@ namespace _01_Scripts.Gameplay
 
         public int GetMaxLevel()
         {
-            return UpgradeSettings.maxLevelsPerTier * UpgradeSettings.tiers.Length;
+            return UpgradeSettings.maxLevelsPerTier * UpgradeSettings.GetTiersCount();
+            //return UpgradeSettings.maxLevelsPerTier * UpgradeSettings.tiers.Length;
         }
         
         public Sprite GetIcon()
         {
-            return UpgradeSettings.tiers[CurrentTier].icon;
+            int currentLevel = LevelLoaderManager.Instance.CurrentLevel;
+            return UpgradeSettings.tierDataForLevels[currentLevel - 1].tierDatas[CurrentTier].icon;
+            //return UpgradeSettings.tiers[CurrentTier].icon;
         }
 
         public virtual float GetValue()

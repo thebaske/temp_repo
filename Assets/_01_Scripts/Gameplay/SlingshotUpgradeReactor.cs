@@ -1,7 +1,10 @@
 using System;
 using System.Collections.Generic;
+using _00_Scriptables.Gameplay.GameplaySettings;
 using _01_Scripts.GameDataSystemScripts;
+using _01_Scripts.Gameplay.Gameplay_Settings;
 using _01_Scripts.Managers;
+using BasicTools.InjectorMaster;
 using GameSystems.RopeSystem;
 using UnityEngine;
 using UnityEngine.Events;
@@ -12,7 +15,6 @@ namespace _01_Scripts.Gameplay
     {
         [SerializeField] private RopeRenderSpawner ropeRenderSpawner;
         [SerializeField] private UpgradeTypes upgradeTypeToReactTo;
-        [SerializeField] private List<RopeUpgradeTiersSo> ropeUpgrades;
         
         private UpgradeProgress _upgradeToReactTo;
         private RopeUpgradeTiersSo _ropeUpgradeTiersSoToUse;
@@ -20,9 +22,15 @@ namespace _01_Scripts.Gameplay
         private List<RopeRenderer> _currentRopeRenderers = new List<RopeRenderer>();
         private int _currentUpgradeIndex;
         private Material _lastMatToApplyToRopes;
+        private RopeUpgradeSettings _ropeUpgradeSettings;
 
         public UnityEvent OnUpgradeCompletedEvent;
-        
+
+        private void Awake()
+        {
+            InjectorMaster.GetDependency<GameplaySettingsProvider>(provider => _ropeUpgradeSettings = provider.gameplaySettings.slingshotUpgradeSettings);
+        }
+
         private void Start()
         {
             _upgradeToReactTo = UpgradesFetcher.Instance.FetchUpgrade(upgradeTypeToReactTo);
@@ -31,7 +39,7 @@ namespace _01_Scripts.Gameplay
             _currentRopeRenderers.Add(ropeRenderSpawner.GetDefaultRenderer());
             _lastMatToApplyToRopes = _currentRopeRenderers[0].GetDefaultMat();
 
-            _ropeUpgradeTiersSoToUse = ropeUpgrades[LevelLoaderManager.Instance.CurrentLevel - 1];
+            _ropeUpgradeTiersSoToUse = _ropeUpgradeSettings.ropeUpgrades[LevelLoaderManager.Instance.CurrentLevel - 1];
             
             ApplyUpgradesSoFar();
         }
