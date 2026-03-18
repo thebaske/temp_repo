@@ -72,6 +72,14 @@ namespace _01_Scripts.Gameplay
 
         public ProjectileAnimationSwitcher projectileAnimationSwitcher;
 
+        // Landing velocity redirect
+        private Vector3 _preCollisionVelocity;
+        private float _preCollisionSpeed;
+        public float PreCollisionSpeed => _preCollisionSpeed;
+        [SerializeField] private int landingGraceFrames = 3;
+        private int _landingGraceCounter;
+        public bool IsInLandingGrace => _landingGraceCounter > 0;
+
         // Private
         private InputManager _inputManager;
         private Rigidbody _rb;
@@ -186,6 +194,9 @@ namespace _01_Scripts.Gameplay
             }
             else if (collision.gameObject.layer.IsInMask(waterLayer))
             {
+                if (!_isOnWater && !_isOnGround)
+                    RedirectLandingVelocity(collision);
+
                 _isOnWater = true;
                 _canCheckCrash = true;
 
@@ -200,6 +211,8 @@ namespace _01_Scripts.Gameplay
             }
             else if (collision.gameObject.layer.IsInMask(groundLayer))
             {
+                if (!_isOnWater && !_isOnGround)
+                    RedirectLandingVelocity(collision);
 
                 _isOnGround = true;
                 _canCheckCrash = true;
@@ -213,6 +226,25 @@ namespace _01_Scripts.Gameplay
                 _rbYVelocityUp = false;
                 AirTimeDisplay.Instance.StopDisplay();
             }
+        }
+
+        private void RedirectLandingVelocity(Collision collision)
+        {
+            if (HasCrashed || IsBoosting) return;
+            if (_preCollisionSpeed < 0.1f) return;
+
+            Vector3 contactNormal = collision.GetContact(0).normal;
+            Vector3 projected = Vector3.ProjectOnPlane(_preCollisionVelocity, contactNormal);
+
+            if (projected.sqrMagnitude < 0.01f)
+            {
+                Vector3 flatForward = _preCollisionVelocity;
+                flatForward.y = 0f;
+                projected = flatForward.sqrMagnitude > 0.01f ? flatForward.normalized : transform.forward;
+            }
+
+            _rb.velocity = projected.normalized * _preCollisionSpeed;
+            _landingGraceCounter = landingGraceFrames;
         }
 
         private void OnCollisionExit(Collision collision)
@@ -238,6 +270,14 @@ namespace _01_Scripts.Gameplay
         private void FixedUpdate()
         {
             if (!IsLaunched) return;
+
+            // Capture velocity before physics resolves collisions next step
+            _preCollisionVelocity = _rb.velocity;
+            _preCollisionSpeed = _rb.velocity.magnitude;
+
+            // Tick landing grace
+            if (_landingGraceCounter > 0)
+                _landingGraceCounter--;
 
             ProjectileVelocity = _rb.velocity;
             ProjectileVelocityMagnitude = _rb.velocity.magnitude;

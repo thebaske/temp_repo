@@ -256,6 +256,9 @@ namespace GameSystems.SlingShot
                 SetVelocityCapacity(slidingLaunch);
             }
             if (velocityCapacity <= 0 || myProjectile.GetLaunchForceMagnitude <= 0 || myProjectile.IsBoosting) return;
+
+            // Skip spending during landing grace period — let the redirect settle
+            if (myProjectile.IsInLandingGrace) return;
             
             // Calculate how much velocity we have left relative to launch speed
             float velocityRatio =
