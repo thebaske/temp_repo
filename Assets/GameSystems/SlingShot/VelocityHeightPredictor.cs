@@ -76,18 +76,6 @@ namespace GameSystems.SlingShot
             velocityCapacity = newCapacity;
         }
 
-        /// <summary>
-        /// Called by Projectile during deferred landing fix to ensure capacity is updated
-        /// before ProjectileDriver clamps velocity — eliminates FixedUpdate order dependency.
-        /// </summary>
-        public void ForceSetLandingCapacity(float landingSpeed)
-        {
-            slidingLaunch = landingSpeed;
-            velocityCapacity = landingSpeed;
-            lerpedFragilityMultiplier = 1f;
-            wasAirborne = false;
-        }
-       
      /// <summary>
      /// based on the angle of the model, we either take or add to velocity capacity, and we either increase or decrease upward vector force in projectile, so there shoudl be vectorup force if boost
      /// if going upward but this will reduce final speed capacity and will feel like slowdown, and if we move downward that will increase the velocity capacity and we'll be moving downward if gliding forward all good
@@ -264,12 +252,8 @@ namespace GameSystems.SlingShot
         {
             if (wasAirborne && lastSurface != SurfaceTypes.Air)
             {
-                // Use pre-collision speed to avoid Unity's collision response eating velocity
-                float landingSpeed = myProjectile.PreCollisionSpeed > 0f
-                    ? myProjectile.PreCollisionSpeed
-                    : myProjectile.GetProjectileVelocity();
-                slidingLaunch = landingSpeed;
-                SetVelocityCapacity(landingSpeed);
+                slidingLaunch = myProjectile.GetProjectileVelocity();
+                SetVelocityCapacity(slidingLaunch);
             }
             if (velocityCapacity <= 0 || myProjectile.GetLaunchForceMagnitude <= 0 || myProjectile.IsBoosting) return;
             
