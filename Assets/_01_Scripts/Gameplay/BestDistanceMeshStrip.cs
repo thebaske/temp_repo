@@ -38,13 +38,21 @@ namespace _01_Scripts.Gameplay
         {
             SaveCaller.Instance.AddSaver(this);
             Projectile.Instance.OnCrashStopped += OnCrashStopped;
+            GameManager.Instance.OnLevelWon += OnLevelWon;
         
             Rebuild();
+        }
+
+        private void OnLevelWon()
+        {
+            _lastZ = -1000f;
+            ResetData();
         }
 
         private void OnDisable()
         {
             Projectile.Instance.OnCrashStopped -= OnCrashStopped;
+            GameManager.Instance.OnLevelWon -= OnLevelWon;
         }
 
         private void OnCrashStopped()
