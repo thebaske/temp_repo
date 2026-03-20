@@ -12,6 +12,7 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private UpgradeTypes upgradeTypeToReactTo;
         [SerializeField] private GameObject modelHolder;
         [SerializeField] private int unlockTier;
+        [SerializeField] private bool useIfTierIsGreaterToo;
         
         private List<Rigidbody> _rigidBodiesToActivate;
         private List<Collider> _collidersToActivate = new List<Collider>();
@@ -41,13 +42,13 @@ namespace _01_Scripts.Gameplay
                 rb.isKinematic = true;
             }
 
-            if (_upgradeToReactTo.CurrentTier == unlockTier)
+            if (useIfTierIsGreaterToo)
             {
-                ActivateModel(true);
+                ActivateModel(_upgradeToReactTo.CurrentTier >= unlockTier);
             }
             else
             {
-                ActivateModel(false);
+                ActivateModel(_upgradeToReactTo.CurrentTier == unlockTier);
             }
             
             Projectile.Instance.OnCrashed += OnCrashed;
@@ -61,7 +62,7 @@ namespace _01_Scripts.Gameplay
 
         private void OnCameraShowcaseReached()
         {
-            if (IsModelActive && _upgradeToReactTo.CurrentTier != unlockTier)
+            if (IsModelActive && _upgradeToReactTo.CurrentTier != unlockTier && !useIfTierIsGreaterToo)
             {
                 ActivateModel(false);
             }

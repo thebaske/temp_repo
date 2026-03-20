@@ -11,17 +11,10 @@ namespace GameSystems
     {
         [SerializeField] private float reactorScale;
         [SerializeField] private Vector3 startScale;
-        private void OnEnable()
-        {
-            StartCoroutine(AwaitUpgradeFetcher());
-        }
+        [SerializeField] private float scaleDuration;
 
-        IEnumerator AwaitUpgradeFetcher()
+        private void Start()
         {
-            while (UpgradesFetcher.Instance == null)
-            {
-                yield return null;
-            }
             UpgradesFetcher.Instance.OnUpgradeHappenedEvent += ReactToUpgrade;
         }
 
@@ -33,16 +26,14 @@ namespace GameSystems
             }
         }
 
-        public void ReactToUpgrade(UpgradeProgress progress)
+        private void ReactToUpgrade(UpgradeProgress progress)
         {
-            
-            transform.DOScale(startScale * reactorScale, 0.12f).OnComplete(() =>
+            transform.DOScale(startScale * reactorScale, scaleDuration).OnComplete(() =>
             {
-                transform.DOScale(startScale, 0.12f).OnComplete(() =>
+                transform.DOScale(startScale, scaleDuration).OnComplete(() =>
                 {
                     transform.localScale = startScale;
                 });
-                
             });
         }
     }

@@ -17,6 +17,7 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private CinemachineVirtualCamera gliderUpgradeCam;
         [SerializeField] private CinemachineVirtualCamera slingshotUpgradeCam;
         [SerializeField] private CinemachineVirtualCamera boosterUpgradeCam;
+        [SerializeField] private CinemachineVirtualCamera multiplierUpgradeCam;
         
         [Header("Camera Follow")]
         [SerializeField] private Transform cameraFollowTarget;
@@ -163,6 +164,11 @@ namespace _01_Scripts.Gameplay
         public void UseBoosterUpgradeCam(Action onDone = null)
         {
             ChangeToCamera(boosterUpgradeCam, onDone);
+        }
+        
+        public void UseMultiplierUpgradeCam(Action onDone = null)
+        {
+            ChangeToCamera(multiplierUpgradeCam, onDone);
         }
 
         private void ChangeToCamera(CinemachineVirtualCamera cam, Action onDone)
