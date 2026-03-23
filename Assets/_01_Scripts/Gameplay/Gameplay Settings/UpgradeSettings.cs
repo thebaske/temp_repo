@@ -5,6 +5,11 @@ using BasicTools;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
+#if UNITY_EDITOR
+using System.IO;
+using System.Text;
+#endif
+
 namespace _01_Scripts.Gameplay.Gameplay_Settings
 {
     [Serializable]
@@ -66,5 +71,28 @@ namespace _01_Scripts.Gameplay.Gameplay_Settings
                 debugPricesPerLevel.Add(priceString);
             }
         }
+        
+#if UNITY_EDITOR
+        [Button]
+        public void ExportPricesToSpreadsheet()
+        {
+            string path = Path.Combine(Application.dataPath, "PricesExport.csv");
+
+            StringBuilder csv = new StringBuilder();
+
+            csv.AppendLine("Index,Price");
+
+            for (int i = 0; i < debugPricesPerLevel.Count; i++)
+            {
+                csv.AppendLine($"{i + 1},{debugPricesPerLevel[i]}");
+            }
+
+            File.WriteAllText(path, csv.ToString());
+
+            Debug.Log("CSV exported to: " + path);
+
+            UnityEditor.EditorUtility.RevealInFinder(path);
+        }
+#endif
     }
 }
