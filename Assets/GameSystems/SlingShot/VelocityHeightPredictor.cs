@@ -245,6 +245,7 @@ namespace GameSystems.SlingShot
         private float lerpedFragilityMultiplier = 1f;
         private bool wasAirborne = true;
         [SerializeField] private float slidingLaunch;
+        [SerializeField] private float gracePeriod = 0.5f;
         float gracePeriodCounter = 3f;
         /// <summary>
         /// Spends velocity capacity based on surface type, upgrades, and velocity fragility curve.
@@ -257,7 +258,7 @@ namespace GameSystems.SlingShot
             {
                 slidingLaunch = myProjectile.GetProjectileVelocity();
                 SetVelocityCapacity(slidingLaunch);
-                gracePeriodCounter = 1.9f;
+                gracePeriodCounter = gracePeriod;
             }
             if(groundRaycaster.IsGrounded && gracePeriodCounter > 0f)
             {
