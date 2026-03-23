@@ -1,5 +1,5 @@
 using System.Collections;
-using System.Collections.Generic;
+using _01_Scripts.Gameplay.Gameplay_Settings;
 using _01_Scripts.Managers;
 using _01_Scripts.Ui;
 using UnityEngine;
@@ -8,11 +8,8 @@ namespace _01_Scripts.Gameplay
 {
     public class MultiplierUpgrade : UpgradeProgress
     {
-        [SerializeField] private float multiplierDefault;
-        [SerializeField] private float multiplierIncrement;
-        [SerializeField] private float multiplierTierIncrement;
-        [SerializeField] private List<float> tierIncrements;
-
+        private MultiplierUpgradeSettings _multiplierUpgradeSettings;
+        
         protected override void OnLevelChangedInternal()
         {
         }
@@ -25,7 +22,8 @@ namespace _01_Scripts.Gameplay
         protected override void GetGameplaySettings(GameplaySettingsProvider gameplaySettingsProvider)
         {
             base.GetGameplaySettings(gameplaySettingsProvider);
-            UpgradeSettings = gameplaySettingsProvider.gameplaySettings.multiplierUpgradeSettings;
+            _multiplierUpgradeSettings = gameplaySettingsProvider.gameplaySettings.multiplierUpgradeSettings;
+            UpgradeSettings = _multiplierUpgradeSettings;
             RecalculatePrice();
         }
         
@@ -86,9 +84,9 @@ namespace _01_Scripts.Gameplay
             int totalLevels = GetTotalLevels();
     
             if (totalLevels == 0)
-                return multiplierDefault;
+                return _multiplierUpgradeSettings.multiplierDefault;
     
-            float multiplier = multiplierDefault;
+            float multiplier = _multiplierUpgradeSettings.multiplierDefault;
             int levelsProcessed = 0;
             int tierIndex = 0;
             int levelsPerTier = UpgradeSettings.maxLevelsPerTier;
@@ -96,9 +94,9 @@ namespace _01_Scripts.Gameplay
             while (levelsProcessed < totalLevels)
             {
                 // Get the increment for current tier (use last tier if we exceed our array)
-                float currentIncrement = tierIndex < tierIncrements.Count 
-                    ? tierIncrements[tierIndex] 
-                    : tierIncrements[^1];
+                float currentIncrement = tierIndex < _multiplierUpgradeSettings.tierIncrements.Count 
+                    ? _multiplierUpgradeSettings.tierIncrements[tierIndex] 
+                    : _multiplierUpgradeSettings.tierIncrements[^1];
         
                 // Calculate how many levels we'll process in this tier
                 int levelsToProcess = Mathf.Min(levelsPerTier, totalLevels - levelsProcessed);

@@ -49,7 +49,7 @@ namespace _01_Scripts.Gameplay.Gameplay_Settings
             return tierDataForLevels[0].tierDatas.Count;
         }
         
-        public void ReactToOnValidate()
+        public virtual void ReactToOnValidate()
         {
             if (tierDataForLevels.Count == 0 || tierDataForLevels[0].tierDatas.Count == 0 || maxLevelsPerTier <= 0)
             {
@@ -62,12 +62,12 @@ namespace _01_Scripts.Gameplay.Gameplay_Settings
             debugPricesPerLevel.Clear();
             debugPricesPerLevel.Capacity = totalLevels;
 
-            float price = basePrice;
+            ulong price = (ulong)basePrice;
 
             for (int i = 0; i < totalLevels; i++)
             {
-                price *= basePriceMultiplier;
-                string priceString = BTools.NumberFormat(Mathf.RoundToInt(price), 1);
+                price = (ulong)Math.Round(price * basePriceMultiplier, MidpointRounding.AwayFromZero);
+                string priceString = BTools.NumberFormat(price, price < 1000 ? 0 : 1);
                 debugPricesPerLevel.Add(priceString);
             }
         }

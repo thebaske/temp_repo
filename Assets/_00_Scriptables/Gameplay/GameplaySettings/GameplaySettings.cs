@@ -19,7 +19,7 @@ namespace _00_Scriptables.Gameplay.GameplaySettings
         [FoldoutGroup("Upgrades")] public UpgradeSettings gliderUpgradeSettings;
         [FoldoutGroup("Upgrades")] public UpgradeSettings boardUpgradeSettings;
         [FoldoutGroup("Upgrades")] public UpgradeSettings boosterUpgradeSettings;
-        [FoldoutGroup("Upgrades")] public UpgradeSettings multiplierUpgradeSettings;
+        [FoldoutGroup("Upgrades")] public MultiplierUpgradeSettings multiplierUpgradeSettings;
         [Space]
         [FoldoutGroup("Upgrades")] public UpgradesShakerSettings upgradesShakerSettings;
         [Space]

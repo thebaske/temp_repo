@@ -54,7 +54,8 @@ namespace _01_Scripts.Gameplay
         {
             CurrentLevel = lvl;
         }
-        public void RecalculatePrice()
+        
+        /*public void RecalculatePrice()
         {
             int globalLevelIndex = CurrentTier * UpgradeSettings.maxLevelsPerTier + CurrentLevel;
 
@@ -62,6 +63,26 @@ namespace _01_Scripts.Gameplay
             float price = UpgradeSettings.basePrice * Mathf.Pow(UpgradeSettings.basePriceMultiplier, globalLevelIndex + 1);
 
             CurrentPrice = (ulong)Math.Round(price, MidpointRounding.AwayFromZero);
+            Debug.LogWarning($"CURRENT {CurrentPrice}");
+        }*/
+        
+        public void RecalculatePrice()
+        {
+            int globalLevelIndex = CurrentTier * UpgradeSettings.maxLevelsPerTier + CurrentLevel;
+
+            CurrentPrice = CalculatePrice(globalLevelIndex);
+        }
+        
+        private ulong CalculatePrice(int levelIndex)
+        {
+            ulong price = (ulong)UpgradeSettings.basePrice;
+
+            for (int i = 0; i <= levelIndex; i++)
+            {
+                price = (ulong)Math.Round(price * UpgradeSettings.basePriceMultiplier, MidpointRounding.AwayFromZero);
+            }
+
+            return price;
         }
 
         public void TryBuyUpgrade()
