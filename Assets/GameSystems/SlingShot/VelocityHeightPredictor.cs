@@ -93,11 +93,12 @@ namespace GameSystems.SlingShot
                 //HeightCorrectionOnLaunch();
                 return;
             }
+            
             DetectSurface();
             //CalculateSlope();
             if (!myProjectile.IsLaunched || myProjectile.HasCrashed) return;
             SpendVelocityCapacity();
-            ApplySlopeVelocityBonus();
+            ApplySlopeVelocityBonus();            
             ApplyPitchPhysics();
         }
         public bool IsHoldingUp { get; private set; }
@@ -122,7 +123,7 @@ namespace GameSystems.SlingShot
          }
          var settings = gameplaySettings.velocityUsageSettings;
          float joystickY = OnScreenFloatingJoystick.JoystickValue.y;
-         float launchMag = myProjectile.GetLaunchForceMagnitude;
+         float launchMag = slidingLaunch;
 
          // Only apply pitch when airborne
          if (lastSurface != SurfaceTypes.Air || playFlowManagement.GetPlayerState() == PlayerState.AirBorne)
@@ -244,21 +245,28 @@ namespace GameSystems.SlingShot
         private float lerpedFragilityMultiplier = 1f;
         private bool wasAirborne = true;
         [SerializeField] private float slidingLaunch;
+        float gracePeriodCounter = 3f;
         /// <summary>
         /// Spends velocity capacity based on surface type, upgrades, and velocity fragility curve.
         /// Higher velocity = better preservation (less spend). Lower velocity = fragile (more spend).
         /// </summary>
         private void SpendVelocityCapacity()
         {
-            if (wasAirborne && lastSurface != SurfaceTypes.Air)
+            
+            if (!groundRaycaster.IsGrounded)
             {
                 slidingLaunch = myProjectile.GetProjectileVelocity();
                 SetVelocityCapacity(slidingLaunch);
+                gracePeriodCounter = 1.9f;
+            }
+            if(groundRaycaster.IsGrounded && gracePeriodCounter > 0f)
+            {
+                gracePeriodCounter-= Time.deltaTime;
+                return;
             }
             if (velocityCapacity <= 0 || myProjectile.GetLaunchForceMagnitude <= 0 || myProjectile.IsBoosting) return;
 
-            // Skip spending during landing grace period — let the redirect settle
-            if (myProjectile.IsInLandingGrace) return;
+            
             
             // Calculate how much velocity we have left relative to launch speed
             float velocityRatio =
@@ -343,6 +351,7 @@ namespace GameSystems.SlingShot
         /// </summary>
         private void ApplySlopeVelocityBonus()
         {
+            
             if (lastSurface == SurfaceTypes.Air) return;
             
             if (Mathf.Abs(groundRaycaster.GetSlopeAngle) < 2f) return;

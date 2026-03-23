@@ -195,7 +195,7 @@ namespace _01_Scripts.Gameplay
             else if (collision.gameObject.layer.IsInMask(waterLayer))
             {
                 if (!_isOnWater && !_isOnGround)
-                    RedirectLandingVelocity(collision);
+                   RedirectLandingVelocity(collision);
 
                 _isOnWater = true;
                 _canCheckCrash = true;
@@ -458,7 +458,7 @@ namespace _01_Scripts.Gameplay
 
             // Stall no longer reduces drive — it acts as "no input", so full drive applies.
             // Velocity is already clamped to capacity, which naturally limits speed when stalling.
-            float driveMagnitude = _launchForceMagnitude;
+            float driveMagnitude = velocityHeightPredictor.VelocityCapacity();
 
             // 1. Base Forward (Locked to current velocity)
             Vector3 baseForward = _rb.velocity;
@@ -628,7 +628,7 @@ namespace _01_Scripts.Gameplay
             if (!isLaunching)
             {
                 // Add velocity-based drag/drop penalty for natural gliding
-                float glideFactor = projectileController.GetGlideFactor(launchForce.magnitude, _rb.velocity.magnitude);
+                float glideFactor = projectileController.GetGlideFactor(velocityHeightPredictor.VelocityCapacity(), _rb.velocity.magnitude);
                 maxPotentialDrop +=
                     BTools.RemapValues(1f, 0f, 0f, projectileController.GetAirDropForceMax(), glideFactor);
             }
