@@ -11,7 +11,8 @@ namespace _01_Scripts.Gameplay
     {
         [Header("Force Settings")] 
         public Vector3 localForceDirection = Vector3.forward;
-        public float forceStrength = 10f;
+        public bool applyForwardForce;
+        public bool applyUpwardForce;
 
         [Header("Force Gizmo Settings")] 
         public float gizmoArrowLength = 1.5f;
@@ -101,8 +102,17 @@ namespace _01_Scripts.Gameplay
             Vector3 worldDirection = transform.TransformDirection(localForceDirection.normalized);
             Vector3 forwardForce = worldDirection.normalized * forceForward;
             Vector3 upwardFOrce = Vector3.up * forceUpward;
+
+            Vector3 totalForce = Vector3.zero;
+            
+            if (applyForwardForce)
+                totalForce += forwardForce;
+            
+            if (applyUpwardForce)
+                totalForce += upwardFOrce;
+            
             Projectile.Instance.LastBoostSource = BoostSourceType.JumpPad;
-            Projectile.Instance.ApplyOutsideTimedForce((forwardForce + upwardFOrce), duration, ForceMode.Acceleration, true);
+            Projectile.Instance.ApplyOutsideTimedForce(totalForce, duration, ForceMode.Acceleration, true);
         }
 
         private void OnDrawGizmos()

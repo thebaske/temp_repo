@@ -92,6 +92,17 @@ namespace GameSystems.SlingShot
         {
             return gameSettings.projectileSettings.jumpPadForceDuration;
         }
+
+        public Vector2 GetSpeedPadForce()
+        {
+            return gameSettings.projectileSettings.speedPadBoostAngle;
+        }
+        
+        public float GetSpeedPadDuration()
+        {
+            return gameSettings.projectileSettings.speedPadForceDuration;
+        }
+        
         private void InjectStartLine(StartLine obj)
         {
             
