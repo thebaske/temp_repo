@@ -378,6 +378,7 @@ namespace _01_Scripts.Gameplay
         // Player-controlled flight: turn and tilt visually based on drag input
         private void PlayerControlFlying()
         {
+           
             // 1) Read input left/right
             Vector2 currentPressPos = _inputManager.ScreenPosition;
             float deltaX = currentPressPos.x - _startPressPos.x;
@@ -387,7 +388,12 @@ namespace _01_Scripts.Gameplay
             
             HorizontalInput = deltaX / maxDragDistance;
             HorizontalInput = Mathf.Clamp(HorizontalInput, -1f, 1f);
-
+            if (deathSlowdownStarted)
+            {
+                HorizontalInput =
+                    BTools.RemapValues(30f, 0f, HorizontalInput, 0f, Mathf.Clamp(velocity.magnitude, 30f, 0f));
+                return;
+            }
             // Vector3 force = new Vector3(HorizontalInput * ProjectileVelocity.z * moveHorizontalStrength, 0f, 0f);
             // _rb.AddForce(force, ForceMode.Acceleration);
 
@@ -408,6 +414,7 @@ namespace _01_Scripts.Gameplay
         // Non-player-controlled flight: return to neutral or align with velocity if configured
         private void NonPlayerControlFlying()
         {
+            if (deathSlowdownStarted) return;
             // Return steer toward neutral
             HorizontalInput = Mathf.MoveTowards(HorizontalInput, 0f, rotationReturnSpeed * Time.fixedDeltaTime);
             VerticalInput = Mathf.MoveTowards(VerticalInput, 0f, rotationReturnSpeed * Time.fixedDeltaTime);
