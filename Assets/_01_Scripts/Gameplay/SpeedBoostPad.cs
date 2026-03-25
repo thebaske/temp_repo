@@ -31,6 +31,7 @@ namespace _01_Scripts.Gameplay
         private void OnTriggerEnter(Collider other)
         {
             HapticCaller.Instance.PlayLightHaptic();
+            SoundManager.Instance.PlaySpeedPadSfx();
 
             var forceForward = _projectileController.GetSpeedPadForce().x;
             var duration = _projectileController.GetSpeedPadDuration();

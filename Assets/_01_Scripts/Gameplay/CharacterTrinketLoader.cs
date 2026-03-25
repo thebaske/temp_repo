@@ -10,17 +10,36 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private int levelToLoadOn;
         [SerializeField] private List<TrinketAndParent> trinketsToLoad;
         
+        private List<UpgradeModel> _spawnedTrinkets = new List<UpgradeModel>();
+        
         private void Start()
         {
             int currentLevel = LevelLoaderManager.Instance.CurrentLevel;
 
             if (currentLevel == levelToLoadOn)
             {
-                foreach (TrinketAndParent trinket in trinketsToLoad)
+                foreach (TrinketAndParent trinketAndParent in trinketsToLoad)
                 {
-                    Transform spawnedTrans = Instantiate(trinket.trinket, trinket.parent).transform;
-                    spawnedTrans.localPosition = Vector3.zero;
-                    spawnedTrans.localRotation = Quaternion.identity;
+                    // Instantiate
+                    UpgradeModel spawnedTrinket = Instantiate(trinketAndParent.trinket, trinketAndParent.parent);
+                    spawnedTrinket.transform.localPosition = Vector3.zero;
+                    spawnedTrinket.transform.localRotation = Quaternion.identity;
+                    
+                    foreach (UpgradeModel modelToDisable in trinketAndParent.trinketsToDisableOnActivation)
+                    {
+                        foreach (UpgradeModel spawnedTrinketModel in _spawnedTrinkets)
+                        {
+                            if (spawnedTrinketModel.unlockTier == modelToDisable.unlockTier)
+                            {
+                                spawnedTrinket.AddUpgradeModelToDisableOnActivation(spawnedTrinketModel);
+                            }
+                            else if (spawnedTrinketModel.unlockTier > modelToDisable.unlockTier)
+                                break;
+                        }
+                    }
+                    
+                    // Add to tracking list
+                    _spawnedTrinkets.Add(spawnedTrinket);
                 }
             }
         }
@@ -28,8 +47,9 @@ namespace _01_Scripts.Gameplay
         [Serializable]
         private class TrinketAndParent
         {
-            public GameObject trinket;
+            public UpgradeModel trinket;
             public Transform parent;
+            public List<UpgradeModel> trinketsToDisableOnActivation;
         }
     }
 }

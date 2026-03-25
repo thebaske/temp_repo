@@ -5698,6 +5698,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5236775011468973325}
+  - component: {fileID: 3050020513180771443}
+  - component: {fileID: 3208606858172004423}
   m_Layer: 0
   m_Name: Caveman Model Root
   m_TagString: Untagged
@@ -5722,6 +5724,97 @@ Transform:
   - {fileID: 7713866885816745952}
   m_Father: {fileID: 1710800797684117374}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3050020513180771443
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2428932224957616340}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a27e72e9d85c7b4193a91b948f08a26, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  levelToLoadOn: 1
+  trinketsToLoad:
+  - trinket: {fileID: 6736881981706036643, guid: 8d1a0aaf92af1714aadac7b6bb1806e4, type: 3}
+    parent: {fileID: 2320442389180722844}
+    trinketsToDisableOnActivation: []
+  - trinket: {fileID: 6736881981706036643, guid: 5d8f4ad5c594e9b45822a0c69f1b63db, type: 3}
+    parent: {fileID: 6616547116124393656}
+    trinketsToDisableOnActivation: []
+  - trinket: {fileID: 6736881981706036643, guid: 47314d619dde8224c95dd9f1df7ea10b, type: 3}
+    parent: {fileID: 5391994268637164466}
+    trinketsToDisableOnActivation: []
+  - trinket: {fileID: 6736881981706036643, guid: 1b1c672cb6cc11042a8d65bdb7fbd751, type: 3}
+    parent: {fileID: 3251651599941053001}
+    trinketsToDisableOnActivation: []
+  - trinket: {fileID: 6736881981706036643, guid: 6e6726019575ff24bba13c3c8f37a49b, type: 3}
+    parent: {fileID: 8147309826593474796}
+    trinketsToDisableOnActivation: []
+  - trinket: {fileID: 6736881981706036643, guid: 32c835f9b56c58745bc4e54ab588d54f, type: 3}
+    parent: {fileID: 8735026918016793943}
+    trinketsToDisableOnActivation: []
+  - trinket: {fileID: 6736881981706036643, guid: 174109dbd06fc8846b33a20b3fe02b2f, type: 3}
+    parent: {fileID: 6443301615501540233}
+    trinketsToDisableOnActivation: []
+  - trinket: {fileID: 6736881981706036643, guid: efc902cd21e647647803aab7daf4e016, type: 3}
+    parent: {fileID: 4500979517631481622}
+    trinketsToDisableOnActivation: []
+  - trinket: {fileID: 6736881981706036643, guid: f8433ad1d566cdc4eaac5ec8979fde67, type: 3}
+    parent: {fileID: 4500979517631481622}
+    trinketsToDisableOnActivation: []
+  - trinket: {fileID: 6736881981706036643, guid: aaf18527ee21155419005654226d6942, type: 3}
+    parent: {fileID: 8147309826593474796}
+    trinketsToDisableOnActivation: []
+  - trinket: {fileID: 6736881981706036643, guid: b539e61d76450bd44a7b41d5117b8e19, type: 3}
+    parent: {fileID: 8735026918016793943}
+    trinketsToDisableOnActivation:
+    - {fileID: 6736881981706036643, guid: 32c835f9b56c58745bc4e54ab588d54f, type: 3}
+  - trinket: {fileID: 6736881981706036643, guid: fb6cf77a1b1121f479004655068e6eca, type: 3}
+    parent: {fileID: 6443301615501540233}
+    trinketsToDisableOnActivation: []
+  - trinket: {fileID: 6736881981706036643, guid: a159d8c75120376478687996515a1c43, type: 3}
+    parent: {fileID: 6443301615501540233}
+    trinketsToDisableOnActivation:
+    - {fileID: 6736881981706036643, guid: 47314d619dde8224c95dd9f1df7ea10b, type: 3}
+  - trinket: {fileID: 6736881981706036643, guid: b03444872d030cb43a9e98e5021f3947, type: 3}
+    parent: {fileID: 8735026918016793943}
+    trinketsToDisableOnActivation: []
+  - trinket: {fileID: 6736881981706036643, guid: ca343c6d864949c4b8e9911e7a64ae64, type: 3}
+    parent: {fileID: 6443301615501540233}
+    trinketsToDisableOnActivation:
+    - {fileID: 6736881981706036643, guid: a159d8c75120376478687996515a1c43, type: 3}
+--- !u!114 &3208606858172004423
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2428932224957616340}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a27e72e9d85c7b4193a91b948f08a26, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  levelToLoadOn: 2
+  trinketsToLoad:
+  - trinket: {fileID: 6736881981706036643, guid: 7ec589b342475524a9ae331255101da6, type: 3}
+    parent: {fileID: 2320442389180722844}
+    trinketsToDisableOnActivation: []
+  - trinket: {fileID: 6736881981706036643, guid: d86308438d563824f833f3049cf55187, type: 3}
+    parent: {fileID: 6616547116124393656}
+    trinketsToDisableOnActivation: []
+  - trinket: {fileID: 6736881981706036643, guid: 961bcbf07a27082458568681683a6eca, type: 3}
+    parent: {fileID: 5391994268637164466}
+    trinketsToDisableOnActivation: []
+  - trinket: {fileID: 6736881981706036643, guid: 01937000c6833f24097c7e1135f4a132, type: 3}
+    parent: {fileID: 3251651599941053001}
+    trinketsToDisableOnActivation: []
+  - trinket: {fileID: 6736881981706036643, guid: c8b64b3c647d0824ab4cc06c8acba537, type: 3}
+    parent: {fileID: 8279729584877254985}
+    trinketsToDisableOnActivation: []
 --- !u!1 &2469382382863298383
 GameObject:
   m_ObjectHideFlags: 0
@@ -12310,6 +12403,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   groundRaycaster: {fileID: 1430180480995323468}
+  speedBasedCurve:
+    serializedVersion: 2
+    m_Curve: []
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!114 &3733295463375386442
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12448,6 +12547,7 @@ MonoBehaviour:
   currentspentamount: 0
   fragilityMultiplier: 0
   slidingLaunch: 0
+  gracePeriod: 0.5
 --- !u!114 &5781250623855744302
 MonoBehaviour:
   m_ObjectHideFlags: 0

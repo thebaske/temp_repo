@@ -11,12 +11,14 @@ namespace _01_Scripts.Gameplay
     {
         [SerializeField] private UpgradeTypes upgradeTypeToReactTo;
         [SerializeField] private GameObject modelHolder;
-        [SerializeField] private int unlockTier;
+        public int unlockTier;
         [SerializeField] private bool useIfTierIsGreaterToo;
         
         private List<Rigidbody> _rigidBodiesToActivate;
         private List<Collider> _collidersToActivate = new List<Collider>();
         private UpgradeProgress _upgradeToReactTo;
+        
+        private List<UpgradeModel> _upgradeModelsToDisableOnActivation = new List<UpgradeModel>();
         
         public bool IsModelActive { get; private set; }
         
@@ -75,6 +77,14 @@ namespace _01_Scripts.Gameplay
 
         public void ActivateModel(bool value)
         {
+            if (value)
+            {
+                foreach (var upgradeModel in _upgradeModelsToDisableOnActivation)
+                {
+                    upgradeModel.ActivateModel(false);
+                }
+            }
+            
             modelHolder.SetActive(value);
 
             IsModelActive = value;
@@ -112,6 +122,11 @@ namespace _01_Scripts.Gameplay
                         _collidersToActivate[i].enabled = true;
                 }
             }
+        }
+        
+        public void AddUpgradeModelToDisableOnActivation(UpgradeModel upgradeModel)
+        {
+            _upgradeModelsToDisableOnActivation.Add(upgradeModel);
         }
     }
 }
