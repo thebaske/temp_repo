@@ -1,4 +1,5 @@
 using _01_Scripts.Managers;
+using BasicTools;
 using BasicTools.InjectorMaster;
 using DG.Tweening;
 using UnityEngine;
@@ -19,7 +20,7 @@ namespace _01_Scripts.Gameplay
         private SoundManager _soundManager;
         private Projectile _projectile;
         private bool _shouldUpdateVolume;
-        
+        [SerializeField] private AnimationCurve speedBasedCurve;
         private void Awake()
         {
             _soundManager = SoundManager.Instance;
@@ -79,12 +80,29 @@ namespace _01_Scripts.Gameplay
             _waterVol = Mathf.MoveTowards(_waterVol, waterTarget, _fadeSpeed * Time.deltaTime);
             _sandVol = Mathf.MoveTowards(_sandVol, sandTarget, _fadeSpeed * Time.deltaTime);
             _airVol = Mathf.MoveTowards(_airVol, airTarget, _fadeSpeed * Time.deltaTime);
+            //float watervolumeUsable = _waterVol;
+            if (waterTarget > 0)
+            {
+                float remapped =
+                    BTools.RemapValues(80f, 0f, 0f, 1f, Mathf.Clamp(_projectile.ProjectileVelocity.magnitude, 0f, 80f));
+                _waterVol = speedBasedCurve.Evaluate(remapped);
+            }
 
+            if (sandTarget > 0)
+            {
+                float remapped =
+                    BTools.RemapValues(80f, 0f, 0f, 1f, Mathf.Clamp(_projectile.ProjectileVelocity.magnitude, 0f, 80f));
+                _sandVol = speedBasedCurve.Evaluate(remapped);
+            }
             _soundManager.GetWaterSoundController().SetVolume(_waterVol);
             _soundManager.GetSandSoundController().SetVolume(_sandVol);
             _soundManager.GetAirborneSoundController().SetVolume(_airVol);
         }
-        
+
+        private void WaterVolumeSpeedBased()
+        {
+            
+        }
         private void LateUpdate()
         {
             if (!_shouldUpdateVolume) return;
