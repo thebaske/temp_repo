@@ -1,6 +1,8 @@
 using System;
 using System.Collections;
 using _01_Scripts.Gameplay;
+using _01_Scripts.Gameplay.Gameplay_Settings;
+using BasicTools.InjectorMaster;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
@@ -13,18 +15,12 @@ namespace _01_Scripts.Managers
         [Header("UI")]
         [SerializeField] private TextMeshProUGUI airTimeText;
         [SerializeField] private Image coinImg;
-        [SerializeField] private float fadeDuration = 0.3f;
 
-        [Header("Timing")]
-        [SerializeField] private float displayDelay = 2f;
-
-        [Header("Reward")] 
-        [SerializeField] private float rewardMultiplier;
-        
         private float _airTime;
         private bool _isDisplaying;
         private bool _isAirborne;
         private bool _canDisplay;
+        private RewardSettings _rewardSettings;
         
         private Coroutine _delayCoroutine;
         
@@ -40,6 +36,8 @@ namespace _01_Scripts.Managers
 
         private void Start()
         {
+            InjectorMaster.GetDependency<GameplaySettingsProvider>(provider => _rewardSettings = provider.gameplaySettings.rewardSettings);
+            
             Projectile.Instance.groundRaycaster.OnSurfaceChanged += OnSurfaceChanged;
             Projectile.Instance.OnCrashed += OnCrashed;
             
@@ -98,7 +96,7 @@ namespace _01_Scripts.Managers
                 return;
 
             _airTime += Time.deltaTime;
-            airTimeText.text = $"Air time: {_airTime * rewardMultiplier:0}";
+            airTimeText.text = $"Air time: {_airTime * _rewardSettings.coinPerAirTime:0}";
         }
 
         public void StartDisplay()
@@ -120,20 +118,20 @@ namespace _01_Scripts.Managers
             if (_isDisplaying)
             {
                 _isDisplaying = false;
-                FadeOut(fadeDuration);
-                TotalReward += (int)(_airTime * rewardMultiplier);
+                FadeOut(_rewardSettings.airTimeDisplayFadeDuration);
+                TotalReward += (int)(_airTime * _rewardSettings.coinPerAirTime);
             }
         }
         
         private IEnumerator DisplayAfterDelay()
         {
-            yield return new WaitForSeconds(displayDelay);
+            yield return new WaitForSeconds(_rewardSettings.airTimeDisplayDelay);
 
             if (!_isAirborne)
                 yield break;
 
             _isDisplaying = true;
-            FadeIn(fadeDuration);
+            FadeIn(_rewardSettings.airTimeDisplayFadeDuration);
         }
 
         private void FadeIn(float duration)

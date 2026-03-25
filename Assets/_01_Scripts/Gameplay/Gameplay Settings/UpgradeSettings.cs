@@ -5,6 +5,11 @@ using BasicTools;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
+#if UNITY_EDITOR
+using System.IO;
+using System.Text;
+#endif
+
 namespace _01_Scripts.Gameplay.Gameplay_Settings
 {
     [Serializable]
@@ -44,7 +49,7 @@ namespace _01_Scripts.Gameplay.Gameplay_Settings
             return tierDataForLevels[0].tierDatas.Count;
         }
         
-        public void ReactToOnValidate()
+        public virtual void ReactToOnValidate()
         {
             if (tierDataForLevels.Count == 0 || tierDataForLevels[0].tierDatas.Count == 0 || maxLevelsPerTier <= 0)
             {
@@ -57,14 +62,37 @@ namespace _01_Scripts.Gameplay.Gameplay_Settings
             debugPricesPerLevel.Clear();
             debugPricesPerLevel.Capacity = totalLevels;
 
-            float price = basePrice;
+            ulong price = (ulong)basePrice;
 
             for (int i = 0; i < totalLevels; i++)
             {
-                price *= basePriceMultiplier;
-                string priceString = BTools.NumberFormat(Mathf.RoundToInt(price), 1);
+                price = (ulong)Math.Round(price * basePriceMultiplier, MidpointRounding.AwayFromZero);
+                string priceString = BTools.NumberFormat(price, price < 1000 ? 0 : 1);
                 debugPricesPerLevel.Add(priceString);
             }
         }
+        
+#if UNITY_EDITOR
+        [Button]
+        public void ExportPricesToSpreadsheet()
+        {
+            string path = Path.Combine(Application.dataPath, "PricesExport.csv");
+
+            StringBuilder csv = new StringBuilder();
+
+            csv.AppendLine("Index,Price");
+
+            for (int i = 0; i < debugPricesPerLevel.Count; i++)
+            {
+                csv.AppendLine($"{i + 1},{debugPricesPerLevel[i]}");
+            }
+
+            File.WriteAllText(path, csv.ToString());
+
+            Debug.Log("CSV exported to: " + path);
+
+            UnityEditor.EditorUtility.RevealInFinder(path);
+        }
+#endif
     }
 }
