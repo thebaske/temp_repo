@@ -16,7 +16,8 @@ namespace _01_Scripts.Gameplay
 
         protected override void OnTierChangedInternal()
         {
-            StartCoroutine(CamShowcase());
+            if (CurrentTier < 14)
+                StartCoroutine(CamShowcase());
         }
 
         protected override void GetGameplaySettings(GameplaySettingsProvider gameplaySettingsProvider)

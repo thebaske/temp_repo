@@ -13087,6 +13087,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1390256987035082656}
   - component: {fileID: 8605905544573043130}
+  - component: {fileID: 7562032430133902769}
   m_Layer: 0
   m_Name: Caveman
   m_TagString: Untagged
@@ -13208,6 +13209,26 @@ SkinnedMeshRenderer:
     m_Center: {x: 4.656613e-10, y: 0.008367048, z: -0.001249176}
     m_Extent: {x: 0.011439066, y: 0.017452195, z: 0.008657394}
   m_DirtyAABB: 0
+--- !u!114 &7562032430133902769
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8543318386201364356}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de26d71f2e122c64fbe760f50bc3963e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  skinnedMeshRenderer: {fileID: 8605905544573043130}
+  matLevels:
+  - matToUse: {fileID: 824015559753126921, guid: 08abeef177ac98c45a845b01b2bc8390, type: 3}
+    levelToUseOn: 1
+    matIndex: 3
+  - matToUse: {fileID: 7933299137048178034, guid: a9f670f4eae962b4683c35ae3d1db878, type: 3}
+    levelToUseOn: 2
+    matIndex: 3
 --- !u!1 &8751202067185070870
 GameObject:
   m_ObjectHideFlags: 0
