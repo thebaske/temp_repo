@@ -326,7 +326,19 @@ MonoBehaviour:
   useIfTierIsGreaterToo: 1
   OnUpgradeToThisModelEvent:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 4236012934672620555}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &8608355040827534489
 GameObject:
   m_ObjectHideFlags: 0
@@ -518,5 +530,10 @@ PrefabInstance:
 --- !u!4 &1001089337620456685 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8880548254109163994, guid: 33c713d7e06fbc24997760e86ce5f36a, type: 3}
+  m_PrefabInstance: {fileID: 8564332347072709943}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &4236012934672620555 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5481946958429362492, guid: 33c713d7e06fbc24997760e86ce5f36a, type: 3}
   m_PrefabInstance: {fileID: 8564332347072709943}
   m_PrefabAsset: {fileID: 0}

@@ -219,7 +219,19 @@ MonoBehaviour:
   useIfTierIsGreaterToo: 1
   OnUpgradeToThisModelEvent:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 8126223704131986639}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
 --- !u!1001 &4383670195992034803
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -231,6 +243,14 @@ PrefabInstance:
     - target: {fileID: 5481946958429362492, guid: 33c713d7e06fbc24997760e86ce5f36a, type: 3}
       propertyPath: m_Name
       value: Upgade_particles
+      objectReference: {fileID: 0}
+    - target: {fileID: 5481946958429362492, guid: 33c713d7e06fbc24997760e86ce5f36a, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5938073115914460033, guid: 33c713d7e06fbc24997760e86ce5f36a, type: 3}
+      propertyPath: playOnAwake
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5938073115914460033, guid: 33c713d7e06fbc24997760e86ce5f36a, type: 3}
       propertyPath: ShapeModule.type
@@ -324,5 +344,10 @@ PrefabInstance:
 --- !u!4 &5182490089631390761 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8880548254109163994, guid: 33c713d7e06fbc24997760e86ce5f36a, type: 3}
+  m_PrefabInstance: {fileID: 4383670195992034803}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &8126223704131986639 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5481946958429362492, guid: 33c713d7e06fbc24997760e86ce5f36a, type: 3}
   m_PrefabInstance: {fileID: 4383670195992034803}
   m_PrefabAsset: {fileID: 0}
