@@ -79,6 +79,10 @@ namespace _01_Scripts.Gameplay
 
         private void Old()
         {
+            if (_playFlow != null && _playFlow.CurrentPlayState != PlayState.Play)
+            {
+                return;
+            }
             steerInput = _projectile.HorizontalInput;
     
             // 1. Calculate Targets
@@ -126,29 +130,5 @@ namespace _01_Scripts.Gameplay
             boardAndGliderRoot.localRotation = _newValue;
         }
 
-        // private void New()
-        // {
-        //     steerInput = _projectile.HorizontalInput;
-        //     
-        //     float lean = -steerInput * maxLeanAngle;
-        //     Vector3 cross = Vector3.Cross(Vector3.forward, projectileRigidBody.velocity.normalized.FlattenedZY());
-        //     float dot = Vector3.Dot(Vector3.right, cross);
-        //     float remapped = BTools.RemapValues(-1, 1, -minMaxPitch, minMaxPitch, dot);
-        //     _targetRot = _baseRot * Quaternion.Euler(remapped, 0f, lean); // Lean on Z axis
-        //     
-        //     _leanTween?.Kill(false);
-        //
-        //     Quaternion start = _newValue;
-        //     Quaternion end = _targetRot;
-        //
-        //     _leanTween = DOVirtual.Float(0f, 1f, leanDuration, t =>
-        //         {
-        //             _newValue = Quaternion.Slerp(start, end, t);
-        //             modelRoot.localRotation = _newValue;
-        //             boardAndGliderRoot.localRotation = _newValue;
-        //         })
-        //         .SetEase(leanEase)
-        //         .SetUpdate(UpdateType.Late);
-        // }
     }
 }
