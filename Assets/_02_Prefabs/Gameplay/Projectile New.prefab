@@ -208,7 +208,7 @@ SphereCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 520596618085331247}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 6b0d8e5619965634eb30934b8f323b58, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -5699,7 +5699,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5236775011468973325}
   - component: {fileID: 3050020513180771443}
-  - component: {fileID: 3208606858172004423}
+  - component: {fileID: 3481856428382686388}
   m_Layer: 0
   m_Name: Caveman Model Root
   m_TagString: Untagged
@@ -5747,8 +5747,8 @@ MonoBehaviour:
   - trinket: {fileID: 6736881981706036643, guid: 47314d619dde8224c95dd9f1df7ea10b, type: 3}
     parent: {fileID: 5391994268637164466}
     trinketsToDisableOnActivation: []
-  - trinket: {fileID: 6736881981706036643, guid: 1b1c672cb6cc11042a8d65bdb7fbd751, type: 3}
-    parent: {fileID: 3251651599941053001}
+  - trinket: {fileID: 6736881981706036643, guid: 174109dbd06fc8846b33a20b3fe02b2f, type: 3}
+    parent: {fileID: 6443301615501540233}
     trinketsToDisableOnActivation: []
   - trinket: {fileID: 6736881981706036643, guid: 6e6726019575ff24bba13c3c8f37a49b, type: 3}
     parent: {fileID: 8147309826593474796}
@@ -5756,18 +5756,16 @@ MonoBehaviour:
   - trinket: {fileID: 6736881981706036643, guid: 32c835f9b56c58745bc4e54ab588d54f, type: 3}
     parent: {fileID: 8735026918016793943}
     trinketsToDisableOnActivation: []
-  - trinket: {fileID: 6736881981706036643, guid: 174109dbd06fc8846b33a20b3fe02b2f, type: 3}
-    parent: {fileID: 6443301615501540233}
+  - trinket: {fileID: 6736881981706036643, guid: 1b1c672cb6cc11042a8d65bdb7fbd751, type: 3}
+    parent: {fileID: 3251651599941053001}
     trinketsToDisableOnActivation: []
   - trinket: {fileID: 6736881981706036643, guid: efc902cd21e647647803aab7daf4e016, type: 3}
     parent: {fileID: 4500979517631481622}
     trinketsToDisableOnActivation: []
-  - trinket: {fileID: 6736881981706036643, guid: f8433ad1d566cdc4eaac5ec8979fde67, type: 3}
-    parent: {fileID: 4500979517631481622}
-    trinketsToDisableOnActivation: []
-  - trinket: {fileID: 6736881981706036643, guid: aaf18527ee21155419005654226d6942, type: 3}
-    parent: {fileID: 8147309826593474796}
-    trinketsToDisableOnActivation: []
+  - trinket: {fileID: 6736881981706036643, guid: 4a2b6645c20f4eb4daa743c7472e42d2, type: 3}
+    parent: {fileID: 6443301615501540233}
+    trinketsToDisableOnActivation:
+    - {fileID: 6736881981706036643, guid: 174109dbd06fc8846b33a20b3fe02b2f, type: 3}
   - trinket: {fileID: 6736881981706036643, guid: b539e61d76450bd44a7b41d5117b8e19, type: 3}
     parent: {fileID: 8735026918016793943}
     trinketsToDisableOnActivation:
@@ -5779,14 +5777,11 @@ MonoBehaviour:
     parent: {fileID: 6443301615501540233}
     trinketsToDisableOnActivation:
     - {fileID: 6736881981706036643, guid: 47314d619dde8224c95dd9f1df7ea10b, type: 3}
+    - {fileID: 6736881981706036643, guid: 4a2b6645c20f4eb4daa743c7472e42d2, type: 3}
   - trinket: {fileID: 6736881981706036643, guid: b03444872d030cb43a9e98e5021f3947, type: 3}
     parent: {fileID: 8735026918016793943}
     trinketsToDisableOnActivation: []
-  - trinket: {fileID: 6736881981706036643, guid: ca343c6d864949c4b8e9911e7a64ae64, type: 3}
-    parent: {fileID: 6443301615501540233}
-    trinketsToDisableOnActivation:
-    - {fileID: 6736881981706036643, guid: a159d8c75120376478687996515a1c43, type: 3}
---- !u!114 &3208606858172004423
+--- !u!114 &3481856428382686388
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -5800,20 +5795,44 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   levelToLoadOn: 2
   trinketsToLoad:
-  - trinket: {fileID: 6736881981706036643, guid: 7ec589b342475524a9ae331255101da6, type: 3}
+  - trinket: {fileID: 6736881981706036643, guid: 4713679b02782424fbefa633dc3c464f, type: 3}
     parent: {fileID: 2320442389180722844}
     trinketsToDisableOnActivation: []
-  - trinket: {fileID: 6736881981706036643, guid: d86308438d563824f833f3049cf55187, type: 3}
+  - trinket: {fileID: 6736881981706036643, guid: 8ae648d80717288469b060f2802350d5, type: 3}
     parent: {fileID: 6616547116124393656}
     trinketsToDisableOnActivation: []
-  - trinket: {fileID: 6736881981706036643, guid: 961bcbf07a27082458568681683a6eca, type: 3}
+  - trinket: {fileID: 6736881981706036643, guid: 916d85f3980420d4cb4a650258362272, type: 3}
     parent: {fileID: 5391994268637164466}
     trinketsToDisableOnActivation: []
-  - trinket: {fileID: 6736881981706036643, guid: 01937000c6833f24097c7e1135f4a132, type: 3}
+  - trinket: {fileID: 6736881981706036643, guid: f42549e653d312846b03bbbdca62acd8, type: 3}
+    parent: {fileID: 6443301615501540233}
+    trinketsToDisableOnActivation: []
+  - trinket: {fileID: 6736881981706036643, guid: dfa09edc2dc555f49bd205ce5d653182, type: 3}
+    parent: {fileID: 8147309826593474796}
+    trinketsToDisableOnActivation: []
+  - trinket: {fileID: 6736881981706036643, guid: 2b4031992e599204a9020b8880d51a74, type: 3}
+    parent: {fileID: 8735026918016793943}
+    trinketsToDisableOnActivation: []
+  - trinket: {fileID: 6736881981706036643, guid: 906f142dfacacf44d98b2ede151258c2, type: 3}
     parent: {fileID: 3251651599941053001}
     trinketsToDisableOnActivation: []
-  - trinket: {fileID: 6736881981706036643, guid: c8b64b3c647d0824ab4cc06c8acba537, type: 3}
-    parent: {fileID: 8279729584877254985}
+  - trinket: {fileID: 6736881981706036643, guid: d0cbe120128878e478ed9b9eed47a015, type: 3}
+    parent: {fileID: 4500979517631481622}
+    trinketsToDisableOnActivation: []
+  - trinket: {fileID: 6736881981706036643, guid: 0b43b3fe53a2d58479ee6335b0b14189, type: 3}
+    parent: {fileID: 7884319458723600889}
+    trinketsToDisableOnActivation: []
+  - trinket: {fileID: 6736881981706036643, guid: 1885d0ab157845040893ba6e454c9ba8, type: 3}
+    parent: {fileID: 6443301615501540233}
+    trinketsToDisableOnActivation: []
+  - trinket: {fileID: 6736881981706036643, guid: 2edde601283f29d46a491cd6806e9927, type: 3}
+    parent: {fileID: 6443301615501540233}
+    trinketsToDisableOnActivation: []
+  - trinket: {fileID: 6736881981706036643, guid: 7a28cf0ce78b55a4ba349f1604d574ec, type: 3}
+    parent: {fileID: 6443301615501540233}
+    trinketsToDisableOnActivation: []
+  - trinket: {fileID: 6736881981706036643, guid: 098e757409938694782c40d90eae5cc1, type: 3}
+    parent: {fileID: 8735026918016793943}
     trinketsToDisableOnActivation: []
 --- !u!1 &2469382382863298383
 GameObject:
@@ -11001,7 +11020,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &3303251137405375278
 Transform:
   m_ObjectHideFlags: 0
@@ -11886,7 +11905,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2352023585980834144
 Transform:
   m_ObjectHideFlags: 0
@@ -13087,6 +13106,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1390256987035082656}
   - component: {fileID: 8605905544573043130}
+  - component: {fileID: 7562032430133902769}
   m_Layer: 0
   m_Name: Caveman
   m_TagString: Untagged
@@ -13132,7 +13152,7 @@ SkinnedMeshRenderer:
   - {fileID: 2100000, guid: 390802b2985a32941941b5ef45bb69f5, type: 2}
   - {fileID: 2100000, guid: f0f6d74e85fcc9e49a87d4089cdc6524, type: 2}
   - {fileID: 2100000, guid: 917b503020ee7df41ae152946f6cb40e, type: 2}
-  - {fileID: 2100000, guid: 4a934e83f0f3acc40a9ba7efdd7ebda8, type: 2}
+  - {fileID: 2100000, guid: 6c6930b671b938b4bbad66f90906c21a, type: 2}
   - {fileID: 2100000, guid: fe168c69b05e74c469360e9b1d05350b, type: 2}
   - {fileID: 2100000, guid: 0cb3b43ede95a0c478312379a0804611, type: 2}
   - {fileID: 2100000, guid: e2f8fa512502d484d917a34ef275f525, type: 2}
@@ -13208,6 +13228,26 @@ SkinnedMeshRenderer:
     m_Center: {x: 4.656613e-10, y: 0.008367048, z: -0.001249176}
     m_Extent: {x: 0.011439066, y: 0.017452195, z: 0.008657394}
   m_DirtyAABB: 0
+--- !u!114 &7562032430133902769
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8543318386201364356}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de26d71f2e122c64fbe760f50bc3963e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  skinnedMeshRenderer: {fileID: 8605905544573043130}
+  matLevels:
+  - matToUse: {fileID: 2100000, guid: 6c6930b671b938b4bbad66f90906c21a, type: 2}
+    levelToUseOn: 1
+    matIndex: 3
+  - matToUse: {fileID: 2100000, guid: 2aca13577c02fef4f8e351fed6a23c5a, type: 2}
+    levelToUseOn: 2
+    matIndex: 3
 --- !u!1 &8751202067185070870
 GameObject:
   m_ObjectHideFlags: 0
