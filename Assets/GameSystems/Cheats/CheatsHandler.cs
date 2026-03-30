@@ -1,9 +1,8 @@
+using System;
 using _00_Scriptables.Gameplay.GameplaySettings;
 using _01_Scripts.GameDataSystemScripts;
-using _01_Scripts.Gameplay;
 using _01_Scripts.Managers;
 using BasicTools;
-using DG.Tweening;
 using IngameDebugConsole;
 using UnityEngine;
 
@@ -11,6 +10,7 @@ namespace GameSystems.Cheats
 {
     public class CheatsHandler : MonoBehaviour
     {
+        [SerializeField] private BoolValue useCheatValue;
         [SerializeField] private SceneLoaderManager.SceneID sceneToLoad;
         [SerializeField]private float lastTimeStamp = 0f;
         [SerializeField] private int counter;
@@ -20,6 +20,13 @@ namespace GameSystems.Cheats
         [SerializeField] private Bank bank;
         [SerializeField] private int moneyAmountToGive;
         [SerializeField] private GameplaySettings settings;
+
+        private void Start()
+        {
+            if (!useCheatValue.Value)
+                gameObject.SetActive(false);
+        }
+
         public void AddMoney()
         {
             bank.AddMoney(moneyAmountToGive);
@@ -30,11 +37,13 @@ namespace GameSystems.Cheats
             float level = BTools.RemapValues(0f, 1f, 0f, 65, value);
             settings.projectileSettings.d_SlingShot = level;
         }
+        
         public void HandleGliderUpgrade(float value)
         {
             float level = BTools.RemapValues(0f, 1f, 0f, 65, value);
             settings.projectileSettings.d_Glider = level;
         }
+        
         public void HandleBoardUpgrade(float value)
         {
             float level = BTools.RemapValues(0f, 1f, 0f, 65, value);

@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using _01_Scripts.GameDataSystemScripts;
 using DG.Tweening;
 //using Tabtale.TTPlugins;
 using UnityEngine;
@@ -10,6 +11,8 @@ namespace _01_Scripts.Managers
     {
         public bool useLogging;
         public bool useInGameConsole;
+        public bool useCheat;
+        public BoolValue useCheatValue;
         public GameObject inGameConsole;
         public GameObject graphy;
         
@@ -29,6 +32,7 @@ namespace _01_Scripts.Managers
             
             inGameConsole.SetActive(useInGameConsole);
             graphy.SetActive(useInGameConsole);
+            useCheatValue.Value = useCheat;
         }
 
         private void Start()
