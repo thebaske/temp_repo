@@ -77,6 +77,7 @@ namespace _01_Scripts.Gameplay.Particles
             var ps = Get(pool, config);
 
             ApplyTransform(ps, settings);
+            ApplyParticleOverrides(ps, settings);
 
             ps.gameObject.SetActive(true);
             ps.Play();
@@ -104,7 +105,12 @@ namespace _01_Scripts.Gameplay.Particles
         {
             Transform psTrans = ps.transform;
             psTrans.SetPositionAndRotation(settings.position, settings.rotation);
-            psTrans.localScale = settings.scale;
+        }
+        
+        private void ApplyParticleOverrides(ParticleSystem ps, VFXPlaySettings settings)
+        {
+            var shape = ps.shape;
+            shape.scale = settings.shapeScale;
         }
 
         private IEnumerator ReturnToPool(VFXConfig config, ParticleSystem ps)
