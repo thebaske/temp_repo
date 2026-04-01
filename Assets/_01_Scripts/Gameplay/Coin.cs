@@ -21,6 +21,10 @@ namespace _01_Scripts.Gameplay
         
         private bool _isRendererEnabled;
         
+        private GameObject _visual;
+
+        public bool HasVisual => _visual != null;
+        
         public bool IsBeingCollected { get; private set; }
 
         private void Awake()
@@ -97,6 +101,21 @@ namespace _01_Scripts.Gameplay
             }
             
             _isRendererEnabled = state;
+        }
+        
+        public void SetVisual(GameObject visual)
+        {
+            _visual = visual;
+        }
+
+        public GameObject GetVisual()
+        {
+            return _visual;
+        }
+
+        public void ClearVisual()
+        {
+            _visual = null;
         }
     }
 }

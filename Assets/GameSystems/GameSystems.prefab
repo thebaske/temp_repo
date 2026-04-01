@@ -90,6 +90,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   currentCurrentPlayState: 0
+  currentPlayerState: 0
 --- !u!1 &2683370427011137675
 GameObject:
   m_ObjectHideFlags: 0
@@ -207,10 +208,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   cmv_FlyCam: {fileID: 0}
-  _rb: {fileID: 0}
-  minMaxFov: {x: 65, y: 100}
-  boostFovChangeSpeed: 5
-  unBoostFovChangeSpeed: 2
 --- !u!1 &6059102317155279134
 GameObject:
   m_ObjectHideFlags: 0
@@ -321,6 +318,10 @@ PrefabInstance:
       propertyPath: minScale.z
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 3042138550019342834, guid: 080737d1fc5115a48a1c8f72b97eb0d1, type: 3}
+      propertyPath: coinVisualPrefab
+      value: 
+      objectReference: {fileID: 5354275410157871330, guid: 4b63992e5b4afcd40ac92edef2ab12fc, type: 3}
     - target: {fileID: 4760963299633152514, guid: 080737d1fc5115a48a1c8f72b97eb0d1, type: 3}
       propertyPath: m_Name
       value: CoinDriver

@@ -5,12 +5,24 @@ using _01_Scripts.Managers;
 using BasicTools;
 using BasicTools.InjectorMaster;
 using GameSystems;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace _01_Scripts.Gameplay
 {
     public class CoinDriver : MonoBehaviour
     {
+        [SerializeField] private GameObject coinVisualPrefab;
+        [SerializeField] private int poolSize = 50;
+        [SerializeField] private int expandBatchSize = 10;
+
+        [SerializeField, ReadOnly] private int _totalCreated;
+        [SerializeField, ReadOnly] private int _currentlyInUse;
+        [SerializeField, ReadOnly] private int _peakInUse;
+        [SerializeField, ReadOnly] private int _availableInPool;
+        
+        private Queue<GameObject> _visualPool = new Queue<GameObject>();
+        
         private Vector2 _minMaxDistance;
         private Vector3 _minScale, _maxScale;
         private float _autoPickupDistance;
@@ -22,10 +34,13 @@ namespace _01_Scripts.Gameplay
         private void OnEnable()
         {
             _allCoins = new List<Coin>();
+            
             InjectorMaster.CreateDependency(this);
             InjectorMaster.GetDependency<PlayFlowManagement>(InjectPlayFlow);
             InjectorMaster.GetDependency<Projectile>(projectile => _projectile = projectile);
             InjectorMaster.GetDependency<GameplaySettingsProvider>(InjectCoinDriverSettings);
+            
+            InitializePool();
         }
         
         private void InjectCoinDriverSettings(GameplaySettingsProvider gameplaySettingsProvider)
@@ -52,6 +67,26 @@ namespace _01_Scripts.Gameplay
 
             _allCoins.Add(c);
         }
+        
+        private void InitializePool()
+        {
+            if (_visualPool.Count > 0)
+                return;
+
+            ExpandPool(poolSize);
+        }
+        
+        private void ExpandPool(int amount)
+        {
+            for (int i = 0; i < amount; i++)
+            {
+                GameObject v = Instantiate(coinVisualPrefab, transform);
+                v.SetActive(false);
+                _visualPool.Enqueue(v);
+            }
+
+            _totalCreated += amount;
+        }
 
         private void SetPlayState(PlayState state)
         {
@@ -67,39 +102,118 @@ namespace _01_Scripts.Gameplay
                 float distance = Vector3.Distance(_projectile.transform.position, coin.transform.position);
 
                 // Render coin if close enough
-                coin.EnableRenderer(distance < 1500);
-
-                if (distance < _minMaxDistance.y)
+                bool shouldHaveVisual = distance < 1500;
+                
+                // ASSIGN
+                if (shouldHaveVisual)
                 {
-                    coin.RotateDriver(Time.deltaTime);
-                    
-                    float remapped = BTools.RemapValues(_minMaxDistance.x, _minMaxDistance.y, 0f, 1f,
-                        Mathf.Clamp(distance, _minMaxDistance.x, _minMaxDistance.y));
-                    
-                    coin.transform.localScale = Vector3.Lerp(_minScale, _maxScale, remapped);
-                    
-                    if (!coin.IsBeingCollected && distance <= _autoPickupDistance)
+                    if (!coin.HasVisual)
                     {
-                        coin.CollectToPlayer(_projectile.transform);
+                        GameObject visual = GetVisual();
+                        
+                        visual.transform.SetParent(coin.transform);
+                        visual.transform.localPosition = Vector3.zero;
+                        visual.transform.localRotation = Quaternion.identity;
+                        visual.transform.localScale = Vector3.one;
+                        visual.SetActive(true);
+
+                        coin.SetVisual(visual);
+                    }
+                }
+                // REMOVE
+                else
+                {
+                    if (coin.HasVisual)
+                    {
+                        ReturnVisual(coin.GetVisual());
+                        coin.ClearVisual();
                     }
                 }
 
+                // ONLY if visible
+                if (shouldHaveVisual)
+                {
+                    if (distance < _minMaxDistance.y)
+                    {
+                        coin.RotateDriver(Time.deltaTime);
+
+                        float remapped = BTools.RemapValues(
+                            _minMaxDistance.x,
+                            _minMaxDistance.y,
+                            0f,
+                            1f,
+                            Mathf.Clamp(distance, _minMaxDistance.x, _minMaxDistance.y)
+                        );
+
+                        coin.transform.localScale = Vector3.Lerp(_minScale, _maxScale, remapped);
+
+                        if (!coin.IsBeingCollected && distance <= _autoPickupDistance)
+                        {
+                            coin.CollectToPlayer(_projectile.transform);
+                        }
+                    }
+                }
+
+                // PASSED PLAYER CLEANUP
                 if (_projectile.transform.position.z > coin.transform.position.z)
                 {
                     if (!coin.IsBeingCollected)
+                    {
+                        if (coin.HasVisual)
+                        {
+                            ReturnVisual(coin.GetVisual());
+                            coin.ClearVisual();
+                        }
+
                         coin.gameObject.SetActive(false);
+                    }
                 }
             }
         }
 
         private void DeactivateCoins()
         {
-            for (int i = 0; i < _allCoins.Count; i++)
+            /*for (int i = 0; i < _allCoins.Count; i++)
             {
                 _allCoins[i].EnableRenderer(false);
+            }*/
+            
+            for (int i = 0; i < _allCoins.Count; i++)
+            {
+                Coin coin = _allCoins[i];
+
+                if (coin.HasVisual)
+                {
+                    ReturnVisual(coin.GetVisual());
+                    coin.ClearVisual();
+                }
             }
         }
 
+        private GameObject GetVisual()
+        {
+            if (_visualPool.Count == 0)
+                ExpandPool(expandBatchSize);
+
+            GameObject visual = _visualPool.Dequeue();
+
+            _currentlyInUse++;
+            if (_currentlyInUse > _peakInUse)
+                _peakInUse = _currentlyInUse;
+
+            return visual;
+        }
+
+        private void ReturnVisual(GameObject visual)
+        {
+            visual.transform.SetParent(transform);
+            visual.SetActive(false);
+
+            _visualPool.Enqueue(visual);
+
+            _currentlyInUse--;
+        }
+        
         private void LateUpdate()
         {
             if (_playState != PlayState.PrePlay)
@@ -110,6 +224,10 @@ namespace _01_Scripts.Gameplay
             {
                 DeactivateCoins();
             }
+
+#if UNITY_EDITOR
+            _availableInPool = _visualPool.Count;
+#endif
         }
     }
 }
