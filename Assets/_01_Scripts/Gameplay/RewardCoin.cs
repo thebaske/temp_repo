@@ -22,6 +22,7 @@ namespace _01_Scripts.Gameplay
                 .SetEase(upEase)
                 .SetLink(gameObject)
                 .OnComplete(() =>  myCollider.enabled = true);
+            transform.DORotate(Random.insideUnitSphere * Random.Range(20, 98), upDuration);
         }
         
         public void EnableCollider(bool state) => myCollider.enabled = state;
