@@ -44,6 +44,8 @@ namespace GameSystems.ChestReward
         [SerializeField] private GameObject lockedCover;
         [SerializeField] private float chestRewardMultiplier;
         [SerializeField] private CoinUiTarget coinUiTarget;
+
+        [SerializeField] private ParticleSystem coinParticles;
         // Key for saving data to PlayerPrefs
         private const string ChestSaveKey = "Chest_LastOpened_Ticks";
         private PlayFlowManagement playFlow;
@@ -224,7 +226,8 @@ namespace GameSystems.ChestReward
 
         public void SpawnReward()
         {
-            _rewardSpawner.SpawnCoinReward(transform.position, chestCoinReward);
+            //_rewardSpawner.SpawnCoinReward(transform.position, chestCoinReward);
+            coinParticles.Play();
             Invoke(nameof(ShowTrippleIt), 2f);
         }
         
