@@ -44,6 +44,7 @@ namespace GameSystems.ChestReward
         [SerializeField] private GameObject lockedCover;
         [SerializeField] private float chestRewardMultiplier;
         [SerializeField] private CoinUiTarget coinUiTarget;
+        [SerializeField] private GameObject renderCam;
 
         [SerializeField] private ParticleSystem coinParticles;
         // Key for saving data to PlayerPrefs
@@ -236,6 +237,7 @@ namespace GameSystems.ChestReward
             DDBDbug.LogCritical($"If add is available show tripple it, else show notification window");
             rewardGiven.SetValue(BTools.NumberFormat(initialRewardGiven, initialRewardGiven < 1000 ? 0 : 1));
             trippleIt.SetActive(true);
+            coinParticles.Stop();
         }
         public void TrippleItHandler()
         {
@@ -298,6 +300,7 @@ namespace GameSystems.ChestReward
             if (canvasChest.gameObject != null)
             {
                 hideUI.SetActive(false);
+                renderCam.SetActive(true);
                 canvasChest.SetActive(true);
                 chestButtonUI.SetActive(false);
                 StartCoroutine(TrackMainCamTransition());
@@ -319,7 +322,9 @@ namespace GameSystems.ChestReward
             if (canvasChest != null)
             {
                 canvasChest.SetActive(false);
+                
             }
+            renderCam.SetActive(false);
             hideUI.SetActive(true);
             enableNotifications.SetActive(false);
             
