@@ -26,6 +26,7 @@ namespace GameSystems.ChestReward
         [SerializeField] private CinemachineVirtualCamera chestCamera;
         [SerializeField] private GameObject chestButtonUI; // Drag your button here
         [SerializeField] private Camera mainCam;
+        [SerializeField] private GameObject canvasChest;
         [SerializeField] private GameObject tapToOpen;
         [SerializeField] private GameObject hideUI;
         [SerializeField] private GameObject trippleIt;
@@ -291,10 +292,10 @@ namespace GameSystems.ChestReward
 
         public void GoToChest()
         {
-            if (chestCamera != null)
+            if (canvasChest.gameObject != null)
             {
                 hideUI.SetActive(false);
-                chestCamera.Priority = 999;
+                canvasChest.SetActive(true);
                 chestButtonUI.SetActive(false);
                 StartCoroutine(TrackMainCamTransition());
             }
@@ -303,8 +304,8 @@ namespace GameSystems.ChestReward
 
         IEnumerator TrackMainCamTransition()
         {
-            mainCam = Camera.main;
-            while (mainCam != null && Vector3.Distance(mainCam.transform.position, chestCamera.transform.position) > 1f)
+            
+            while (!canvasChest.activeSelf)
             {
                 yield return null;
             }
@@ -312,9 +313,9 @@ namespace GameSystems.ChestReward
         }
         public void ExitChestView()
         {
-            if (chestCamera != null)
+            if (canvasChest != null)
             {
-                chestCamera.Priority = 0; // Reset priority to return to main camera
+                canvasChest.SetActive(false);
             }
             hideUI.SetActive(true);
             enableNotifications.SetActive(false);
