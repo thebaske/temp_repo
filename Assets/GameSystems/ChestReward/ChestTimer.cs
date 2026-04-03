@@ -257,7 +257,7 @@ namespace GameSystems.ChestReward
             DOVirtual.DelayedCall(5f, () =>
             {
                 chestAnimation.SetBool("Open", false);
-                chestAnimation.SetBool("Close", true);
+                //chestAnimation.SetBool("Close", true);
             });
             //enableNotifications.SetActive(true);
         }

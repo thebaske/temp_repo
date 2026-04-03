@@ -1684,6 +1684,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5391994268637164466, guid: 880ea1418decdd74eafada64144ec690, type: 3}
   m_PrefabInstance: {fileID: 8673490106760627525}
   m_PrefabAsset: {fileID: 0}
+--- !u!198 &1989416372 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 1106690301016941390, guid: d938b522067ee0041b04debe7388331b, type: 3}
+  m_PrefabInstance: {fileID: 1124050226553184236}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1990628067 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3488985545741428158, guid: 5ddfc9281830ad14e9dc577d8212e5a0, type: 3}
@@ -2284,6 +2289,18 @@ MonoBehaviour:
       - m_Target: {fileID: 1124050226553184238}
         m_TargetAssemblyTypeName: GameSystems.ChestReward.ChestTimer, Assembly-CSharp
         m_MethodName: SpawnReward
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1989416372}
+        m_TargetAssemblyTypeName: UnityEngine.ParticleSystem, UnityEngine
+        m_MethodName: Play
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
