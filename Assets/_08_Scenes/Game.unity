@@ -2189,10 +2189,6 @@ PrefabInstance:
       propertyPath: coinUiTarget
       value: 
       objectReference: {fileID: 900876397}
-    - target: {fileID: 1672272436408815635, guid: d938b522067ee0041b04debe7388331b, type: 3}
-      propertyPath: coinParticles
-      value: 
-      objectReference: {fileID: 1124050226553184239}
     - target: {fileID: 2726324678305086384, guid: d938b522067ee0041b04debe7388331b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.4
@@ -2237,44 +2233,16 @@ PrefabInstance:
       propertyPath: m_Name
       value: OpenChestLogic
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 1878593991824119119, guid: d938b522067ee0041b04debe7388331b, type: 3}
-    - {fileID: 4875369335450851440, guid: d938b522067ee0041b04debe7388331b, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 2983218694678730315, guid: d938b522067ee0041b04debe7388331b, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1124050226553184239}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d938b522067ee0041b04debe7388331b, type: 3}
 --- !u!1 &1124050226553184237 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1197735810562861428, guid: d938b522067ee0041b04debe7388331b, type: 3}
   m_PrefabInstance: {fileID: 1124050226553184236}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1124050226553184238 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2983218694678730315, guid: d938b522067ee0041b04debe7388331b, type: 3}
-  m_PrefabInstance: {fileID: 1124050226553184236}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1124050226553184239
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1124050226553184238}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4b68829f77d50ef42888043d9fe277d4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  coinModel: {fileID: 4508527723661236162, guid: 5ac828005e168744cac2cccd5a6bdbbb, type: 3}
-  amountOfCoins: 30
-  minMaxLaunchForce: {x: 30, y: 50}
-  launchRadius: 15
-  spawnInterval: 0.05
-  minMaxTorque: {x: 12, y: 50}
 --- !u!23 &1241508751085277940
 MeshRenderer:
   m_ObjectHideFlags: 0
