@@ -10,11 +10,12 @@ namespace GameSystems.ChestReward
         [SerializeField] private Rigidbody coinModel;
         private List<Rigidbody> spawnedCoins = new List<Rigidbody>();
         [SerializeField] private int amountOfCoins;
-        //upwardForce
-        [SerializeField] private float launchForce;
+        //upwardForce min/max
+        [SerializeField] private Vector2 minMaxLaunchForce;
         //cone on top of the launch force max random angle to be launched by launch force
         [SerializeField] private float launchRadius;
         [SerializeField] private float spawnInterval = 0.05f;
+        [SerializeField] private Vector2 minMaxTorque;
 
         [Button("Toss")]
         public void StartTossing()
@@ -36,15 +37,19 @@ namespace GameSystems.ChestReward
             Rigidbody coin = Instantiate(coinModel, transform.position, Random.rotation);
             spawnedCoins.Add(coin);
 
+            float force = Random.Range(minMaxLaunchForce.x, minMaxLaunchForce.y);
             Vector2 randomCircle = Random.insideUnitCircle * launchRadius;
-            Vector3 direction = new Vector3(randomCircle.x, launchForce, randomCircle.y).normalized;
-            coin.AddForce(direction * launchForce, ForceMode.Impulse);
+            Vector3 direction = new Vector3(randomCircle.x, force, randomCircle.y).normalized;
+            coin.AddForce(direction * force, ForceMode.Impulse);
+
+            float torque = Random.Range(minMaxTorque.x, minMaxTorque.y);
+            coin.AddTorque(Random.onUnitSphere * torque, ForceMode.Impulse);
         }
 
         private void OnDrawGizmos()
         {
             Vector3 origin = transform.position;
-            Vector3 tip = origin + Vector3.up * launchForce;
+            Vector3 tip = origin + Vector3.up * minMaxLaunchForce.y;
             int segments = 24;
 
             // Draw circle at top
