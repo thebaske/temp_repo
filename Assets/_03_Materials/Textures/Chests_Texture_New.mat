@@ -15,6 +15,8 @@ Material:
   - _MK_ALBEDO_MAP
   - _MK_ENVIRONMENT_REFLECTIONS_AMBIENT
   - _MK_RECEIVE_SHADOWS
+  - _MK_RIM_SPLIT
+  - _MK_SPECULAR_ISOTROPIC
   m_InvalidKeywords:
   - TCP2_MOBILE
   - TCP2_REFLECTIONS_FRESNEL
@@ -169,7 +171,7 @@ Material:
     - _AddPrecomputedVelocity: 0
     - _AdditionalLightsFalloff: 1
     - _AdditionalLightsThreshold: 0.5
-    - _AdvancedTab: 0
+    - _AdvancedTab: 1
     - _AlbedoMapIntensity: 1
     - _AlembicMotionVectors: 0
     - _AlphaClipping: 0
@@ -258,19 +260,19 @@ Material:
     - _RenderFace: 2
     - _RenderPriority: 0
     - _RenderingMode: 0
-    - _Rim: 0
+    - _Rim: 2
     - _RimMax: 0.975
     - _RimMin: 0.543
-    - _RimSize: 1
+    - _RimSize: 2.37
     - _RimSmoothness: 0.5
     - _RimThresholdOffset: 0.25
     - _Saturation: 1
     - _ShadowColorLightAtten: 1
     - _SingleIndirectColor: 0
     - _SketchMapScale: 1
-    - _Smoothness: 0.5
-    - _Specular: 0
-    - _SpecularIntensity: 1
+    - _Smoothness: 0.26
+    - _Specular: 1
+    - _SpecularIntensity: 0.5
     - _SpecularMapType: 0
     - _SpecularRoughness: 0.5
     - _SpecularSmoothness: 0
@@ -332,6 +334,6 @@ Material:
     - _RimColor: {r: 1, g: 1, b: 1, a: 1}
     - _RimDarkColor: {r: 0, g: 0, b: 0, a: 1}
     - _SColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
-    - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
+    - _SpecularColor: {r: 0.6509434, g: 0.6509434, b: 0.6509434, a: 1}
     - _VertexAnimationFrequency: {r: 2.5, g: 2.5, b: 2.5, a: 1}
   m_BuildTextureStacks: []
