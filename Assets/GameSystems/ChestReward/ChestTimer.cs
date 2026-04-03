@@ -46,7 +46,7 @@ namespace GameSystems.ChestReward
         [SerializeField] private CoinUiTarget coinUiTarget;
         [SerializeField] private GameObject renderCam;
 
-        [SerializeField] private ParticleSystem coinParticles;
+        [SerializeField] private CoinTosser coinParticles;
         // Key for saving data to PlayerPrefs
         private const string ChestSaveKey = "Chest_LastOpened_Ticks";
         private PlayFlowManagement playFlow;
@@ -228,7 +228,7 @@ namespace GameSystems.ChestReward
         public void SpawnReward()
         {
             //_rewardSpawner.SpawnCoinReward(transform.position, chestCoinReward);
-            coinParticles.Play();
+            coinParticles.StartTossing();
             Invoke(nameof(ShowTrippleIt), 2f);
         }
         
@@ -237,7 +237,7 @@ namespace GameSystems.ChestReward
             DDBDbug.LogCritical($"If add is available show tripple it, else show notification window");
             rewardGiven.SetValue(BTools.NumberFormat(initialRewardGiven, initialRewardGiven < 1000 ? 0 : 1));
             trippleIt.SetActive(true);
-            coinParticles.Stop();
+            
         }
         public void TrippleItHandler()
         {
