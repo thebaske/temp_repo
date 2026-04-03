@@ -297,12 +297,13 @@ namespace GameSystems.ChestReward
 
         public void GoToChest()
         {
-            if (canvasChest.gameObject != null)
+            if (chestCamera.gameObject != null)
             {
                 hideUI.SetActive(false);
-                renderCam.SetActive(true);
-                canvasChest.SetActive(true);
+                //renderCam.SetActive(true);
+                //canvasChest.SetActive(true);
                 chestButtonUI.SetActive(false);
+                chestCamera.Priority = 100;
                 StartCoroutine(TrackMainCamTransition());
             }
                 
@@ -311,7 +312,7 @@ namespace GameSystems.ChestReward
         IEnumerator TrackMainCamTransition()
         {
             
-            while (!canvasChest.activeSelf)
+            while (Vector3.Distance(mainCam.transform.position,chestCamera.transform.position) > 0.5f)
             {
                 yield return null;
             }
@@ -319,12 +320,9 @@ namespace GameSystems.ChestReward
         }
         public void ExitChestView()
         {
-            if (canvasChest != null)
-            {
-                canvasChest.SetActive(false);
-                
-            }
-            renderCam.SetActive(false);
+           
+            chestCamera.Priority = 0;
+            //renderCam.SetActive(false);
             hideUI.SetActive(true);
             enableNotifications.SetActive(false);
             
