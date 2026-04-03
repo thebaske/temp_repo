@@ -43,8 +43,27 @@ namespace GameSystems.ChestReward
 
         private void OnDrawGizmos()
         {
-            Gizmos.DrawLine(transform.position, transform.position + Vector3.up * launchForce);
-            Gizmos.DrawWireSphere(transform.position + (Vector3.up * launchForce), launchRadius);
+            Vector3 origin = transform.position;
+            Vector3 tip = origin + Vector3.up * launchForce;
+            int segments = 24;
+
+            // Draw circle at top
+            for (int i = 0; i < segments; i++)
+            {
+                float a0 = (float)i / segments * Mathf.PI * 2f;
+                float a1 = (float)(i + 1) / segments * Mathf.PI * 2f;
+                Vector3 p0 = tip + new Vector3(Mathf.Cos(a0), 0f, Mathf.Sin(a0)) * launchRadius;
+                Vector3 p1 = tip + new Vector3(Mathf.Cos(a1), 0f, Mathf.Sin(a1)) * launchRadius;
+                Gizmos.DrawLine(p0, p1);
+            }
+
+            // Draw 4 lines from origin to circle edge
+            for (int i = 0; i < 4; i++)
+            {
+                float angle = i * Mathf.PI * 0.5f;
+                Vector3 edge = tip + new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) * launchRadius;
+                Gizmos.DrawLine(origin, edge);
+            }
         }
     }
 }
