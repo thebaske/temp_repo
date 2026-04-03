@@ -27,15 +27,31 @@ namespace GameSystems.ChestReward
         {
             for (int i = 0; i < amountOfCoins; i++)
             {
-                SpawnCoin();
+                LaunchCoin(GetOrCreateCoin());
                 yield return new WaitForSeconds(spawnInterval);
             }
         }
 
-        private void SpawnCoin()
+        private Rigidbody GetOrCreateCoin()
         {
+            for (int i = 0; i < spawnedCoins.Count; i++)
+            {
+                if (!spawnedCoins[i].gameObject.activeSelf)
+                    return spawnedCoins[i];
+            }
+
             Rigidbody coin = Instantiate(coinModel, transform.position, Random.rotation);
             spawnedCoins.Add(coin);
+            return coin;
+        }
+
+        private void LaunchCoin(Rigidbody coin)
+        {
+            coin.transform.position = transform.position;
+            coin.transform.rotation = Random.rotation;
+            coin.gameObject.SetActive(true);
+            coin.velocity = Vector3.zero;
+            coin.angularVelocity = Vector3.zero;
 
             float force = Random.Range(minMaxLaunchForce.x, minMaxLaunchForce.y);
             Vector2 randomCircle = Random.insideUnitCircle * launchRadius;
@@ -46,6 +62,13 @@ namespace GameSystems.ChestReward
             coin.AddTorque(Random.onUnitSphere * torque, ForceMode.Impulse);
         }
 
+        public void CleanCoins()
+        {
+            for (int i = 0; i < spawnedCoins.Count; i++)
+            {
+                spawnedCoins[i].gameObject.SetActive(false);
+            }
+        }
         private void OnDrawGizmos()
         {
             Vector3 origin = transform.position;

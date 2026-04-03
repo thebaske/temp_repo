@@ -253,10 +253,11 @@ namespace GameSystems.ChestReward
             trippleIt.SetActive(false);
             Vector3 screenPosOfUI = coinUiTarget.GetCoinUiTarget().position;
             screenPosOfUI.z = 10f;
-            _rewardSpawner.MoveAllSpawnedCoins(Camera.main.ScreenToWorldPoint(screenPosOfUI));
+            //_rewardSpawner.MoveAllSpawnedCoins(Camera.main.ScreenToWorldPoint(screenPosOfUI));
             DOVirtual.DelayedCall(5f, () =>
             {
                 chestAnimation.SetBool("Open", false);
+               coinParticles.CleanCoins(); 
                 //chestAnimation.SetBool("Close", true);
             });
             //enableNotifications.SetActive(true);
