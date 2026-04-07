@@ -29,9 +29,18 @@ namespace _01_Scripts.Managers
                 ES3.Save("Test", 0);
             
             ES3.CacheFile();
+
+            if (useInGameConsole)
+            {
+                inGameConsole.SetActive(true);
+                graphy.SetActive(true);
+            }
+            else
+            {
+                Destroy(inGameConsole.gameObject);
+                Destroy(graphy.gameObject);
+            }
             
-            inGameConsole.SetActive(useInGameConsole);
-            graphy.SetActive(useInGameConsole);
             useCheatValue.Value = useCheat;
         }
 
