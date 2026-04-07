@@ -510,7 +510,7 @@ namespace _01_Scripts.Gameplay
             // =========================================================
             AirborneHandler(grounded, timeUplift);
 
-            // Clamp velocity — during boost allow capacity + boost percentage overhead
+            // Clamp velocity — capacity is already envelope-driven by VelocityHeightPredictor
             if (IsBoosting)
             {
                 float boostCap = velocityHeightPredictor.VelocityCapacity();
@@ -542,6 +542,15 @@ namespace _01_Scripts.Gameplay
             }
         }
 
+        private float GetEnvelopeDropMultiplier()
+        {
+            if (DistanceTracker.Instance == null) return 1f;
+            float env = projectileController.GetDistanceEnvelopeMultiplier(DistanceTracker.Instance.SliderProgress);
+            if (env < 0.3f)
+                return Mathf.Lerp(3f, 1f, env / 0.3f);
+            return 1f;
+        }
+
         private float airborneCounter = 0f;
         private float airborneAccumulated = 0;
         private void AirborneHandler(bool grounded, float timeUplift)
@@ -554,7 +563,8 @@ namespace _01_Scripts.Gameplay
                 straightFlightDuration = timeUplift;
                 //float airDropForce = projectileController.GetAirDropForceMax();
                 airborneAccumulated += airborneCounter * projectileController.GetAirDropAccumulationSpeed();
-                _rb.AddForce(Vector3.down * airborneAccumulated, ForceMode.Acceleration);
+                float abEnvDropMult = GetEnvelopeDropMultiplier();
+                _rb.AddForce(Vector3.down * (airborneAccumulated * abEnvDropMult), ForceMode.Acceleration);
                 airborneCounter += Time.deltaTime;
                 return;
             }
@@ -645,7 +655,8 @@ namespace _01_Scripts.Gameplay
             TrackValue.TrackDynamic($"Final applied force down", finalAppliedDrop.ToString());
             // 4. APPLY & TICK
             //Debug.LogWarning($"Final drop: AD: {finalAppliedDrop} | {straightFlightDuration} | {maxPotentialDrop} | {currentUpliftTime} | {dropIntensity}");
-            _rb.AddForce(Vector3.down * finalAppliedDrop, ForceMode.Acceleration);
+            float envDropMult = GetEnvelopeDropMultiplier();
+            _rb.AddForce(Vector3.down * (finalAppliedDrop * envDropMult), ForceMode.Acceleration);
             straightFlightDuration -= Time.deltaTime;
             if (straightFlightDuration < 0)
             {

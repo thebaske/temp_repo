@@ -42,11 +42,77 @@ namespace _00_Scriptables.Gameplay.GameplaySettings
         [Header("Boosting current speed by this percentate ( 0 = 0%, 1 = 100%) of the current speed")]
         [SerializeField] [Range(0, 1)] public float velocityCapacityAdd;
 
+        [Header("Distance Envelope")]
+        [SerializeField] public AnimationCurve distanceDropCurve;
+        [SerializeField] public Vector2 targetPercentMinMax = new Vector2(0.15f, 1.0f);
+        [SerializeField] public float groundEnvelopeLerpSpeed = 30f;
+        [SerializeField] public float airEnvelopeLerpSpeed = 10f;
+
         [SerializeField] public float minimumAirSpeed = 70;
         [SerializeField] public float glideDistanceCriteria;
         [SerializeField] public float airdropAccumulationSpeed = 1.5f;
         [TrackProperty][Header("DebugForTesting")] public bool EnableDebug = false;
         [TrackProperty][SerializeField][ShowIf("EnableDebug")] [Range(0, 65)] public float d_SlingShot, d_Glider, d_board;
+
+        [ShowInInspector][ShowIf("EnableDebug")][LabelText("Slingshot only")][FoldoutGroup("Projected Theoretical Max")]
+        private string DebugProjectedSlingshot => EnableDebug ? $"{ComputeTargetPercent(d_SlingShot, 0, 0):F1}%" : "";
+        [ShowInInspector][ShowIf("EnableDebug")][LabelText("Board only")][FoldoutGroup("Projected Theoretical Max")]
+        private string DebugProjectedBoard => EnableDebug ? $"{ComputeTargetPercent(0, 0, d_board):F1}%" : "";
+        [ShowInInspector][ShowIf("EnableDebug")][LabelText("Glider only")][FoldoutGroup("Projected Theoretical Max")]
+        private string DebugProjectedGlider => EnableDebug ? $"{ComputeTargetPercent(0, d_Glider, 0):F1}%" : "";
+        [ShowInInspector][ShowIf("EnableDebug")][LabelText("Combined")][GUIColor(0.4f, 1f, 0.4f)][FoldoutGroup("Projected Theoretical Max")]
+        private string DebugProjectedCombined => EnableDebug ? $"{ComputeTargetPercent(d_SlingShot, d_Glider, d_board):F1}%" : "";
+
+        [ShowInInspector][ShowIf("EnableDebug")][LabelText("Slingshot only")][FoldoutGroup("Estimated Stopping Point")]
+        private string DebugEstimatedSlingshot => EnableDebug ? $"{ComputeEstimatedStop(d_SlingShot, 0, 0):F1}%" : "";
+        [ShowInInspector][ShowIf("EnableDebug")][LabelText("Board only")][FoldoutGroup("Estimated Stopping Point")]
+        private string DebugEstimatedBoard => EnableDebug ? $"{ComputeEstimatedStop(0, 0, d_board):F1}%" : "";
+        [ShowInInspector][ShowIf("EnableDebug")][LabelText("Glider only")][FoldoutGroup("Estimated Stopping Point")]
+        private string DebugEstimatedGlider => EnableDebug ? $"{ComputeEstimatedStop(0, d_Glider, 0):F1}%" : "";
+        [ShowInInspector][ShowIf("EnableDebug")][LabelText("Combined")][GUIColor(1f, 0.9f, 0.3f)][FoldoutGroup("Estimated Stopping Point")]
+        private string DebugEstimatedCombined => EnableDebug ? $"{ComputeEstimatedStop(d_SlingShot, d_Glider, d_board):F1}%" : "";
+
+        private float ComputeTargetPercent(float sling, float glider, float board)
+        {
+            if (upgradesDistributionAccrosslevels == null || distanceDropCurve == null) return 0f;
+            float avgRatio = Mathf.Clamp01(((sling + glider + board) / 3f) / 65f);
+            float curveEval = upgradesDistributionAccrosslevels.Evaluate(avgRatio);
+            return Mathf.Lerp(targetPercentMinMax.x, targetPercentMinMax.y, curveEval) * 100f;
+        }
+
+        private float ComputeEstimatedStop(float sling, float glider, float board)
+        {
+            if (upgradesDistributionAccrosslevels == null || distanceDropCurve == null) return 0f;
+            float targetPct = ComputeTargetPercent(sling, glider, board) / 100f;
+            if (targetPct < 0.001f) return 0f;
+
+            // Walk the curve and find where envelope drops below effective threshold.
+            // At each distance step, envelope reduces velocity. Normal spending also drains.
+            // Simulate: start with normalized speed 1.0, each step loses speed from both
+            // the envelope ceiling AND a base spend drain proportional to upgrade level.
+            float avgRatio = Mathf.Clamp01(((sling + glider + board) / 3f) / 65f);
+            float curveEval = upgradesDistributionAccrosslevels.Evaluate(avgRatio);
+            // Lower upgrades = higher spend rate (13 at lvl0, 8 at max) → normalized ~0.15 to ~0.05 drain per step
+            float normalizedSpendRate = Mathf.Lerp(0.15f, 0.04f, curveEval);
+
+            float speed = 1f;
+            const int steps = 200;
+            for (int i = 0; i < steps; i++)
+            {
+                float distanceProgress = (i / (float)steps) * targetPct;
+                float proximity = Mathf.Clamp01(distanceProgress / targetPct);
+                float envelope = distanceDropCurve.Evaluate(proximity);
+
+                // Envelope caps the speed
+                if (speed > envelope) speed = envelope;
+                // Normal spending drains on top
+                speed -= normalizedSpendRate / steps;
+
+                if (speed <= 0.05f)
+                    return distanceProgress * 100f;
+            }
+            return targetPct * 100f;
+        }
 
 #if UNITY_EDITOR
         private const int ExportMaxLevel = 65;

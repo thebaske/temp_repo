@@ -120,6 +120,34 @@ namespace GameSystems.SlingShot
         {
             return gameSettings.projectileSettings.minimumAirSpeed;
         }
+
+        public float GetDistanceEnvelopeMultiplier(float distanceProgress)
+        {
+            float slingshotLevel = slingShotUpgrade.GetTotalLevels();
+            float boardLevel = boardUpgrade.GetTotalLevels();
+            float gliderLevel = glider.GetTotalLevels();
+
+            if (gameSettings.projectileSettings.EnableDebug)
+            {
+                slingshotLevel = gameSettings.projectileSettings.d_SlingShot;
+                boardLevel = gameSettings.projectileSettings.d_board;
+                gliderLevel = gameSettings.projectileSettings.d_Glider;
+            }
+
+            float avgLevel = (slingshotLevel + boardLevel + gliderLevel) / 3f;
+            float maxLevel = (slingShotUpgrade.GetMaxLevel() + boardUpgrade.GetMaxLevel() + glider.GetMaxLevel()) / 3f;
+
+            float avgRatio = maxLevel > 0 ? Mathf.Clamp01(avgLevel / maxLevel) : 0f;
+            float curveEval = gameSettings.projectileSettings.upgradesDistributionAccrosslevels.Evaluate(avgRatio);
+
+            float targetPercent = Mathf.Lerp(
+                gameSettings.projectileSettings.targetPercentMinMax.x,
+                gameSettings.projectileSettings.targetPercentMinMax.y,
+                curveEval);
+
+            float proximityToLimit = Mathf.Clamp01(distanceProgress / Mathf.Max(0.001f, targetPercent));
+            return gameSettings.projectileSettings.distanceDropCurve.Evaluate(proximityToLimit);
+        }
         /// <summary>
         /// Gets the launch power based on slingshot upgrade level.
         /// Formula: Base + (Multiplier × Level)

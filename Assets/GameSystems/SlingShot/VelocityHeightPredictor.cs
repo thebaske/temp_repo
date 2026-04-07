@@ -123,7 +123,7 @@ namespace GameSystems.SlingShot
          }
          var settings = gameplaySettings.velocityUsageSettings;
          float joystickY = OnScreenFloatingJoystick.JoystickValue.y;
-         float launchMag = slidingLaunch;
+         float launchMag = myProjectile.GetLaunchForceMagnitude;
 
          // Only apply pitch when airborne
          if (lastSurface != SurfaceTypes.Air || playFlowManagement.GetPlayerState() == PlayerState.AirBorne)
@@ -214,13 +214,13 @@ namespace GameSystems.SlingShot
                  // Active nose down: full recovery rate scaled by pitch curve + fall speed
                  float curveMultiplier = settings.pitchRecoveryCurve.Evaluate(pitchIntensity);
                  float recovery = settings.pitchRecoveryRate * curveMultiplier * (0.3f + 0.7f * downwardFactor) * Time.fixedDeltaTime;
-                 velocityCapacity = Mathf.Min(launchMag, velocityCapacity + recovery);
+                 velocityCapacity = Mathf.Min(envelopeTarget, velocityCapacity + recovery);
              }
              else if (downwardSpeed > 0.5f)
              {
                  // Neutral/level but falling — passive recovery purely from fall speed
                  float recovery = settings.pitchRecoveryRate * 0.5f * downwardFactor * Time.fixedDeltaTime;
-                 velocityCapacity = Mathf.Min(launchMag, velocityCapacity + recovery);
+                 velocityCapacity = Mathf.Min(envelopeTarget, velocityCapacity + recovery);
              }
          }
 
@@ -240,111 +240,31 @@ namespace GameSystems.SlingShot
           
         }
        
-        [TrackValue]private float spendAmount = 0;
-        [TrackValue][SerializeField] private float fragilityMultiplier;
-        private float lerpedFragilityMultiplier = 1f;
-        private bool wasAirborne = true;
-        [SerializeField] private float slidingLaunch;
-        [SerializeField] private float gracePeriod = 0.5f;
-        float gracePeriodCounter = 3f;
+        [TrackValue][SerializeField] private float envelopeTarget;
         /// <summary>
-        /// Spends velocity capacity based on surface type, upgrades, and velocity fragility curve.
-        /// Higher velocity = better preservation (less spend). Lower velocity = fragile (more spend).
+        /// Distance envelope: velocity capacity lerps toward launchSpeed * envelope.
+        /// Ground = fast lerp, Air = slow lerp. Envelope is the sole authority on distance.
         /// </summary>
         private void SpendVelocityCapacity()
         {
-            
-            if (!groundRaycaster.IsGrounded)
-            {
-                slidingLaunch = myProjectile.GetProjectileVelocity();
-                SetVelocityCapacity(slidingLaunch);
-                gracePeriodCounter = gracePeriod;
-            }
-            if(groundRaycaster.IsGrounded && gracePeriodCounter > 0f)
-            {
-                gracePeriodCounter-= Time.deltaTime;
-                return;
-            }
-            if (velocityCapacity <= 0 || myProjectile.GetLaunchForceMagnitude <= 0 || myProjectile.IsBoosting) return;
+            if (myProjectile.GetLaunchForceMagnitude <= 0 || myProjectile.IsBoosting) return;
 
-            
-            
-            // Calculate how much velocity we have left relative to launch speed
-            float velocityRatio =
-                BTools.RemapValues(slidingLaunch, 0f, 0f, 1f, velocityCapacity);
-            if (lastSurface == SurfaceTypes.Air)
+            float envelope = 1f;
+            if (DistanceTracker.Instance != null)
             {
-                velocityRatio = 0;
-            }
-            float preservationCoefficient = gameplaySettings.velocityUsageSettings.velocityPreservationCurve.Evaluate(velocityRatio);
-            
-            fragilityMultiplier = Mathf.Max(1f, 1f / Mathf.Max(0.01f, preservationCoefficient));
-
-            // Lerped fragility: resets to 1 when airborne, ramps toward curve target when grounded
-            if (lastSurface == SurfaceTypes.Air)
-            {
-                lerpedFragilityMultiplier = 1f;
-                wasAirborne = true;
-            }
-            else
-            {
-                if (wasAirborne)
-                {
-                    wasAirborne = false;
-                    
-                }
-                    
-
-                lerpedFragilityMultiplier = Mathf.Lerp(
-                    lerpedFragilityMultiplier,
-                    fragilityMultiplier,
-                    gameplaySettings.velocityUsageSettings.fragilityLerpSpeed * Time.fixedDeltaTime);
+                float distanceProgress = DistanceTracker.Instance.SliderProgress;
+                envelope = projectileController.GetDistanceEnvelopeMultiplier(distanceProgress);
             }
 
-            float baseSpendRate;
-            float surfaceMultiplier = 1f;
-            
-            if (lastSurface == SurfaceTypes.Water)
-            {
-                // Water: slower spending based on board upgrade
-                baseSpendRate = projectileController.GetBaseVelocitySpendRate();
-                surfaceMultiplier = projectileController.GetWaterSpendRate();
-            }
-            else if (lastSurface == SurfaceTypes.Sand)
-            {
-                // Sand: faster spending, but board upgrade reduces penalty
-                baseSpendRate = projectileController.GetBaseVelocitySpendRate();
-                surfaceMultiplier = projectileController.GetSandSpendRate();
-            }
-            else
-            {
-                // Airborne: preserve velocity (no spending), drop is handled by ProjectileDriver
-                baseSpendRate = 0f;
-                if (velocityCapacity > 55)
-                {
-                    surfaceMultiplier = projectileController.GetAirSpend();
-                    TrackValue.TrackDynamic("AirSpend", surfaceMultiplier.ToString("F"), this);
-                }
-            }
-            
-            // Uphill slopes spend velocity faster
-            if (groundRaycaster.GetSlopeAngle > 5f && lastSurface != SurfaceTypes.Water) 
-            {
-                float uphillMultiplier = projectileController.GetUphillSlopeRate();
-                surfaceMultiplier += uphillMultiplier;
-            }
-            
-            // Combine all multipliers: surface + lerped fragility
-            float finalSpendRate = (baseSpendRate + surfaceMultiplier) * lerpedFragilityMultiplier;
-            currentspentamount = finalSpendRate;
-            spendAmount = finalSpendRate * Time.fixedDeltaTime;
-            velocityCapacity = Mathf.Max(0, velocityCapacity - spendAmount);
-            
-            // Debug visualization of fragility
-            if (velocityRatio < 0.5f && lerpedFragilityMultiplier > 2f)
-            {
-                //UpdateState($"Fragile! Ratio: {velocityRatio:P0} | Mult: {fragilityMultiplier:F1}x");
-            }
+            envelopeTarget = myProjectile.GetLaunchForceMagnitude * envelope;
+
+            bool grounded = groundRaycaster.IsGrounded;
+            float lerpSpeed = grounded
+                ? gameplaySettings.projectileSettings.groundEnvelopeLerpSpeed
+                : gameplaySettings.projectileSettings.airEnvelopeLerpSpeed;
+
+            // Always move toward envelope target — caps from above, pulls from below
+            velocityCapacity = Mathf.MoveTowards(velocityCapacity, envelopeTarget, lerpSpeed * Time.fixedDeltaTime);
         }
         
         /// <summary>
