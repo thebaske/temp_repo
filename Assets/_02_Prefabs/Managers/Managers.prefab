@@ -414,15 +414,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15a869879b72ee946b25881bdb4e5177, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  multiplierDefault: 1
-  multiplierIncrement: 0.5
-  multiplierTierIncrement: 1.5
-  tierIncrements:
-  - 0.5
-  - 0.5
-  - 1
-  - 2
-  - 3
 --- !u!1 &6553417040452182541
 GameObject:
   m_ObjectHideFlags: 0
@@ -470,6 +461,8 @@ MonoBehaviour:
   levelsToLoad:
   - {fileID: 11400000, guid: ef8b4f358c1246742930fe3ac9e159ba, type: 2}
   - {fileID: 11400000, guid: c2ab333ff5d07fd4cb2410ea4817d067, type: 2}
+  - {fileID: 11400000, guid: c050856895bf6f94a93137425374f8d9, type: 2}
+  - {fileID: 11400000, guid: 63516e1d61feda349bd5ad7e7e7ce853, type: 2}
   currentLevelSo: {fileID: 11400000, guid: f9eabeb6f7ddb8d439dfe69c8315b3e9, type: 2}
   totalCompletedLevelsSo: {fileID: 11400000, guid: 4159950d6fe121144a485ff257490702, type: 2}
   customLevel: {fileID: 11400000, guid: e4d1fe3890b72274ebbef247437e987d, type: 2}
@@ -583,6 +576,7 @@ MonoBehaviour:
   gliderUpgradeCam: {fileID: 0}
   slingshotUpgradeCam: {fileID: 0}
   boosterUpgradeCam: {fileID: 0}
+  multiplierUpgradeCam: {fileID: 0}
   cameraFollowTarget: {fileID: 0}
   camMaxDistanceSpeed: 200
   noiseStartSpeed: 100
