@@ -102,8 +102,10 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private VelocityHeightPredictor velocityHeightPredictor;
         private float _currentSteeringAngle;
         private float launchTimeStamp = 0f;
+        private float _launchYPosition;
         public float GetLaunchTimestamp => launchTimeStamp;
         public float GetLaunchForceMagnitude => _launchForceMagnitude;
+        public float LaunchYPosition => _launchYPosition;
 
         // Events
         public Action OnCrashed;
@@ -715,6 +717,7 @@ namespace _01_Scripts.Gameplay
             SetToKinematic(false);
             launchForce = force;
             _launchForceMagnitude = force.magnitude; // Store magnitude for constant drive force
+            _launchYPosition = transform.position.y;
             _rb.AddForce(force, ForceMode.Impulse);
             _rb.velocity = force;
             _controlTaken = false;
@@ -727,6 +730,14 @@ namespace _01_Scripts.Gameplay
         {
             _rb.AddForce(force, forceMode);
         }
+
+        public void ApplyBoostGain(float speedRecoveryPercent, float distanceGainPercent)
+        {
+            velocityHeightPredictor.ApplyBoostRecovery(speedRecoveryPercent);
+            projectileController.AddBoostDistanceGain(distanceGainPercent);
+        }
+
+        public Vector2 GetBoosterUpgradeGain() => projectileController.GetBoosterUpgradeGain();
 
         public void ApplyOutsideTimedForce(Vector3 force, float duration, ForceMode forceMode = ForceMode.Acceleration,
             bool increaseCapacity = false)

@@ -113,6 +113,8 @@ namespace _01_Scripts.Gameplay
             
             Projectile.Instance.LastBoostSource = BoostSourceType.JumpPad;
             Projectile.Instance.ApplyOutsideTimedForce(totalForce, duration, ForceMode.Acceleration, true);
+            Vector2 gain = pControler.GetJumpPadBoostGain();
+            Projectile.Instance.ApplyBoostGain(gain.x, gain.y);
         }
 
         private void OnDrawGizmos()

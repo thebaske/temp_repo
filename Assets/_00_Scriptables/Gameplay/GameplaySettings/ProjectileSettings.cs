@@ -27,17 +27,18 @@ namespace _00_Scriptables.Gameplay.GameplaySettings
         [SerializeField] public Vector2 uplift_Launch_TimeMinMax;
         [SerializeField] public Vector2 uplift_Launch_ForceMinMax;
         [SerializeField] public Vector2 airDropMinMax;
-        [SerializeField] public Vector2 velocitySpendBaseMinMax;
-        [SerializeField] public Vector2 waterSpendBaseMinMax;
-        [SerializeField] public Vector2 sandSpendBaseMinMax;
-        [SerializeField] public Vector2 uphillSpendBaseMinMax;
-        [SerializeField] public Vector2 airSpendBaseMinMax;
         [SerializeField] public float jumpPadForceDuration;
         [SerializeField] public Vector2 jumpPadBoostAngle;
         [SerializeField] public float geyserForceDuration;
         [SerializeField] public Vector2 geyserBoostAngle;
         [SerializeField] public Vector2 speedPadBoostAngle;
         [SerializeField] public float speedPadForceDuration;
+
+        [Header("Booster Distance Gains (x = speed recovery 0-1, y = distance gain 0-1)")]
+        [SerializeField] public Vector2 jumpPadBoostGain;
+        [SerializeField] public Vector2 geyserBoostGain;
+        [SerializeField] public Vector2 speedPadBoostGain;
+        [SerializeField] public Vector2 boosterUpgradeGain;
 
         [Header("Boosting current speed by this percentate ( 0 = 0%, 1 = 100%) of the current speed")]
         [SerializeField] [Range(0, 1)] public float velocityCapacityAdd;
@@ -47,9 +48,14 @@ namespace _00_Scriptables.Gameplay.GameplaySettings
         [SerializeField] public Vector2 targetPercentMinMax = new Vector2(0.15f, 1.0f);
         [SerializeField] public float groundEnvelopeLerpSpeed = 30f;
         [SerializeField] public float airEnvelopeLerpSpeed = 10f;
+        [Tooltip("Distance % lost per second while on sand (0.001 = 0.1%/s)")]
+        [SerializeField] public float sandDistancePenaltyPerSecond = 0.001f;
+
+        [Header("Glider Height Cap")]
+        [SerializeField] public Vector2 maxHeightMinMax = new Vector2(15f, 80f);
+        [SerializeField] [Range(0f, 1f)] public float heightFadeStartPercent = 0.6f;
 
         [SerializeField] public float minimumAirSpeed = 70;
-        [SerializeField] public float glideDistanceCriteria;
         [SerializeField] public float airdropAccumulationSpeed = 1.5f;
         [TrackProperty][Header("DebugForTesting")] public bool EnableDebug = false;
         [TrackProperty][SerializeField][ShowIf("EnableDebug")] [Range(0, 65)] public float d_SlingShot, d_Glider, d_board;
@@ -71,6 +77,17 @@ namespace _00_Scriptables.Gameplay.GameplaySettings
         private string DebugEstimatedGlider => EnableDebug ? $"{ComputeEstimatedStop(0, d_Glider, 0):F1}%" : "";
         [ShowInInspector][ShowIf("EnableDebug")][LabelText("Combined")][GUIColor(1f, 0.9f, 0.3f)][FoldoutGroup("Estimated Stopping Point")]
         private string DebugEstimatedCombined => EnableDebug ? $"{ComputeEstimatedStop(d_SlingShot, d_Glider, d_board):F1}%" : "";
+
+        [ShowInInspector][ShowIf("EnableDebug")][LabelText("Max Height")][FoldoutGroup("Glider Height Cap")]
+        private string DebugMaxHeight => EnableDebug ? $"{ComputeMaxHeight(d_Glider):F1}m" : "";
+
+        private float ComputeMaxHeight(float gliderLevel)
+        {
+            if (upgradesDistributionAccrosslevels == null) return 0f;
+            float ratio = Mathf.Clamp01(gliderLevel / 65f);
+            float curveEval = upgradesDistributionAccrosslevels.Evaluate(ratio);
+            return Mathf.Lerp(maxHeightMinMax.x, maxHeightMinMax.y, curveEval);
+        }
 
         private float ComputeTargetPercent(float sling, float glider, float board)
         {
@@ -129,15 +146,12 @@ namespace _00_Scriptables.Gameplay.GameplaySettings
             var props = new[]
             {
                 ("LaunchPower (Sling)", launchPowerBaseMinMax, true),
-                ("VelocitySpend (Board)", velocitySpendBaseMinMax, false),
-                ("WaterSpend (Board)", waterSpendBaseMinMax, false),
-                ("SandSpend (Board)", sandSpendBaseMinMax, false),
-                ("UphillSpend (Board)", uphillSpendBaseMinMax, false),
                 ("AirDrop (Glider)", airDropMinMax, false),
-                ("AirSpend (Glider)", airSpendBaseMinMax, false),
                 ("UpliftLaunchForce (Glider)", uplift_Launch_ForceMinMax, false),
                 ("UpliftLaunchTime (Glider)", uplift_Launch_TimeMinMax, false),
                 ("UpliftNormalTime (Glider)", uplift_Normal_TimeMinMax, false),
+                ("MaxHeight (Glider)", maxHeightMinMax, false),
+                ("TargetPercent (Envelope)", targetPercentMinMax, false),
             };
 
             StringBuilder csv = new StringBuilder();

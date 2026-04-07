@@ -76,6 +76,12 @@ namespace GameSystems.SlingShot
             velocityCapacity = newCapacity;
         }
 
+        public void ApplyBoostRecovery(float recoveryPercent)
+        {
+            float recovery = myProjectile.GetLaunchForceMagnitude * recoveryPercent;
+            velocityCapacity = Mathf.Min(myProjectile.GetLaunchForceMagnitude, velocityCapacity + recovery);
+        }
+
      /// <summary>
      /// based on the angle of the model, we either take or add to velocity capacity, and we either increase or decrease upward vector force in projectile, so there shoudl be vectorup force if boost
      /// if going upward but this will reduce final speed capacity and will feel like slowdown, and if we move downward that will increase the velocity capacity and we'll be moving downward if gliding forward all good
@@ -185,6 +191,17 @@ namespace GameSystems.SlingShot
          float pitchUpAllowance = Mathf.Clamp01((capacityRatio - settings.stallThreshold) / settings.pitchAngleFadeRange);
          float effectiveMaxPitchAngle = settings.maxPitchAngle * pitchUpAllowance;
 
+         // Soft height ceiling: fade pitch-up as player approaches max height
+         float currentHeight = rb.position.y - myProjectile.LaunchYPosition;
+         float maxHeight = projectileController.GetMaxHeight();
+         float fadeStart = maxHeight * gameplaySettings.projectileSettings.heightFadeStartPercent;
+         float heightFactor = 1f;
+         if (currentHeight > fadeStart && maxHeight > fadeStart)
+         {
+             heightFactor = 1f - Mathf.Clamp01((currentHeight - fadeStart) / (maxHeight - fadeStart));
+         }
+         effectiveMaxPitchAngle *= heightFactor;
+
          // Map joystick directly to pitch angle (forces already correct in ProjectileDriver)
          // Joystick Y=-1 → nose up (climb, capped by effectiveMaxPitchAngle)
          // Joystick Y=+1 → nose down (dive, capped by maxDiveAngle)
@@ -262,6 +279,12 @@ namespace GameSystems.SlingShot
             float lerpSpeed = grounded
                 ? gameplaySettings.projectileSettings.groundEnvelopeLerpSpeed
                 : gameplaySettings.projectileSettings.airEnvelopeLerpSpeed;
+
+            // Sand penalty: reduce target distance while on sand
+            if (lastSurface == SurfaceTypes.Sand)
+            {
+                projectileController.AddBoostDistanceGain(-gameplaySettings.projectileSettings.sandDistancePenaltyPerSecond * Time.fixedDeltaTime);
+            }
 
             // Always move toward envelope target — caps from above, pulls from below
             velocityCapacity = Mathf.MoveTowards(velocityCapacity, envelopeTarget, lerpSpeed * Time.fixedDeltaTime);

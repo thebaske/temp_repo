@@ -102,7 +102,20 @@ namespace GameSystems.SlingShot
         {
             return gameSettings.projectileSettings.speedPadForceDuration;
         }
-        
+
+        public Vector2 GetJumpPadBoostGain() => gameSettings.projectileSettings.jumpPadBoostGain;
+        public Vector2 GetGeyserBoostGain() => gameSettings.projectileSettings.geyserBoostGain;
+        public Vector2 GetSpeedPadBoostGain() => gameSettings.projectileSettings.speedPadBoostGain;
+        public Vector2 GetBoosterUpgradeGain() => gameSettings.projectileSettings.boosterUpgradeGain;
+
+        private float _bonusDistancePercent = 0f;
+        public float BonusDistancePercent => _bonusDistancePercent;
+
+        public void AddBoostDistanceGain(float percent)
+        {
+            _bonusDistancePercent += percent;
+        }
+
         private void InjectStartLine(StartLine obj)
         {
             
@@ -144,9 +157,24 @@ namespace GameSystems.SlingShot
                 gameSettings.projectileSettings.targetPercentMinMax.x,
                 gameSettings.projectileSettings.targetPercentMinMax.y,
                 curveEval);
+            targetPercent = Mathf.Clamp01(targetPercent + _bonusDistancePercent);
 
             float proximityToLimit = Mathf.Clamp01(distanceProgress / Mathf.Max(0.001f, targetPercent));
             return gameSettings.projectileSettings.distanceDropCurve.Evaluate(proximityToLimit);
+        }
+
+        public float GetMaxHeight()
+        {
+            int max = glider.GetMaxLevel();
+            int currentLevel = glider.GetTotalLevels();
+            if (gameSettings.projectileSettings.EnableDebug)
+                currentLevel = (int)gameSettings.projectileSettings.d_Glider;
+            float remapped = BTools.RemapValues(0f, max, 0f, 1f, currentLevel);
+            float curveEval = gameSettings.projectileSettings.upgradesDistributionAccrosslevels.Evaluate(remapped);
+            return Mathf.Lerp(
+                gameSettings.projectileSettings.maxHeightMinMax.x,
+                gameSettings.projectileSettings.maxHeightMinMax.y,
+                curveEval);
         }
         /// <summary>
         /// Gets the launch power based on slingshot upgrade level.
@@ -226,18 +254,6 @@ namespace GameSystems.SlingShot
             float curveEvaluated = gameSettings.projectileSettings.upgradesDistributionAccrosslevels.Evaluate(remapped);
             return BTools.RemapValues(0f, 1f, gameSettings.projectileSettings.uplift_Launch_TimeMinMax.x, gameSettings.projectileSettings.uplift_Launch_TimeMinMax.y, curveEvaluated);
         }
-        public float GetAirSpend()
-        {
-            int max = glider.GetMaxLevel();
-            int currentLevel = glider.GetTotalLevels();
-            if (gameSettings.projectileSettings.EnableDebug)
-            {
-                currentLevel = (int)gameSettings.projectileSettings.d_Glider;
-            }
-            float remapped = BTools.RemapValues(0f, max, 0f, 1f, currentLevel);
-            float curveEvaluated = gameSettings.projectileSettings.upgradesDistributionAccrosslevels.Evaluate(remapped);
-            return BTools.RemapValues(0f, 1f, gameSettings.projectileSettings.airSpendBaseMinMax.x, gameSettings.projectileSettings.airSpendBaseMinMax.y, curveEvaluated);
-        }
         public float GetUpliftTime(bool isLaunching = false)
         {
             int max = glider.GetMaxLevel();
@@ -257,84 +273,6 @@ namespace GameSystems.SlingShot
                 return BTools.RemapValues(0f, 1f, gameSettings.projectileSettings.uplift_Launch_TimeMinMax.x, gameSettings.projectileSettings.uplift_Launch_TimeMinMax.y, curveEvaluated);
             }
         }
-        /// <summary>
-        /// Gets the base velocity spend rate for ground surfaces.
-        /// Higher board upgrade = slower velocity spending (longer rides).
-        /// Formula: Base - (Multiplier × Level), clamped to Min
-        /// </summary>
-        public float GetBaseVelocitySpendRate()
-        {
-            int max = boardUpgrade.GetMaxLevel();
-            int currentLevel = boardUpgrade.GetTotalLevels();
-            if (gameSettings.projectileSettings.EnableDebug)
-            {
-                currentLevel = (int)gameSettings.projectileSettings.d_board;
-            }
-            float remapped = BTools.RemapValues(0f, max, 0f, 1f, currentLevel);
-            float curveEvaluated = gameSettings.projectileSettings.upgradesDistributionAccrosslevels.Evaluate(remapped);
-            return BTools.RemapValues(0f, 1f, gameSettings.projectileSettings.velocitySpendBaseMinMax.x, gameSettings.projectileSettings.velocitySpendBaseMinMax.y, curveEvaluated);
-        }
-
-        /// <summary>
-        /// Gets the water surface velocity spend multiplier.
-        /// Water slows velocity spending compared to ground.
-        /// Higher board upgrade = even slower spending in water.
-        /// Formula: Base - (Multiplier × Level), clamped to Min
-        /// </summary>
-        public float GetWaterSpendRate()
-        {
-            int max = boardUpgrade.GetMaxLevel();
-            int currentLevel = boardUpgrade.GetTotalLevels();
-            if (gameSettings.projectileSettings.EnableDebug)
-            {
-                currentLevel = (int)gameSettings.projectileSettings.d_board;
-            }
-            float remapped = BTools.RemapValues(0f, max, 0f, 1f, currentLevel);
-            float curveEvaluated = gameSettings.projectileSettings.upgradesDistributionAccrosslevels.Evaluate(remapped);
-            return BTools.RemapValues(0f, 1f, gameSettings.projectileSettings.waterSpendBaseMinMax.x, gameSettings.projectileSettings.waterSpendBaseMinMax.y, curveEvaluated);
-            //return Mathf.Max(waterSpendMin, waterSpendBase - (boardUpgrade.CurrentLevel * waterSpendMultiplier));
-        }
-
-        /// <summary>
-        /// Gets the sand surface velocity spend multiplier.
-        /// Sand speeds up velocity spending compared to ground.
-        /// Higher board upgrade = less punishing sand penalty.
-        /// Formula: Base - (Multiplier × Level), clamped to Min
-        /// </summary>
-        public float GetSandSpendRate()
-        {
-             
-            int max = boardUpgrade.GetMaxLevel();
-            int currentLevel = boardUpgrade.GetTotalLevels();
-            if (gameSettings.projectileSettings.EnableDebug)
-            {
-                currentLevel = (int)gameSettings.projectileSettings.d_board;
-            }
-            float remapped = BTools.RemapValues(0f, max, 0f, 1f, currentLevel);
-            float curveEvaluated = gameSettings.projectileSettings.upgradesDistributionAccrosslevels.Evaluate(remapped);
-            return BTools.RemapValues(0f, 1f, gameSettings.projectileSettings.sandSpendBaseMinMax.x, gameSettings.projectileSettings.sandSpendBaseMinMax.y, curveEvaluated);
-            //return Mathf.Max(sandSpendMin, sandSpendBase - (boardUpgrade.CurrentLevel * sandSpendMultiplier));
-        }
-        
-        /// <summary>
-        /// Gets the uphill slope penalty multiplier.
-        /// Higher board upgrade = less penalty on uphill slopes.
-        /// Formula: Base - (Multiplier × Level), clamped to Min
-        /// </summary>
-        public float GetUphillSlopeRate()
-        {
-            int max = boardUpgrade.GetMaxLevel();
-            int currentLevel = boardUpgrade.GetTotalLevels();
-            if (gameSettings.projectileSettings.EnableDebug)
-            {
-                currentLevel = (int)gameSettings.projectileSettings.d_board;
-            }
-            float remapped = BTools.RemapValues(0f, max, 0f, 1f, currentLevel);
-            float curveEvaluated = gameSettings.projectileSettings.upgradesDistributionAccrosslevels.Evaluate(remapped);
-            return BTools.RemapValues(0f, 1f, gameSettings.projectileSettings.uphillSpendBaseMinMax.x, gameSettings.projectileSettings.uphillSpendBaseMinMax.y, curveEvaluated);
-            //return Mathf.Max(uphillSpendMin, uphillSpendBase - (boardUpgrade.CurrentLevel * uphillSpendMultiplier));
-        }
-
         public float GetDeathVelocityDuration()
         {
             return gameSettings.projectileSettings.deathSlowdownDuration;
