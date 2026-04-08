@@ -273,6 +273,63 @@ namespace GameSystems.SlingShot
                 return BTools.RemapValues(0f, 1f, gameSettings.projectileSettings.uplift_Launch_TimeMinMax.x, gameSettings.projectileSettings.uplift_Launch_TimeMinMax.y, curveEvaluated);
             }
         }
+        // --- Velocity Spend Rate Methods (used by VelocitySpendStrategy) ---
+
+        public float GetBaseVelocitySpendRate()
+        {
+            int max = boardUpgrade.GetMaxLevel();
+            int currentLevel = boardUpgrade.GetTotalLevels();
+            if (gameSettings.projectileSettings.EnableDebug)
+                currentLevel = (int)gameSettings.projectileSettings.d_board;
+            float remapped = BTools.RemapValues(0f, max, 0f, 1f, currentLevel);
+            float curveEvaluated = gameSettings.projectileSettings.upgradesDistributionAccrosslevels.Evaluate(remapped);
+            return BTools.RemapValues(0f, 1f, gameSettings.projectileSettings.velocitySpendBaseMinMax.x, gameSettings.projectileSettings.velocitySpendBaseMinMax.y, curveEvaluated);
+        }
+
+        public float GetWaterSpendRate()
+        {
+            int max = boardUpgrade.GetMaxLevel();
+            int currentLevel = boardUpgrade.GetTotalLevels();
+            if (gameSettings.projectileSettings.EnableDebug)
+                currentLevel = (int)gameSettings.projectileSettings.d_board;
+            float remapped = BTools.RemapValues(0f, max, 0f, 1f, currentLevel);
+            float curveEvaluated = gameSettings.projectileSettings.upgradesDistributionAccrosslevels.Evaluate(remapped);
+            return BTools.RemapValues(0f, 1f, gameSettings.projectileSettings.waterSpendBaseMinMax.x, gameSettings.projectileSettings.waterSpendBaseMinMax.y, curveEvaluated);
+        }
+
+        public float GetSandSpendRate()
+        {
+            int max = boardUpgrade.GetMaxLevel();
+            int currentLevel = boardUpgrade.GetTotalLevels();
+            if (gameSettings.projectileSettings.EnableDebug)
+                currentLevel = (int)gameSettings.projectileSettings.d_board;
+            float remapped = BTools.RemapValues(0f, max, 0f, 1f, currentLevel);
+            float curveEvaluated = gameSettings.projectileSettings.upgradesDistributionAccrosslevels.Evaluate(remapped);
+            return BTools.RemapValues(0f, 1f, gameSettings.projectileSettings.sandSpendBaseMinMax.x, gameSettings.projectileSettings.sandSpendBaseMinMax.y, curveEvaluated);
+        }
+
+        public float GetUphillSlopeRate()
+        {
+            int max = boardUpgrade.GetMaxLevel();
+            int currentLevel = boardUpgrade.GetTotalLevels();
+            if (gameSettings.projectileSettings.EnableDebug)
+                currentLevel = (int)gameSettings.projectileSettings.d_board;
+            float remapped = BTools.RemapValues(0f, max, 0f, 1f, currentLevel);
+            float curveEvaluated = gameSettings.projectileSettings.upgradesDistributionAccrosslevels.Evaluate(remapped);
+            return BTools.RemapValues(0f, 1f, gameSettings.projectileSettings.uphillSpendBaseMinMax.x, gameSettings.projectileSettings.uphillSpendBaseMinMax.y, curveEvaluated);
+        }
+
+        public float GetAirSpend()
+        {
+            int max = glider.GetMaxLevel();
+            int currentLevel = glider.GetTotalLevels();
+            if (gameSettings.projectileSettings.EnableDebug)
+                currentLevel = (int)gameSettings.projectileSettings.d_Glider;
+            float remapped = BTools.RemapValues(0f, max, 0f, 1f, currentLevel);
+            float curveEvaluated = gameSettings.projectileSettings.upgradesDistributionAccrosslevels.Evaluate(remapped);
+            return BTools.RemapValues(0f, 1f, gameSettings.projectileSettings.airSpendBaseMinMax.x, gameSettings.projectileSettings.airSpendBaseMinMax.y, curveEvaluated);
+        }
+
         public float GetDeathVelocityDuration()
         {
             return gameSettings.projectileSettings.deathSlowdownDuration;

@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 75ead2b84e81d9543b9cd3df0a1b1810, type: 3}
   m_Name: GameSettings
   m_EditorClassIdentifier: 
+  activeVelocityMechanic: 1
   projectileSettings:
     upgradesDistributionAccrosslevels:
       serializedVersion: 2
@@ -125,6 +126,11 @@ MonoBehaviour:
     geyserBoostGain: {x: 0.5, y: 0.005}
     speedPadBoostGain: {x: 1, y: 0.08}
     boosterUpgradeGain: {x: 1, y: 0.1}
+    velocitySpendBaseMinMax: {x: 13, y: 8}
+    waterSpendBaseMinMax: {x: 13, y: 5}
+    sandSpendBaseMinMax: {x: 25, y: 20}
+    uphillSpendBaseMinMax: {x: 60, y: 30}
+    airSpendBaseMinMax: {x: 32, y: 20}
     velocityCapacityAdd: 0.1
     distanceDropCurve:
       serializedVersion: 2
@@ -234,6 +240,31 @@ MonoBehaviour:
     stallDriveMultiplier: 0.2
     pitchDeadzone: 0.2
     pitchAngleFadeRange: 0.3
+    velocityPreservationCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0.029365113
+        outSlope: 0.029365113
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0.06146572
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: -2.9847383
+        outSlope: -2.9847383
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.026004732
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    fragilityLerpSpeed: 2
   rewardSettings:
     rewardPerMeter: 0.8
     coinPerAirTime: 27

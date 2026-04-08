@@ -18,7 +18,7 @@ namespace GameSystems.SlingShot
         // public LayerMask waterLayer;
         // public LayerMask sandLayer;
         [SerializeField] private GameplaySettings gameplaySettings;
-               
+
         [Header("References")]
         [SerializeField] private Projectile myProjectile;
         [SerializeField] private ProjectileController projectileController;
@@ -29,6 +29,10 @@ namespace GameSystems.SlingShot
         [SerializeField] private float gainedVelocity = 0f;
         [SerializeField] private SurfaceTypes lastSurface;
 
+        // Strategy pattern for AB testing velocity mechanics
+        private IVelocityStrategy _velocityStrategy;
+        private VelocityStrategyContext _strategyContext;
+
         // Pitch flight model state
         [Header("Pitch Flight State (Read Only)")]
         [SerializeField] private float currentPitchAngle;
@@ -38,7 +42,7 @@ namespace GameSystems.SlingShot
         public float CurrentPitchAngle => currentPitchAngle;
         public bool IsStalling => isStalling;
         public float StallDriveMultiplier => gameplaySettings.velocityUsageSettings.stallDriveMultiplier;
-      
+
         [SerializeField] private float currentspentamount;
         private void Awake()
         {
@@ -47,6 +51,20 @@ namespace GameSystems.SlingShot
 
         private void OnEnable()
         {
+            // Initialize velocity strategy based on AB test config
+            if (gameplaySettings.activeVelocityMechanic == VelocityMechanicType.VelocitySpend)
+                _velocityStrategy = new VelocitySpendStrategy();
+            else
+                _velocityStrategy = new DistanceEnvelopeStrategy();
+
+            _strategyContext = new VelocityStrategyContext
+            {
+                Projectile = myProjectile,
+                Predictor = this,
+                GroundRaycaster = groundRaycaster,
+                GameplaySettings = gameplaySettings
+            };
+
             myProjectile.OnLaunched += () =>
             {
                 velocityCapacity = myProjectile.GetLaunchForceMagnitude;
@@ -59,11 +77,12 @@ namespace GameSystems.SlingShot
         private void InjectPlayFlow(PlayFlowManagement p)
         {
             playFlowManagement = p;
-            
+
         }
         private void InjectProjectileControler(ProjectileController obj)
         {
             projectileController = obj;
+            _strategyContext.Controller = obj;
         }
 
         public float VelocityCapacity()
@@ -130,6 +149,7 @@ namespace GameSystems.SlingShot
          var settings = gameplaySettings.velocityUsageSettings;
          float joystickY = OnScreenFloatingJoystick.JoystickValue.y;
          float launchMag = myProjectile.GetLaunchForceMagnitude;
+         float pitchRecoveryCap = _velocityStrategy.GetPitchRecoveryCap(_strategyContext);
 
          // Only apply pitch when airborne
          if (lastSurface != SurfaceTypes.Air || playFlowManagement.GetPlayerState() == PlayerState.AirBorne)
@@ -231,13 +251,13 @@ namespace GameSystems.SlingShot
                  // Active nose down: full recovery rate scaled by pitch curve + fall speed
                  float curveMultiplier = settings.pitchRecoveryCurve.Evaluate(pitchIntensity);
                  float recovery = settings.pitchRecoveryRate * curveMultiplier * (0.3f + 0.7f * downwardFactor) * Time.fixedDeltaTime;
-                 velocityCapacity = Mathf.Min(envelopeTarget, velocityCapacity + recovery);
+                 velocityCapacity = Mathf.Min(pitchRecoveryCap, velocityCapacity + recovery);
              }
              else if (downwardSpeed > 0.5f)
              {
                  // Neutral/level but falling — passive recovery purely from fall speed
                  float recovery = settings.pitchRecoveryRate * 0.5f * downwardFactor * Time.fixedDeltaTime;
-                 velocityCapacity = Mathf.Min(envelopeTarget, velocityCapacity + recovery);
+                 velocityCapacity = Mathf.Min(pitchRecoveryCap, velocityCapacity + recovery);
              }
          }
 
@@ -257,37 +277,24 @@ namespace GameSystems.SlingShot
           
         }
        
-        [TrackValue][SerializeField] private float envelopeTarget;
         /// <summary>
-        /// Distance envelope: velocity capacity lerps toward launchSpeed * envelope.
-        /// Ground = fast lerp, Air = slow lerp. Envelope is the sole authority on distance.
+        /// Delegates velocity capacity spending to the active strategy (AB test).
         /// </summary>
         private void SpendVelocityCapacity()
         {
-            if (myProjectile.GetLaunchForceMagnitude <= 0 || myProjectile.IsBoosting) return;
+            // Update context with current frame state
+            _strategyContext.VelocityCapacity = velocityCapacity;
+            _strategyContext.LaunchForceMagnitude = myProjectile.GetLaunchForceMagnitude;
+            _strategyContext.CurrentSurface = lastSurface;
+            _strategyContext.IsGrounded = groundRaycaster.IsGrounded;
+            _strategyContext.IsBoosting = myProjectile.IsBoosting;
+            _strategyContext.DeltaTime = Time.fixedDeltaTime;
+            _strategyContext.CurrentSpeed = myProjectile.GetProjectileVelocity();
 
-            float envelope = 1f;
-            if (DistanceTracker.Instance != null)
-            {
-                float distanceProgress = DistanceTracker.Instance.SliderProgress;
-                envelope = projectileController.GetDistanceEnvelopeMultiplier(distanceProgress);
-            }
+            _velocityStrategy.SpendVelocityCapacity(_strategyContext);
 
-            envelopeTarget = myProjectile.GetLaunchForceMagnitude * envelope;
-
-            bool grounded = groundRaycaster.IsGrounded;
-            float lerpSpeed = grounded
-                ? gameplaySettings.projectileSettings.groundEnvelopeLerpSpeed
-                : gameplaySettings.projectileSettings.airEnvelopeLerpSpeed;
-
-            // Sand penalty: reduce target distance while on sand
-            if (lastSurface == SurfaceTypes.Sand)
-            {
-                projectileController.AddBoostDistanceGain(-gameplaySettings.projectileSettings.sandDistancePenaltyPerSecond * Time.fixedDeltaTime);
-            }
-
-            // Always move toward envelope target — caps from above, pulls from below
-            velocityCapacity = Mathf.MoveTowards(velocityCapacity, envelopeTarget, lerpSpeed * Time.fixedDeltaTime);
+            // Read back modified capacity
+            velocityCapacity = _strategyContext.VelocityCapacity;
         }
         
         /// <summary>

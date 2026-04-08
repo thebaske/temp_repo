@@ -6,9 +6,18 @@ using UnityEngine;
 
 namespace _00_Scriptables.Gameplay.GameplaySettings
 {
+    public enum VelocityMechanicType
+    {
+        VelocitySpend,      // Surface-based velocity spending (0_main)
+        DistanceEnvelope    // Distance-based envelope system (current)
+    }
+
     [CreateAssetMenu(fileName = "GameSettings", menuName = "GameplaySettings/Settings")]
     public class GameplaySettings : ScriptableObject
     {
+        [Header("AB Test")]
+        public VelocityMechanicType activeVelocityMechanic = VelocityMechanicType.DistanceEnvelope;
+
         public ProjectileSettings projectileSettings;
         public VelocityUsageSettings velocityUsageSettings;
         public RewardSettings rewardSettings;

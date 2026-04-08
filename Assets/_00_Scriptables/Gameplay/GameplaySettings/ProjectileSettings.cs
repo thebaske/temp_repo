@@ -40,6 +40,13 @@ namespace _00_Scriptables.Gameplay.GameplaySettings
         [SerializeField] public Vector2 speedPadBoostGain;
         [SerializeField] public Vector2 boosterUpgradeGain;
 
+        [Header("Velocity Spend Rates (VelocitySpend mechanic only)")]
+        [SerializeField] public Vector2 velocitySpendBaseMinMax;
+        [SerializeField] public Vector2 waterSpendBaseMinMax;
+        [SerializeField] public Vector2 sandSpendBaseMinMax;
+        [SerializeField] public Vector2 uphillSpendBaseMinMax;
+        [SerializeField] public Vector2 airSpendBaseMinMax;
+
         [Header("Boosting current speed by this percentate ( 0 = 0%, 1 = 100%) of the current speed")]
         [SerializeField] [Range(0, 1)] public float velocityCapacityAdd;
 
