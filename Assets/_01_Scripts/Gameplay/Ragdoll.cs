@@ -1,7 +1,10 @@
 using System;
 using _01_Scripts.GameDataSystemScripts;
 using _01_Scripts.Managers;
+using BasicTools;
+using Sirenix.OdinInspector;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace _01_Scripts.Gameplay
 {
@@ -13,7 +16,9 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private ParticleSystem waterSurfaceParticle;
         [SerializeField] private float downVelocityAmountForSfx;
         private float _rbYVelocityMinBeforeCollision;
-
+        [SerializeField] private Vector2 minMaxYeetVelocity;
+        [SerializeField] private Vector2 mimMaxYeetForce;
+        [SerializeField] private Vector2 minMaxYeetTorque;
         private Rigidbody _rb;
         private bool _canCheckCollision;
         
@@ -36,8 +41,25 @@ namespace _01_Scripts.Gameplay
         private void OnCrashed()
         {
             _canCheckCollision = true;
+            YeetHim(Projectile.Instance.ProjectileVelocity);
         }
 
+        private void YeetHim(Vector3 crashVelocity)
+        {
+            float velocityRemapped = BTools.RemapValues(minMaxYeetVelocity.x, minMaxYeetVelocity.y, mimMaxYeetForce.x,
+                mimMaxYeetForce.y, Mathf.Clamp(crashVelocity.magnitude, 0f, minMaxYeetVelocity.y));
+            Vector3 explosionPosition = transform.position + ((Vector3.back + Vector3.down) * 5);
+            _rb.AddExplosionForce(velocityRemapped, explosionPosition, 15);
+            Vector3 randomVector = Random.insideUnitSphere;
+            Vector3 torqueVector = Random.Range(minMaxYeetTorque.x, minMaxYeetTorque.y) * randomVector;
+            _rb.AddTorque(torqueVector, ForceMode.Force);
+        }
+
+        [Button("YeetTest")]
+        private void YeetTest()
+        {
+            YeetHim(Vector3.forward * 150);
+        }
         private void OnDisable()
         {
             Projectile.Instance.OnCrashed -= OnCrashed;
