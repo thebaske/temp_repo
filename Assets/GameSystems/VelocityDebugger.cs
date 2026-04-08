@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class VelocityDebugger : MonoBehaviour
 {
+#if UNITY_EDITOR
     [SerializeField] private Rigidbody rb;
 
     private Vector3 _prevVelocity;
@@ -92,4 +93,5 @@ public class VelocityDebugger : MonoBehaviour
     }
 
     private static string FmtV3(Vector3 v) => $"({v.x:F2}, {v.y:F2}, {v.z:F2})";
+#endif
 }

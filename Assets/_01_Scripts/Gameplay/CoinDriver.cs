@@ -28,6 +28,7 @@ namespace _01_Scripts.Gameplay
         private float _autoPickupDistance;
         private List<Coin> _allCoins;
         private Projectile _projectile;
+        private Transform _projectileTrans;
         private PlayFlowManagement _playFlow;
         private PlayState _playState;
 
@@ -37,12 +38,18 @@ namespace _01_Scripts.Gameplay
             
             InjectorMaster.CreateDependency(this);
             InjectorMaster.GetDependency<PlayFlowManagement>(InjectPlayFlow);
-            InjectorMaster.GetDependency<Projectile>(projectile => _projectile = projectile);
+            InjectorMaster.GetDependency<Projectile>(InjectProjectile);
             InjectorMaster.GetDependency<GameplaySettingsProvider>(InjectCoinDriverSettings);
             
             InitializePool();
         }
-        
+
+        private void InjectProjectile(Projectile projectile)
+        {
+            _projectile = projectile;
+            _projectileTrans = _projectile.transform;
+        }
+
         private void InjectCoinDriverSettings(GameplaySettingsProvider gameplaySettingsProvider)
         {
             CoinDriverSettings coinDriverSettings = gameplaySettingsProvider.gameplaySettings.coinDriverSettings;
@@ -99,7 +106,9 @@ namespace _01_Scripts.Gameplay
             {
                 Coin coin = _allCoins[i];
                 
-                float distance = Vector3.Distance(_projectile.transform.position, coin.transform.position);
+                if (coin.IsDisabled) continue;
+                
+                float distance = Vector3.Distance(_projectileTrans.position, coin.MyPos);
 
                 // Render coin if close enough
                 bool shouldHaveVisual = distance < 1500;
@@ -149,23 +158,24 @@ namespace _01_Scripts.Gameplay
 
                         if (!coin.IsBeingCollected && distance <= _autoPickupDistance)
                         {
-                            coin.CollectToPlayer(_projectile.transform);
+                            coin.CollectToPlayer(_projectileTrans);
                         }
                     }
-                }
-
-                // PASSED PLAYER CLEANUP
-                if (_projectile.transform.position.z > coin.transform.position.z)
-                {
-                    if (!coin.IsBeingCollected)
+                    
+                    // PASSED PLAYER CLEANUP
+                    if (_projectileTrans.position.z > coin.MyPos.z)
                     {
-                        if (coin.HasVisual)
+                        if (!coin.IsBeingCollected)
                         {
-                            ReturnVisual(coin.GetVisual());
-                            coin.ClearVisual();
-                        }
+                            if (coin.HasVisual)
+                            {
+                                ReturnVisual(coin.GetVisual());
+                                coin.ClearVisual();
+                            }
 
-                        coin.gameObject.SetActive(false);
+                            coin.IsDisabled = true;
+                            //coin.gameObject.SetActive(false);
+                        }
                     }
                 }
             }

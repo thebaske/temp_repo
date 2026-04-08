@@ -8,9 +8,6 @@ namespace _01_Scripts.Gameplay
 {
     public class Coin : MonoBehaviour
     {
-        [Header("References")] 
-        [SerializeField] private MeshRenderer meshRenderer;
-        [SerializeField] private GameObject childrenHolder;
         [Header("Settings")]
         [SerializeField] private int moneyAmountToAdd;
         [SerializeField] private float rotationSpeed = 9f;
@@ -19,21 +16,20 @@ namespace _01_Scripts.Gameplay
         
         private bool _collected;
         
-        private bool _isRendererEnabled;
-        
         private GameObject _visual;
 
-        public bool HasVisual => _visual != null;
-        
+        public bool HasVisual { get; private set; }
+
         public bool IsBeingCollected { get; private set; }
-
-        private void Awake()
-        {
-            _isRendererEnabled = true;
-        }
-
+        
+        public bool IsDisabled { get; set; }
+        
+        public Vector3 MyPos { get; private set; }
+        
         private void Start()
         {
+            MyPos = transform.position;
+            
             if (CoinSave.Instance.IsCollected(transform.name))
             {
                 gameObject.SetActive(false);
@@ -86,26 +82,11 @@ namespace _01_Scripts.Gameplay
             
             gameObject.SetActive(false);
         }
-
-        public void EnableRenderer(bool state)
-        {
-            if (state && !_isRendererEnabled)
-            {
-                meshRenderer.enabled = true;
-                childrenHolder.SetActive(true);
-            }
-            else if (!state && _isRendererEnabled)
-            {
-                meshRenderer.enabled = false;
-                childrenHolder.SetActive(false);
-            }
-            
-            _isRendererEnabled = state;
-        }
         
         public void SetVisual(GameObject visual)
         {
             _visual = visual;
+            HasVisual = true;
         }
 
         public GameObject GetVisual()
@@ -116,6 +97,7 @@ namespace _01_Scripts.Gameplay
         public void ClearVisual()
         {
             _visual = null;
+            HasVisual = false;
         }
     }
 }
