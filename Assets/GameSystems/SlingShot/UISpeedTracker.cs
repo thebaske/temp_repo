@@ -20,6 +20,11 @@ namespace GameSystems.SlingShot
         [SerializeField] private Image fillImage;
         [SerializeField] private TMP_ValueSetter actualSpeed;
         [SerializeField] private AnimationCurve speedDistributionCurve;
+        [Header("Color")]
+        [SerializeField] private Color lowSpeedColor;
+        [SerializeField] private Color highSpeedColor;
+        [SerializeField, Range(0,1)] private float startColorChangeBellow;
+        
         private void OnEnable()
         {
             InjectorMaster.GetDependency<DataManager>(InjectDataCenter);
@@ -51,6 +56,20 @@ namespace GameSystems.SlingShot
                 float curveEvaluated = speedDistributionCurve.Evaluate(zeroToOne);
                 fillImage.fillAmount = BTools.RemapValues(0f, 1f, minMaxFillAmount.x, minMaxFillAmount.y, curveEvaluated);
                 actualSpeed.SetValue(actualSPeedRemapped.ToString("f0"));
+                
+                ColorChange(zeroToOne);
+            }
+        }
+
+        private void ColorChange(float zeroToOne)
+        {
+            if (zeroToOne < startColorChangeBellow)
+            {
+                fillImage.color = Color.Lerp(lowSpeedColor, highSpeedColor, zeroToOne);
+            }
+            else
+            {
+                fillImage.color = highSpeedColor;
             }
         }
     }
