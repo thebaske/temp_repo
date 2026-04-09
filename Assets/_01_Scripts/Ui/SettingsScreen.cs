@@ -1,6 +1,7 @@
 using System;
 using _01_Scripts.GameDataSystemScripts;
 using _01_Scripts.Managers;
+using TMPro;
 using UnityEngine;
 
 namespace _01_Scripts.UI
@@ -15,6 +16,7 @@ namespace _01_Scripts.UI
         [SerializeField] private BoolValue sfxOn;
         [SerializeField] private BoolValue hapticOn;
         [SerializeField] private BoolValue musicOn;
+        [SerializeField] private TMP_Text versionTxt;
 
         private void OnEnable()
         {
@@ -48,6 +50,7 @@ namespace _01_Scripts.UI
         // Start is called before the first frame update
         private void Start()
         {
+            SetVersionText();
             SetSfxState(sfxOn.Value);
             SetHapticState(hapticOn.Value);
             SetMusicState(musicOn.Value);
@@ -78,6 +81,11 @@ namespace _01_Scripts.UI
         {
             panelHolder.SetActive(false);
             HapticCaller.Instance.PlayLightHaptic();
+        }
+
+        private void SetVersionText()
+        {
+            versionTxt.text = $"v:{Application.version}";
         }
     }
 }
