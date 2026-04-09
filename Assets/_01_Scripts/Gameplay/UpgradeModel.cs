@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using _01_Scripts.Managers;
+using BasicTools.InjectorMaster;
+using GameSystems.SlingShot;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Events;
@@ -26,7 +28,7 @@ namespace _01_Scripts.Gameplay
         
         public Action OnModelActivated;
         public UnityEvent OnUpgradeToThisModelEvent;
-
+        private ProjectileController pController;
         private void Start()
         {
             _upgradeToReactTo = UpgradesFetcher.Instance.FetchUpgrade(upgradeTypeToReactTo);
@@ -56,8 +58,13 @@ namespace _01_Scripts.Gameplay
             }
             
             Projectile.Instance.OnCrashed += OnCrashed;
+            InjectorMaster.GetDependency<ProjectileController>(InjectPC);
         }
 
+        private void InjectPC(ProjectileController p)
+        {
+            pController = p;
+        }
         private void OnDisable()
         {
             _upgradeToReactTo.OnCameraShowcaseReached -= OnCameraShowcaseReached;
@@ -117,7 +124,7 @@ namespace _01_Scripts.Gameplay
                     if (_rigidBodiesToActivate[i].transform.localScale != Vector3.zero)
                         _rigidBodiesToActivate[i].isKinematic = false;
                     
-                    _rigidBodiesToActivate[i].AddExplosionForce(17000, transform.position + (Vector3.back + Vector3.down), 6);
+                    _rigidBodiesToActivate[i].AddExplosionForce(pController.ModelForce, transform.position + (Vector3.back + Vector3.down), 6);
                     _rigidBodiesToActivate[i].AddTorque(Random.insideUnitSphere * Random.Range(150, 180));
                 }
 

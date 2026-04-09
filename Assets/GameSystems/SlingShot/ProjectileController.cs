@@ -25,6 +25,11 @@ namespace GameSystems.SlingShot
         [SerializeField] private BoardUpgrade boardUpgrade;
         [SerializeField] private GliderUpgrade glider;
         [SerializeField] private GameplaySettings gameSettings;
+
+        public float ModelForce => modelForce;
+            
+
+        [SerializeField] private float modelForce;
         // [SerializeField] private AnimationCurve upgradesDistributionAccrosslevels;
         // [SerializeField] private AnimationCurve glideToSpeedDistribution;
         // [SerializeField] private AnimationCurve deathSlowdown;
