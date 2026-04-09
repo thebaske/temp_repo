@@ -2,8 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using _01_Scripts.Managers;
+using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Events;
+using Random = UnityEngine.Random;
 
 namespace _01_Scripts.Gameplay
 {
@@ -103,7 +105,7 @@ namespace _01_Scripts.Gameplay
             result = null;
             return false;
         }
-        
+        [Button("Crash")]
         public void OnCrashed()
         {
             if (IsModelActive)
@@ -114,6 +116,9 @@ namespace _01_Scripts.Gameplay
                     
                     if (_rigidBodiesToActivate[i].transform.localScale != Vector3.zero)
                         _rigidBodiesToActivate[i].isKinematic = false;
+                    
+                    _rigidBodiesToActivate[i].AddExplosionForce(17000, transform.position + (Vector3.back + Vector3.down), 6);
+                    _rigidBodiesToActivate[i].AddTorque(Random.insideUnitSphere * Random.Range(150, 180));
                 }
 
                 for (int i = 0; i < _collidersToActivate.Count; i++)
