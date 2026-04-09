@@ -45,7 +45,7 @@ namespace GameSystems.ChestReward
         [SerializeField] private float chestRewardMultiplier;
         [SerializeField] private CoinUiTarget coinUiTarget;
         [SerializeField] private GameObject renderCam;
-
+        [SerializeField] private Button chestButtonItself;
         [SerializeField] private CoinTosser coinParticles;
         // Key for saving data to PlayerPrefs
         private const string ChestSaveKey = "Chest_LastOpened_Ticks";
@@ -144,10 +144,11 @@ namespace GameSystems.ChestReward
         private IEnumerator WaitLoop(float seconds)
         {
             float counter = seconds;
-            graphicRaycaster.enabled = false;
+            //graphicRaycaster.enabled = false;
 
             while (counter > 0 || playFlow.CurrentPlayState != PlayState.PrePlay)
             {
+                chestButtonItself.interactable = false;
                 // Clamp counter to 0 so it doesn't show negative numbers
                 float displayTime = Mathf.Max(0, counter);
         
@@ -156,12 +157,12 @@ namespace GameSystems.ChestReward
 
                 // Format as 00:00
                 buttonText.text = $"{minutes:00}:{secondsRemainder:00}";
-
+                
                 counter -= Time.deltaTime;
                 yield return null;
             }
-
-            graphicRaycaster.enabled = true;
+            chestButtonItself.interactable = true;
+            //graphicRaycaster.enabled = true;
             buttonText.text = "OPEN";
             lockedCover.SetActive(false);
             ShowChestButton();
@@ -171,7 +172,8 @@ namespace GameSystems.ChestReward
             if(chestButtonUI != null)
                 chestButtonUI.SetActive(true);
             
-            graphicRaycaster.enabled = true;
+            //graphicRaycaster.enabled = true;
+            chestButtonItself.interactable = true;
             Debug.Log("Chest is ready to open!");
         }
 
