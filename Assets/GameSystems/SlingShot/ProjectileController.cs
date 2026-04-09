@@ -25,7 +25,8 @@ namespace GameSystems.SlingShot
         [SerializeField] private BoardUpgrade boardUpgrade;
         [SerializeField] private GliderUpgrade glider;
         [SerializeField] private GameplaySettings gameSettings;
-
+        [SerializeField] private GameObject boardBreakEffect;
+        public GameObject GetBreakEffect => boardBreakEffect;
         public float ModelForce => modelForce;
             
 
