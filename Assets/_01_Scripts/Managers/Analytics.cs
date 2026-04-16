@@ -1,12 +1,13 @@
 using System;
 using System.Collections.Generic;
 using _01_Scripts.Gameplay;
+using _01_Scripts.Interfaces;
 //using Tabtale.TTPlugins;
 using UnityEngine;
 
 namespace _01_Scripts.Managers
 {
-    public class Analytics : MonoBehaviour
+    public class Analytics : MonoBehaviour, ISaveData
     {
         public static Analytics Instance { get; private set; }
 
@@ -15,6 +16,9 @@ namespace _01_Scripts.Managers
         
         private int _currentLevel;
         private int _noOfChestsOpened;
+
+        private bool _levelStarted;
+        private bool _levelFinished;
         
         private void Awake()
         {
@@ -26,58 +30,13 @@ namespace _01_Scripts.Managers
 
             Instance = this;
             DontDestroyOnLoad(gameObject);
-           // TTPCore.Setup();
-           
-           _currentLevel = PlayerPrefs.GetInt("_currentLevel", 1);
-           _noOfChestsOpened = PlayerPrefs.GetInt("_noOfChestsOpened", 0);
-        }
-        public Dictionary<string, object> parameters;
-
-        /// <summary>
-        /// Call when a level starts.
-        /// MissionStarted(level)
-        /// The first level is 1 (not 0).
-        /// </summary>
-        public void CallLevelStarted(int level)
-        {
-            Debug.Log($"#analytics LevelStarted: playerLevel={level}");
-
-            // CLIK MissionStarted
-            parameters= new Dictionary<string, object>();
-            parameters.Add("missionName", $"Level_{level}");
-
-            // First level must be 1, not 0
-          // TTPGameProgression.FirebaseEvents.MissionStarted(level, parameters);
+            //TTPCore.Setup();
         }
 
-        /// <summary>
-        /// Call when a level is successfully completed.
-        /// After MissionComplete, you should increment the mission ID on the game side.
-        /// </summary>
-        public void CallLevelCompleted(int level)
+        private void Start()
         {
-            Debug.Log($"#analytics LevelCompleted: playerLevel={level}");
-
-            // CLIK MissionComplete
-            var parameters = new Dictionary<string, object>();
-            parameters.Add("missionName", $"Level_{level}");
-
-          // TTPGameProgression.FirebaseEvents.MissionComplete(parameters);
-        }
-
-        /// <summary>
-        /// Call when a level is failed (pre-revive or final fail).
-        /// After MissionFailed, DO NOT increment mission ID.
-        /// </summary>
-        public void CallLevelFailed(int level)
-        {
-            Debug.Log($"#analytics LevelFailed: playerLevel={level}");
-
-            // CLIK MissionFailed
-             var parameters = new Dictionary<string, object>();
-             parameters.Add("missionName", $"Level_{level}");
-
-          //  TTPGameProgression.FirebaseEvents.MissionFailed(parameters);
+            SaveCaller.Instance.AddSaver(this);
+            LoadData();
         }
 
         public void CallGameStart()
@@ -101,8 +60,7 @@ namespace _01_Scripts.Managers
                 LevelFailed(_currentLevel);
             }
             
-            PlayerPrefs.SetInt("_currentLevel", _currentLevel);
-            PlayerPrefs.Save();
+            SaveData();
         }
 
         // When level has passed - 100% reached - trigger all not trigger events before 100%
@@ -128,6 +86,8 @@ namespace _01_Scripts.Managers
 
             // Move progression to next level after cycle
             _currentLevel = endOfCycleLevel + 1;
+            
+            SaveData();
         }
 
         private int GetRequiredPercent()
@@ -138,26 +98,76 @@ namespace _01_Scripts.Managers
 
         private void LevelStarted(int level)
         {
+            if (_levelStarted) return;
+
+            _levelStarted = true;
+            _levelFinished = false;
+            
             Debug.Log($"#analytics LevelStarted: playerLevel={level}");
+            // CLIK MissionStarted
+            var parameters = new Dictionary<string, object>();
+            parameters.Add("missionName", $"Level_{level}");
+
+            // First level must be 1, not 0
+            //TTPGameProgression.FirebaseEvents.MissionStarted(level, parameters);
         }
 
         private void LevelCompleted(int level)
         {
+            if (_levelFinished) return;
+
+            _levelFinished = true;
+            _levelStarted = false;
+            
             Debug.Log($"#analytics LevelCompleted: playerLevel={level}");
+            // CLIK MissionComplete
+            var parameters = new Dictionary<string, object>();
+            parameters.Add("missionName", $"Level_{level}");
+
+            //TTPGameProgression.FirebaseEvents.MissionComplete(parameters);
         }
 
         private void LevelFailed(int level)
         {
+            if (_levelFinished) return;
+
+            _levelFinished = true;
+            _levelStarted = false;
+            
             Debug.Log($"#analytics LevelFailed: playerLevel={level}");
+            // CLIK MissionFailed
+            var parameters = new Dictionary<string, object>();
+            parameters.Add("missionName", $"Level_{level}");
+
+            //TTPGameProgression.FirebaseEvents.MissionFailed(parameters);
         }
 
         public void CallChestOpened()
         {
             _noOfChestsOpened++;
             Debug.Log($"#analytics ChestOpened: _noOfChestsOpened={_noOfChestsOpened}");
-            
-            PlayerPrefs.SetInt("_noOfChestsOpened", _noOfChestsOpened);
-            PlayerPrefs.Save();
+
+            var parameters = new Dictionary<string, object>();
+            parameters.Add("chestNumber", _noOfChestsOpened);
+            //TTPAnalytics.LogEvent("chest_opened", parameters, false, false);
+
+            SaveData();
+        }
+
+        public void SaveData()
+        {
+            ES3.Save("_currentLevel", _currentLevel);
+            ES3.Save("_noOfChestsOpened", _noOfChestsOpened);
+        }
+
+        public void LoadData()
+        {
+            _currentLevel = ES3.Load("_currentLevel", 1);
+            _noOfChestsOpened = ES3.Load("_noOfChestsOpened", _noOfChestsOpened);
+        }
+
+        public void ResetData()
+        {
         }
     }
 }

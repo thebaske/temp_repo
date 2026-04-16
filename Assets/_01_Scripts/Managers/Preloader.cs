@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using _01_Scripts.GameDataSystemScripts;
-using DG.Tweening;
 //using Tabtale.TTPlugins;
 using UnityEngine;
 
@@ -18,8 +17,6 @@ namespace _01_Scripts.Managers
         
         private void Awake()
         {
-            
-            
             // Default settings we want
             Application.targetFrameRate = 60;
             Debug.unityLogger.logEnabled = useLogging;
@@ -47,24 +44,6 @@ namespace _01_Scripts.Managers
         private void Start()
         {
             StartCoroutine(StarCall());
-        }
-
-        private void OnInitFinished(bool success, bool consents)
-        {
-            Debug.Log($"Voodoo SDK Initialization Complete - Success: {success}, Consents: {consents}");
-            
-            if (success)
-            {
-                // SDK initialized successfully
-                // Add any additional initialization logic here if needed
-                StartCoroutine(StarCall());
-            }
-            else
-            {
-                StartCoroutine(StarCall());
-
-                Debug.LogWarning("TinySauce SDK failed to initialize");
-            }
         }
 
         private IEnumerator StarCall()
