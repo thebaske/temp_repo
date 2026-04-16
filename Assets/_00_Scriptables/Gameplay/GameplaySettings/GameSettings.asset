@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 75ead2b84e81d9543b9cd3df0a1b1810, type: 3}
   m_Name: GameSettings
   m_EditorClassIdentifier: 
+  activeVelocityMechanic: 1
   projectileSettings:
     upgradesDistributionAccrosslevels:
       serializedVersion: 2
@@ -115,25 +116,67 @@ MonoBehaviour:
     uplift_Launch_TimeMinMax: {x: 3, y: 5}
     uplift_Launch_ForceMinMax: {x: 20, y: 100}
     airDropMinMax: {x: 80, y: 100}
-    velocitySpendBaseMinMax: {x: 13, y: 8}
-    waterSpendBaseMinMax: {x: 13, y: 5}
-    sandSpendBaseMinMax: {x: 25, y: 20}
-    uphillSpendBaseMinMax: {x: 60, y: 30}
-    airSpendBaseMinMax: {x: 32, y: 20}
     jumpPadForceDuration: 1
     jumpPadBoostAngle: {x: 40, y: 55}
     geyserForceDuration: 0.3
     geyserBoostAngle: {x: 25, y: 500}
     speedPadBoostAngle: {x: 40, y: 0}
     speedPadForceDuration: 1
+    jumpPadBoostGain: {x: 0.6, y: 0.02}
+    geyserBoostGain: {x: 0.5, y: 0.005}
+    speedPadBoostGain: {x: 1, y: 0.08}
+    boosterUpgradeGain: {x: 1, y: 0.1}
+    velocitySpendBaseMinMax: {x: 13, y: 8}
+    waterSpendBaseMinMax: {x: 13, y: 5}
+    sandSpendBaseMinMax: {x: 25, y: 20}
+    uphillSpendBaseMinMax: {x: 60, y: 30}
+    airSpendBaseMinMax: {x: 32, y: 20}
     velocityCapacityAdd: 0.1
+    distanceDropCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0.9999999
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 136
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 0.27205622
+        value: 0.8876479
+        inSlope: -0.24092937
+        outSlope: -0.24092937
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 1
+        value: -0.0036101078
+        inSlope: -4.0230403
+        outSlope: -4.0230403
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.022413855
+        outWeight: 0.33333334
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    targetPercentMinMax: {x: 0.01, y: 1}
+    groundEnvelopeLerpSpeed: 30
+    airEnvelopeLerpSpeed: 10
+    sandDistancePenaltyPerSecond: 0.001
+    maxHeightMinMax: {x: 15, y: 80}
+    heightFadeStartPercent: 0.696
     minimumAirSpeed: 300
-    glideDistanceCriteria: 0
     airdropAccumulationSpeed: 2
     EnableDebug: 1
-    d_SlingShot: 10.8
-    d_Glider: 12.6
-    d_board: 11.8
+    d_SlingShot: 25.6
+    d_Glider: 26.1
+    d_board: 25.3
   velocityUsageSettings:
     maxSlopeAngle: 45
     downhillBoostPercent: 0.1
@@ -194,7 +237,6 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
     stallThreshold: 0.15
-    stallDropForce: 0
     stallDriveMultiplier: 0.2
     pitchDeadzone: 0.2
     pitchAngleFadeRange: 0.3
@@ -1341,7 +1383,7 @@ MonoBehaviour:
     speedParticleMinSpeedThreshold: 100
     speedParticleMaxSpeedThreshold: 400
     speedParticleMinRate: 0
-    speedParticleMaxRate: 100
+    speedParticleMaxRate: 200
     launchOnboardLoadingScreenHideDelay: 2
     surfaceContactAudioFadeSpeed: 10
     sandHapticPlayInterval: 0.15

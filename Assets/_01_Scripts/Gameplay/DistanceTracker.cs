@@ -37,6 +37,7 @@ namespace _01_Scripts.Gameplay
         public float BestSliderProgress { get; private set; }
         public int CurrentPercent { get; private set; }
         public int BestPercent { get; private set; }
+        public float SliderProgress => _sliderProgress;
 
         public static DistanceTracker Instance { get; private set; }
         

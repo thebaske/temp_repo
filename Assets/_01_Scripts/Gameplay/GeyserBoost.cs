@@ -45,6 +45,8 @@ namespace _01_Scripts.Gameplay
             Vector3 upwardFOrce = Vector3.up * forceUpward;
             Projectile.Instance.LastBoostSource = BoostSourceType.Geyser;
             Projectile.Instance.ApplyOutsideTimedForce((forwardForce + upwardFOrce), duration, ForceMode.Acceleration, true);
+            Vector2 gain = pControler.GetGeyserBoostGain();
+            Projectile.Instance.ApplyBoostGain(gain.x, gain.y);
         }
 
         private void OnTriggerExit(Collider other)

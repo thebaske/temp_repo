@@ -102,8 +102,10 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private VelocityHeightPredictor velocityHeightPredictor;
         private float _currentSteeringAngle;
         private float launchTimeStamp = 0f;
+        private float _launchYPosition;
         public float GetLaunchTimestamp => launchTimeStamp;
         public float GetLaunchForceMagnitude => _launchForceMagnitude;
+        public float LaunchYPosition => _launchYPosition;
 
         // Events
         public Action OnCrashed;
@@ -510,7 +512,7 @@ namespace _01_Scripts.Gameplay
             // =========================================================
             AirborneHandler(grounded, timeUplift);
 
-            // Clamp velocity — during boost allow capacity + boost percentage overhead
+            // Clamp velocity — capacity is already envelope-driven by VelocityHeightPredictor
             if (IsBoosting)
             {
                 float boostCap = velocityHeightPredictor.VelocityCapacity();
@@ -542,6 +544,15 @@ namespace _01_Scripts.Gameplay
             }
         }
 
+        private float GetEnvelopeDropMultiplier()
+        {
+            if (DistanceTracker.Instance == null) return 1f;
+            float env = projectileController.GetDistanceEnvelopeMultiplier(DistanceTracker.Instance.SliderProgress);
+            if (env < 0.3f)
+                return Mathf.Lerp(3f, 1f, env / 0.3f);
+            return 1f;
+        }
+
         private float airborneCounter = 0f;
         private float airborneAccumulated = 0;
         private void AirborneHandler(bool grounded, float timeUplift)
@@ -554,7 +565,8 @@ namespace _01_Scripts.Gameplay
                 straightFlightDuration = timeUplift;
                 //float airDropForce = projectileController.GetAirDropForceMax();
                 airborneAccumulated += airborneCounter * projectileController.GetAirDropAccumulationSpeed();
-                _rb.AddForce(Vector3.down * airborneAccumulated, ForceMode.Acceleration);
+                float abEnvDropMult = GetEnvelopeDropMultiplier();
+                _rb.AddForce(Vector3.down * (airborneAccumulated * abEnvDropMult), ForceMode.Acceleration);
                 airborneCounter += Time.deltaTime;
                 return;
             }
@@ -645,7 +657,8 @@ namespace _01_Scripts.Gameplay
             TrackValue.TrackDynamic($"Final applied force down", finalAppliedDrop.ToString());
             // 4. APPLY & TICK
             //Debug.LogWarning($"Final drop: AD: {finalAppliedDrop} | {straightFlightDuration} | {maxPotentialDrop} | {currentUpliftTime} | {dropIntensity}");
-            _rb.AddForce(Vector3.down * finalAppliedDrop, ForceMode.Acceleration);
+            float envDropMult = GetEnvelopeDropMultiplier();
+            _rb.AddForce(Vector3.down * (finalAppliedDrop * envDropMult), ForceMode.Acceleration);
             straightFlightDuration -= Time.deltaTime;
             if (straightFlightDuration < 0)
             {
@@ -704,6 +717,7 @@ namespace _01_Scripts.Gameplay
             SetToKinematic(false);
             launchForce = force;
             _launchForceMagnitude = force.magnitude; // Store magnitude for constant drive force
+            _launchYPosition = transform.position.y;
             _rb.AddForce(force, ForceMode.Impulse);
             _rb.velocity = force;
             _controlTaken = false;
@@ -716,6 +730,14 @@ namespace _01_Scripts.Gameplay
         {
             _rb.AddForce(force, forceMode);
         }
+
+        public void ApplyBoostGain(float speedRecoveryPercent, float distanceGainPercent)
+        {
+            velocityHeightPredictor.ApplyBoostRecovery(speedRecoveryPercent);
+            projectileController.AddBoostDistanceGain(distanceGainPercent);
+        }
+
+        public Vector2 GetBoosterUpgradeGain() => projectileController.GetBoosterUpgradeGain();
 
         public void ApplyOutsideTimedForce(Vector3 force, float duration, ForceMode forceMode = ForceMode.Acceleration,
             bool increaseCapacity = false)

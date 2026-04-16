@@ -86,16 +86,9 @@ namespace _00_Scriptables.Gameplay.GameplaySettings.Editor
                 case "uplift_Launch_TimeMinMax":
                 case "uplift_Launch_ForceMinMax":
                 case "airDropMinMax":
-                case "airSpendBaseMinMax":
+                case "maxHeightMinMax":
                     debugLevel = settings.d_Glider;
                     tag = "Glider";
-                    break;
-                case "velocitySpendBaseMinMax":
-                case "waterSpendBaseMinMax":
-                case "sandSpendBaseMinMax":
-                case "uphillSpendBaseMinMax":
-                    debugLevel = settings.d_board;
-                    tag = "Board";
                     break;
                 default:
                     return;
