@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using _01_Scripts.Managers;
+using BasicCore.BasicTools.SoundDropDown;
 using BasicTools;
 using BasicTools.InjectorMaster;
 using Cinemachine;
@@ -46,7 +47,7 @@ namespace _01_Scripts.Gameplay
         private bool _isProjectileLaunched;
         private InputManager _inputManager;
         private GameManager _gameManager;
-        
+        [SerializeField] private SoundLooperBase looperBase;
         private Coroutine _hapticCoroutine;
 
         private void Awake()
@@ -125,7 +126,11 @@ namespace _01_Scripts.Gameplay
         private void Update()
         {
             if (_isDragging)
+            {
                 DragProjectileXZ();
+                looperBase.AddClipScrub(PullCapacity);
+            }
+                
         }
 
         private void OnInputTap(Vector2 screenPosition)
