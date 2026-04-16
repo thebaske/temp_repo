@@ -1,11 +1,13 @@
 ﻿#if UNITY_EDITOR
 
+using System.Diagnostics;
 using UnityEditor;
 using UnityEngine;
 using UnityToolbarExtender;
 using System.IO;
 using _01_Scripts.GameDataSystemScripts;
 using UnityEditor.SceneManagement;
+using Debug = UnityEngine.Debug;
 
 internal static class ToolbarStyles
 {
@@ -84,6 +86,7 @@ public class LevelToolbar
         PlayLevel();
         DeletePrefs();
         StepOnHold();
+        Changelog();
     }
 
     private static void PlayLevel()
@@ -139,7 +142,7 @@ public class LevelToolbar
         
         if (Event.current.type == EventType.Repaint)
         {
-            ToolbarStyles.ButtonStyle.Draw(buttonRect, new GUIContent("Step", "Step on hold"), false, false, false, false);
+            ToolbarStyles.ButtonStyle.Draw(buttonRect, new GUIContent("Step", "When game is paused hold or press to step a frame"), false, false, false, false);
         }
 
         if (Event.current.type == EventType.MouseDown && buttonRect.Contains(Event.current.mousePosition))
@@ -153,6 +156,26 @@ public class LevelToolbar
         if (Event.current.type == EventType.MouseUp)
         {
             isStepping = false;
+        }
+    }
+
+    private static void Changelog()
+    {
+        if (GUILayout.Button(new GUIContent("Changelog", "Open Changelog"), ToolbarStyles.ButtonStyle))
+        {
+            string path = Path.Combine(Application.dataPath, "changelog.txt");
+
+            if (!File.Exists(path))
+            {
+                UnityEngine.Debug.LogError("File not found: " + path);
+                return;
+            }
+
+            Process.Start(new ProcessStartInfo
+            {
+                FileName = path,
+                UseShellExecute = true
+            });
         }
     }
 
