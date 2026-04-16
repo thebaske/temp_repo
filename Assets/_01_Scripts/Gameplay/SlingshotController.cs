@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using _01_Scripts.Managers;
+using BasicCore.BasicTools.SoundDropDown;
 using BasicTools;
 using BasicTools.InjectorMaster;
 using Cinemachine;
@@ -35,7 +36,8 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private Vector2 cameraMinMaxFOV;
         [SerializeField] private CinemachineVirtualCamera virtualCamFOV;
         [SerializeField] private float hapticPlayIntervals;
-        
+
+        [SerializeField] private SoundLooperBase looperBase;
         // ---- Private ----
         private Projectile _projectile;
         private Transform _projectileTrans;
@@ -125,7 +127,11 @@ namespace _01_Scripts.Gameplay
         private void Update()
         {
             if (_isDragging)
+            {
                 DragProjectileXZ();
+                looperBase.AddClipScrub(pullCapacity);
+            }
+                
         }
 
         private void OnInputTap(Vector2 screenPosition)
