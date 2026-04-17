@@ -48,11 +48,11 @@ namespace _01_Scripts.Gameplay
         {
             float velocityRemapped = BTools.RemapValues(minMaxYeetVelocity.x, minMaxYeetVelocity.y, mimMaxYeetForce.x,
                 mimMaxYeetForce.y, Mathf.Clamp(crashVelocity.magnitude, 0f, minMaxYeetVelocity.y));
-            Vector3 explosionPosition = transform.position + ((Vector3.back + Vector3.down) * 5);
-            _rb.AddExplosionForce(velocityRemapped, explosionPosition, 15);
+            Vector3 explosionPosition = transform.position + ((Vector3.down) * 10);
+            _rb.AddExplosionForce(velocityRemapped, explosionPosition, 150);
             Vector3 randomVector = Random.insideUnitSphere;
             Vector3 torqueVector = Random.Range(minMaxYeetTorque.x, minMaxYeetTorque.y) * randomVector;
-            _rb.AddTorque(torqueVector, ForceMode.Force);
+            _rb.AddTorque(torqueVector, ForceMode.VelocityChange);
         }
 
         [Button("YeetTest")]
