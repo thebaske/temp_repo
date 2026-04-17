@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class AnimatorScrubber : MonoBehaviour
 {
+    const float BlendEpsilon = 0.001f;
+
     [SerializeField] Animator animator;
     [SerializeField] string targetClipName;
     [SerializeField, Range(0f, 1f)] float deadzone = 0.3f;
@@ -22,12 +24,19 @@ public class AnimatorScrubber : MonoBehaviour
     float oscPhase;
     int targetStateHash;
     bool targetStateHashResolved;
+    bool isOverriding;
 
     void Update()
     {
         joyValue_X_Debug = OnScreenFloatingJoystick.JoystickValue.x;
 
         if (animator == null) return;
+
+        if (!targetStateHashResolved && !string.IsNullOrEmpty(targetClipName))
+        {
+            targetStateHash = Animator.StringToHash(targetClipName);
+            targetStateHashResolved = true;
+        }
 
         AnimatorClipInfo[] info = animator.GetCurrentAnimatorClipInfo(targetLayer);
         bool targetClipActive = false;
@@ -37,32 +46,34 @@ public class AnimatorScrubber : MonoBehaviour
             if (clip == null) continue;
             if (clip.isLooping) stateName = clip.name;
             if (clip.isLooping && !string.IsNullOrEmpty(targetClipName) && clip.name == targetClipName)
-            {
                 targetClipActive = true;
-            }
         }
 
-        if (!targetClipActive)
+        var stateInfo = animator.GetCurrentAnimatorStateInfo(targetLayer);
+        bool inTransition = animator.IsInTransition(targetLayer);
+        bool inTargetState = targetStateHashResolved && stateInfo.shortNameHash == targetStateHash;
+        bool canControl = targetClipActive && inTargetState && !inTransition;
+
+        if (!canControl)
         {
-            blend = Mathf.MoveTowards(blend, 0f, blendLerpSpeed * Time.deltaTime);
-            animator.speed = 1f;
+            ReleaseControl();
             return;
-        }
-
-        if (!targetStateHashResolved)
-        {
-            targetStateHash = Animator.StringToHash(targetClipName);
-            targetStateHashResolved = true;
         }
 
         float jx = OnScreenFloatingJoystick.JoystickValue.x;
         float absJx = Mathf.Abs(jx);
-
         float targetBlend = Mathf.InverseLerp(deadzone, 1f, absJx);
         blend = Mathf.MoveTowards(blend, targetBlend, blendLerpSpeed * Time.deltaTime);
 
         float desiredSide = jx == 0f ? sideSign : Mathf.Sign(jx);
         sideSign = Mathf.MoveTowards(sideSign, desiredSide, blendLerpSpeed * Time.deltaTime);
+
+        if (blend < BlendEpsilon)
+        {
+            ReleaseControl();
+            currentNormTime = Mathf.Repeat(stateInfo.normalizedTime, 1f);
+            return;
+        }
 
         float normalTime = Mathf.Repeat(currentNormTime + normalPlaybackSpeed * Time.deltaTime, 1f);
 
@@ -73,7 +84,18 @@ public class AnimatorScrubber : MonoBehaviour
 
         currentNormTime = Mathf.Lerp(normalTime, sliceTime, blend);
 
-        animator.speed = Mathf.Lerp(1f, 0f, blend);
+        animator.speed = 0f;
         animator.Play(targetStateHash, targetLayer, currentNormTime);
+        isOverriding = true;
+    }
+
+    void ReleaseControl()
+    {
+        blend = Mathf.MoveTowards(blend, 0f, blendLerpSpeed * Time.deltaTime);
+        if (isOverriding)
+        {
+            animator.speed = 1f;
+            isOverriding = false;
+        }
     }
 }
