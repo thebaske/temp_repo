@@ -1,3 +1,5 @@
+using System;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace _00_Scriptables.Gameplay.GameplaySettings
@@ -5,6 +7,9 @@ namespace _00_Scriptables.Gameplay.GameplaySettings
     [System.Serializable]
     public class VelocityUsageSettings
     {
+        [HideInInspector, NonSerialized]
+        public VelocityMechanicType ActiveMechanic = VelocityMechanicType.DistanceEnvelope;
+
         [Header("Slope Settings")]
         [Tooltip("Maximum slope angle for velocity bonus/penalty")]
         public float maxSlopeAngle = 45f;
@@ -60,11 +65,13 @@ namespace _00_Scriptables.Gameplay.GameplaySettings
         [Range(0.05f, 0.8f)]
         public float pitchAngleFadeRange = 0.3f;
 
+        [ShowIf("@ActiveMechanic == VelocityMechanicType.VelocitySpend")]
         [Header("Velocity Preservation (VelocitySpend mechanic only)")]
         [Tooltip(
             "Curve defining how velocity preservation changes based on current speed.\nX: Velocity ratio (0-1, where 1 = initial launch speed)\nY: Preservation coefficient (1 = normal spend, 0 = max spend)")]
         public AnimationCurve velocityPreservationCurve;
 
+        [ShowIf("@ActiveMechanic == VelocityMechanicType.VelocitySpend")]
         [Tooltip("How fast the fragility multiplier lerps toward the curve target after landing. Higher = faster ramp-up.")]
         public float fragilityLerpSpeed = 2f;
 

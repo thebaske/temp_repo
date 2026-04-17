@@ -547,7 +547,9 @@ namespace _01_Scripts.Gameplay
         private float GetEnvelopeDropMultiplier()
         {
             if (DistanceTracker.Instance == null) return 1f;
-            float env = projectileController.GetDistanceEnvelopeMultiplier(DistanceTracker.Instance.SliderProgress);
+            float launchPower = projectileController.GetLaunchPower();
+            float pullRatio = _launchForceMagnitude / Mathf.Max(0.001f, launchPower);
+            float env = projectileController.GetDistanceEnvelopeMultiplier(DistanceTracker.Instance.SliderProgress, pullRatio);
             if (env < 0.3f)
                 return Mathf.Lerp(3f, 1f, env / 0.3f);
             return 1f;

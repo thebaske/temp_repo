@@ -59,6 +59,8 @@ namespace _00_Scriptables.Gameplay.GameplaySettings
 #if UNITY_EDITOR
         private void OnValidate()
         {
+            projectileSettings.ActiveMechanic = activeVelocityMechanic;
+            velocityUsageSettings.ActiveMechanic = activeVelocityMechanic;
             slingshotUpgradeSettings.ReactToOnValidate();
             gliderUpgradeSettings.ReactToOnValidate();
             boardUpgradeSettings.ReactToOnValidate();

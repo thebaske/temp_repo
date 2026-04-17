@@ -1,3 +1,4 @@
+using System;
 using BasicCore.Helpers.TrackValue;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -12,6 +13,9 @@ namespace _00_Scriptables.Gameplay.GameplaySettings
     [System.Serializable]
     public class ProjectileSettings
     {
+        [HideInInspector, NonSerialized]
+        public VelocityMechanicType ActiveMechanic = VelocityMechanicType.DistanceEnvelope;
+
         [SerializeField] public AnimationCurve upgradesDistributionAccrosslevels;
         [SerializeField] public AnimationCurve glideToSpeedDistribution;
         [SerializeField] public AnimationCurve deathSlowdown;
@@ -40,21 +44,31 @@ namespace _00_Scriptables.Gameplay.GameplaySettings
         [SerializeField] public Vector2 speedPadBoostGain;
         [SerializeField] public Vector2 boosterUpgradeGain;
 
+        [ShowIf("@ActiveMechanic == VelocityMechanicType.VelocitySpend")]
         [Header("Velocity Spend Rates (VelocitySpend mechanic only)")]
         [SerializeField] public Vector2 velocitySpendBaseMinMax;
+        [ShowIf("@ActiveMechanic == VelocityMechanicType.VelocitySpend")]
         [SerializeField] public Vector2 waterSpendBaseMinMax;
+        [ShowIf("@ActiveMechanic == VelocityMechanicType.VelocitySpend")]
         [SerializeField] public Vector2 sandSpendBaseMinMax;
+        [ShowIf("@ActiveMechanic == VelocityMechanicType.VelocitySpend")]
         [SerializeField] public Vector2 uphillSpendBaseMinMax;
+        [ShowIf("@ActiveMechanic == VelocityMechanicType.VelocitySpend")]
         [SerializeField] public Vector2 airSpendBaseMinMax;
 
         [Header("Boosting current speed by this percentate ( 0 = 0%, 1 = 100%) of the current speed")]
         [SerializeField] [Range(0, 1)] public float velocityCapacityAdd;
 
+        [ShowIf("@ActiveMechanic == VelocityMechanicType.DistanceEnvelope")]
         [Header("Distance Envelope")]
         [SerializeField] public AnimationCurve distanceDropCurve;
+        [ShowIf("@ActiveMechanic == VelocityMechanicType.DistanceEnvelope")]
         [SerializeField] public Vector2 targetPercentMinMax = new Vector2(0.15f, 1.0f);
+        [ShowIf("@ActiveMechanic == VelocityMechanicType.DistanceEnvelope")]
         [SerializeField] public float groundEnvelopeLerpSpeed = 30f;
+        [ShowIf("@ActiveMechanic == VelocityMechanicType.DistanceEnvelope")]
         [SerializeField] public float airEnvelopeLerpSpeed = 10f;
+        [ShowIf("@ActiveMechanic == VelocityMechanicType.DistanceEnvelope")]
         [Tooltip("Distance % lost per second while on sand (0.001 = 0.1%/s)")]
         [SerializeField] public float sandDistancePenaltyPerSecond = 0.001f;
 

@@ -140,7 +140,7 @@ namespace GameSystems.SlingShot
             return gameSettings.projectileSettings.minimumAirSpeed;
         }
 
-        public float GetDistanceEnvelopeMultiplier(float distanceProgress)
+        public float GetDistanceEnvelopeMultiplier(float distanceProgress, float pullRatio)
         {
             float slingshotLevel = slingShotUpgrade.GetTotalLevels();
             float boardLevel = boardUpgrade.GetTotalLevels();
@@ -163,7 +163,7 @@ namespace GameSystems.SlingShot
                 gameSettings.projectileSettings.targetPercentMinMax.x,
                 gameSettings.projectileSettings.targetPercentMinMax.y,
                 curveEval);
-            targetPercent = Mathf.Clamp01(targetPercent + _bonusDistancePercent);
+            targetPercent = Mathf.Clamp01(targetPercent + _bonusDistancePercent) * pullRatio;
 
             float proximityToLimit = Mathf.Clamp01(distanceProgress / Mathf.Max(0.001f, targetPercent));
             return gameSettings.projectileSettings.distanceDropCurve.Evaluate(proximityToLimit);
