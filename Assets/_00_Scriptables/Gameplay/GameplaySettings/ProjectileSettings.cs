@@ -111,26 +111,40 @@ namespace _00_Scriptables.Gameplay.GameplaySettings
         }
 
         private float ComputeTargetPercent(float sling, float glider, float board)
-        {
-            if (upgradesDistributionAccrosslevels == null || distanceDropCurve == null) return 0f;
-            float avgRatio = Mathf.Clamp01(((sling + glider + board) / 3f) / 65f);
-            float curveEval = upgradesDistributionAccrosslevels.Evaluate(avgRatio);
-            return Mathf.Lerp(targetPercentMinMax.x, targetPercentMinMax.y, curveEval) * 100f;
-        }
+            => ComputeTargetPercent(upgradesDistributionAccrosslevels, targetPercentMinMax, sling, glider, board);
 
         private float ComputeEstimatedStop(float sling, float glider, float board)
+            => ComputeEstimatedStop(upgradesDistributionAccrosslevels, distanceDropCurve, targetPercentMinMax, sling, glider, board);
+
+        public static float ComputeTargetPercent(
+            AnimationCurve upgradesDist,
+            Vector2 targetPctMinMax,
+            float sling,
+            float glider,
+            float board,
+            float maxPerTrack = 65f)
         {
-            if (upgradesDistributionAccrosslevels == null || distanceDropCurve == null) return 0f;
-            float targetPct = ComputeTargetPercent(sling, glider, board) / 100f;
+            if (upgradesDist == null) return 0f;
+            float avgRatio = Mathf.Clamp01(((sling + glider + board) / 3f) / maxPerTrack);
+            float curveEval = upgradesDist.Evaluate(avgRatio);
+            return Mathf.Lerp(targetPctMinMax.x, targetPctMinMax.y, curveEval) * 100f;
+        }
+
+        public static float ComputeEstimatedStop(
+            AnimationCurve upgradesDist,
+            AnimationCurve distanceDrop,
+            Vector2 targetPctMinMax,
+            float sling,
+            float glider,
+            float board,
+            float maxPerTrack = 65f)
+        {
+            if (upgradesDist == null || distanceDrop == null) return 0f;
+            float targetPct = ComputeTargetPercent(upgradesDist, targetPctMinMax, sling, glider, board, maxPerTrack) / 100f;
             if (targetPct < 0.001f) return 0f;
 
-            // Walk the curve and find where envelope drops below effective threshold.
-            // At each distance step, envelope reduces velocity. Normal spending also drains.
-            // Simulate: start with normalized speed 1.0, each step loses speed from both
-            // the envelope ceiling AND a base spend drain proportional to upgrade level.
-            float avgRatio = Mathf.Clamp01(((sling + glider + board) / 3f) / 65f);
-            float curveEval = upgradesDistributionAccrosslevels.Evaluate(avgRatio);
-            // Lower upgrades = higher spend rate (13 at lvl0, 8 at max) → normalized ~0.15 to ~0.05 drain per step
+            float avgRatio = Mathf.Clamp01(((sling + glider + board) / 3f) / maxPerTrack);
+            float curveEval = upgradesDist.Evaluate(avgRatio);
             float normalizedSpendRate = Mathf.Lerp(0.15f, 0.04f, curveEval);
 
             float speed = 1f;
@@ -139,11 +153,9 @@ namespace _00_Scriptables.Gameplay.GameplaySettings
             {
                 float distanceProgress = (i / (float)steps) * targetPct;
                 float proximity = Mathf.Clamp01(distanceProgress / targetPct);
-                float envelope = distanceDropCurve.Evaluate(proximity);
+                float envelope = distanceDrop.Evaluate(proximity);
 
-                // Envelope caps the speed
                 if (speed > envelope) speed = envelope;
-                // Normal spending drains on top
                 speed -= normalizedSpendRate / steps;
 
                 if (speed <= 0.05f)
