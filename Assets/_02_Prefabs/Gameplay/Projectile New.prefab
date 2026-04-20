@@ -12322,6 +12322,7 @@ GameObject:
   - component: {fileID: 5146594463443639956}
   - component: {fileID: 5781250623855744302}
   - component: {fileID: 9031736673955764018}
+  - component: {fileID: 3221676125121009568}
   m_Layer: 7
   m_Name: Projectile New
   m_TagString: Water
@@ -12646,6 +12647,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   rb: {fileID: 3912277950723579399}
+--- !u!114 &3221676125121009568
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7207151983021030093}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fff4e6b05f82584d9cc88faeeeaca1f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animator: {fileID: 4934385638104323787}
+  targetClipName: character_sliding
+  deadzone: 0.5
+  leftRange: {x: 0.4, y: 0.4}
+  rightRange: {x: 0, y: 0}
+  normalPlaybackSpeed: 1
+  oscillationSpeed: 1.5
+  blendLerpSpeed: 4
+  targetLayer: 0
+  stateName: character_sliding
+  joyValue_X_Debug: 0
 --- !u!1 &7623152418532019428
 GameObject:
   m_ObjectHideFlags: 0
