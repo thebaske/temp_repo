@@ -1,10 +1,13 @@
+using _01_Scripts.Gameplay;
 using GameSystems.OnScreenJoystick;
+using GameSystems.SlingShot;
 using UnityEngine;
 
 public class AnimatorScrubber : MonoBehaviour
 {
     const float BlendEpsilon = 0.001f;
 
+    [SerializeField] private VelocityHeightPredictor playerState;
     [SerializeField] Animator animator;
     [SerializeField] string targetClipName;
     [SerializeField, Range(0f, 1f)] float deadzone = 0.3f;
@@ -52,7 +55,7 @@ public class AnimatorScrubber : MonoBehaviour
         var stateInfo = animator.GetCurrentAnimatorStateInfo(targetLayer);
         bool inTransition = animator.IsInTransition(targetLayer);
         bool inTargetState = targetStateHashResolved && stateInfo.shortNameHash == targetStateHash;
-        bool canControl = targetClipActive && inTargetState && !inTransition;
+        bool canControl = targetClipActive && inTargetState && !inTransition && playerState.LastState != SurfaceTypes.Air;
 
         if (!canControl)
         {
@@ -84,7 +87,7 @@ public class AnimatorScrubber : MonoBehaviour
 
         currentNormTime = Mathf.Lerp(normalTime, sliceTime, blend);
 
-        animator.speed = 0f;
+        //animator.speed = 0f;
         animator.Play(targetStateHash, targetLayer, currentNormTime);
         isOverriding = true;
     }
@@ -92,6 +95,7 @@ public class AnimatorScrubber : MonoBehaviour
     void ReleaseControl()
     {
         blend = Mathf.MoveTowards(blend, 0f, blendLerpSpeed * Time.deltaTime);
+        blend = 0;
         if (isOverriding)
         {
             animator.speed = 1f;
