@@ -122,6 +122,17 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!114 &5371977 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5146594463443639956, guid: 880ea1418decdd74eafada64144ec690, type: 3}
+  m_PrefabInstance: {fileID: 8673490106760627525}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fb69ef3cff50dc45ba4fe7bb60430c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &132157725
 GameObject:
   m_ObjectHideFlags: 0
@@ -565,6 +576,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6f0b0cb8dc6277140a702989ce67f53c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!4 &906529186 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8468171739356865228, guid: 880ea1418decdd74eafada64144ec690, type: 3}
+  m_PrefabInstance: {fileID: 8673490106760627525}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &906529187 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6859673967929686320, guid: 880ea1418decdd74eafada64144ec690, type: 3}
+  m_PrefabInstance: {fileID: 8673490106760627525}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &925183067
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -582,6 +603,10 @@ PrefabInstance:
       value: 250000
       objectReference: {fileID: 0}
     - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
+      propertyPath: playrState
+      value: 
+      objectReference: {fileID: 5371977}
+    - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: boardUpgrade
       value: 
       objectReference: {fileID: 2350088485860619329}
@@ -593,6 +618,18 @@ PrefabInstance:
       propertyPath: slingShotUpgrade
       value: 
       objectReference: {fileID: 2081938432}
+    - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
+      propertyPath: boardGlider.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
+      propertyPath: boardGlider.Array.data[0]
+      value: 
+      objectReference: {fileID: 906529186}
+    - target: {fileID: 2908214153443202379, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
+      propertyPath: boardGlider.Array.data[1]
+      value: 
+      objectReference: {fileID: 906529187}
     - target: {fileID: 8372989083917134451, guid: a56a579ed1fa9d343889c19a73c19233, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

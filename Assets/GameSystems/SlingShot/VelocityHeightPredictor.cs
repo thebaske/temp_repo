@@ -42,7 +42,7 @@ namespace GameSystems.SlingShot
         public float CurrentPitchAngle => currentPitchAngle;
         public bool IsStalling => isStalling;
         public float StallDriveMultiplier => gameplaySettings.velocityUsageSettings.stallDriveMultiplier;
-
+        public SurfaceTypes LastState => lastSurface;
         [SerializeField] private float currentspentamount;
         private void Awake()
         {
