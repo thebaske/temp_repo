@@ -38,6 +38,13 @@ namespace _01_Scripts.Gameplay
         [SerializeField]
         private bool useLateralSteering = false;
 
+        [Header("Forward Floor (anti vertical-lock)")]
+        [Tooltip("Maximum angle from horizontal the velocity may drop to. Prevents degenerate LookRotation when falling vertically with low envelope.")]
+        [SerializeField, Range(45f, 89f)] private float maxDropAngleDeg = 78f;
+        [Tooltip("Below this horizontal speed, the last-valid horizontal direction is used instead of current XZ.")]
+        [SerializeField] private float minHorizontalForAngleClamp = 0.2f;
+        private Vector3 _lastValidHorizontalDir = Vector3.forward;
+
         [SerializeField] private float turnStrength; // NOTE: The script below uses hardcoded 30f as per your request.
 
         [SerializeField] private float tiltAmount;
@@ -542,6 +549,38 @@ namespace _01_Scripts.Gameplay
                     Crash();
                 }
             }
+
+            EnforceMinForwardComponent();
+        }
+
+        private void EnforceMinForwardComponent()
+        {
+            if (HasCrashed || _isInFinishLineState || _rb.isKinematic) return;
+            if (IsBoosting || deathSlowdownStarted) return;
+
+            Vector3 v = _rb.velocity;
+            float mag = v.magnitude;
+            if (mag < 0.1f) return;
+
+            Vector2 flat = new Vector2(v.x, v.z);
+            float flatMag = flat.magnitude;
+
+            if (flatMag > minHorizontalForAngleClamp)
+                _lastValidHorizontalDir = new Vector3(flat.x / flatMag, 0f, flat.y / flatMag);
+
+            float dropAngle = Mathf.Atan2(Mathf.Abs(v.y), flatMag) * Mathf.Rad2Deg;
+            if (dropAngle <= maxDropAngleDeg) return;
+
+            float rad = maxDropAngleDeg * Mathf.Deg2Rad;
+            float newFlatMag = mag * Mathf.Cos(rad);
+            float signY = v.y >= 0f ? 1f : -1f;
+            float newVertMag = mag * Mathf.Sin(rad) * signY;
+
+            Vector3 dir = flatMag > 0.01f
+                ? new Vector3(flat.x / flatMag, 0f, flat.y / flatMag)
+                : _lastValidHorizontalDir;
+
+            _rb.velocity = new Vector3(dir.x * newFlatMag, newVertMag, dir.z * newFlatMag);
         }
 
         private float GetEnvelopeDropMultiplier()
