@@ -4,7 +4,6 @@ using System.Linq;
 using _01_Scripts.Managers;
 using BasicTools.InjectorMaster;
 using GameSystems.SlingShot;
-using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Events;
 using Random = UnityEngine.Random;
@@ -13,26 +12,31 @@ namespace _01_Scripts.Gameplay
 {
     public class UpgradeModel : MonoBehaviour
     {
+        // ---- Settings ----
         [SerializeField] private UpgradeTypes upgradeTypeToReactTo;
         [SerializeField] private GameObject modelHolder;
         public int unlockTier;
         [SerializeField] private bool useIfTierIsGreaterToo;
+        [SerializeField] private UpgradeShowcaseSettings upgradeShowcaseSettings;
         
+        // ---- Private ----
         private List<Rigidbody> _rigidBodiesToActivate;
         private List<Collider> _collidersToActivate = new List<Collider>();
         private UpgradeProgress _upgradeToReactTo;
-        
         private List<UpgradeModel> _upgradeModelsToDisableOnActivation = new List<UpgradeModel>();
+        private ProjectileController _projectileController;
         
         public bool IsModelActive { get; private set; }
         
+        // ---- Events ----
         public Action OnModelActivated;
         public UnityEvent OnUpgradeToThisModelEvent;
-        private ProjectileController pController;
+        
         private void Start()
         {
             _upgradeToReactTo = UpgradesFetcher.Instance.FetchUpgrade(upgradeTypeToReactTo);
             _upgradeToReactTo.OnCameraShowcaseReached += OnCameraShowcaseReached;
+            _upgradeToReactTo.OnTierChanged += UpgradeToReactToOnOnTierChanged;
             
             _rigidBodiesToActivate = GetComponentsInChildren<Rigidbody>(true).ToList();
             
@@ -61,13 +65,21 @@ namespace _01_Scripts.Gameplay
             InjectorMaster.GetDependency<ProjectileController>(InjectPC);
         }
 
+        private void UpgradeToReactToOnOnTierChanged(UpgradeProgress arg1, int newTier)
+        {
+            if (newTier == unlockTier)
+                _upgradeToReactTo.DoUpgradeShowcase(upgradeShowcaseSettings);
+        }
+
         private void InjectPC(ProjectileController p)
         {
-            pController = p;
+            _projectileController = p;
         }
+        
         private void OnDisable()
         {
             _upgradeToReactTo.OnCameraShowcaseReached -= OnCameraShowcaseReached;
+            _upgradeToReactTo.OnTierChanged -= UpgradeToReactToOnOnTierChanged;
             Projectile.Instance.OnCrashed -= OnCrashed;
         }
 
@@ -112,7 +124,7 @@ namespace _01_Scripts.Gameplay
             result = null;
             return false;
         }
-        [Button("Crash")]
+        
         public void OnCrashed()
         {
             if (IsModelActive)
@@ -126,12 +138,12 @@ namespace _01_Scripts.Gameplay
                     if (_rigidBodiesToActivate[i].transform.localScale != Vector3.zero)
                         _rigidBodiesToActivate[i].isKinematic = false;
                     
-                    _rigidBodiesToActivate[i].AddExplosionForce(pController.ModelForce, parentPos + (Vector3.back + Vector3.down), 6);
+                    _rigidBodiesToActivate[i].AddExplosionForce(_projectileController.ModelForce, parentPos + (Vector3.back + Vector3.down), 6);
                     _rigidBodiesToActivate[i].AddTorque(Random.insideUnitSphere * Random.Range(150, 180));
                 }
-                pController.EnableBreakEffect();
-                // GameObject befect = Instantiate(pController.GetBreakEffect, parentPos, Quaternion.identity);
-                // befect.SetActive(true);
+                
+                _projectileController.EnableBreakEffect();
+
                 for (int i = 0; i < _collidersToActivate.Count; i++)
                 {
                     if (_collidersToActivate[i].transform.localScale != Vector3.zero)

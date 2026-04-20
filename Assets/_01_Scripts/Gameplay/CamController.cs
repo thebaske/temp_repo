@@ -9,15 +9,11 @@ namespace _01_Scripts.Gameplay
     {
         [Header("Cameras")]
         [SerializeField] private CinemachineVirtualCamera upgradesCam;
+        [SerializeField] private CinemachineVirtualCamera upgradeShowcaseCam;
         [SerializeField] private CinemachineVirtualCamera launchCam;
         [SerializeField] private CinemachineVirtualCamera flyCam;
         [SerializeField] private CinemachineVirtualCamera dieCam;
         [SerializeField] private CinemachineVirtualCamera finishLineCam;
-        [SerializeField] private CinemachineVirtualCamera boardUpgradeCam;
-        [SerializeField] private CinemachineVirtualCamera gliderUpgradeCam;
-        [SerializeField] private CinemachineVirtualCamera slingshotUpgradeCam;
-        [SerializeField] private CinemachineVirtualCamera boosterUpgradeCam;
-        [SerializeField] private CinemachineVirtualCamera multiplierUpgradeCam;
         
         [Header("Camera Follow")]
         [SerializeField] private Transform cameraFollowTarget;
@@ -146,29 +142,19 @@ namespace _01_Scripts.Gameplay
             ChangeToCamera(finishLineCam, onDone);
         }
 
-        public void UseBoardUpgradeCam(Action onDone = null)
+        public void UseUpgradeShowcaseCam(UpgradeShowcaseSettings upgradeShowcaseSettings, Action onDone = null)
         {
-            ChangeToCamera(boardUpgradeCam, onDone);
-        }
-        
-        public void UseGliderUpgradeCam(Action onDone = null)
-        {
-            ChangeToCamera(gliderUpgradeCam, onDone);
-        }
+            var framing = upgradeShowcaseCam.GetCinemachineComponent<CinemachineFramingTransposer>();
+            
+            if (framing != null)
+            {
+                framing.m_TrackedObjectOffset = upgradeShowcaseSettings.trackedObjectOffset;
+                framing.m_CameraDistance = upgradeShowcaseSettings.camDistance;
+            }
+            
+            upgradeShowcaseCam.transform.rotation = Quaternion.Euler(upgradeShowcaseSettings.camRot);
 
-        public void UseSlingshotUpgradeCam(Action onDone = null)
-        {
-            ChangeToCamera(slingshotUpgradeCam, onDone);
-        }
-        
-        public void UseBoosterUpgradeCam(Action onDone = null)
-        {
-            ChangeToCamera(boosterUpgradeCam, onDone);
-        }
-        
-        public void UseMultiplierUpgradeCam(Action onDone = null)
-        {
-            ChangeToCamera(multiplierUpgradeCam, onDone);
+            ChangeToCamera(upgradeShowcaseCam, onDone);
         }
 
         private void ChangeToCamera(CinemachineVirtualCamera cam, Action onDone)

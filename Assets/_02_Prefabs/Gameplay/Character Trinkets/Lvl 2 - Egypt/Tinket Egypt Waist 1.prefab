@@ -166,6 +166,10 @@ MonoBehaviour:
   modelHolder: {fileID: 4238436204976264323}
   unlockTier: 6
   useIfTierIsGreaterToo: 1
+  upgradeShowcaseSettings:
+    camRot: {x: 6.8, y: 220.088, z: 0}
+    trackedObjectOffset: {x: 0, y: 0, z: 0}
+    camDistance: 17.43
   OnUpgradeToThisModelEvent:
     m_PersistentCalls:
       m_Calls:
@@ -196,7 +200,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   particlePlayPoint: {fileID: 958320390697001458}
   particleConfig: {fileID: 11400000, guid: 84cf9d9c3131eb646b0a7301d1c5807c, type: 2}
-  customScale: {x: 1, y: 1, z: 1}
+  useCustomShapeScale: 0
+  customShapeScale: {x: 0, y: 0, z: 0}
 --- !u!1 &7960340836870351184
 GameObject:
   m_ObjectHideFlags: 0

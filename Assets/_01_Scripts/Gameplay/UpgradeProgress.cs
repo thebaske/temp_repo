@@ -1,7 +1,9 @@
 using System;
+using System.Collections;
 using _01_Scripts.Gameplay.Gameplay_Settings;
 using _01_Scripts.Interfaces;
 using _01_Scripts.Managers;
+using _01_Scripts.Ui;
 using BasicTools;
 using BasicTools.InjectorMaster;
 using UnityEngine;
@@ -126,6 +128,33 @@ namespace _01_Scripts.Gameplay
             }
         }
 
+        public virtual void DoUpgradeShowcase(UpgradeShowcaseSettings upgradeShowcaseSettings)
+        {
+            StartCoroutine(CamShowcase(upgradeShowcaseSettings));
+        }
+        
+        protected IEnumerator CamShowcase(UpgradeShowcaseSettings upgradeShowcaseSettings)
+        {
+            UpgradesCanvas.Instance.ClosePanel();
+            bool finished = false;
+            
+            CamController.Instance.UseUpgradeShowcaseCam(upgradeShowcaseSettings, () =>
+            {
+                finished = true;
+                OnCameraShowcaseReached?.Invoke();
+            });
+            
+            yield return new WaitUntil(() => finished);
+            
+            UpgradeTextCanvas.Instance.OpenPanel();
+            UpgradeTextCanvas.Instance.ShowText(GetUnlockTierText());
+            yield return new WaitForSeconds(UpgradeSettings.showcaseCamDuration);
+            CamController.Instance.UseUpgradeCam();
+            yield return new WaitForSeconds(UpgradeSettings.showcaseCamDoneDelay);
+            UpgradeTextCanvas.Instance.ClosePanel();
+            UpgradesCanvas.Instance.OpenPanel();
+        }
+
         // Child upgrades override these for their specific logic
         protected abstract void OnLevelChangedInternal();
         protected abstract void OnTierChangedInternal();
@@ -134,13 +163,6 @@ namespace _01_Scripts.Gameplay
         {
             int currentLevel = LevelLoaderManager.Instance.CurrentLevel;
             return UpgradeSettings.tierDataForLevels[currentLevel - 1].tierDatas[CurrentTier].unlockTierDisplayText;
-            
-            /*return LevelLoaderManager.Instance.CurrentLevel switch
-            {
-                1 => UpgradeSettings.tiers[CurrentTier].unlockTierText,
-                2 => UpgradeSettings.tiers[CurrentTier].unlockTierLvl2Text,
-                _ => UpgradeSettings.tiers[CurrentTier].unlockTierText
-            };*/
         }
         
         public int GetTotalLevels()
@@ -154,14 +176,12 @@ namespace _01_Scripts.Gameplay
         public int GetMaxLevel()
         {
             return UpgradeSettings.maxLevelsPerTier * UpgradeSettings.GetTiersCount();
-            //return UpgradeSettings.maxLevelsPerTier * UpgradeSettings.tiers.Length;
         }
         
         public Sprite GetIcon()
         {
             int currentLevel = LevelLoaderManager.Instance.CurrentLevel;
             return UpgradeSettings.tierDataForLevels[currentLevel - 1].tierDatas[CurrentTier].icon;
-            //return UpgradeSettings.tiers[CurrentTier].icon;
         }
 
         public virtual float GetValue()
