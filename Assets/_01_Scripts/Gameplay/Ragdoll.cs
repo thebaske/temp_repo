@@ -4,12 +4,14 @@ using _01_Scripts.Managers;
 using BasicTools;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using UnityEngine.Events;
 using Random = UnityEngine.Random;
 
 namespace _01_Scripts.Gameplay
 {
     public class Ragdoll : MonoBehaviour
     {
+        public UnityEvent OnYeetedEvent;
         [SerializeField] private LayerMask environmentLayer;
         [SerializeField] private LayerMask waterLayer;
         [SerializeField] private LayerMask groundLayer;
@@ -53,6 +55,7 @@ namespace _01_Scripts.Gameplay
             Vector3 randomVector = Random.insideUnitSphere;
             Vector3 torqueVector = Random.Range(minMaxYeetTorque.x, minMaxYeetTorque.y) * randomVector;
             _rb.AddTorque(torqueVector, ForceMode.VelocityChange);
+            OnYeetedEvent?.Invoke();
         }
 
         [Button("YeetTest")]
