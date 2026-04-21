@@ -12410,6 +12410,8 @@ MonoBehaviour:
   upVelocityChangeForBumpAnim: 15
   downVelocityAmountForBumpAnim: -15
   useLateralSteering: 1
+  maxDropAngleDeg: 78
+  minHorizontalForAngleClamp: 0.2
   turnStrength: 50
   tiltAmount: 10
   tiltSpeed: 5
@@ -12659,9 +12661,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3fff4e6b05f82584d9cc88faeeeaca1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  playerState: {fileID: 5146594463443639956}
   animator: {fileID: 4934385638104323787}
   targetClipName: character_sliding
-  deadzone: 0.5
+  deadzone: 0
   leftRange: {x: 0.4, y: 0.4}
   rightRange: {x: 0, y: 0}
   normalPlaybackSpeed: 1
@@ -12770,6 +12773,45 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b3ce6afd5ce237458476bba79dd93a3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  OnYeetedEvent:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 6661755960461941580}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1465750748916774470}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 563848332492821600}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   environmentLayer:
     serializedVersion: 2
     m_Bits: 512
@@ -13780,9 +13822,24 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6308757828471934003, guid: 231c7d19c143b5b4ba9bea69b6b547f0, type: 3}
   m_PrefabInstance: {fileID: 5893667039615183686}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &563848332492821600 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6204187738445365030, guid: 231c7d19c143b5b4ba9bea69b6b547f0, type: 3}
+  m_PrefabInstance: {fileID: 5893667039615183686}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1465750748916774470 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5016418963547135232, guid: 231c7d19c143b5b4ba9bea69b6b547f0, type: 3}
+  m_PrefabInstance: {fileID: 5893667039615183686}
+  m_PrefabAsset: {fileID: 0}
 --- !u!96 &5907338126802470305 stripped
 TrailRenderer:
   m_CorrespondingSourceObject: {fileID: 13957509985218279, guid: 231c7d19c143b5b4ba9bea69b6b547f0, type: 3}
+  m_PrefabInstance: {fileID: 5893667039615183686}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &6661755960461941580 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 989047209747820554, guid: 231c7d19c143b5b4ba9bea69b6b547f0, type: 3}
   m_PrefabInstance: {fileID: 5893667039615183686}
   m_PrefabAsset: {fileID: 0}
 --- !u!198 &7066670042184352420 stripped
