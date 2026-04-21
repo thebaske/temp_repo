@@ -8,11 +8,12 @@ namespace _01_Scripts.Gameplay
     public class Flag : MonoBehaviour, ISaveData
     {
         private Vector3 _lastSavedPos;
-
+        [SerializeField] private Animator animator;
         private void Awake()
         {
             LoadData();
         }
+        
         public void ResetData()
         {
             ES3.DeleteKey($"{transform.name}_lastSavedPos");
@@ -32,7 +33,8 @@ namespace _01_Scripts.Gameplay
             Vector3 flagPos = Projectile.Instance.GetRagdollRoot().position;
             transform.position = flagPos;
             _lastSavedPos = flagPos;
-            
+            animator.enabled = true;
+            animator.Play(0);
             SoundManager.Instance.PlayCoinsDropSfx();
         }
 
