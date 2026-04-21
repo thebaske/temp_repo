@@ -11581,6 +11581,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3733295463375386442, guid: 880ea1418decdd74eafada64144ec690, type: 3}
+      propertyPath: landingSplash
+      value: 
+      objectReference: {fileID: 8673490106760627530}
     - target: {fileID: 4923224097371705914, guid: 880ea1418decdd74eafada64144ec690, type: 3}
       propertyPath: projectileController
       value: 
@@ -11589,9 +11593,21 @@ PrefabInstance:
       propertyPath: projectileController
       value: 
       objectReference: {fileID: 925183068}
+    - target: {fileID: 7066670042184352420, guid: 880ea1418decdd74eafada64144ec690, type: 3}
+      propertyPath: looping
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7066670042184352420, guid: 880ea1418decdd74eafada64144ec690, type: 3}
+      propertyPath: playOnAwake
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7207151983021030093, guid: 880ea1418decdd74eafada64144ec690, type: 3}
       propertyPath: m_Name
       value: Projectile New
+      objectReference: {fileID: 0}
+    - target: {fileID: 7441349981310897603, guid: 880ea1418decdd74eafada64144ec690, type: 3}
+      propertyPath: looping
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -11622,6 +11638,11 @@ Transform:
 --- !u!54 &8673490106760627529 stripped
 Rigidbody:
   m_CorrespondingSourceObject: {fileID: 3912277950723579399, guid: 880ea1418decdd74eafada64144ec690, type: 3}
+  m_PrefabInstance: {fileID: 8673490106760627525}
+  m_PrefabAsset: {fileID: 0}
+--- !u!198 &8673490106760627530 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 7441349981310897603, guid: 880ea1418decdd74eafada64144ec690, type: 3}
   m_PrefabInstance: {fileID: 8673490106760627525}
   m_PrefabAsset: {fileID: 0}
 --- !u!23 &8695692871311284008

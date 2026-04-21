@@ -11,15 +11,17 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private ParticleSystem waterSurfaceParticleRight;
         [SerializeField] private TrailRenderer waterSurfaceTrail;
         [SerializeField] private ParticleSystem sandDustParticle;
-        
+        [SerializeField] private ParticleSystem landingSplash;
         private ParticleSystem.EmissionModule _emission1;
         private ParticleSystem.EmissionModule _emission2;
         private ParticleSystem.EmissionModule _sandDustEmission;
+        private ParticleSystem.EmissionModule _landingSplashEmission;
         
         private void Start()
         {
             _emission1 = waterSurfaceParticleLeft.emission;
             _emission2 = waterSurfaceParticleRight.emission;
+            _landingSplashEmission = landingSplash.emission;
             waterSurfaceParticleLeft.Play();
             waterSurfaceParticleRight.Play();
             _emission1.enabled = false;
@@ -68,6 +70,7 @@ namespace _01_Scripts.Gameplay
 
         private void HandleWaterEnter()
         {
+            landingSplash.Play();
             PlaySideWaterParticles(true);
         }
 
