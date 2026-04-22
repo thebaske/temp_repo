@@ -137,7 +137,7 @@ namespace _01_Scripts.Gameplay
             boardAnimator.SetBool(ShouldClose, isGliding);
             if (isGliding && (projectile.LastBoostSource == BoostSourceType.Booster || projectile.LastBoostSource == BoostSourceType.Geyser || projectile.LastBoostSource == BoostSourceType.JumpPad))
             {
-                characterAnimator.CrossFade("character_gliding", 0f, 0);
+                characterAnimator.CrossFade("character_gliding_loop", 0f, 0);
                 characterAnimator.SetBool(UseGliding, true);
             }
             else
