@@ -75,7 +75,7 @@ namespace _01_Scripts.Gameplay
             
             Projectile.Instance.OnCrashStopped += OnCrashStopped;
             
-            bestFlag.PositionFlagToLastSavedPos();
+            //bestFlag.PositionFlagToLastSavedPos();
         }
 
         private void OnDisable()
