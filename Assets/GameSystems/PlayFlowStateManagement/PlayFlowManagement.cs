@@ -31,7 +31,7 @@ namespace GameSystems
         [SerializeField] private PlayerState currentPlayerState;
 
         public PlayState CurrentPlayState => currentCurrentPlayState;
-
+        public PlayerState CurrentPlayerState => currentPlayerState;
         private void Awake()
         {
             InjectorMaster.CreateDependency(this);

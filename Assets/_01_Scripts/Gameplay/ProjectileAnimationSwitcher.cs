@@ -13,6 +13,7 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private Animator characterAnimator;
         [SerializeField] private Animator boardAnimator;
         [SerializeField] private SurfaceBasedAudioPlayer bounceSource;
+        [SerializeField] private Projectile projectile;
         private Animator _gliderAnimator;
         private Animator _boosterAnimator;
 
@@ -134,7 +135,16 @@ namespace _01_Scripts.Gameplay
                 _boosterAnimator.SetBool(ShouldClose, !isGliding);
 
             boardAnimator.SetBool(ShouldClose, isGliding);
-            characterAnimator.SetBool(UseGliding, isGliding);
+            if (isGliding && (projectile.LastBoostSource == BoostSourceType.Booster || projectile.LastBoostSource == BoostSourceType.Geyser || projectile.LastBoostSource == BoostSourceType.JumpPad))
+            {
+                characterAnimator.CrossFade("character_gliding", 0f, 0);
+                characterAnimator.SetBool(UseGliding, true);
+            }
+            else
+            {
+                characterAnimator.SetBool(UseGliding, isGliding);    
+            }
+            
         }
 
         public void SetGliderAnimator(Animator animator) => _gliderAnimator = animator;
