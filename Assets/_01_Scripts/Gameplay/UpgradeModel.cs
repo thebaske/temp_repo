@@ -31,6 +31,7 @@ namespace _01_Scripts.Gameplay
         // ---- Events ----
         public Action OnModelActivated;
         public UnityEvent OnUpgradeToThisModelEvent;
+        public UnityEvent OnCrashedActivated;
         
         private void Start()
         {
@@ -129,26 +130,21 @@ namespace _01_Scripts.Gameplay
         {
             if (IsModelActive)
             {
-                Vector3 parentPos = transform.position;
                 for (var i = 0; i < _rigidBodiesToActivate.Count; i++)
                 {
-                    parentPos = _rigidBodiesToActivate[i].transform.parent.position;
                     _rigidBodiesToActivate[i].transform.parent = null;
                     
                     if (_rigidBodiesToActivate[i].transform.localScale != Vector3.zero)
                         _rigidBodiesToActivate[i].isKinematic = false;
-                    
-                    _rigidBodiesToActivate[i].AddExplosionForce(_projectileController.ModelForce, parentPos + (Vector3.back + Vector3.down), 6);
-                    _rigidBodiesToActivate[i].AddTorque(Random.insideUnitSphere * Random.Range(150, 180));
                 }
                 
-                _projectileController.EnableBreakEffect();
-
                 for (int i = 0; i < _collidersToActivate.Count; i++)
                 {
                     if (_collidersToActivate[i].transform.localScale != Vector3.zero)
                         _collidersToActivate[i].enabled = true;
                 }
+                
+                OnCrashedActivated?.Invoke();
             }
         }
         
@@ -156,5 +152,7 @@ namespace _01_Scripts.Gameplay
         {
             _upgradeModelsToDisableOnActivation.Add(upgradeModel);
         }
+
+        public List<Rigidbody> GetRigidbodiesToActivate() => _rigidBodiesToActivate;
     }
 }

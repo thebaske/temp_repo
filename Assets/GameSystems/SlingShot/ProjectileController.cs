@@ -25,16 +25,9 @@ namespace GameSystems.SlingShot
         [SerializeField] private BoardUpgrade boardUpgrade;
         [SerializeField] private GliderUpgrade glider;
         [SerializeField] private GameplaySettings gameSettings;
-        [SerializeField] private GameObject boardBreakEffect;
-        public GameObject GetBreakEffect => boardBreakEffect;
-        public float ModelForce => modelForce;
 
         [SerializeField] private VelocityHeightPredictor playrState;
-        [SerializeField] private Transform[] boardGlider;
 
-        [SerializeField] private float modelForce;
-       
-      
         private void OnEnable()
         {
             InjectorMaster.GetDependency<FinishLine>(InjectFinishLine);
@@ -82,19 +75,7 @@ namespace GameSystems.SlingShot
         {
             return gameSettings.projectileSettings.speedPadForceDuration;
         }
-
-        public void EnableBreakEffect()
-        {
-            int index = 0;
-            if (playrState.LastState == SurfaceTypes.Air)
-            {
-                index = 1;
-            }
-
-            GameObject breakEffect = Instantiate(boardBreakEffect, boardGlider[index].position, Quaternion.identity);
-            breakEffect.SetActive(true);
-
-        }
+        
         public Vector2 GetJumpPadBoostGain() => gameSettings.projectileSettings.jumpPadBoostGain;
         public Vector2 GetGeyserBoostGain() => gameSettings.projectileSettings.geyserBoostGain;
         public Vector2 GetSpeedPadBoostGain() => gameSettings.projectileSettings.speedPadBoostGain;

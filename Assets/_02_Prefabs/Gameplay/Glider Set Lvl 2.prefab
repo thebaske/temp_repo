@@ -313,6 +313,7 @@ GameObject:
   - component: {fileID: 6232234378204438802}
   - component: {fileID: 4154910637727032277}
   - component: {fileID: 2825706292459002851}
+  - component: {fileID: 5791477261891043385}
   m_Layer: 6
   m_Name: Level_03
   m_TagString: Untagged
@@ -372,6 +373,22 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  OnCrashedActivated:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5791477261891043385}
+        m_TargetAssemblyTypeName: _01_Scripts.Gameplay.UpgradeModelCrashExplosion,
+          Assembly-CSharp
+        m_MethodName: Explode
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 4154910637727032277}
+          m_ObjectArgumentAssemblyTypeName: _01_Scripts.Gameplay.UpgradeModel, Assembly-CSharp
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &2825706292459002851
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -390,6 +407,26 @@ MonoBehaviour:
   maxVelocity: 0
   minAnimSpeed: 0
   maxAnimSpeed: 0
+--- !u!114 &5791477261891043385
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 221501811932687594}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d21da4bffea22ae4c81d02b4d1872627, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  explosionCenter: {fileID: 6232234378204438802}
+  explosionForce: 1000
+  explosionRadius: 6
+  explosionDirection: {x: 0, y: -1, z: -1}
+  torqueRandomMin: 150
+  torqueRandomMax: 180
+  spawnBrakeParticle: 1
+  brakeParticlePrefab: {fileID: 5385826091215716339, guid: ed533217826abe4419791a70ac2d5770, type: 3}
 --- !u!1 &311400196606345418
 GameObject:
   m_ObjectHideFlags: 0
@@ -401,6 +438,7 @@ GameObject:
   - component: {fileID: 8924358863209950608}
   - component: {fileID: 4621330042239512248}
   - component: {fileID: 7595953843230011640}
+  - component: {fileID: 2261180940157509648}
   m_Layer: 6
   m_Name: Level_00
   m_TagString: Untagged
@@ -460,6 +498,22 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  OnCrashedActivated:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2261180940157509648}
+        m_TargetAssemblyTypeName: _01_Scripts.Gameplay.UpgradeModelCrashExplosion,
+          Assembly-CSharp
+        m_MethodName: Explode
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 4621330042239512248}
+          m_ObjectArgumentAssemblyTypeName: _01_Scripts.Gameplay.UpgradeModel, Assembly-CSharp
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &7595953843230011640
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -478,6 +532,26 @@ MonoBehaviour:
   maxVelocity: 0
   minAnimSpeed: 0
   maxAnimSpeed: 0
+--- !u!114 &2261180940157509648
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 311400196606345418}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d21da4bffea22ae4c81d02b4d1872627, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  explosionCenter: {fileID: 8924358863209950608}
+  explosionForce: 1000
+  explosionRadius: 6
+  explosionDirection: {x: 0, y: -1, z: -1}
+  torqueRandomMin: 150
+  torqueRandomMax: 180
+  spawnBrakeParticle: 1
+  brakeParticlePrefab: {fileID: 5385826091215716339, guid: ed533217826abe4419791a70ac2d5770, type: 3}
 --- !u!1 &356663742443346274
 GameObject:
   m_ObjectHideFlags: 0
@@ -2325,6 +2399,7 @@ GameObject:
   - component: {fileID: 6129100846964038791}
   - component: {fileID: 5153937954955611537}
   - component: {fileID: 5017505689616419968}
+  - component: {fileID: 5428840698946161856}
   m_Layer: 6
   m_Name: Level_02
   m_TagString: Untagged
@@ -2384,6 +2459,22 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  OnCrashedActivated:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5428840698946161856}
+        m_TargetAssemblyTypeName: _01_Scripts.Gameplay.UpgradeModelCrashExplosion,
+          Assembly-CSharp
+        m_MethodName: Explode
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 5153937954955611537}
+          m_ObjectArgumentAssemblyTypeName: _01_Scripts.Gameplay.UpgradeModel, Assembly-CSharp
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &5017505689616419968
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2402,6 +2493,26 @@ MonoBehaviour:
   maxVelocity: 0
   minAnimSpeed: 0
   maxAnimSpeed: 0
+--- !u!114 &5428840698946161856
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1733065294434008238}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d21da4bffea22ae4c81d02b4d1872627, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  explosionCenter: {fileID: 6129100846964038791}
+  explosionForce: 1000
+  explosionRadius: 6
+  explosionDirection: {x: 0, y: -1, z: -1}
+  torqueRandomMin: 150
+  torqueRandomMax: 180
+  spawnBrakeParticle: 1
+  brakeParticlePrefab: {fileID: 5385826091215716339, guid: ed533217826abe4419791a70ac2d5770, type: 3}
 --- !u!1 &1752916737298450412
 GameObject:
   m_ObjectHideFlags: 0
@@ -5634,6 +5745,7 @@ GameObject:
   - component: {fileID: 867639804597145506}
   - component: {fileID: 5410203033741456560}
   - component: {fileID: 8934488462039335081}
+  - component: {fileID: 1906708949658774097}
   m_Layer: 6
   m_Name: Level_08
   m_TagString: Untagged
@@ -5693,6 +5805,22 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  OnCrashedActivated:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1906708949658774097}
+        m_TargetAssemblyTypeName: _01_Scripts.Gameplay.UpgradeModelCrashExplosion,
+          Assembly-CSharp
+        m_MethodName: Explode
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 5410203033741456560}
+          m_ObjectArgumentAssemblyTypeName: _01_Scripts.Gameplay.UpgradeModel, Assembly-CSharp
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &8934488462039335081
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5711,6 +5839,26 @@ MonoBehaviour:
   maxVelocity: 0
   minAnimSpeed: 0
   maxAnimSpeed: 0
+--- !u!114 &1906708949658774097
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3204787794801903162}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d21da4bffea22ae4c81d02b4d1872627, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  explosionCenter: {fileID: 867639804597145506}
+  explosionForce: 1000
+  explosionRadius: 6
+  explosionDirection: {x: 0, y: -1, z: -1}
+  torqueRandomMin: 150
+  torqueRandomMax: 180
+  spawnBrakeParticle: 1
+  brakeParticlePrefab: {fileID: 5385826091215716339, guid: ed533217826abe4419791a70ac2d5770, type: 3}
 --- !u!1 &3216931829874282659
 GameObject:
   m_ObjectHideFlags: 0
@@ -5954,6 +6102,7 @@ GameObject:
   - component: {fileID: 3070861074976810032}
   - component: {fileID: 8294194664503652340}
   - component: {fileID: 1650926066622546635}
+  - component: {fileID: 6256831770197564407}
   m_Layer: 6
   m_Name: Level_07
   m_TagString: Untagged
@@ -6013,6 +6162,22 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  OnCrashedActivated:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 6256831770197564407}
+        m_TargetAssemblyTypeName: _01_Scripts.Gameplay.UpgradeModelCrashExplosion,
+          Assembly-CSharp
+        m_MethodName: Explode
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8294194664503652340}
+          m_ObjectArgumentAssemblyTypeName: _01_Scripts.Gameplay.UpgradeModel, Assembly-CSharp
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1650926066622546635
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6031,6 +6196,26 @@ MonoBehaviour:
   maxVelocity: 0
   minAnimSpeed: 0
   maxAnimSpeed: 0
+--- !u!114 &6256831770197564407
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3507600145078985694}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d21da4bffea22ae4c81d02b4d1872627, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  explosionCenter: {fileID: 3070861074976810032}
+  explosionForce: 1000
+  explosionRadius: 6
+  explosionDirection: {x: 0, y: -1, z: -1}
+  torqueRandomMin: 150
+  torqueRandomMax: 180
+  spawnBrakeParticle: 1
+  brakeParticlePrefab: {fileID: 5385826091215716339, guid: ed533217826abe4419791a70ac2d5770, type: 3}
 --- !u!1 &3510326224639590220
 GameObject:
   m_ObjectHideFlags: 0
@@ -6076,6 +6261,7 @@ GameObject:
   - component: {fileID: 3579442375607284634}
   - component: {fileID: 4544633978888608140}
   - component: {fileID: 3311446368818735466}
+  - component: {fileID: 5603874231902481379}
   m_Layer: 6
   m_Name: Level_01
   m_TagString: Untagged
@@ -6135,6 +6321,22 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  OnCrashedActivated:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5603874231902481379}
+        m_TargetAssemblyTypeName: _01_Scripts.Gameplay.UpgradeModelCrashExplosion,
+          Assembly-CSharp
+        m_MethodName: Explode
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 4544633978888608140}
+          m_ObjectArgumentAssemblyTypeName: _01_Scripts.Gameplay.UpgradeModel, Assembly-CSharp
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &3311446368818735466
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6153,6 +6355,26 @@ MonoBehaviour:
   maxVelocity: 0
   minAnimSpeed: 0
   maxAnimSpeed: 0
+--- !u!114 &5603874231902481379
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3568631284124336890}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d21da4bffea22ae4c81d02b4d1872627, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  explosionCenter: {fileID: 3579442375607284634}
+  explosionForce: 1000
+  explosionRadius: 6
+  explosionDirection: {x: 0, y: -1, z: -1}
+  torqueRandomMin: 150
+  torqueRandomMax: 180
+  spawnBrakeParticle: 1
+  brakeParticlePrefab: {fileID: 5385826091215716339, guid: ed533217826abe4419791a70ac2d5770, type: 3}
 --- !u!1 &3613499287083235300
 GameObject:
   m_ObjectHideFlags: 0
@@ -6329,6 +6551,7 @@ GameObject:
   - component: {fileID: 1956054105582077383}
   - component: {fileID: 2742911609796995532}
   - component: {fileID: 2975882782061156684}
+  - component: {fileID: 82013479398392710}
   m_Layer: 6
   m_Name: Level_05
   m_TagString: Untagged
@@ -6388,6 +6611,22 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  OnCrashedActivated:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 82013479398392710}
+        m_TargetAssemblyTypeName: _01_Scripts.Gameplay.UpgradeModelCrashExplosion,
+          Assembly-CSharp
+        m_MethodName: Explode
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 2742911609796995532}
+          m_ObjectArgumentAssemblyTypeName: _01_Scripts.Gameplay.UpgradeModel, Assembly-CSharp
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &2975882782061156684
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6406,6 +6645,26 @@ MonoBehaviour:
   maxVelocity: 0
   minAnimSpeed: 0
   maxAnimSpeed: 0
+--- !u!114 &82013479398392710
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3787474504163508839}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d21da4bffea22ae4c81d02b4d1872627, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  explosionCenter: {fileID: 1956054105582077383}
+  explosionForce: 1000
+  explosionRadius: 6
+  explosionDirection: {x: 0, y: -1, z: -1}
+  torqueRandomMin: 150
+  torqueRandomMax: 180
+  spawnBrakeParticle: 1
+  brakeParticlePrefab: {fileID: 5385826091215716339, guid: ed533217826abe4419791a70ac2d5770, type: 3}
 --- !u!1 &3809719479561085025
 GameObject:
   m_ObjectHideFlags: 0
@@ -7064,6 +7323,7 @@ GameObject:
   - component: {fileID: 8120175309889795953}
   - component: {fileID: 9192825241431922348}
   - component: {fileID: 57785447717957529}
+  - component: {fileID: 2196090803891968017}
   m_Layer: 6
   m_Name: Level_11
   m_TagString: Untagged
@@ -7123,6 +7383,22 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  OnCrashedActivated:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2196090803891968017}
+        m_TargetAssemblyTypeName: _01_Scripts.Gameplay.UpgradeModelCrashExplosion,
+          Assembly-CSharp
+        m_MethodName: Explode
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 9192825241431922348}
+          m_ObjectArgumentAssemblyTypeName: _01_Scripts.Gameplay.UpgradeModel, Assembly-CSharp
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &57785447717957529
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7141,6 +7417,26 @@ MonoBehaviour:
   maxVelocity: 0
   minAnimSpeed: 0
   maxAnimSpeed: 0
+--- !u!114 &2196090803891968017
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4019029675132406501}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d21da4bffea22ae4c81d02b4d1872627, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  explosionCenter: {fileID: 8120175309889795953}
+  explosionForce: 1000
+  explosionRadius: 6
+  explosionDirection: {x: 0, y: -1, z: -1}
+  torqueRandomMin: 150
+  torqueRandomMax: 180
+  spawnBrakeParticle: 1
+  brakeParticlePrefab: {fileID: 5385826091215716339, guid: ed533217826abe4419791a70ac2d5770, type: 3}
 --- !u!1 &4170755418793299852
 GameObject:
   m_ObjectHideFlags: 0
@@ -9351,6 +9647,7 @@ GameObject:
   - component: {fileID: 8098036912327532606}
   - component: {fileID: 261195699165031898}
   - component: {fileID: 2420767345849222734}
+  - component: {fileID: 447210926100006850}
   m_Layer: 6
   m_Name: Level_10
   m_TagString: Untagged
@@ -9410,6 +9707,22 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  OnCrashedActivated:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 447210926100006850}
+        m_TargetAssemblyTypeName: _01_Scripts.Gameplay.UpgradeModelCrashExplosion,
+          Assembly-CSharp
+        m_MethodName: Explode
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 261195699165031898}
+          m_ObjectArgumentAssemblyTypeName: _01_Scripts.Gameplay.UpgradeModel, Assembly-CSharp
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &2420767345849222734
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9428,6 +9741,26 @@ MonoBehaviour:
   maxVelocity: 0
   minAnimSpeed: 0
   maxAnimSpeed: 0
+--- !u!114 &447210926100006850
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5034168106110768096}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d21da4bffea22ae4c81d02b4d1872627, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  explosionCenter: {fileID: 8098036912327532606}
+  explosionForce: 1000
+  explosionRadius: 6
+  explosionDirection: {x: 0, y: -1, z: -1}
+  torqueRandomMin: 150
+  torqueRandomMax: 180
+  spawnBrakeParticle: 1
+  brakeParticlePrefab: {fileID: 5385826091215716339, guid: ed533217826abe4419791a70ac2d5770, type: 3}
 --- !u!1 &5118423312462944057
 GameObject:
   m_ObjectHideFlags: 0
@@ -11433,6 +11766,7 @@ GameObject:
   - component: {fileID: 7129008211308681310}
   - component: {fileID: 5651745212944311387}
   - component: {fileID: 3089970704324074897}
+  - component: {fileID: 2449442854055617022}
   m_Layer: 6
   m_Name: Level_06
   m_TagString: Untagged
@@ -11492,6 +11826,22 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  OnCrashedActivated:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2449442854055617022}
+        m_TargetAssemblyTypeName: _01_Scripts.Gameplay.UpgradeModelCrashExplosion,
+          Assembly-CSharp
+        m_MethodName: Explode
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 5651745212944311387}
+          m_ObjectArgumentAssemblyTypeName: _01_Scripts.Gameplay.UpgradeModel, Assembly-CSharp
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &3089970704324074897
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11510,6 +11860,26 @@ MonoBehaviour:
   maxVelocity: 0
   minAnimSpeed: 0
   maxAnimSpeed: 0
+--- !u!114 &2449442854055617022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5980192446277065148}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d21da4bffea22ae4c81d02b4d1872627, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  explosionCenter: {fileID: 7129008211308681310}
+  explosionForce: 1000
+  explosionRadius: 6
+  explosionDirection: {x: 0, y: -1, z: -1}
+  torqueRandomMin: 150
+  torqueRandomMax: 180
+  spawnBrakeParticle: 1
+  brakeParticlePrefab: {fileID: 5385826091215716339, guid: ed533217826abe4419791a70ac2d5770, type: 3}
 --- !u!1 &6007547251446243485
 GameObject:
   m_ObjectHideFlags: 0
@@ -13770,6 +14140,7 @@ GameObject:
   - component: {fileID: 7035342389894082212}
   - component: {fileID: 3162484970289296833}
   - component: {fileID: 6393045884691180449}
+  - component: {fileID: 4940633641976595481}
   m_Layer: 6
   m_Name: Level_12
   m_TagString: Untagged
@@ -13829,6 +14200,22 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  OnCrashedActivated:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 4940633641976595481}
+        m_TargetAssemblyTypeName: _01_Scripts.Gameplay.UpgradeModelCrashExplosion,
+          Assembly-CSharp
+        m_MethodName: Explode
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 3162484970289296833}
+          m_ObjectArgumentAssemblyTypeName: _01_Scripts.Gameplay.UpgradeModel, Assembly-CSharp
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &6393045884691180449
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13847,6 +14234,26 @@ MonoBehaviour:
   maxVelocity: 0
   minAnimSpeed: 0
   maxAnimSpeed: 0
+--- !u!114 &4940633641976595481
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7423985387921197206}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d21da4bffea22ae4c81d02b4d1872627, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  explosionCenter: {fileID: 7035342389894082212}
+  explosionForce: 1000
+  explosionRadius: 6
+  explosionDirection: {x: 0, y: -1, z: -1}
+  torqueRandomMin: 150
+  torqueRandomMax: 180
+  spawnBrakeParticle: 1
+  brakeParticlePrefab: {fileID: 5385826091215716339, guid: ed533217826abe4419791a70ac2d5770, type: 3}
 --- !u!1 &7461813944646915657
 GameObject:
   m_ObjectHideFlags: 0
@@ -14088,6 +14495,7 @@ GameObject:
   - component: {fileID: 5486575633758482166}
   - component: {fileID: 2284815179637743745}
   - component: {fileID: 731967933890640920}
+  - component: {fileID: 8144020217632730185}
   m_Layer: 6
   m_Name: Level_09
   m_TagString: Untagged
@@ -14147,6 +14555,22 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  OnCrashedActivated:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8144020217632730185}
+        m_TargetAssemblyTypeName: _01_Scripts.Gameplay.UpgradeModelCrashExplosion,
+          Assembly-CSharp
+        m_MethodName: Explode
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 2284815179637743745}
+          m_ObjectArgumentAssemblyTypeName: _01_Scripts.Gameplay.UpgradeModel, Assembly-CSharp
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &731967933890640920
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14165,6 +14589,26 @@ MonoBehaviour:
   maxVelocity: 0
   minAnimSpeed: 0
   maxAnimSpeed: 0
+--- !u!114 &8144020217632730185
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7680555381617913716}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d21da4bffea22ae4c81d02b4d1872627, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  explosionCenter: {fileID: 5486575633758482166}
+  explosionForce: 1000
+  explosionRadius: 6
+  explosionDirection: {x: 0, y: -1, z: -1}
+  torqueRandomMin: 150
+  torqueRandomMax: 180
+  spawnBrakeParticle: 1
+  brakeParticlePrefab: {fileID: 5385826091215716339, guid: ed533217826abe4419791a70ac2d5770, type: 3}
 --- !u!1 &7681603002334782227
 GameObject:
   m_ObjectHideFlags: 0
@@ -14310,6 +14754,7 @@ GameObject:
   - component: {fileID: 8707736123830394513}
   - component: {fileID: 529697903165536590}
   - component: {fileID: 301160602911793723}
+  - component: {fileID: 7245982660151533067}
   m_Layer: 6
   m_Name: Level_04
   m_TagString: Untagged
@@ -14369,6 +14814,22 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  OnCrashedActivated:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 7245982660151533067}
+        m_TargetAssemblyTypeName: _01_Scripts.Gameplay.UpgradeModelCrashExplosion,
+          Assembly-CSharp
+        m_MethodName: Explode
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 529697903165536590}
+          m_ObjectArgumentAssemblyTypeName: _01_Scripts.Gameplay.UpgradeModel, Assembly-CSharp
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &301160602911793723
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14387,6 +14848,26 @@ MonoBehaviour:
   maxVelocity: 0
   minAnimSpeed: 0
   maxAnimSpeed: 0
+--- !u!114 &7245982660151533067
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7936019013358509423}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d21da4bffea22ae4c81d02b4d1872627, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  explosionCenter: {fileID: 8707736123830394513}
+  explosionForce: 1000
+  explosionRadius: 6
+  explosionDirection: {x: 0, y: -1, z: -1}
+  torqueRandomMin: 150
+  torqueRandomMax: 180
+  spawnBrakeParticle: 1
+  brakeParticlePrefab: {fileID: 5385826091215716339, guid: ed533217826abe4419791a70ac2d5770, type: 3}
 --- !u!1 &7971982064890465093
 GameObject:
   m_ObjectHideFlags: 0
