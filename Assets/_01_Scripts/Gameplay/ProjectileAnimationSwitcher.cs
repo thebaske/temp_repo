@@ -135,16 +135,16 @@ namespace _01_Scripts.Gameplay
                 _boosterAnimator.SetBool(ShouldClose, !isGliding);
 
             boardAnimator.SetBool(ShouldClose, isGliding);
-            // if (isGliding && (projectile.LastBoostSource == BoostSourceType.Booster || projectile.LastBoostSource == BoostSourceType.Geyser || projectile.LastBoostSource == BoostSourceType.JumpPad))
-            // {
-            //     //characterAnimator.CrossFade("character_gliding_loop", 0.99f, 0);
-            //     characterAnimator.SetBool(UseGliding, true);
-            // }
-            // else
-            // {
-            //      
-            // }
-            characterAnimator.SetBool(UseGliding, isGliding);  
+            if (isGliding && (projectile.LastBoostSource == BoostSourceType.Booster || projectile.LastBoostSource == BoostSourceType.Geyser || projectile.LastBoostSource == BoostSourceType.JumpPad))
+            {
+                characterAnimator.CrossFade("character_gliding_loop", 0.6f, 0);
+                characterAnimator.SetBool(UseGliding, true);
+            }
+            else
+            {
+                characterAnimator.SetBool(UseGliding, isGliding);  
+            }
+            
         }
 
         public void SetGliderAnimator(Animator animator) => _gliderAnimator = animator;
