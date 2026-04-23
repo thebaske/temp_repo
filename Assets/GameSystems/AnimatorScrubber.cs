@@ -1,4 +1,5 @@
 using _01_Scripts.Gameplay;
+using BasicCore.Easings;
 using GameSystems.OnScreenJoystick;
 using GameSystems.SlingShot;
 using UnityEngine;
@@ -17,6 +18,7 @@ public class AnimatorScrubber : MonoBehaviour
     [SerializeField] float oscillationSpeed = 1f;
     [SerializeField] float blendLerpSpeed = 5f;
     [SerializeField] int targetLayer = 0;
+    [SerializeField] EasingType blendEase = EasingType.OutQuad;
 
     [SerializeField] string stateName;
     [SerializeField] float joyValue_X_Debug;
@@ -28,6 +30,7 @@ public class AnimatorScrubber : MonoBehaviour
     int targetStateHash;
     bool targetStateHashResolved;
     bool isOverriding;
+    bool wasControlling;
 
     void Update()
     {
@@ -63,6 +66,13 @@ public class AnimatorScrubber : MonoBehaviour
             return;
         }
 
+        if (!wasControlling)
+        {
+            currentNormTime = Mathf.Repeat(stateInfo.normalizedTime, 1f);
+            oscPhase = 0f;
+            wasControlling = true;
+        }
+
         float jx = OnScreenFloatingJoystick.JoystickValue.x;
         float absJx = Mathf.Abs(jx);
         float targetBlend = Mathf.InverseLerp(deadzone, 1f, absJx);
@@ -75,6 +85,7 @@ public class AnimatorScrubber : MonoBehaviour
         {
             ReleaseControl();
             currentNormTime = Mathf.Repeat(stateInfo.normalizedTime, 1f);
+            wasControlling = false;
             return;
         }
 
@@ -85,7 +96,9 @@ public class AnimatorScrubber : MonoBehaviour
         float s01 = (Mathf.Sin(oscPhase) + 1f) * 0.5f;
         float sliceTime = Mathf.Lerp(slice.x, slice.y, s01);
 
-        currentNormTime = Mathf.Lerp(normalTime, sliceTime, blend);
+        float delta = Mathf.Repeat(sliceTime - normalTime + 0.5f, 1f) - 0.5f;
+        float tEased = EasingFunctions.SetEase(blendEase, blend);
+        currentNormTime = Mathf.Repeat(normalTime + delta * tEased, 1f);
 
         //animator.speed = 0f;
         animator.Play(targetStateHash, targetLayer, currentNormTime);
@@ -96,6 +109,7 @@ public class AnimatorScrubber : MonoBehaviour
     {
         blend = Mathf.MoveTowards(blend, 0f, blendLerpSpeed * Time.deltaTime);
         blend = 0;
+        wasControlling = false;
         if (isOverriding)
         {
             animator.speed = 1f;
