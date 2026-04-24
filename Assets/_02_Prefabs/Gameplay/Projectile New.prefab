@@ -11652,7 +11652,7 @@ ParticleSystem:
   ringBufferMode: 0
   ringBufferLoopRange: {x: 0, y: 1}
   emitterVelocityMode: 1
-  looping: 1
+  looping: 0
   prewarm: 0
   playOnAwake: 0
   useUnscaledTime: 0
@@ -17399,7 +17399,7 @@ MonoBehaviour:
   waterSurfaceParticleRight: {fileID: 7066670042184352420}
   waterSurfaceTrail: {fileID: 5907338126802470305}
   sandDustParticle: {fileID: 3451704613909949204}
-  landingSplash: {fileID: 0}
+  landingSplash: {fileID: 3366819391022357592}
 --- !u!114 &1326906181704752113
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17479,6 +17479,7 @@ MonoBehaviour:
   characterAnimator: {fileID: 4934385638104323787}
   boardAnimator: {fileID: 8464140449198388509}
   bounceSource: {fileID: 4040713025253017879}
+  projectile: {fileID: 4923224097371705914}
 --- !u!114 &3984969675483738607
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17570,6 +17571,7 @@ MonoBehaviour:
   oscillationSpeed: 1.5
   blendLerpSpeed: 2
   targetLayer: 0
+  blendEase: 15
   stateName: character_sliding
   joyValue_X_Debug: 0
 --- !u!1 &7623152418532019428
@@ -17723,8 +17725,8 @@ MonoBehaviour:
   waterSurfaceParticle: {fileID: 5767286027313829880}
   downVelocityAmountForSfx: -10
   minMaxYeetVelocity: {x: 0, y: 90}
-  mimMaxYeetForce: {x: 500000, y: 1000000}
-  minMaxYeetTorque: {x: 500000, y: 1000000}
+  mimMaxYeetForce: {x: 100000, y: 100000}
+  minMaxYeetTorque: {x: 150000, y: 150000}
 --- !u!136 &3520158359052385578
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -18655,6 +18657,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8468171739356865228}
     m_Modifications:
+    - target: {fileID: 3736677091009882594, guid: 231c7d19c143b5b4ba9bea69b6b547f0, type: 3}
+      propertyPath: playOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3931218697214338693, guid: 231c7d19c143b5b4ba9bea69b6b547f0, type: 3}
+      propertyPath: looping
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6308757828471934003, guid: 231c7d19c143b5b4ba9bea69b6b547f0, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
