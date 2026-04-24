@@ -65,7 +65,9 @@ namespace GameSystems.SlingShot
         {
             if (zeroToOne < startColorChangeBellow)
             {
-                fillImage.color = Color.Lerp(lowSpeedColor, highSpeedColor, startColorChangeBellow);
+                float t = zeroToOne / startColorChangeBellow;
+
+                fillImage.color = Color.Lerp(lowSpeedColor, highSpeedColor, t);
             }
             else
             {
