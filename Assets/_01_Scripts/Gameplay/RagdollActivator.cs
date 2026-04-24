@@ -16,7 +16,8 @@ namespace _01_Scripts.Gameplay
         private Collider[] _ragdollColliders;
         private bool _activated;
         private float _ragdollLaunchForce;
-
+        public bool IsActivated() => _activated;
+        
         private void Start()
         {
             _ragdollBodies = characterRoot.GetComponentsInChildren<Rigidbody>().Where(rb => !rb.CompareTag("Ignore")).ToArray();

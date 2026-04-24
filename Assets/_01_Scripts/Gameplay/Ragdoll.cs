@@ -1,10 +1,12 @@
 using System;
+using System.Collections;
 using _01_Scripts.GameDataSystemScripts;
 using _01_Scripts.Managers;
 using BasicTools;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Rendering;
 using Random = UnityEngine.Random;
 
 namespace _01_Scripts.Gameplay
@@ -21,7 +23,9 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private Vector2 minMaxYeetVelocity;
         [SerializeField] private Vector2 mimMaxYeetForce;
         [SerializeField] private Vector2 minMaxYeetTorque;
+        [SerializeField] private Vector3 torqueAxis;
         private Rigidbody _rb;
+        [SerializeField] private Rigidbody _head;
         private bool _canCheckCollision;
         
         private ParticleSystem.EmissionModule _waterParticleEmission;
@@ -50,21 +54,42 @@ namespace _01_Scripts.Gameplay
         {
             float velocityRemapped = BTools.RemapValues(minMaxYeetVelocity.x, minMaxYeetVelocity.y, mimMaxYeetForce.x,
                 mimMaxYeetForce.y, Mathf.Clamp(crashVelocity.magnitude, 0f, minMaxYeetVelocity.y));
-            Vector3 explosionPosition = -Projectile.Instance.ProjectileVelocity.normalized * 1.5f + Vector3.down * 1.2f;
-           _rb.AddExplosionForce(velocityRemapped, transform.position + explosionPosition, 150);
+           
             
-            //_rb.AddForce((transform.forward + transform.up) * velocityRemapped, ForceMode.Impulse);
-            Debug.DrawRay(transform.position + explosionPosition, Vector3.up * 100, Color.blue, 10f);
-            Vector3 randomVector = Random.insideUnitSphere;
-            Vector3 torqueVector = Random.Range(minMaxYeetTorque.x, minMaxYeetTorque.y) * randomVector;
-          _rb.AddTorque(-transform.forward * Random.Range(minMaxYeetTorque.x, minMaxYeetTorque.y), ForceMode.Impulse);
+            _head.AddForce((crashVelocity.normalized + Vector3.up) * velocityRemapped, ForceMode.Impulse);
+            Vector3 axisOfAngularRotation = Vector3.Cross(crashVelocity.normalized, Vector3.up);
+            _head.angularVelocity = axisOfAngularRotation * Random.Range(minMaxYeetTorque.x, minMaxYeetTorque.y);
+            Debug.DrawRay(transform.position, axisOfAngularRotation * 200, Color.red, 20);
+            StartCoroutine(TorqueCoroutine(crashVelocity));
             OnYeetedEvent?.Invoke();
         }
 
+        IEnumerator TorqueCoroutine(Vector3 crashVelocity)
+        {
+            float counter = 2f;
+            while (counter > 0f)
+            {
+                counter -= Time.deltaTime;
+                    
+                Vector3 axisOfAngularRotation = Vector3.Cross(crashVelocity.normalized, Vector3.up);
+                _head.angularVelocity = axisOfAngularRotation * Random.Range(minMaxYeetTorque.x, minMaxYeetTorque.y);
+                yield return null;
+            }
+        }
         [Button("YeetTest")]
         private void YeetTest()
         {
             YeetHim(Vector3.forward * 150);
+        }
+        [Button("Torque")]
+        private void TorqueHim()
+        {
+            _rb.MoveRotation(Quaternion.Euler(torqueAxis * minMaxYeetTorque.x));
+        }
+        [Button("RelativeTorque")]
+        private void RelTorqueHim()
+        {
+            _rb.AddRelativeTorque(torqueAxis * Random.Range(minMaxYeetTorque.x, minMaxYeetTorque.y), ForceMode.Force);
         }
         private void OnDisable()
         {

@@ -328,6 +328,11 @@ MonoBehaviour:
   m_PointerBehavior: 0
   m_CursorLockBehavior: 0
   m_ScrollDeltaPerTick: 6
+--- !u!54 &229229755 stripped
+Rigidbody:
+  m_CorrespondingSourceObject: {fileID: 7198155802646603817, guid: 880ea1418decdd74eafada64144ec690, type: 3}
+  m_PrefabInstance: {fileID: 8673490106760627525}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &230690484 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4570346322612752951, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
@@ -11598,20 +11603,32 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 8673490106760627527}
     - target: {fileID: 4209502274130134441, guid: 880ea1418decdd74eafada64144ec690, type: 3}
+      propertyPath: _head
+      value: 
+      objectReference: {fileID: 229229755}
+    - target: {fileID: 4209502274130134441, guid: 880ea1418decdd74eafada64144ec690, type: 3}
+      propertyPath: torqueAxis.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4209502274130134441, guid: 880ea1418decdd74eafada64144ec690, type: 3}
+      propertyPath: torqueAxis.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4209502274130134441, guid: 880ea1418decdd74eafada64144ec690, type: 3}
       propertyPath: mimMaxYeetForce.x
-      value: 550000
+      value: 1500
       objectReference: {fileID: 0}
     - target: {fileID: 4209502274130134441, guid: 880ea1418decdd74eafada64144ec690, type: 3}
       propertyPath: mimMaxYeetForce.y
-      value: 1550000
+      value: 3000
       objectReference: {fileID: 0}
     - target: {fileID: 4209502274130134441, guid: 880ea1418decdd74eafada64144ec690, type: 3}
       propertyPath: minMaxYeetTorque.x
-      value: 150000
+      value: -999999
       objectReference: {fileID: 0}
     - target: {fileID: 4209502274130134441, guid: 880ea1418decdd74eafada64144ec690, type: 3}
       propertyPath: minMaxYeetTorque.y
-      value: 650000
+      value: -999999
       objectReference: {fileID: 0}
     - target: {fileID: 4923224097371705914, guid: 880ea1418decdd74eafada64144ec690, type: 3}
       propertyPath: projectileController
