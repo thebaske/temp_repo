@@ -22,6 +22,8 @@ namespace GameSystems.SlingShot
             {
                 yield return null;
             }
+
+            yield return new WaitForSeconds(1f);
             dc.SetIntResource(DataValueTypes.Attempts, GameManager.Instance.Attempts);
             TrackValue.TrackDynamic("Attempts", GameManager.Instance.Attempts.ToString());
         }
