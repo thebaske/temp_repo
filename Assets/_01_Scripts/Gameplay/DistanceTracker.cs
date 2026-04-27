@@ -31,13 +31,19 @@ namespace _01_Scripts.Gameplay
         private Vector3 _endPos;
         private float _levelTotal;
         private float _sliderProgress;
-        
+
+        private Vector3 _previousFlatPos;
+        private float _accumulatedPath;
+
         public float CurrentDistance { get; private set; }
         public float BestDistance { get; private set; }
         public float BestSliderProgress { get; private set; }
         public int CurrentPercent { get; private set; }
         public int BestPercent { get; private set; }
         public float SliderProgress => _sliderProgress;
+        public float AccumulatedPath => _accumulatedPath;
+        public float AccumulatedPathProgress =>
+            _levelTotal > 0.001f ? _accumulatedPath / _levelTotal : 0f;
 
         public static DistanceTracker Instance { get; private set; }
         
@@ -72,6 +78,8 @@ namespace _01_Scripts.Gameplay
             _startPos = GetPos(_projectileTrans.position);
             _endPos = GetPos(_levelEndTrans.position);
             _levelTotal = Vector3.Distance(_startPos, _endPos);
+            _previousFlatPos = _startPos;
+            _accumulatedPath = 0f;
             
             Projectile.Instance.OnCrashStopped += OnCrashStopped;
             
@@ -103,6 +111,9 @@ namespace _01_Scripts.Gameplay
         private void Update()
         {
             Vector3 current = GetPos(_projectileTrans.position);
+
+            _accumulatedPath += Vector3.Distance(_previousFlatPos, current);
+            _previousFlatPos = current;
 
             // ---- 1) Distance text (HUD + world) ----
             float distanceFromStart = Vector3.Distance(_startPos, current);

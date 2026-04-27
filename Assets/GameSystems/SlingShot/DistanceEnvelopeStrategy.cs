@@ -23,7 +23,7 @@ namespace GameSystems.SlingShot
             float envelope = 1f;
             if (DistanceTracker.Instance != null)
             {
-                float distanceProgress = DistanceTracker.Instance.SliderProgress;
+                float distanceProgress = DistanceTracker.Instance.AccumulatedPathProgress;
                 float launchPower = ctx.Controller.GetLaunchPower();
                 float pullRatio = ctx.LaunchForceMagnitude / Mathf.Max(0.001f, launchPower);
                 envelope = ctx.Controller.GetDistanceEnvelopeMultiplier(distanceProgress, pullRatio);
