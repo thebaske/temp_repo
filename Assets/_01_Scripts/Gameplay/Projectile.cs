@@ -189,6 +189,16 @@ namespace _01_Scripts.Gameplay
             _isDragging = false;
         }
 
+        public CollisionData CollisionDataObject;
+        public struct CollisionData
+        {
+            public Collision CollisionObject;
+
+            public CollisionData(Collision c)
+            {
+                CollisionObject = c;
+            }
+        }
         private void OnCollisionEnter(Collision collision)
         {
             // Crash
@@ -198,7 +208,7 @@ namespace _01_Scripts.Gameplay
                 SoundManager.Instance.PlayGroundHitSfx();
 
                 Debug.LogWarning($"Crash into: {collision.gameObject.name}");
-
+                CollisionDataObject = new CollisionData(collision);
                 Crash();
             }
             else if (collision.gameObject.layer.IsInMask(waterLayer))

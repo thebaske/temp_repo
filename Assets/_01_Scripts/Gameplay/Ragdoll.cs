@@ -52,26 +52,38 @@ namespace _01_Scripts.Gameplay
 
         private void YeetHim(Vector3 crashVelocity)
         {
+            Vector3 yeetDirection;
+            Collision col = Projectile.Instance.CollisionDataObject.CollisionObject;
+            if (col != null && col.contactCount > 0)
+            {
+                yeetDirection = Vector3.Reflect(crashVelocity, col.contacts[0].normal).normalized;
+            }
+            else
+            {
+                yeetDirection = crashVelocity.normalized;
+            }
+
             float velocityRemapped = BTools.RemapValues(minMaxYeetVelocity.x, minMaxYeetVelocity.y, mimMaxYeetForce.x,
                 mimMaxYeetForce.y, Mathf.Clamp(crashVelocity.magnitude, 0f, minMaxYeetVelocity.y));
-           
+
+
+            _head.AddForce((yeetDirection.normalized + Vector3.up) * velocityRemapped, ForceMode.VelocityChange);
             
-            _head.AddForce((crashVelocity.normalized + Vector3.up) * velocityRemapped, ForceMode.Impulse);
-            Vector3 axisOfAngularRotation = Vector3.Cross(crashVelocity.normalized, Vector3.up);
+            Vector3 axisOfAngularRotation = Vector3.Cross(yeetDirection, Vector3.up);
             _head.angularVelocity = axisOfAngularRotation * Random.Range(minMaxYeetTorque.x, minMaxYeetTorque.y);
             Debug.DrawRay(transform.position, axisOfAngularRotation * 200, Color.red, 20);
-            StartCoroutine(TorqueCoroutine(crashVelocity));
+            StartCoroutine(TorqueCoroutine(yeetDirection));
             OnYeetedEvent?.Invoke();
         }
 
-        IEnumerator TorqueCoroutine(Vector3 crashVelocity)
+        IEnumerator TorqueCoroutine(Vector3 yeetDirection)
         {
             float counter = 2f;
             while (counter > 0f)
             {
                 counter -= Time.deltaTime;
-                    
-                Vector3 axisOfAngularRotation = Vector3.Cross(crashVelocity.normalized, Vector3.up);
+
+                Vector3 axisOfAngularRotation = Vector3.Cross(yeetDirection, Vector3.up);
                 _head.angularVelocity = axisOfAngularRotation * Random.Range(minMaxYeetTorque.x, minMaxYeetTorque.y);
                 yield return null;
             }
