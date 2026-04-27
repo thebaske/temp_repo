@@ -13,7 +13,19 @@ namespace _01_Scripts.Managers
     {
         public int TotalReward { get; private set; }
         public int PremiumReward { get; private set; }
-        
+
+        public int Attempts
+        {
+            get
+            {
+                return PlayerPrefs.GetInt("Attempts", 0);
+            }
+            set
+            {
+                PlayerPrefs.SetInt("Attempts", value);
+            }
+        }
+
         public int CoinAmountCollectedDuringRun { get; private set; }
         public int GemAmountCollectedDuringRun { get; private set; }
         

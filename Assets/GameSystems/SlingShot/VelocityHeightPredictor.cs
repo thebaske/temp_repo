@@ -200,7 +200,7 @@ namespace GameSystems.SlingShot
                  // Override to dive immediately
                  joystickY = 1f;
                  pitching = true;
-                 TrackValue.TrackDynamic("PitchState", $"STALL(enter) cap:{velocityCapacity:F0}");
+                 
              }
          }
 
@@ -266,7 +266,7 @@ namespace GameSystems.SlingShot
          myProjectile.VerticalVector = currentPitchAngle;
          gainedVelocity = 0f; // No longer using instant offset — capacity changes handle everything
 
-         TrackValue.TrackDynamic("PitchState", $"Pitch:{currentPitchAngle:F1}° Cap:{velocityCapacity:F0} Stall:{isStalling}");
+         
      }
         /// <summary>
         /// Detects what surface the projectile is currently on

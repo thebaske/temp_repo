@@ -50,23 +50,7 @@ public class VelocityDebugger : MonoBehaviour
         float angularSpeed = angularVel.magnitude;
 
         // --- Track everything ---
-        TrackValue.TrackDynamic($"{PREFIX}Speed", speed.ToString("F2"), this);
-        TrackValue.TrackDynamic($"{PREFIX}SpeedDelta/s", (speedDelta / dt).ToString("F2"), this);
-        TrackValue.TrackDynamic($"{PREFIX}Velocity", FmtV3(velocity), this);
-
-        TrackValue.TrackDynamic($"{PREFIX}TotalAccel", FmtV3(totalAccel), this);
-        TrackValue.TrackDynamic($"{PREFIX}TotalAccelMag", totalAccel.magnitude.ToString("F2"), this);
-
-        TrackValue.TrackDynamic($"{PREFIX}GravityOnSpeed", gravityAlongVelocity.ToString("F2"), this);
-        TrackValue.TrackDynamic($"{PREFIX}DragOnSpeed", dragDecel.ToString("F2"), this);
-        TrackValue.TrackDynamic($"{PREFIX}ContactOnSpeed", contactAlongVelocity.ToString("F2"), this);
-        TrackValue.TrackDynamic($"{PREFIX}ContactAccel", FmtV3(inferredContactAccel), this);
-
-        TrackValue.TrackDynamic($"{PREFIX}AngularSpeed", angularSpeed.ToString("F2"), this);
-        TrackValue.TrackDynamic($"{PREFIX}AngularVel", FmtV3(angularVel), this);
-
-        TrackValue.TrackDynamic($"{PREFIX}Drag", rb.drag.ToString("F3"), this);
-        TrackValue.TrackDynamic($"{PREFIX}Mass", rb.mass.ToString("F3"), this);
+       
 
         // --- Store for next frame ---
         _prevVelocity = velocity;

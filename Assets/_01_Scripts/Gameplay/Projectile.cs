@@ -695,7 +695,7 @@ namespace _01_Scripts.Gameplay
 
             // Direct Lerp: 0 intensity = straight flight (Vector3.zero), 1 intensity = maxPotentialDrop
             float finalAppliedDrop = Mathf.Lerp(maxPotentialDrop, 0f, dropIntensity);
-            TrackValue.TrackDynamic($"Final applied force down", finalAppliedDrop.ToString());
+            
             // 4. APPLY & TICK
             //Debug.LogWarning($"Final drop: AD: {finalAppliedDrop} | {straightFlightDuration} | {maxPotentialDrop} | {currentUpliftTime} | {dropIntensity}");
             float envDropMult = GetEnvelopeDropMultiplier();

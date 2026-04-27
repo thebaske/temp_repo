@@ -1,4 +1,8 @@
+using System.Collections;
 using _01_Scripts.Gameplay;
+using _01_Scripts.Managers;
+using BasicCore.BasicTools.DataCenter;
+using BasicCore.Helpers.TrackValue;
 using UnityEngine;
 
 namespace GameSystems.SlingShot
@@ -10,13 +14,28 @@ namespace GameSystems.SlingShot
         [SerializeField] private Projectile projectile;
         [SerializeField] private float forwardOffset = 3f;
         [SerializeField]private bool launched = false;
-        
+        [SerializeField] private DataCenter dc;
+
+        IEnumerator Start()
+        {
+            while (GameManager.Instance == null)
+            {
+                yield return null;
+            }
+            dc.SetIntResource(DataValueTypes.Attempts, GameManager.Instance.Attempts);
+            TrackValue.TrackDynamic("Attempts", GameManager.Instance.Attempts.ToString());
+        }
         public void Launch(float pullCapacity, Vector3 direction, float launchPower)
         {
             launched = true;
             Debug.DrawRay(transform.position, direction * 50, Color.black, 10f);
             //projectile.GO(pullCapacity, launchPoint.transform.forward);
             projectile.LaunchProjectile(pullCapacity * launchPower * direction.normalized);
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.Attempts++;
+                dc.SetIntResource(DataValueTypes.Attempts, GameManager.Instance.Attempts);
+            }
         }
 
         public void Reset()

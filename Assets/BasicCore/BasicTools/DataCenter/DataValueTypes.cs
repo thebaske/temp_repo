@@ -14,6 +14,7 @@ namespace BasicCore.BasicTools.DataCenter
         RecordPosition = 9,
         CurrentSpeed = 10,
         RewardGiven = 11,
+        Attempts = 12
     }
 
 }
