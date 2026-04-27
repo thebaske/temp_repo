@@ -14,10 +14,15 @@ namespace _00_Scriptables.Gameplay.GameplaySettings.Editor
 
         [SerializeField] private GameSettingsAsset gameplaySettings;
         [SerializeField] private float scrubberT = 0.5f;
+        [SerializeField] private float distanceMetresAt100Percent = 200f;
+        [SerializeField] private bool autoBuyIncomeUpgrades = false;
 
         private SerializedObject _so;
         private SerializedProperty _curveProp;
         private bool _draggingScrubber;
+
+        private UpgradeEconomySimulator.SimResult _sim;
+        private bool _simDirty = true;
 
         [MenuItem("Tools/Slingshot/Distance Curve Tuner")]
         public static void ShowWindow()
@@ -42,6 +47,9 @@ namespace _00_Scriptables.Gameplay.GameplaySettings.Editor
             }
 
             DrawCurveEditRow();
+            DrawEconomyPanel();
+            RecomputeSimIfDirty();
+            DrawSimWarnings();
             DrawCanvas();
         }
 
@@ -58,6 +66,7 @@ namespace _00_Scriptables.Gameplay.GameplaySettings.Editor
                 _so = new SerializedObject(gameplaySettings);
                 var projectileProp = _so.FindProperty("projectileSettings");
                 _curveProp = projectileProp?.FindPropertyRelative("upgradesDistributionAccrosslevels");
+                _simDirty = true;
             }
         }
 
@@ -71,6 +80,7 @@ namespace _00_Scriptables.Gameplay.GameplaySettings.Editor
                 gameplaySettings = newAsset;
                 _so = null;
                 _curveProp = null;
+                _simDirty = true;
             }
 
             if (gameplaySettings == null)
@@ -86,7 +96,11 @@ namespace _00_Scriptables.Gameplay.GameplaySettings.Editor
 
             _so.Update();
             EditorGUILayout.PropertyField(_curveProp, new GUIContent("Upgrades Distribution Curve"));
-            if (_so.ApplyModifiedProperties()) Repaint();
+            if (_so.ApplyModifiedProperties())
+            {
+                Repaint();
+                _simDirty = true;
+            }
 
             EditorGUILayout.BeginHorizontal();
             if (GUILayout.Button("Reset to Linear Default", GUILayout.Width(200)))
@@ -100,12 +114,78 @@ namespace _00_Scriptables.Gameplay.GameplaySettings.Editor
                     _curveProp.animationCurveValue = AnimationCurve.Linear(0f, 0f, 1f, 1f);
                     _so.ApplyModifiedProperties();
                     Repaint();
+                    _simDirty = true;
                 }
             }
             GUILayout.FlexibleSpace();
             EditorGUILayout.EndHorizontal();
 
             EditorGUILayout.EndVertical();
+        }
+
+        private void DrawEconomyPanel()
+        {
+            EditorGUILayout.BeginVertical(EditorStyles.helpBox);
+            EditorGUILayout.LabelField("Economy Simulation (distance income only)", EditorStyles.boldLabel);
+
+            EditorGUI.BeginChangeCheck();
+            distanceMetresAt100Percent = EditorGUILayout.FloatField(
+                new GUIContent("Level Distance @ 100% (m)",
+                    "World metres travelled when ComputeEstimatedStop returns 100%. " +
+                    "At runtime this equals (level finish-line distance from start) × 0.2 (DistanceTracker.distanceMultiplier). " +
+                    "Tune per-level to see how the tries-curve shifts."),
+                distanceMetresAt100Percent);
+            autoBuyIncomeUpgrades = EditorGUILayout.Toggle(
+                new GUIContent("Auto-buy income upgrades",
+                    "Off (default): income multiplier stays at multiplierDefault — pessimistic minimum. " +
+                    "On: simulator competes income upgrades against the 195 distance ones using the same even-spread rule. " +
+                    "Income purchases are extra tries spent off the U/195 axis."),
+                autoBuyIncomeUpgrades);
+            if (EditorGUI.EndChangeCheck()) _simDirty = true;
+
+            if (gameplaySettings != null)
+            {
+                var rs = gameplaySettings.rewardSettings;
+                var ms = gameplaySettings.multiplierUpgradeSettings;
+                string slingBp = gameplaySettings.slingshotUpgradeSettings != null ? gameplaySettings.slingshotUpgradeSettings.basePrice.ToString() : "—";
+                string gliderBp = gameplaySettings.gliderUpgradeSettings != null ? gameplaySettings.gliderUpgradeSettings.basePrice.ToString() : "—";
+                string boardBp = gameplaySettings.boardUpgradeSettings != null ? gameplaySettings.boardUpgradeSettings.basePrice.ToString() : "—";
+                EditorGUILayout.LabelField(
+                    $"rewardPerMeter: {(rs != null ? rs.rewardPerMeter.ToString("F3") : "—")}    " +
+                    $"multiplierDefault: {(ms != null ? ms.multiplierDefault.ToString("F2") : "—")}    " +
+                    $"basePrice (sling / glider / board): {slingBp} / {gliderBp} / {boardBp}",
+                    EditorStyles.miniLabel);
+            }
+
+            EditorGUILayout.BeginHorizontal();
+            if (GUILayout.Button("Recompute", GUILayout.Width(120))) _simDirty = true;
+            GUILayout.FlexibleSpace();
+            EditorGUILayout.EndHorizontal();
+
+            EditorGUILayout.EndVertical();
+        }
+
+        private void RecomputeSimIfDirty()
+        {
+            if (!_simDirty || gameplaySettings == null) return;
+            var cfg = new UpgradeEconomySimulator.SimConfig
+            {
+                distanceMetresAt100Percent = Mathf.Max(0.01f, distanceMetresAt100Percent),
+                autoBuyIncomeUpgrades = autoBuyIncomeUpgrades,
+                safetyTriesCap = 100_000,
+            };
+            _sim = UpgradeEconomySimulator.Simulate(gameplaySettings, cfg);
+            _simDirty = false;
+        }
+
+        private void DrawSimWarnings()
+        {
+            if (!_sim.valid || _sim.firstUnreachableUpgradeIndex < 0) return;
+            string msg = _sim.gemLockedUpgrades > 0
+                ? $"{_sim.gemLockedUpgrades} upgrade(s) on a Gem-priced track can't be funded by distance income. " +
+                  $"First unreachable upgrade index: {_sim.firstUnreachableUpgradeIndex}."
+                : $"Pricing exceeds earnings before all upgrades — first unreachable at upgrade {_sim.firstUnreachableUpgradeIndex} (safety cap = 100,000 tries).";
+            EditorGUILayout.HelpBox(msg, MessageType.Warning);
         }
 
         private void DrawCanvas()
@@ -123,12 +203,12 @@ namespace _00_Scriptables.Gameplay.GameplaySettings.Editor
             GUILayout.Label("Top labels: Level % reached (computed live from curves + targetPercentMinMax)",
                 EditorStyles.miniBoldLabel);
 
-            Rect outer = EditorGUILayout.GetControlRect(false, 340f);
+            Rect outer = EditorGUILayout.GetControlRect(false, 356f);
 
             const float leftPad = 52f;
             const float rightPad = 20f;
             const float topPad = 26f;
-            const float bottomPad = 48f;
+            const float bottomPad = 64f;
 
             Rect canvas = new Rect(
                 outer.x + leftPad,
@@ -170,14 +250,22 @@ namespace _00_Scriptables.Gameplay.GameplaySettings.Editor
             var right = new GUIStyle(EditorStyles.miniLabel) { alignment = TextAnchor.MiddleRight };
 
             int[] upgradeTicks = { 0, 48, 97, 146, 195 };
+            var triesStyle = new GUIStyle(EditorStyles.miniLabel)
+            {
+                alignment = TextAnchor.MiddleCenter,
+                normal = { textColor = new Color(1f, 0.75f, 0.3f) },
+            };
             for (int i = 0; i <= 4; i++)
             {
                 float x = canvas.x + canvas.width * (i / 4f);
                 GUI.Label(new Rect(x - 30f, canvas.yMax + 4f, 60f, 14f), upgradeTicks[i].ToString(), center);
+
+                string triesLabel = TriesLabelAt(upgradeTicks[i]);
+                GUI.Label(new Rect(x - 40f, canvas.yMax + 20f, 80f, 14f), triesLabel, triesStyle);
             }
             GUI.Label(
-                new Rect(canvas.x, canvas.yMax + 20f, canvas.width, 14f),
-                "Upgrade count (0 → 195)",
+                new Rect(canvas.x, canvas.yMax + 38f, canvas.width, 14f),
+                "Upgrade count (0 → 195) — orange row = simulated tries to afford",
                 new GUIStyle(EditorStyles.miniLabel)
                 {
                     alignment = TextAnchor.UpperCenter,
@@ -287,17 +375,48 @@ namespace _00_Scriptables.Gameplay.GameplaySettings.Editor
                 avgLevel, avgLevel, avgLevel,
                 MaxPerTrack);
 
-            Rect box = new Rect(outer.x, outer.yMax + 4f, outer.width, 28f);
+            string triesText = TriesValueAt(upgrades, out bool unreachable);
+            string coinsText = _sim.valid ? _sim.firstTryCoins.ToString() : "—";
+
+            Rect box = new Rect(outer.x, outer.yMax + 4f, outer.width, 46f);
             EditorGUI.DrawRect(box, new Color(0.10f, 0.10f, 0.12f));
 
-            var style = new GUIStyle(EditorStyles.boldLabel)
+            var primary = new GUIStyle(EditorStyles.boldLabel)
             {
-                alignment = TextAnchor.MiddleCenter,
-                fontSize = 13
+                alignment = TextAnchor.UpperCenter,
+                fontSize = 13,
             };
-            GUI.Label(box,
-                $"Upgrades: {upgrades} / {TotalUpgradesMax}    |    Level reached: {levelPct:F1}%",
-                style);
+            var secondary = new GUIStyle(EditorStyles.miniLabel)
+            {
+                alignment = TextAnchor.LowerCenter,
+                fontStyle = FontStyle.Italic,
+            };
+            if (unreachable) primary.normal.textColor = new Color(1f, 0.55f, 0.35f);
+
+            GUI.Label(new Rect(box.x, box.y + 4f, box.width, 18f),
+                $"Upgrades: {upgrades} / {TotalUpgradesMax}    |    Level reached: {levelPct:F1}%    |    Tries: {triesText}",
+                primary);
+            GUI.Label(new Rect(box.x, box.y + 24f, box.width, 16f),
+                $"~{coinsText} coins on first try   (distance income only — pickups & gem-priced upgrades excluded)",
+                secondary);
+        }
+
+        private string TriesLabelAt(int upgradeCount)
+        {
+            if (!_sim.valid || _sim.triesByUpgradeCount == null) return "—";
+            if (upgradeCount < 0 || upgradeCount >= _sim.triesByUpgradeCount.Length) return "—";
+            int t = _sim.triesByUpgradeCount[upgradeCount];
+            return t < 0 ? "—" : $"~{t} tries";
+        }
+
+        private string TriesValueAt(int upgradeCount, out bool unreachable)
+        {
+            unreachable = false;
+            if (!_sim.valid || _sim.triesByUpgradeCount == null) return "—";
+            if (upgradeCount < 0 || upgradeCount >= _sim.triesByUpgradeCount.Length) return "—";
+            int t = _sim.triesByUpgradeCount[upgradeCount];
+            if (t < 0) { unreachable = true; return "unreachable"; }
+            return t.ToString();
         }
 
         private void OnDestroy()
