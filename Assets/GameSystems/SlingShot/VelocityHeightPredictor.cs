@@ -36,6 +36,7 @@ namespace GameSystems.SlingShot
         // Pitch flight model state
         [Header("Pitch Flight State (Read Only)")]
         [SerializeField] private float currentPitchAngle;
+        [SerializeField] private float forcePitch;
         /// <summary> Whether the player is actively pitching (joystick Y beyond deadzone) </summary>
         public bool IsActivelyPitching { get; private set; }
         public float CurrentPitchAngle => currentPitchAngle;
@@ -232,6 +233,7 @@ namespace GameSystems.SlingShot
          if (myProjectile.IsBoosting)
          {
              currentPitchAngle = 0f;
+             forcePitch = 0f;
              IsActivelyPitching = false;
              myProjectile.VerticalVector = 0f;
              gainedVelocity = 0f;
@@ -244,6 +246,7 @@ namespace GameSystems.SlingShot
          if (lastSurface != SurfaceTypes.Air || playFlowManagement.GetPlayerState() == PlayerState.AirBorne)
          {
              currentPitchAngle = 0f;
+             forcePitch = 0f;
              IsActivelyPitching = false;
              gainedVelocity = 0f;
              myProjectile.VerticalVector = 0f;
@@ -264,11 +267,20 @@ namespace GameSystems.SlingShot
          myProjectile.VerticalVector = currentPitchAngle;
          gainedVelocity = 0f;
 
+         // Force lerp is decoupled from currentPitchAngle's slow visual return. While
+         // the player is actively pitching, force tracks the same active speed as the
+         // visual (matching ramp-up). When NOT pitching — joystick released OR upward
+         // input dampened to ~0 by the height-ceiling system — force snaps to 0 at
+         // pitchForcedReturnSpeed so AddForce doesn't keep applying long after input
+         // has effectively ended.
+         float forceLerpSpeed = pitching ? lerpSpeed : settings.pitchForcedReturnSpeed;
+         forcePitch = Mathf.Lerp(forcePitch, targetPitch, forceLerpSpeed * Time.fixedDeltaTime);
+
          // Map pitch directly to a vertical AddForce. Force magnitude scales with
          // current velocity capacity, so faster players get more lift/dive authority
          // and slower players don't get over-powered by pitch.
-         float divisor = Mathf.Max(0.01f, currentPitchAngle < 0f ? settings.maxPitchAngle : settings.maxDiveAngle);
-         float verticalAxis = Mathf.Clamp(-currentPitchAngle / divisor, -1f, 1f);
+         float divisor = Mathf.Max(0.01f, forcePitch < 0f ? settings.maxPitchAngle : settings.maxDiveAngle);
+         float verticalAxis = Mathf.Clamp(-forcePitch / divisor, -1f, 1f);
          rb.AddForce(Vector3.up * (verticalAxis * velocityCapacity), ForceMode.Acceleration);
      }
         /// <summary>

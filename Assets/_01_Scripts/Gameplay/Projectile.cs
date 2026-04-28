@@ -27,7 +27,9 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private LayerMask groundLayer;
 
         [Header("Settings")] [SerializeField] private float flyCamActivateDelayAfterLaunch = 0.2f;
-        [SerializeField] private float velocityThresholdToActivateRagdoll = 3f;
+        [Tooltip("Speed below which death slowdown begins, expressed as a percentage of the run's launch speed. 0 = 0%, 0.5 = 50%. Scales with launch upgrades so the trigger feels consistent across upgrade levels.")]
+        [SerializeField, Range(0f, 0.5f)] private float velocityThresholdToActivateRagdollPercent = 0.05f;
+        private float VelocityThresholdToActivateRagdoll => _launchForceMagnitude * velocityThresholdToActivateRagdollPercent;
 
         [SerializeField] private float ragdollStopVelocityThreshold;
         [SerializeField] private float upVelocityChangeForBumpAnim;
@@ -289,7 +291,7 @@ namespace _01_Scripts.Gameplay
         private void FixedUpdate()
         {
             if (!IsLaunched) return;
-
+            TrackValue.TrackDynamic("Velocity treshold", VelocityThresholdToActivateRagdoll.ToString());
             // Capture velocity before physics resolves collisions next step
             _preCollisionVelocity = _rb.velocity;
             _preCollisionSpeed = _rb.velocity.magnitude;
@@ -327,7 +329,7 @@ namespace _01_Scripts.Gameplay
             }
 
             // trigger ragdoll once when we slow down enough
-            if (_canCheckCrash && !HasCrashed && _rb.velocity.magnitude < velocityThresholdToActivateRagdoll)
+            if (_canCheckCrash && !HasCrashed && _rb.velocity.magnitude < VelocityThresholdToActivateRagdoll)
             {
                 //deathSlowdownCounter -= Time.deltaTime;
                 if (!IsBoosting)
@@ -409,8 +411,9 @@ namespace _01_Scripts.Gameplay
             HorizontalInput = Mathf.Clamp(HorizontalInput, -1f, 1f);
             if (deathSlowdownStarted)
             {
+                float thresholdSpeed = VelocityThresholdToActivateRagdoll;
                 HorizontalInput =
-                    BTools.RemapValues(velocityThresholdToActivateRagdoll, 0f, HorizontalInput, 0f, Mathf.Clamp(velocity.magnitude, velocityThresholdToActivateRagdoll, 0f));
+                    BTools.RemapValues(thresholdSpeed, 0f, HorizontalInput, 0f, Mathf.Clamp(velocity.magnitude, thresholdSpeed, 0f));
                 return;
             }
             // Vector3 force = new Vector3(HorizontalInput * ProjectileVelocity.z * moveHorizontalStrength, 0f, 0f);
@@ -542,7 +545,7 @@ namespace _01_Scripts.Gameplay
                 TrackValue.TrackDynamic("SlowdownCotner", deathSlowdownCounter.ToString());
                 float evaluation = projectileController.DeathVelocityDropEvaluate(deathSlowdownCounter);
                 float remapped = BTools.RemapValues(1f, 0f, 0f, 1f, evaluation);
-                float maxVelocity = Mathf.Lerp(velocityThresholdToActivateRagdoll, 0f, remapped);
+                float maxVelocity = Mathf.Lerp(VelocityThresholdToActivateRagdoll, 0f, remapped);
                 velocityHeightPredictor.SetVelocityCapacity(maxVelocity);
                 // Death slowdown still clamps total (we want everything to die out)
                 _rb.velocity = Vector3.ClampMagnitude(_rb.velocity, maxVelocity);

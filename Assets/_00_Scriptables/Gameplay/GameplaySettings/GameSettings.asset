@@ -215,9 +215,9 @@ MonoBehaviour:
     minimumAirSpeed: 300
     airdropAccumulationSpeed: 2
     EnableDebug: 1
-    d_SlingShot: 42.9
-    d_Glider: 43.1
-    d_board: 42.9
+    d_SlingShot: 3
+    d_Glider: 3
+    d_board: 3
   velocityUsageSettings:
     maxSlopeAngle: 45
     downhillBoostPercent: 0.1
@@ -226,7 +226,8 @@ MonoBehaviour:
     maxDiveAngle: 35
     pitchUpSpeed: 120
     diveSpeed: 120
-    pitchReturnSpeed: 5
+    pitchReturnSpeed: 0.025
+    pitchForcedReturnSpeed: 6
     pitchDrainRate: 0
     pitchRecoveryRate: 0
     pitchDrainCurve:

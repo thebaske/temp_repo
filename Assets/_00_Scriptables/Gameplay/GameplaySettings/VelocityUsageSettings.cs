@@ -37,6 +37,9 @@ namespace _00_Scriptables.Gameplay.GameplaySettings
         [Tooltip("How fast the nose returns to level flight when the joystick is released (higher = snappier)")]
         public float pitchReturnSpeed = 8f;
 
+        [Tooltip("Snap-back speed (units/sec) used by the pitch FORCE only when the player is not actively pitching (joystick released, OR upward input dampened to ~0 by the height-ceiling system). The visual pitch (currentPitchAngle) keeps using pitchReturnSpeed for smooth feel; force uses this value to snap to 0 quickly so upward AddForce doesn't keep applying after input has effectively ended.")]
+        public float pitchForcedReturnSpeed = 6f;
+
         [Tooltip("How fast momentum capacity drains per second when pitching up at max angle")]
         public float pitchDrainRate = 80f;
 
