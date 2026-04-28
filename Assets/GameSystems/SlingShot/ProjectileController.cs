@@ -149,6 +149,20 @@ namespace GameSystems.SlingShot
                 gameSettings.projectileSettings.maxHeightMinMax.y,
                 curveEval);
         }
+
+        public float GetGlideDistanceBudget()
+        {
+            int max = glider.GetMaxLevel();
+            int currentLevel = glider.GetTotalLevels();
+            if (gameSettings.projectileSettings.EnableDebug)
+                currentLevel = (int)gameSettings.projectileSettings.d_Glider;
+            float remapped = BTools.RemapValues(0f, max, 0f, 1f, currentLevel);
+            float curveEval = gameSettings.projectileSettings.upgradesDistributionAccrosslevels.Evaluate(remapped);
+            return Mathf.Lerp(
+                gameSettings.projectileSettings.glideDistanceBudgetMinMax.x,
+                gameSettings.projectileSettings.glideDistanceBudgetMinMax.y,
+                curveEval);
+        }
         /// <summary>
         /// Gets the launch power based on slingshot upgrade level.
         /// Formula: Base + (Multiplier × Level)

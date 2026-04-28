@@ -15,15 +15,39 @@ public class OnScreenFloatingJoystick : MonoBehaviour, IPointerDownHandler, IDra
     [SerializeField] private float sensitivity = 1f;
 
     [Header("References")]
-    [SerializeField] private RectTransform background; 
-    [SerializeField] private RectTransform knob;       
-    [SerializeField] private CanvasGroup canvasGroup;  
+    [SerializeField] private RectTransform background;
+    [SerializeField] private RectTransform knob;
+    [SerializeField] private CanvasGroup canvasGroup;
 
-    // Read-only from outside, set only from within this script
-    public static Vector2 JoystickValue { get; private set; }
+    // Raw input set by drag/release events
+    private static Vector2 _rawJoystickValue;
+
+    /// <summary>
+    /// Multiplier (0..1) applied to upward joystick input (Y &lt; 0 = nose up).
+    /// Set by gameplay systems — e.g. the flight height ceiling — to dampen pitch-up
+    /// input when the player approaches the ceiling. Both physics (predictor) and
+    /// visuals (SteerLean) read JoystickValue, so they stay in sync automatically.
+    /// 1 = no damping (default), 0 = upward input fully blocked.
+    /// </summary>
+    public static float UpwardInputDamper { get; set; } = 1f;
+
+    /// <summary>
+    /// Effective joystick value, with UpwardInputDamper applied to upward (Y &lt; 0) component.
+    /// Downward (dive) input is never dampened.
+    /// </summary>
+    public static Vector2 JoystickValue
+    {
+        get
+        {
+            Vector2 v = _rawJoystickValue;
+            if (v.y < 0f) v.y *= UpwardInputDamper;
+            return v;
+        }
+        private set => _rawJoystickValue = value;
+    }
 
     private Vector2 _inputVector;
-    private float _targetAlpha; 
+    private float _targetAlpha;
 
     private void Start()
     {

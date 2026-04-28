@@ -623,6 +623,7 @@ namespace _01_Scripts.Gameplay
                 _rb.AddForce(Vector3.down * (airborneAccumulated * abEnvDropMult), ForceMode.Acceleration);
                 airborneCounter += Time.deltaTime;
                 return;
+                
             }
             else
             {

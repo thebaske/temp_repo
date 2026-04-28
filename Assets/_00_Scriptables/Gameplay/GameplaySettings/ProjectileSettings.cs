@@ -76,6 +76,25 @@ namespace _00_Scriptables.Gameplay.GameplaySettings
         [SerializeField] public Vector2 maxHeightMinMax = new Vector2(15f, 80f);
         [SerializeField] [Range(0f, 1f)] public float heightFadeStartPercent = 0.6f;
 
+        [Header("Glider Distance Budget")]
+        [Tooltip("Per-flight horizontal distance budget, scaled by glider upgrade level (x = no upgrade, y = max upgrade). Resets on every ground→air transition (launch / jump pad / cliff).")]
+        [SerializeField] public Vector2 glideDistanceBudgetMinMax = new Vector2(50f, 200f);
+
+        [Header("Dynamic Ceiling")]
+        [Tooltip("Velocity-capacity ratio (capacity / launchSpeed) at which the ceiling collapses to 0. 0.10 = ceiling = 0 once capacity drops to 10% of launch speed.")]
+        [Range(0.0f, 0.5f)]
+        [SerializeField] public float ceilingSpeedFloorPercent = 0.10f;
+
+        [Tooltip("Per-flight distance progress (flown / budget) at which the distance press starts pulling the ceiling down. 0.60 = no distance pressure below 60% of budget; ceiling reaches 0 at 100%.")]
+        [Range(0.0f, 1.0f)]
+        [SerializeField] public float ceilingDistancePressStartPercent = 0.60f;
+
+        [Tooltip("Maximum downward acceleration applied when the player is above the dynamic ceiling. Scales linearly with overshoot up to aboveCeilingPressFullOvershoot meters.")]
+        [SerializeField] public float aboveCeilingDownwardPress = 30f;
+
+        [Tooltip("Overshoot distance (meters above ceiling) at which the downward press reaches its maximum value.")]
+        [SerializeField] public float aboveCeilingPressFullOvershoot = 5f;
+
         [SerializeField] public float minimumAirSpeed = 70;
         [SerializeField] public float airdropAccumulationSpeed = 1.5f;
         [TrackProperty][Header("DebugForTesting")] public bool EnableDebug = false;

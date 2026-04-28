@@ -40,6 +40,25 @@ namespace GameSystems.SlingShot
         public bool IsActivelyPitching { get; private set; }
         public float CurrentPitchAngle => currentPitchAngle;
         public SurfaceTypes LastState => lastSurface;
+
+        // Flight budget state
+        [Header("Flight Budget (Read Only)")]
+        [SerializeField] private float flightDistanceBudget;
+        [SerializeField] private float flightDistanceFlown;
+        [SerializeField] private float flightStartY;
+        [SerializeField] private float currentFlightHeightBudget;
+        [SerializeField] private float currentFlightHeightAboveStart;
+        [SerializeField] private float currentSpeedFactor;
+        [SerializeField] private float currentDistanceFactor;
+        private SurfaceTypes prevSurface;
+        private float launchSpeedSnapshot;
+
+        public float FlightDistanceBudget => flightDistanceBudget;
+        public float FlightDistanceFlown => flightDistanceFlown;
+        public float FlightDistanceRemaining => Mathf.Max(0f, flightDistanceBudget - flightDistanceFlown);
+        public bool IsFlightDistanceExhausted => flightDistanceBudget > 0f && flightDistanceFlown >= flightDistanceBudget;
+        public float CurrentFlightHeightBudget => currentFlightHeightBudget;
+        public float CurrentFlightHeightAboveStart => currentFlightHeightAboveStart;
         [SerializeField] private float currentspentamount;
         private void Awake()
         {
@@ -65,6 +84,12 @@ namespace GameSystems.SlingShot
             myProjectile.OnLaunched += () =>
             {
                 velocityCapacity = myProjectile.GetLaunchForceMagnitude;
+                launchSpeedSnapshot = myProjectile.GetLaunchForceMagnitude;
+                flightDistanceFlown = 0f;
+                flightStartY = rb != null ? rb.position.y : 0f;
+                prevSurface = lastSurface;
+                if (projectileController != null)
+                    flightDistanceBudget = projectileController.GetGlideDistanceBudget();
             };
             InjectorMaster.GetDependency<ProjectileController>(InjectProjectileControler);
             InjectorMaster.GetDependency<PlayFlowManagement>(InjectPlayFlow);
@@ -107,21 +132,100 @@ namespace GameSystems.SlingShot
         {
             if (!myProjectile.IsLaunched)
             {
-                //HeightCorrectionOnLaunch();
+                OnScreenFloatingJoystick.UpwardInputDamper = 1f;
                 return;
             }
             if(Time.time - myProjectile.GetLaunchTimestamp < 1f)
             {
-                //HeightCorrectionOnLaunch();
+                OnScreenFloatingJoystick.UpwardInputDamper = 1f;
                 return;
             }
-            
+
             DetectSurface();
-            //CalculateSlope();
-            if (!myProjectile.IsLaunched || myProjectile.HasCrashed) return;
+            if (!myProjectile.IsLaunched || myProjectile.HasCrashed)
+            {
+                OnScreenFloatingJoystick.UpwardInputDamper = 1f;
+                return;
+            }
             SpendVelocityCapacity();
-            ApplySlopeVelocityBonus();            
+            ApplySlopeVelocityBonus();
+            TickFlightBudget();
             ApplyPitchPhysics();
+        }
+
+        /// <summary>
+        /// Unified dynamic flight ceiling. The ceiling is recomputed every frame as
+        /// GetMaxHeight() × min(speedFactor, distanceFactor). Speed factor collapses as
+        /// velocityCapacity approaches ceilingSpeedFloorPercent × launchSpeed; distance
+        /// factor presses down past ceilingDistancePressStartPercent of the per-flight
+        /// budget. Ceiling drives the upward-input damper (so player can't climb beyond
+        /// it) and an above-ceiling downward press (so the player descends with the
+        /// shrinking ceiling and can't fly forever).
+        /// </summary>
+        private void TickFlightBudget()
+        {
+            // Ground→air transition: reset per-flight state (start Y, distance flown, budget).
+            if (lastSurface == SurfaceTypes.Air && prevSurface != SurfaceTypes.Air)
+            {
+                flightStartY = rb.position.y;
+                flightDistanceFlown = 0f;
+                if (projectileController != null)
+                    flightDistanceBudget = projectileController.GetGlideDistanceBudget();
+            }
+            prevSurface = lastSurface;
+
+            // Accumulate per-flight horizontal distance flown
+            if (lastSurface == SurfaceTypes.Air)
+            {
+                Vector3 v = rb.velocity;
+                float horizMag = new Vector2(v.x, v.z).magnitude;
+                flightDistanceFlown += horizMag * Time.fixedDeltaTime;
+            }
+
+            currentFlightHeightAboveStart = rb.position.y - flightStartY;
+
+            // === Dynamic ceiling ===
+            var pSettings = gameplaySettings.projectileSettings;
+            float speedRatio = launchSpeedSnapshot > 0.01f
+                ? velocityCapacity / launchSpeedSnapshot
+                : 1f;
+            currentSpeedFactor = Mathf.InverseLerp(pSettings.ceilingSpeedFloorPercent, 1f, speedRatio);
+
+            float distanceProgress = flightDistanceBudget > 0.01f
+                ? flightDistanceFlown / flightDistanceBudget
+                : 0f;
+            currentDistanceFactor = 1f - Mathf.InverseLerp(pSettings.ceilingDistancePressStartPercent, 1f, distanceProgress);
+
+            float maxHeight = projectileController != null ? projectileController.GetMaxHeight() : 0f;
+            currentFlightHeightBudget = maxHeight * Mathf.Min(currentSpeedFactor, currentDistanceFactor);
+
+            // === Input damper (upward pitch input fades to 0 as we approach ceiling) ===
+            if (lastSurface == SurfaceTypes.Air)
+            {
+                float heightProgress = currentFlightHeightBudget > 0.01f
+                    ? Mathf.Clamp01(currentFlightHeightAboveStart / currentFlightHeightBudget)
+                    : 1f; // ceiling collapsed to 0 → fully damp
+                OnScreenFloatingJoystick.UpwardInputDamper = 1f - heightProgress;
+            }
+            else
+            {
+                OnScreenFloatingJoystick.UpwardInputDamper = 1f;
+            }
+
+            // === Above-ceiling downward press ===
+            // Once the ceiling has dropped past the player (e.g. fast envelope contraction
+            // late in a run), gravity alone is too slow to bring them back below. A small
+            // downward acceleration scaled by overshoot snaps the descent back into pace.
+            if (lastSurface == SurfaceTypes.Air)
+            {
+                float overshoot = currentFlightHeightAboveStart - currentFlightHeightBudget;
+                if (overshoot > 0f && pSettings.aboveCeilingPressFullOvershoot > 0.01f)
+                {
+                    float overshootRatio = Mathf.Clamp01(overshoot / pSettings.aboveCeilingPressFullOvershoot);
+                    rb.AddForce(Vector3.down * (pSettings.aboveCeilingDownwardPress * overshootRatio),
+                        ForceMode.Acceleration);
+                }
+            }
         }
      private void ApplyPitchPhysics()
      {
@@ -149,8 +253,9 @@ namespace GameSystems.SlingShot
          bool pitching = Mathf.Abs(joystickY) > settings.pitchDeadzone;
          IsActivelyPitching = pitching;
 
-         // Joystick Y=-1 → nose up, Y=+1 → nose down. Pitch angle is purely cosmetic
-         // and used to size the vertical AddForce below; no velocity/height clamps.
+         // Joystick Y=-1 → nose up (climb), Y=+1 → nose down (dive). Upward input has
+         // already been dampened at the source (OnScreenFloatingJoystick.UpwardInputDamper)
+         // based on flight height progress, so no angle-side clamping needed here.
          float maxAngle = pitching ? (joystickY < 0f ? settings.maxPitchAngle : settings.maxDiveAngle) : settings.maxPitchAngle;
          float targetPitch = pitching ? joystickY * maxAngle : 0f;
          float lerpSpeed = pitching ? (joystickY < 0f ? settings.pitchUpSpeed : settings.diveSpeed) : settings.pitchReturnSpeed;
