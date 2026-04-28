@@ -21,16 +21,16 @@ MonoBehaviour:
         time: 0
         value: 0
         inSlope: 0
-        outSlope: 0.099999994
+        outSlope: 0.25
         tangentMode: 69
         weightedMode: 0
         inWeight: 0
         outWeight: 0.045379534
       - serializedVersion: 3
         time: 0.2
-        value: 0.02
-        inSlope: 0.099999994
-        outSlope: 0.7299674
+        value: 0.05
+        inSlope: 0.25
+        outSlope: 0.58005816
         tangentMode: 69
         weightedMode: 0
         inWeight: 0.33333334
@@ -38,7 +38,7 @@ MonoBehaviour:
       - serializedVersion: 3
         time: 0.40012112
         value: 0.16608189
-        inSlope: 0.7299674
+        inSlope: 0.58005816
         outSlope: 0.9119564
         tangentMode: 69
         weightedMode: 0
@@ -156,13 +156,13 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
     deathSlowdownDuration: 1
-    launchPowerBaseMinMax: {x: 720, y: 90}
+    launchPowerBaseMinMax: {x: 720, y: 150}
     uplift_Normal_TimeMinMax: {x: 0.5, y: 2}
     uplift_Launch_TimeMinMax: {x: 3, y: 5}
     uplift_Launch_ForceMinMax: {x: 20, y: 100}
     airDropMinMax: {x: 80, y: 100}
     jumpPadForceDuration: 1
-    jumpPadBoostAngle: {x: 40, y: 55}
+    jumpPadBoostAngle: {x: 20, y: 60}
     geyserForceDuration: 0.3
     geyserBoostAngle: {x: 25, y: 500}
     speedPadBoostAngle: {x: 40, y: 0}
@@ -176,36 +176,27 @@ MonoBehaviour:
     sandSpendBaseMinMax: {x: 25, y: 20}
     uphillSpendBaseMinMax: {x: 60, y: 30}
     airSpendBaseMinMax: {x: 32, y: 20}
-    velocityCapacityAdd: 0.1
+    velocityCapacityAdd: 0.3
     distanceDropCurve:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3
         time: 0
         value: 1
-        inSlope: -0.044782016
-        outSlope: -0.044782016
+        inSlope: 0.030796692
+        outSlope: 0.030796692
         tangentMode: 0
         weightedMode: 0
         inWeight: 0
-        outWeight: 0.530528
+        outWeight: 0.07013201
       - serializedVersion: 3
-        time: 0.8502568
-        value: 0.6007631
-        inSlope: -1.6673765
-        outSlope: -1.6673765
+        time: 1
+        value: 0
+        inSlope: -1.3088375
+        outSlope: -1.3088375
         tangentMode: 0
         weightedMode: 0
-        inWeight: 0.049586494
-        outWeight: 0.22896604
-      - serializedVersion: 3
-        time: 1.0074257
-        value: -0.004312733
-        inSlope: -7.158039
-        outSlope: -7.158039
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0.10158792
+        inWeight: 0.042904377
         outWeight: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
@@ -218,10 +209,10 @@ MonoBehaviour:
     heightFadeStartPercent: 0.696
     minimumAirSpeed: 300
     airdropAccumulationSpeed: 2
-    EnableDebug: 1
-    d_SlingShot: 35
-    d_Glider: 35
-    d_board: 35
+    EnableDebug: 0
+    d_SlingShot: 24
+    d_Glider: 24.4
+    d_board: 24.9
   velocityUsageSettings:
     maxSlopeAngle: 45
     downhillBoostPercent: 0.1
