@@ -410,7 +410,7 @@ namespace _01_Scripts.Gameplay
             if (deathSlowdownStarted)
             {
                 HorizontalInput =
-                    BTools.RemapValues(30f, 0f, HorizontalInput, 0f, Mathf.Clamp(velocity.magnitude, 30f, 0f));
+                    BTools.RemapValues(velocityThresholdToActivateRagdoll, 0f, HorizontalInput, 0f, Mathf.Clamp(velocity.magnitude, velocityThresholdToActivateRagdoll, 0f));
                 return;
             }
             // Vector3 force = new Vector3(HorizontalInput * ProjectileVelocity.z * moveHorizontalStrength, 0f, 0f);
@@ -539,9 +539,11 @@ namespace _01_Scripts.Gameplay
             else
             {
                 deathSlowdownCounter -= Time.deltaTime;
+                TrackValue.TrackDynamic("SlowdownCotner", deathSlowdownCounter.ToString());
                 float evaluation = projectileController.DeathVelocityDropEvaluate(deathSlowdownCounter);
                 float remapped = BTools.RemapValues(1f, 0f, 0f, 1f, evaluation);
                 float maxVelocity = Mathf.Lerp(velocityThresholdToActivateRagdoll, 0f, remapped);
+                velocityHeightPredictor.SetVelocityCapacity(maxVelocity);
                 // Death slowdown still clamps total (we want everything to die out)
                 _rb.velocity = Vector3.ClampMagnitude(_rb.velocity, maxVelocity);
 

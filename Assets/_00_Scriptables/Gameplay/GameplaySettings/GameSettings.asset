@@ -114,19 +114,19 @@ MonoBehaviour:
         time: 0
         value: 1
         inSlope: -2.4558764
-        outSlope: -0.04090186
+        outSlope: -1.3612571
         tangentMode: 1
         weightedMode: 0
         inWeight: 0
-        outWeight: 0.052805275
+        outWeight: 0.069848664
       - serializedVersion: 3
         time: 1
         value: 0
-        inSlope: -2.7183862
+        inSlope: -1.4864291
         outSlope: 0
         tangentMode: 1
         weightedMode: 0
-        inWeight: 0.042904377
+        inWeight: 0.041909218
         outWeight: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
@@ -155,7 +155,7 @@ MonoBehaviour:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    deathSlowdownDuration: 1
+    deathSlowdownDuration: 2
     launchPowerBaseMinMax: {x: 500, y: 150}
     uplift_Normal_TimeMinMax: {x: 0.5, y: 2}
     uplift_Launch_TimeMinMax: {x: 3, y: 5}
@@ -205,15 +205,19 @@ MonoBehaviour:
     groundEnvelopeLerpSpeed: 30
     airEnvelopeLerpSpeed: 10
     sandDistancePenaltyPerSecond: 0.001
-    maxHeightMinMax: {x: 5, y: 10}
+    maxHeightMinMax: {x: 100, y: 1500}
     heightFadeStartPercent: 0.696
-    glideDistanceBudgetMinMax: {x: 550, y: 2500}
+    glideDistanceBudgetMinMax: {x: 500, y: 2500}
+    ceilingSpeedFloorPercent: 0.43
+    ceilingDistancePressStartPercent: 0.588
+    aboveCeilingDownwardPress: 59
+    aboveCeilingPressFullOvershoot: 5
     minimumAirSpeed: 300
     airdropAccumulationSpeed: 2
     EnableDebug: 1
-    d_SlingShot: 0
-    d_Glider: 0
-    d_board: 0
+    d_SlingShot: 42.9
+    d_Glider: 43.1
+    d_board: 42.9
   velocityUsageSettings:
     maxSlopeAngle: 45
     downhillBoostPercent: 0.1
@@ -222,7 +226,7 @@ MonoBehaviour:
     maxDiveAngle: 35
     pitchUpSpeed: 120
     diveSpeed: 120
-    pitchReturnSpeed: 0.025
+    pitchReturnSpeed: 5
     pitchDrainRate: 0
     pitchRecoveryRate: 0
     pitchDrainCurve:
