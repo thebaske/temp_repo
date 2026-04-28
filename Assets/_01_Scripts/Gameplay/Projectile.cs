@@ -479,11 +479,8 @@ namespace _01_Scripts.Gameplay
             //  BRANCHED STEERING LOGIC
             // =========================================================
 
-            // Get pitch state from VelocityHeightPredictor
-            float pitchAngle = velocityHeightPredictor.CurrentPitchAngle;
-
-            // Stall no longer reduces drive — it acts as "no input", so full drive applies.
-            // Velocity is already clamped to capacity, which naturally limits speed when stalling.
+            // Drive is purely horizontal. Vertical motion is owned by VelocityHeightPredictor's
+            // pitch AddForce (and, later, the flight-budget forced descent).
             float driveMagnitude = velocityHeightPredictor.VelocityCapacity();
 
             // 1. Base Forward (Locked to current velocity)
@@ -500,17 +497,8 @@ namespace _01_Scripts.Gameplay
                 _rb.AddForce(sideForce, ForceMode.Acceleration);
             }
 
-            // 3. Forward Drive — rotated by pitch angle when airborne
-            Vector3 driveDirection = baseForward;
-            if ((_currentPlayerState == PlayerState.Flying || _currentPlayerState == PlayerState.Launching)
-                && Mathf.Abs(pitchAngle) > 1f)
-            {
-                // Rotate drive direction by pitch: positive pitch = nose up
-                Vector3 pitchAxis = Vector3.Cross(baseForward, Vector3.up).normalized;
-                driveDirection = Quaternion.AngleAxis(-pitchAngle, pitchAxis) * baseForward;
-            }
-
-            driveForce = driveDirection * driveMagnitude;
+            // 3. Forward Drive — horizontal only.
+            driveForce = baseForward * driveMagnitude;
             _rb.AddForce(driveForce, ForceMode.Acceleration);
 
             // --- COMMON FORCE APPLICATION ---
@@ -529,12 +517,14 @@ namespace _01_Scripts.Gameplay
             // =========================================================
             AirborneHandler(grounded, timeUplift);
 
-            // Clamp velocity — capacity is already envelope-driven by VelocityHeightPredictor
+            // Clamp HORIZONTAL speed only — vertical is owned by pitch AddForce + gravity
+            // and must be free to grow. Total-magnitude clamping would squash the pitch
+            // vertical component each frame and make pitch feel "minimal".
             if (IsBoosting)
             {
                 float boostCap = velocityHeightPredictor.VelocityCapacity();
                 boostCap += boostCap * projectileController.GetVelocityBoostPercentage();
-                _rb.velocity = Vector3.ClampMagnitude(_rb.velocity, boostCap);
+                ClampHorizontalSpeed(boostCap);
             }
             else if (!deathSlowdownStarted)
             {
@@ -544,7 +534,7 @@ namespace _01_Scripts.Gameplay
                     velocityCapacity = Mathf.Lerp(velocityCapacity, projectileController.GetMinAirSpeed(), Time.deltaTime * 25);
                 }
 
-                _rb.velocity = Vector3.ClampMagnitude(_rb.velocity, velocityCapacity);
+                ClampHorizontalSpeed(velocityCapacity);
             }
             else
             {
@@ -552,6 +542,7 @@ namespace _01_Scripts.Gameplay
                 float evaluation = projectileController.DeathVelocityDropEvaluate(deathSlowdownCounter);
                 float remapped = BTools.RemapValues(1f, 0f, 0f, 1f, evaluation);
                 float maxVelocity = Mathf.Lerp(velocityThresholdToActivateRagdoll, 0f, remapped);
+                // Death slowdown still clamps total (we want everything to die out)
                 _rb.velocity = Vector3.ClampMagnitude(_rb.velocity, maxVelocity);
 
                 if (deathSlowdownCounter <= 0f && !HasCrashed)
@@ -578,19 +569,31 @@ namespace _01_Scripts.Gameplay
             if (flatMag > minHorizontalForAngleClamp)
                 _lastValidHorizontalDir = new Vector3(flat.x / flatMag, 0f, flat.y / flatMag);
 
-            float dropAngle = Mathf.Atan2(Mathf.Abs(v.y), flatMag) * Mathf.Rad2Deg;
+            // Only clamp downward angles — climbing freely is required for pitch flight.
+            // (Anti-vertical-lock is only needed to keep forward motion when falling.)
+            if (v.y >= 0f) return;
+
+            float dropAngle = Mathf.Atan2(-v.y, flatMag) * Mathf.Rad2Deg;
             if (dropAngle <= maxDropAngleDeg) return;
 
             float rad = maxDropAngleDeg * Mathf.Deg2Rad;
             float newFlatMag = mag * Mathf.Cos(rad);
-            float signY = v.y >= 0f ? 1f : -1f;
-            float newVertMag = mag * Mathf.Sin(rad) * signY;
+            float newVertMag = -mag * Mathf.Sin(rad);
 
             Vector3 dir = flatMag > 0.01f
                 ? new Vector3(flat.x / flatMag, 0f, flat.y / flatMag)
                 : _lastValidHorizontalDir;
 
             _rb.velocity = new Vector3(dir.x * newFlatMag, newVertMag, dir.z * newFlatMag);
+        }
+
+        private void ClampHorizontalSpeed(float maxHorizontal)
+        {
+            Vector3 v = _rb.velocity;
+            float flatSqr = v.x * v.x + v.z * v.z;
+            if (flatSqr <= maxHorizontal * maxHorizontal) return;
+            float scale = maxHorizontal / Mathf.Sqrt(flatSqr);
+            _rb.velocity = new Vector3(v.x * scale, v.y, v.z * scale);
         }
 
         private float GetEnvelopeDropMultiplier()
@@ -639,82 +642,32 @@ namespace _01_Scripts.Gameplay
 
             if (IsBoosting && !isLaunching) return;
 
-            // 2. PITCH SYSTEM OVERRIDE — when player is actively pitching,
-            //    the pitch system in VelocityHeightPredictor owns vertical forces.
-            //    Stalling no longer owns vertical — it acts as "no input" so the
-            //    normal airborne drop curve takes over naturally.
-            bool pitchOwnsVertical = velocityHeightPredictor.IsActivelyPitching;
-
-            bool gliderOpen = projectileAnimationSwitcher.IsGliderAnimationFinished();
             float currentUpliftTime = isLaunching ? timeUplift : projectileController.GetUpliftTime(isLaunching);
 
-            // 3. GLIDER STATE & INITIAL FALL LOGIC
+            // Launch uplift — initial slingshot arc only. Pitch (vertical AddForce) is
+            // applied separately in VelocityHeightPredictor and stacks on top of this.
             if (isLaunching)
             {
                 if (gliderState == GliderState.Closed) gliderState = GliderState.Open;
 
-                // Launch uplift still applies even when pitching — it's the initial slingshot arc
                 float upliftForce = projectileController.GetLaunchUplift();
                 givenUpliftForce = BTools.RemapValues(timeUplift, 0f, upliftForce, 0f, straightFlightDuration);
                 _rb.AddForce(Vector3.up * givenUpliftForce, ForceMode.Acceleration);
-            }
-            else if (!gliderOpen)
-            {
-                // Gentle initial fall before glider fully deploys
-                gliderState = GliderState.Closed;
-                _closedGliderDropTimer += Time.deltaTime * closedGliderDropLerpSpeed;
-                float baseDropForce = projectileController.GetAirborneDropForce();
-                _rb.AddForce(Vector3.down * Mathf.Lerp(0f, baseDropForce, Mathf.Clamp01(_closedGliderDropTimer)),
-                    ForceMode.Acceleration);
+
+                // Tick the launch ramp so uplift fades over the launch window
+                straightFlightDuration -= Time.deltaTime;
+                if (straightFlightDuration < 0f) straightFlightDuration = 0f;
                 return;
             }
-            else if (gliderState == GliderState.Closed)
+
+            // Gliding: no airdrop curve, no glider-closing drop, no soft height cap.
+            // Vertical motion is entirely owned by the pitch AddForce in VelocityHeightPredictor.
+            if (gliderState == GliderState.Closed)
             {
                 gliderState = GliderState.Open;
                 straightFlightDuration = currentUpliftTime;
-                //straightFlightDuration = projectileController.GetUpliftTime(isLaunching);
             }
-
-            // If pitch system owns vertical, skip the passive uplift/drop curve — the
-            // drive force rotation in ProjectileDriver handles climb/dive already.
-            if (pitchOwnsVertical)
-            {
-                //straightFlightDuration -= Time.deltaTime;
-                straightFlightDuration = currentUpliftTime;
-                //straightFlightDuration = projectileController.GetUpliftTime(isLaunching);
-                return;
-            }
-
-            // 3. CALCULATE CURVE-DRIVEN DROP
-            // Progress maps the full flight duration (Start -> End) to 0.0 -> 1.0
-            float progress = BTools.RemapValues(currentUpliftTime, 0, 0f, 1f, straightFlightDuration);
-            float dropIntensity = projectileController.UpliftDropCurveEvaluation(progress);
-            float test = 0f;
-            
-
-            // Determine what the "Max" potential drop is at this moment
-            float maxPotentialDrop = projectileController.GetAirborneDropForce();
-
-            if (!isLaunching)
-            {
-                // Add velocity-based drag/drop penalty for natural gliding
-                float glideFactor = projectileController.GetGlideFactor(velocityHeightPredictor.VelocityCapacity(), _rb.velocity.magnitude);
-                maxPotentialDrop +=
-                    BTools.RemapValues(1f, 0f, 0f, projectileController.GetAirDropForceMax(), glideFactor);
-            }
-
-            // Direct Lerp: 0 intensity = straight flight (Vector3.zero), 1 intensity = maxPotentialDrop
-            float finalAppliedDrop = Mathf.Lerp(maxPotentialDrop, 0f, dropIntensity);
-            
-            // 4. APPLY & TICK
-            //Debug.LogWarning($"Final drop: AD: {finalAppliedDrop} | {straightFlightDuration} | {maxPotentialDrop} | {currentUpliftTime} | {dropIntensity}");
-            float envDropMult = GetEnvelopeDropMultiplier();
-            _rb.AddForce(Vector3.down * (finalAppliedDrop * envDropMult), ForceMode.Acceleration);
-            straightFlightDuration -= Time.deltaTime;
-            if (straightFlightDuration < 0)
-            {
-                straightFlightDuration = 0;
-            }
+            _closedGliderDropTimer = 0f;
         }
         
 
