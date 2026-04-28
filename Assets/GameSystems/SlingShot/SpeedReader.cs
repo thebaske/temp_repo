@@ -9,6 +9,7 @@ using UnityEngine;
 
 public class SpeedReader : MonoBehaviour
 {
+    [SerializeField] private VelocityHeightPredictor velocityHeight;
     [SerializeField] private Rigidbody projectile;
     [SerializeField] private float speed;
     [SerializeField] private DataCenter dCenter;
@@ -26,7 +27,7 @@ public class SpeedReader : MonoBehaviour
     {
         if (dCenter != null)
         {
-            dCenter.SetFloatResource(DataValueTypes.CurrentSpeed, (int)projectile.velocity.magnitude);
+            dCenter.SetFloatResource(DataValueTypes.CurrentSpeed, (int)velocityHeight.VelocityCapacity());
         }
     }
 }
