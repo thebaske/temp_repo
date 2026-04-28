@@ -61,9 +61,6 @@ namespace _00_Scriptables.Gameplay.GameplaySettings
         [Range(0.05f, 0.3f)]
         public float pitchDeadzone = 0.1f;
 
-        [Tooltip("Vertical AddForce (acceleration) applied at full pitch up/down. Positive value = upward force when nose-up, downward force when nose-down. Must be large enough to overcome gravity at full nose-up.")]
-        public float pitchVerticalForce = 30f;
-
         [Tooltip("How far above stallThreshold the nose-up angle starts fading. At stallThreshold the allowed pitch-up is 0. At stallThreshold + this value it's full maxPitchAngle.")]
         [Range(0.05f, 0.8f)]
         public float pitchAngleFadeRange = 0.3f;

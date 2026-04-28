@@ -159,12 +159,12 @@ namespace GameSystems.SlingShot
          myProjectile.VerticalVector = currentPitchAngle;
          gainedVelocity = 0f;
 
-         // Map pitch directly to a vertical AddForce on the projectile rigidbody.
-         // currentPitchAngle: negative = nose up, positive = nose down.
-         // Normalize to [-1, +1] where +1 = full upward force, -1 = full downward.
+         // Map pitch directly to a vertical AddForce. Force magnitude scales with
+         // current velocity capacity, so faster players get more lift/dive authority
+         // and slower players don't get over-powered by pitch.
          float divisor = Mathf.Max(0.01f, currentPitchAngle < 0f ? settings.maxPitchAngle : settings.maxDiveAngle);
          float verticalAxis = Mathf.Clamp(-currentPitchAngle / divisor, -1f, 1f);
-         rb.AddForce(Vector3.up * (verticalAxis * settings.pitchVerticalForce), ForceMode.Acceleration);
+         rb.AddForce(Vector3.up * (verticalAxis * velocityCapacity), ForceMode.Acceleration);
      }
         /// <summary>
         /// Detects what surface the projectile is currently on
