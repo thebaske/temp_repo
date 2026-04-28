@@ -160,7 +160,7 @@ MonoBehaviour:
     uplift_Normal_TimeMinMax: {x: 0.5, y: 2}
     uplift_Launch_TimeMinMax: {x: 3, y: 5}
     uplift_Launch_ForceMinMax: {x: 20, y: 100}
-    airDropMinMax: {x: 80, y: 100}
+    airDropMinMax: {x: 0, y: 0}
     jumpPadForceDuration: 1
     jumpPadBoostAngle: {x: 20, y: 60}
     geyserForceDuration: 0.3
@@ -210,28 +210,28 @@ MonoBehaviour:
     minimumAirSpeed: 300
     airdropAccumulationSpeed: 2
     EnableDebug: 1
-    d_SlingShot: 65
-    d_Glider: 65
-    d_board: 65
+    d_SlingShot: 15.4
+    d_Glider: 15.4
+    d_board: 15.4
   velocityUsageSettings:
     maxSlopeAngle: 45
     downhillBoostPercent: 0.1
     uphillPenaltyPercent: 0.25
     maxPitchAngle: 15
     maxDiveAngle: 35
-    pitchUpSpeed: 2
-    diveSpeed: 2
+    pitchUpSpeed: 120
+    diveSpeed: 120
     pitchReturnSpeed: 0.025
-    pitchDrainRate: 20
-    pitchRecoveryRate: 20
+    pitchDrainRate: 0
+    pitchRecoveryRate: 0
     pitchDrainCurve:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 0
-        inSlope: 1
-        outSlope: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
         tangentMode: 34
         weightedMode: 0
         inWeight: 0
@@ -239,8 +239,8 @@ MonoBehaviour:
       - serializedVersion: 3
         time: 1
         value: 1
-        inSlope: 1
-        outSlope: 1
+        inSlope: 0
+        outSlope: 0
         tangentMode: 34
         weightedMode: 0
         inWeight: 0
@@ -253,9 +253,9 @@ MonoBehaviour:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 0
-        inSlope: 1
-        outSlope: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
         tangentMode: 34
         weightedMode: 0
         inWeight: 0
@@ -263,8 +263,8 @@ MonoBehaviour:
       - serializedVersion: 3
         time: 1
         value: 1
-        inSlope: 1
-        outSlope: 1
+        inSlope: 0
+        outSlope: 0
         tangentMode: 34
         weightedMode: 0
         inWeight: 0
