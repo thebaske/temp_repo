@@ -81,11 +81,16 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private float ceilingResistReturnSpeed = 4f;
         [Tooltip("Max absolute pitch offset the wobble can build up to (degrees).")]
         [SerializeField] private float ceilingResistMaxOffset = 6f;
+        [Tooltip("Max upward Y position bump (meters) the wobble adds to modelVisual at full pitch offset. Tracks the rotation magnitude — at peak rotation, peak bump.")]
+        [SerializeField] private float ceilingResistPositionMaxBump = 0.3f;
         [Tooltip("UpwardInputDamper threshold below which the ceiling-resist wobble is active. Matches when the height system has started suppressing climb input.")]
         [Range(0f, 1f)]
         [SerializeField] private float ceilingResistDamperThreshold = 0.3f;
+        [Tooltip("Minimum |Δ VerticalInput| per fixed step required to contribute to the wobble. Filters out touch-input jitter / smoothing artifacts that would otherwise hold a small residual offset.")]
+        [SerializeField] private float ceilingResistDeltaDeadzone = 0.005f;
         private float prevVerticalInputForResist;
         private float ceilingResistPitch;
+        private Vector3 _modelVisualBaseLocalPos;
 
         public bool IsLaunched { get; set; }
         public bool HasCrashed { get; private set; }
@@ -156,6 +161,7 @@ namespace _01_Scripts.Gameplay
 
             _inputManager = InputManager.Instance;
             _rb = GetComponent<Rigidbody>();
+            if (modelVisual != null) _modelVisualBaseLocalPos = modelVisual.localPosition;
             InjectorMaster.CreateDependency(this);
             InjectorMaster.GetDependency<PlayFlowManagement>(InjectPlayFlow);
         }
@@ -384,21 +390,41 @@ namespace _01_Scripts.Gameplay
             prevVerticalInputForResist = VerticalInput;
 
             // VerticalInput < 0 = player dragging joystick in the nose-up direction.
+            // We only contribute when the player is pulling MORE upward (delta < -deadzone).
+            // Releasing (delta > 0 while still pulling up) must NOT add — otherwise the
+            // offset would swing nose-down on partial release. Hold steady (|delta| < deadzone)
+            // also adds nothing, so input-smoothing jitter doesn't leave a residual.
             bool pullingUp = VerticalInput < 0f;
             bool atCeiling = OnScreenFloatingJoystick.UpwardInputDamper < ceilingResistDamperThreshold;
+            bool pullingHarder = verticalInputDelta < -ceilingResistDeltaDeadzone;
 
-            if (atCeiling && pullingUp)
+            if (atCeiling && pullingUp && pullingHarder)
             {
                 // Delta is negative when the player pulls harder upward → offset goes
                 // negative → nose-up rotation around model's local X. Sign convention:
                 // flip if the model nose visually goes the wrong way on test.
                 ceilingResistPitch += verticalInputDelta * ceilingResistDeltaSensitivity;
-                ceilingResistPitch = Mathf.Clamp(ceilingResistPitch, -ceilingResistMaxOffset, ceilingResistMaxOffset);
+                // Clamp to negative-only range so the wobble can never represent a
+                // "nose-down" pose — any positive accumulation path is a bug.
+                ceilingResistPitch = Mathf.Clamp(ceilingResistPitch, -ceilingResistMaxOffset, 0f);
             }
 
             // Always lerp toward 0 — model wants to be at default rotation.
             ceilingResistPitch = Mathf.Lerp(ceilingResistPitch, 0f,
                 ceilingResistReturnSpeed * Time.fixedDeltaTime);
+
+            // Position bump on Y axis — derived from current rotation magnitude so it
+            // shares the same trigger / sensitivity / return characteristics. Always
+            // bumps upward (regardless of pitch sign) since the visual cue is "trying
+            // to fly up". At peak rotation = peak bump; rotation back to 0 = bump 0.
+            if (modelVisual != null)
+            {
+                float ratio = ceilingResistMaxOffset > 0.001f
+                    ? Mathf.Clamp01(Mathf.Abs(ceilingResistPitch) / ceilingResistMaxOffset)
+                    : 0f;
+                modelVisual.localPosition = _modelVisualBaseLocalPos
+                    + Vector3.up * (ratio * ceilingResistPositionMaxBump);
+            }
         }
 
 
