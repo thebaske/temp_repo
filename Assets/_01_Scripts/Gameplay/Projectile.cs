@@ -31,6 +31,10 @@ namespace _01_Scripts.Gameplay
         [SerializeField, Range(0f, 0.5f)] private float velocityThresholdToActivateRagdollPercent = 0.05f;
         private float VelocityThresholdToActivateRagdoll => _launchForceMagnitude * velocityThresholdToActivateRagdollPercent;
 
+        [Tooltip("Buffer above the death-slowdown threshold, in launch-speed percentage points, that defines the minimum air speed. While airborne, the player's velocity capacity is hard-clamped to never drop below (death% + this) × launchSpeed — guarantees the player can never trigger death-slowdown in the air. On landing, the clamp lifts and the envelope strategy resumes contracting capacity normally so the player eventually stops.")]
+        [SerializeField, Range(0f, 0.5f)] private float minAirSpeedBufferPercent = 0.2f;
+        private float MinAirSpeedInAir => _launchForceMagnitude * (velocityThresholdToActivateRagdollPercent + minAirSpeedBufferPercent);
+
         [SerializeField] private float ragdollStopVelocityThreshold;
         [SerializeField] private float upVelocityChangeForBumpAnim;
         [SerializeField] private float downVelocityAmountForBumpAnim;
@@ -531,12 +535,27 @@ namespace _01_Scripts.Gameplay
             }
             else if (!deathSlowdownStarted)
             {
-                float velocityCapacity = velocityHeightPredictor.VelocityCapacity();
-                if (!grounded && velocityCapacity < projectileController.GetMinAirSpeed())
+                // In-air speed floor: hard-clamp velocity capacity to MinAirSpeedInAir while
+                // airborne so the player can never enter death-slowdown territory mid-flight.
+                // When at the floor, apply max downward press to drive descent — the player
+                // is forced to land, where the clamp lifts and the envelope strategy stops
+                // them naturally.
+                if (!grounded)
                 {
-                    velocityCapacity = Mathf.Lerp(velocityCapacity, projectileController.GetMinAirSpeed(), Time.deltaTime * 25);
+                    float currentCap = velocityHeightPredictor.VelocityCapacity();
+                    if (currentCap < MinAirSpeedInAir)
+                    {
+                        velocityHeightPredictor.SetVelocityCapacity(MinAirSpeedInAir);
+                        // Player is at the in-air speed floor → drop them. Existing height
+                        // ceiling press in the predictor scales with overshoot; here we add
+                        // a guaranteed max-press regardless of altitude so the player can't
+                        // hover indefinitely at min air speed.
+                        float pressForce = projectileController.GetAirborneDropForce();
+                        _rb.AddForce(Vector3.down * pressForce, ForceMode.Acceleration);
+                    }
                 }
 
+                float velocityCapacity = velocityHeightPredictor.VelocityCapacity();
                 ClampHorizontalSpeed(velocityCapacity);
             }
             else
@@ -763,9 +782,9 @@ namespace _01_Scripts.Gameplay
             float percentageToAdd = projectileController.GetVelocityBoostPercentage();
             float maxVelocity = velocityHeightPredictor.VelocityCapacity() +
                                 (velocityHeightPredictor.VelocityCapacity() * percentageToAdd);
-            if (maxVelocity < projectileController.GetMinAirSpeed())
+            if (maxVelocity < MinAirSpeedInAir)
             {
-                maxVelocity = projectileController.GetMinAirSpeed();
+                maxVelocity = MinAirSpeedInAir;
             }
             if (maxVelocity > launchForce.magnitude)
             {
@@ -780,7 +799,7 @@ namespace _01_Scripts.Gameplay
                 _rb.AddForce(force, forceMode);
                 elapsed += Time.fixedDeltaTime;
                 straightFlightDuration = projectileController.GetUpliftTime();
-                if (increaseCapacity || velocityHeightPredictor.VelocityCapacity() < projectileController.GetMinAirSpeed())
+                if (increaseCapacity || velocityHeightPredictor.VelocityCapacity() < MinAirSpeedInAir)
                 {
                     float clampedMaxVelocity = Mathf.Clamp(_rb.velocity.magnitude, 0, maxVelocity);
                     velocityHeightPredictor.SetVelocityCapacity(clampedMaxVelocity);

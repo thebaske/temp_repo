@@ -276,12 +276,15 @@ namespace GameSystems.SlingShot
          float forceLerpSpeed = pitching ? lerpSpeed : settings.pitchForcedReturnSpeed;
          forcePitch = Mathf.Lerp(forcePitch, targetPitch, forceLerpSpeed * Time.fixedDeltaTime);
 
-         // Map pitch directly to a vertical AddForce. Force magnitude scales with
-         // current velocity capacity, so faster players get more lift/dive authority
-         // and slower players don't get over-powered by pitch.
+         // Map pitch directly to a vertical AddForce. Magnitude tracks velocityCapacity
+         // but clamped to settings.pitchVerticalForceMinMax — floor ensures slow players
+         // still have lift authority, ceiling caps over-pitch at high upgrades.
          float divisor = Mathf.Max(0.01f, forcePitch < 0f ? settings.maxPitchAngle : settings.maxDiveAngle);
          float verticalAxis = Mathf.Clamp(-forcePitch / divisor, -1f, 1f);
-         rb.AddForce(Vector3.up * (verticalAxis * velocityCapacity), ForceMode.Acceleration);
+         float pitchForceMagnitude = Mathf.Clamp(velocityCapacity,
+             settings.pitchVerticalForceMinMax.x,
+             settings.pitchVerticalForceMinMax.y);
+         rb.AddForce(Vector3.up * (verticalAxis * pitchForceMagnitude), ForceMode.Acceleration);
      }
         /// <summary>
         /// Detects what surface the projectile is currently on

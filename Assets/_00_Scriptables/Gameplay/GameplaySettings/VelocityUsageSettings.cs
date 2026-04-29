@@ -40,6 +40,9 @@ namespace _00_Scriptables.Gameplay.GameplaySettings
         [Tooltip("Snap-back speed (units/sec) used by the pitch FORCE only when the player is not actively pitching (joystick released, OR upward input dampened to ~0 by the height-ceiling system). The visual pitch (currentPitchAngle) keeps using pitchReturnSpeed for smooth feel; force uses this value to snap to 0 quickly so upward AddForce doesn't keep applying after input has effectively ended.")]
         public float pitchForcedReturnSpeed = 6f;
 
+        [Tooltip("Climb/dive force magnitude (acceleration), clamped from velocityCapacity:\n  capacity ≤ X → force = X (floor: minimum lift authority at low speeds)\n  X < capacity < Y → force = capacity (tracks live)\n  capacity ≥ Y → force = Y (ceiling: prevents over-pitch at high upgrades)")]
+        public Vector2 pitchVerticalForceMinMax = new Vector2(40f, 130f);
+
         [Tooltip("How fast momentum capacity drains per second when pitching up at max angle")]
         public float pitchDrainRate = 80f;
 
