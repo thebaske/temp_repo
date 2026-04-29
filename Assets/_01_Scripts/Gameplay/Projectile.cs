@@ -6,6 +6,7 @@ using BasicTools;
 using BasicTools.InjectorMaster;
 using DG.Tweening;
 using GameSystems;
+using GameSystems.OnScreenJoystick;
 using GameSystems.SlingShot;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -72,6 +73,19 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private ProjectileController projectileController;
         [Header("For Test")] public bool useModelReturnOnNoControl;
         public float modelReturnRotationSpeed;
+
+        [Header("Ceiling-Resist Wobble (visual only)")]
+        [Tooltip("How strongly the model nose pitches per unit of joystick-pull-rate (Δ VerticalInput per fixed step) while at the ceiling. Higher = bigger wobble per pull speed.")]
+        [SerializeField] private float ceilingResistDeltaSensitivity = 30f;
+        [Tooltip("How fast the wobble offset returns to 0 each second. Higher = snappier return.")]
+        [SerializeField] private float ceilingResistReturnSpeed = 4f;
+        [Tooltip("Max absolute pitch offset the wobble can build up to (degrees).")]
+        [SerializeField] private float ceilingResistMaxOffset = 6f;
+        [Tooltip("UpwardInputDamper threshold below which the ceiling-resist wobble is active. Matches when the height system has started suppressing climb input.")]
+        [Range(0f, 1f)]
+        [SerializeField] private float ceilingResistDamperThreshold = 0.3f;
+        private float prevVerticalInputForResist;
+        private float ceilingResistPitch;
 
         public bool IsLaunched { get; set; }
         public bool HasCrashed { get; private set; }
@@ -353,8 +367,38 @@ namespace _01_Scripts.Gameplay
 
 
             ControlFlying();
+            UpdateCeilingResistRotation();
             ProjectileDriver();
             velocity = _rb.velocity;
+        }
+
+        /// <summary>
+        /// Visual-only ceiling-resist wobble: while the height system is suppressing
+        /// upward input (UpwardInputDamper near 0), the model nose dips up briefly in
+        /// response to the player's joystick pull-rate, then constantly lerps back to
+        /// 0. Communicates "you've hit the limit" without affecting physics.
+        /// </summary>
+        private void UpdateCeilingResistRotation()
+        {
+            float verticalInputDelta = VerticalInput - prevVerticalInputForResist;
+            prevVerticalInputForResist = VerticalInput;
+
+            // VerticalInput < 0 = player dragging joystick in the nose-up direction.
+            bool pullingUp = VerticalInput < 0f;
+            bool atCeiling = OnScreenFloatingJoystick.UpwardInputDamper < ceilingResistDamperThreshold;
+
+            if (atCeiling && pullingUp)
+            {
+                // Delta is negative when the player pulls harder upward → offset goes
+                // negative → nose-up rotation around model's local X. Sign convention:
+                // flip if the model nose visually goes the wrong way on test.
+                ceilingResistPitch += verticalInputDelta * ceilingResistDeltaSensitivity;
+                ceilingResistPitch = Mathf.Clamp(ceilingResistPitch, -ceilingResistMaxOffset, ceilingResistMaxOffset);
+            }
+
+            // Always lerp toward 0 — model wants to be at default rotation.
+            ceilingResistPitch = Mathf.Lerp(ceilingResistPitch, 0f,
+                ceilingResistReturnSpeed * Time.fixedDeltaTime);
         }
 
 
@@ -435,7 +479,8 @@ namespace _01_Scripts.Gameplay
 
             // keep yaw (Y), apply tilt (Z)
 
-            Quaternion target = Quaternion.LookRotation(_rb.velocity.normalized, Vector3.up);
+            Quaternion baseTarget = Quaternion.LookRotation(_rb.velocity.normalized, Vector3.up);
+            Quaternion target = baseTarget * Quaternion.Euler(ceilingResistPitch, 0f, 0f);
             modelVisual.rotation = Quaternion.Slerp(modelVisual.rotation, target,
                 modelReturnRotationSpeed * Time.fixedDeltaTime);
         }
@@ -450,7 +495,8 @@ namespace _01_Scripts.Gameplay
             // Rotate model back to velocity direction when not controlling, if enabled
             if (useModelReturnOnNoControl)
             {
-                Quaternion target = Quaternion.LookRotation(_rb.velocity.normalized, Vector3.up);
+                Quaternion baseTarget = Quaternion.LookRotation(_rb.velocity.normalized, Vector3.up);
+                Quaternion target = baseTarget * Quaternion.Euler(ceilingResistPitch, 0f, 0f);
                 modelVisual.rotation = Quaternion.Slerp(modelVisual.rotation, target,
                     modelReturnRotationSpeed * Time.fixedDeltaTime);
             }
