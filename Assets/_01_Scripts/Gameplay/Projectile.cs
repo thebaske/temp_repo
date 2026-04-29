@@ -35,6 +35,9 @@ namespace _01_Scripts.Gameplay
         [SerializeField, Range(0f, 0.5f)] private float minAirSpeedBufferPercent = 0.2f;
         private float MinAirSpeedInAir => _launchForceMagnitude * (velocityThresholdToActivateRagdollPercent + minAirSpeedBufferPercent);
 
+        [Tooltip("Booster floor offset above death threshold. After applying the booster's percentage boost, maxVelocity is bumped up to (deathThreshold + this) so jump pads / geysers / speed pads always give meaningful benefit even when capacity has contracted near the death threshold.")]
+        [SerializeField] private float boosterDeathThresholdOffset = 20f;
+
         [SerializeField] private float ragdollStopVelocityThreshold;
         [SerializeField] private float upVelocityChangeForBumpAnim;
         [SerializeField] private float downVelocityAmountForBumpAnim;
@@ -785,6 +788,16 @@ namespace _01_Scripts.Gameplay
             if (maxVelocity < MinAirSpeedInAir)
             {
                 maxVelocity = MinAirSpeedInAir;
+            }
+
+            // Booster floor: ensure jump pads / geysers / speed pads always lift the
+            // player to a meaningful speed even when their capacity has contracted near
+            // the death threshold. References the actual death-slowdown trigger
+            // (VelocityThresholdToActivateRagdoll), NOT the post-crash ragdoll-stop check.
+            float boosterFloor = VelocityThresholdToActivateRagdoll + boosterDeathThresholdOffset;
+            if (maxVelocity < boosterFloor)
+            {
+                maxVelocity = boosterFloor;
             }
             if (maxVelocity > launchForce.magnitude)
             {
