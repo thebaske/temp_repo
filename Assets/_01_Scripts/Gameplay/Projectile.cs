@@ -81,8 +81,17 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private float ceilingResistReturnSpeed = 4f;
         [Tooltip("Max absolute pitch offset the wobble can build up to (degrees).")]
         [SerializeField] private float ceilingResistMaxOffset = 6f;
-        [Tooltip("Max upward Y position bump (meters) the wobble adds to modelVisual at full pitch offset. Tracks the rotation magnitude — at peak rotation, peak bump.")]
+        [Tooltip("Max upward Y position bump (meters) at full curve amplitude. The actual peak bump = curve.Evaluate(phase) × amplitude × this. Amplitude is set per pull-pulse from |Δ VerticalInput| × ceilingResistPositionAmplitudeScale (clamped 0..1).")]
         [SerializeField] private float ceilingResistPositionMaxBump = 0.3f;
+        [Tooltip("Shape of the position bump animation over its duration. Default rises from 0 to ~1 around mid-phase, then back to 0. Designer-shapeable. X = 0..1 progression, Y = 0..1 bump scale.")]
+        [SerializeField] private AnimationCurve ceilingResistPositionCurve = new AnimationCurve(
+            new Keyframe(0f, 0f),
+            new Keyframe(0.5f, 1f),
+            new Keyframe(1f, 0f));
+        [Tooltip("Total duration (seconds) of one curve playback after a pull pulse triggers it.")]
+        [SerializeField] private float ceilingResistPositionCurveDuration = 0.5f;
+        [Tooltip("Multiplier turning |Δ VerticalInput| per fixed step into curve amplitude (clamped 0..1). Slow pull → small amplitude; fast hard pull → full amplitude.")]
+        [SerializeField] private float ceilingResistPositionAmplitudeScale = 5f;
         [Tooltip("UpwardInputDamper threshold below which the ceiling-resist wobble is active. Matches when the height system has started suppressing climb input.")]
         [Range(0f, 1f)]
         [SerializeField] private float ceilingResistDamperThreshold = 0.3f;
@@ -90,6 +99,8 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private float ceilingResistDeltaDeadzone = 0.005f;
         private float prevVerticalInputForResist;
         private float ceilingResistPitch;
+        private float ceilingResistPositionPhase = 1f; // 1 = curve done / idle
+        private float ceilingResistPositionAmplitude;
         private Vector3 _modelVisualBaseLocalPos;
 
         public bool IsLaunched { get; set; }
@@ -407,23 +418,49 @@ namespace _01_Scripts.Gameplay
                 // Clamp to negative-only range so the wobble can never represent a
                 // "nose-down" pose — any positive accumulation path is a bug.
                 ceilingResistPitch = Mathf.Clamp(ceilingResistPitch, -ceilingResistMaxOffset, 0f);
+
+                // Position curve trigger. Pulse amplitude scales with how hard the
+                // player pulled this frame (|delta| × scale, clamped 0..1).
+                float pulseAmplitude = Mathf.Clamp01(
+                    Mathf.Abs(verticalInputDelta) * ceilingResistPositionAmplitudeScale);
+                if (ceilingResistPositionPhase >= 1f)
+                {
+                    // Previous animation done — start a fresh one with this pulse's amplitude.
+                    ceilingResistPositionPhase = 0f;
+                    ceilingResistPositionAmplitude = pulseAmplitude;
+                }
+                else if (pulseAmplitude > ceilingResistPositionAmplitude)
+                {
+                    // Mid-animation: a bigger pulse takes over the amplitude (curve keeps
+                    // its phase progression, doesn't restart). Smaller pulses are ignored.
+                    ceilingResistPositionAmplitude = pulseAmplitude;
+                }
             }
 
             // Always lerp toward 0 — model wants to be at default rotation.
             ceilingResistPitch = Mathf.Lerp(ceilingResistPitch, 0f,
                 ceilingResistReturnSpeed * Time.fixedDeltaTime);
 
-            // Position bump on Y axis — derived from current rotation magnitude so it
-            // shares the same trigger / sensitivity / return characteristics. Always
-            // bumps upward (regardless of pitch sign) since the visual cue is "trying
-            // to fly up". At peak rotation = peak bump; rotation back to 0 = bump 0.
+            // Advance the position curve phase (independent of rotation lerp).
+            if (ceilingResistPositionPhase < 1f && ceilingResistPositionCurveDuration > 0.001f)
+            {
+                ceilingResistPositionPhase += Time.fixedDeltaTime / ceilingResistPositionCurveDuration;
+                if (ceilingResistPositionPhase >= 1f)
+                {
+                    ceilingResistPositionPhase = 1f;
+                    ceilingResistPositionAmplitude = 0f; // animation done
+                }
+            }
+
+            // Apply position bump: curve(phase) × amplitude × maxBump along local up.
+            // Curve defines the SHAPE (rise + descend), pull strength sets the AMPLITUDE.
             if (modelVisual != null)
             {
-                float ratio = ceilingResistMaxOffset > 0.001f
-                    ? Mathf.Clamp01(Mathf.Abs(ceilingResistPitch) / ceilingResistMaxOffset)
+                float curveValue = ceilingResistPositionCurve != null
+                    ? ceilingResistPositionCurve.Evaluate(ceilingResistPositionPhase)
                     : 0f;
-                modelVisual.localPosition = _modelVisualBaseLocalPos
-                    + Vector3.up * (ratio * ceilingResistPositionMaxBump);
+                float bump = curveValue * ceilingResistPositionAmplitude * ceilingResistPositionMaxBump;
+                modelVisual.localPosition = _modelVisualBaseLocalPos + Vector3.up * bump;
             }
         }
 
