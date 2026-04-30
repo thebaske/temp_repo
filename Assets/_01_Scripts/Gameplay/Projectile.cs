@@ -874,8 +874,10 @@ namespace _01_Scripts.Gameplay
 
         public void ApplyBoostGain(float speedRecoveryPercent, float distanceGainPercent)
         {
-            velocityHeightPredictor.ApplyBoostRecovery(speedRecoveryPercent);
-            projectileController.AddBoostDistanceGain(distanceGainPercent);
+            float speedRatio = Mathf.Clamp01(
+                velocityHeightPredictor.VelocityCapacity() / Mathf.Max(0.001f, _launchForceMagnitude));
+            velocityHeightPredictor.ApplyBoostRecovery(speedRecoveryPercent * speedRatio);
+            projectileController.AddBoostDistanceGain(distanceGainPercent * speedRatio);
         }
 
         public Vector2 GetBoosterUpgradeGain() => projectileController.GetBoosterUpgradeGain();
