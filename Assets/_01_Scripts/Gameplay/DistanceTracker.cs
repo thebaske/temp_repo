@@ -106,6 +106,8 @@ namespace _01_Scripts.Gameplay
             {
                 currentFlag.RaiseFlag();
             }
+            
+            SoundManager.Instance.PlayFlagAppearSfx();
         }
 
         private void Update()

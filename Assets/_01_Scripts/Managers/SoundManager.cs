@@ -32,6 +32,7 @@ namespace _01_Scripts.Managers
         [SerializeField] private MMF_Player boosterSfxPlayer;
         [SerializeField] private MMF_Player coinCollectSfxPlayer;
         [SerializeField] private MMF_Player speedPadSfxPlayer;
+        [SerializeField] private MMF_Player flagAppearSfxPlayer;
         
         public static SoundManager Instance { get; private set; }
         
@@ -152,6 +153,11 @@ namespace _01_Scripts.Managers
         public void PlaySpeedPadSfx()
         {
             speedPadSfxPlayer.PlayFeedbacks();
+        }
+
+        public void PlayFlagAppearSfx()
+        {
+            flagAppearSfxPlayer.PlayFeedbacks();
         }
         
         public CustomSoundController GetWaterSoundController() => waterSoundController;
