@@ -528,6 +528,10 @@ namespace _01_Scripts.Gameplay
                 float thresholdSpeed = VelocityThresholdToActivateRagdoll;
                 HorizontalInput =
                     BTools.RemapValues(thresholdSpeed, 0f, HorizontalInput, 0f, Mathf.Clamp(velocity.magnitude, thresholdSpeed, 0f));
+                Quaternion baseTarget1 = Quaternion.LookRotation(_rb.velocity.normalized, Vector3.up);
+                Quaternion target1 = baseTarget1 * Quaternion.Euler(ceilingResistPitch, 0f, 0f);
+                modelVisual.rotation = Quaternion.Slerp(modelVisual.rotation, target1,
+                    modelReturnRotationSpeed * Time.fixedDeltaTime);
                 return;
             }
             // Vector3 force = new Vector3(HorizontalInput * ProjectileVelocity.z * moveHorizontalStrength, 0f, 0f);

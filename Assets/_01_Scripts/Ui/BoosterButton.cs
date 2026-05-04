@@ -24,9 +24,17 @@ namespace _01_Scripts.Ui
         {
             _playFlow = obj;
             _playFlow.OnPlayStateChanged += HandlePlayStateChanged;
+            _playFlow.OnPlayerStateChanged += HandlePlayerStateChanged;
             HandlePlayStateChanged(_playFlow.CurrentPlayState);
         }
 
+        private void HandlePlayerStateChanged(PlayerState plyrstte)
+        {
+            if (plyrstte == PlayerState.Crashed)
+            {
+                gameObject.SetActive(false);
+            }
+        }
         private void HandlePlayStateChanged(PlayState ps)
         {
             if ((validPlayStates & ps) == ps)
