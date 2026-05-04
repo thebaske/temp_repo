@@ -87,10 +87,10 @@ namespace _01_Scripts.Gameplay
         protected virtual void OnTriggerEnter(Collider other)
         {
             HapticCaller.Instance.PlayLightHaptic();
+            SoundManager.Instance.PlaySpeedPadSfx();
 
             float forceForward = 1;
             float forceUpward = 1f;
-            
             
             float duration = 2;
             if (pControler != null)
