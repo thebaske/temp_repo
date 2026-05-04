@@ -59,7 +59,8 @@ public class AnimatorScrubber : MonoBehaviour
         var stateInfo = animator.GetCurrentAnimatorStateInfo(targetLayer);
         bool inTransition = animator.IsInTransition(targetLayer);
         bool inTargetState = targetStateHashResolved && stateInfo.shortNameHash == targetStateHash;
-        bool canControl = targetClipActive && inTargetState && !inTransition && playerState.LastState != SurfaceTypes.Air;
+        bool inDeathSlowdown = Projectile.Instance != null && Projectile.Instance.IsDeathSlowdownActive;
+        bool canControl = targetClipActive && inTargetState && !inTransition && playerState.LastState != SurfaceTypes.Air && !inDeathSlowdown;
         bool onSand = playerState.LastState == SurfaceTypes.Sand;
 
         if (!canControl)

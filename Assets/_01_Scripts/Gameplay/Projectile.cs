@@ -525,9 +525,8 @@ namespace _01_Scripts.Gameplay
             HorizontalInput = Mathf.Clamp(HorizontalInput, -1f, 1f);
             if (deathSlowdownStarted)
             {
-                float thresholdSpeed = VelocityThresholdToActivateRagdoll;
-                HorizontalInput =
-                    BTools.RemapValues(thresholdSpeed, 0f, HorizontalInput, 0f, Mathf.Clamp(velocity.magnitude, thresholdSpeed, 0f));
+                HorizontalInput = 0f;
+                VerticalInput = 0f;
                 Quaternion baseTarget1 = Quaternion.LookRotation(_rb.velocity.normalized, Vector3.up);
                 Quaternion target1 = baseTarget1 * Quaternion.Euler(ceilingResistPitch, 0f, 0f);
                 modelVisual.rotation = Quaternion.Slerp(modelVisual.rotation, target1,
@@ -613,7 +612,7 @@ namespace _01_Scripts.Gameplay
             else baseForward = transform.forward;
 
             // 2. Lateral Force (Side Push)
-            if (_controlTaken && Mathf.Abs(HorizontalInput) > 0.01f)
+            if (_controlTaken && !deathSlowdownStarted && Mathf.Abs(HorizontalInput) > 0.01f)
             {
                 float sideForceMagnitude = HorizontalInput * Mathf.Abs(_rb.velocity.z) * moveHorizontalStrength;
                 Vector3 sideForce = new Vector3(sideForceMagnitude, 0f, 0f);
@@ -892,6 +891,7 @@ namespace _01_Scripts.Gameplay
             StartCoroutine(ApplyForceRoutine(force, duration, forceMode, increaseCapacity));
         }
         public bool IsBoosting { get; private set; }
+        public bool IsDeathSlowdownActive => deathSlowdownStarted;
         public BoostSourceType LastBoostSource { get; set; }
         private IEnumerator ApplyForceRoutine(Vector3 force, float duration, ForceMode forceMode,
             bool increaseCapacity = false)

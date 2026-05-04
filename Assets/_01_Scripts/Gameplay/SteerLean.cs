@@ -83,7 +83,7 @@ namespace _01_Scripts.Gameplay
             {
                 return;
             }
-            steerInput = _projectile.HorizontalInput;
+            steerInput = _projectile.IsDeathSlowdownActive ? 0f : _projectile.HorizontalInput;
     
             // 1. Calculate Targets
             float targetLeanZ = -steerInput * maxLeanAngle;
