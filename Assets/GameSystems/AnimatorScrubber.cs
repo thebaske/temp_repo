@@ -1,5 +1,6 @@
 using _01_Scripts.Gameplay;
 using BasicCore.Easings;
+using GameSystems;
 using GameSystems.OnScreenJoystick;
 using GameSystems.SlingShot;
 using UnityEngine;
@@ -22,7 +23,7 @@ public class AnimatorScrubber : MonoBehaviour
 
     [SerializeField] string stateName;
     [SerializeField] float joyValue_X_Debug;
-
+    
     float currentNormTime;
     float blend;
     float sideSign;
@@ -59,6 +60,7 @@ public class AnimatorScrubber : MonoBehaviour
         bool inTransition = animator.IsInTransition(targetLayer);
         bool inTargetState = targetStateHashResolved && stateInfo.shortNameHash == targetStateHash;
         bool canControl = targetClipActive && inTargetState && !inTransition && playerState.LastState != SurfaceTypes.Air;
+        bool onSand = playerState.LastState == SurfaceTypes.Sand;
 
         if (!canControl)
         {
@@ -83,13 +85,21 @@ public class AnimatorScrubber : MonoBehaviour
 
         if (blend < BlendEpsilon)
         {
+            if (onSand)
+            {
+                animator.speed = 0f;
+                animator.Play(targetStateHash, targetLayer, currentNormTime);
+                isOverriding = true;
+                return;
+            }
             ReleaseControl();
             currentNormTime = Mathf.Repeat(stateInfo.normalizedTime, 1f);
             wasControlling = false;
             return;
         }
 
-        float normalTime = Mathf.Repeat(currentNormTime + normalPlaybackSpeed * Time.deltaTime, 1f);
+        float playbackSpeed = onSand ? 0f : normalPlaybackSpeed;
+        float normalTime = Mathf.Repeat(currentNormTime + playbackSpeed * Time.deltaTime, 1f);
 
         Vector2 slice = Vector2.Lerp(leftRange, rightRange, (sideSign + 1f) * 0.5f);
         oscPhase += oscillationSpeed * Mathf.PI * 2f * Time.deltaTime;
@@ -100,7 +110,7 @@ public class AnimatorScrubber : MonoBehaviour
         float tEased = EasingFunctions.SetEase(blendEase, blend);
         currentNormTime = Mathf.Repeat(normalTime + delta * tEased, 1f);
 
-        //animator.speed = 0f;
+        animator.speed = onSand ? 0f : 1f;
         animator.Play(targetStateHash, targetLayer, currentNormTime);
         isOverriding = true;
     }
