@@ -523,16 +523,7 @@ namespace _01_Scripts.Gameplay
             
             HorizontalInput = deltaX / maxDragDistance;
             HorizontalInput = Mathf.Clamp(HorizontalInput, -1f, 1f);
-            if (deathSlowdownStarted)
-            {
-                HorizontalInput = 0f;
-                VerticalInput = 0f;
-                Quaternion baseTarget1 = Quaternion.LookRotation(_rb.velocity.normalized, Vector3.up);
-                Quaternion target1 = baseTarget1 * Quaternion.Euler(ceilingResistPitch, 0f, 0f);
-                modelVisual.rotation = Quaternion.Slerp(modelVisual.rotation, target1,
-                    modelReturnRotationSpeed * Time.fixedDeltaTime);
-                return;
-            }
+
             // Vector3 force = new Vector3(HorizontalInput * ProjectileVelocity.z * moveHorizontalStrength, 0f, 0f);
             // _rb.AddForce(force, ForceMode.Acceleration);
 
@@ -612,7 +603,7 @@ namespace _01_Scripts.Gameplay
             else baseForward = transform.forward;
 
             // 2. Lateral Force (Side Push)
-            if (_controlTaken && !deathSlowdownStarted && Mathf.Abs(HorizontalInput) > 0.01f)
+            if (_controlTaken && Mathf.Abs(HorizontalInput) > 0.01f)
             {
                 float sideForceMagnitude = HorizontalInput * Mathf.Abs(_rb.velocity.z) * moveHorizontalStrength;
                 Vector3 sideForce = new Vector3(sideForceMagnitude, 0f, 0f);

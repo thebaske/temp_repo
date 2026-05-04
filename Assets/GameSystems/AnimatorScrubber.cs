@@ -92,6 +92,7 @@ public class AnimatorScrubber : MonoBehaviour
                 animator.Play(targetStateHash, targetLayer, currentNormTime);
                 isOverriding = true;
                 return;
+                
             }
             ReleaseControl();
             currentNormTime = Mathf.Repeat(stateInfo.normalizedTime, 1f);
