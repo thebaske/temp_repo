@@ -748,7 +748,7 @@ namespace _01_Scripts.Gameplay
                 _closedGliderDropTimer = 0f;
                 straightFlightDuration = timeUplift;
                 //float airDropForce = projectileController.GetAirDropForceMax();
-                airborneAccumulated += airborneCounter * projectileController.GetAirDropAccumulationSpeed();
+                airborneAccumulated += airborneCounter * 5f;
                 float abEnvDropMult = GetEnvelopeDropMultiplier();
                 _rb.AddForce(Vector3.down * (airborneAccumulated * abEnvDropMult), ForceMode.Acceleration);
                 airborneCounter += Time.deltaTime;
