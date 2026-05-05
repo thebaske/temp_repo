@@ -241,6 +241,7 @@ namespace _01_Scripts.Gameplay
         }
         private void OnCollisionEnter(Collision collision)
         {
+            airborneAccumulated = 0f;
             // Crash
             if (!HasCrashed && collision.gameObject.layer.IsInMask(environmentLayer))
             {
@@ -284,6 +285,7 @@ namespace _01_Scripts.Gameplay
 
                 _rbYVelocityUp = false;
                 AirTimeDisplay.Instance.StopDisplay();
+
             }
         }
 
@@ -659,6 +661,10 @@ namespace _01_Scripts.Gameplay
                         float pressForce = projectileController.GetAirborneDropForce();
                         _rb.AddForce(Vector3.down * pressForce, ForceMode.Acceleration);
                     }
+                }
+                else
+                {
+                    airborneAccumulated = 0;
                 }
 
                 float velocityCapacity = velocityHeightPredictor.VelocityCapacity();
