@@ -154,6 +154,7 @@ namespace GameSystems.SlingShot
             ApplyPitchPhysics();
         }
 
+     private float downwardAccumulation = 0;
         /// <summary>
         /// Unified dynamic flight ceiling. The ceiling is recomputed every frame as
         /// GetMaxHeight() × min(speedFactor, distanceFactor). Speed factor collapses as
@@ -196,7 +197,8 @@ namespace GameSystems.SlingShot
                 ? flightDistanceFlown / flightDistanceBudget
                 : 0f;
             currentDistanceFactor = 1f - Mathf.InverseLerp(pSettings.ceilingDistancePressStartPercent, 1f, distanceProgress);
-
+TrackValue.TrackDynamic("DistanceProgress", distanceProgress.ToString());
+TrackValue.TrackDynamic("FlightDistanceFlown", flightDistanceFlown.ToString());
             float maxHeight = projectileController != null ? projectileController.GetMaxHeight() : 0f;
             currentFlightHeightBudget = maxHeight * Mathf.Min(currentSpeedFactor, currentDistanceFactor);
 
@@ -217,14 +219,36 @@ namespace GameSystems.SlingShot
             // Once the ceiling has dropped past the player (e.g. fast envelope contraction
             // late in a run), gravity alone is too slow to bring them back below. A small
             // downward acceleration scaled by overshoot snaps the descent back into pace.
+            // Past 100% of the per-flight distance budget the press goes unconditional —
+            // bypasses the overshoot gate so cliff-launched flights below flightStartY are
+            // still forced down until ground contact.
             if (lastSurface == SurfaceTypes.Air)
             {
-                float overshoot = currentFlightHeightAboveStart - currentFlightHeightBudget;
-                if (overshoot > 0f && pSettings.aboveCeilingPressFullOvershoot > 0.01f)
+                if (IsFlightDistanceExhausted)
                 {
-                    float overshootRatio = Mathf.Clamp01(overshoot / pSettings.aboveCeilingPressFullOvershoot);
-                    rb.AddForce(Vector3.down * (pSettings.aboveCeilingDownwardPress * overshootRatio),
-                        ForceMode.Acceleration);
+                    downwardAccumulation += Time.deltaTime * pSettings.airdropAccumulationSpeed;
+                    rb.AddForce(Vector3.down * (pSettings.aboveCeilingDownwardPress + downwardAccumulation), ForceMode.Acceleration);
+                    TrackValue.TrackDynamic("Accumulation", downwardAccumulation.ToString());
+                    if (rb.velocity.y > 0f)
+                    {
+                        Vector3 v = rb.velocity;
+                        v.y = 0f;
+                        rb.velocity = v;
+                    }
+                    OnScreenFloatingJoystick.UpwardInputDamper = 0f;
+                    
+                }
+                else
+                {
+                    float overshoot = currentFlightHeightAboveStart - currentFlightHeightBudget;
+                    if (overshoot > 0f && pSettings.aboveCeilingPressFullOvershoot > 0.01f)
+                    {
+                        float overshootRatio = Mathf.Clamp01(overshoot / pSettings.aboveCeilingPressFullOvershoot);
+                        rb.AddForce(Vector3.down * (pSettings.aboveCeilingDownwardPress * overshootRatio),
+                            ForceMode.Acceleration);
+                    }
+
+                    downwardAccumulation = 0f;
                 }
             }
         }

@@ -196,7 +196,7 @@ MonoBehaviour:
     uplift_Normal_TimeMinMax: {x: 0.5, y: 2}
     uplift_Launch_TimeMinMax: {x: 3, y: 5}
     uplift_Launch_ForceMinMax: {x: 20, y: 100}
-    airDropMinMax: {x: 0, y: 0}
+    airDropMinMax: {x: 0, y: 150}
     jumpPadForceDuration: 1
     jumpPadBoostAngle: {x: 60, y: 60}
     geyserForceDuration: 0.3
@@ -261,17 +261,17 @@ MonoBehaviour:
     sandDistancePenaltyPerSecond: 0.001
     maxHeightMinMax: {x: 100, y: 800}
     heightFadeStartPercent: 0.5
-    glideDistanceBudgetMinMax: {x: 200, y: 1000}
+    glideDistanceBudgetMinMax: {x: 250, y: 2500}
     ceilingSpeedFloorPercent: 0.25
     ceilingDistancePressStartPercent: 0.5
-    aboveCeilingDownwardPress: 59
+    aboveCeilingDownwardPress: 60
     aboveCeilingPressFullOvershoot: 5
     minimumAirSpeed: 300
-    airdropAccumulationSpeed: 5
-    EnableDebug: 0
-    d_SlingShot: 12
-    d_Glider: 12
-    d_board: 12
+    airdropAccumulationSpeed: 50
+    EnableDebug: 1
+    d_SlingShot: 39.2
+    d_Glider: 49.5
+    d_board: 49.1
   velocityUsageSettings:
     maxSlopeAngle: 45
     downhillBoostPercent: 0.1
