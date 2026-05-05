@@ -6,7 +6,6 @@ using BasicTools.InjectorMaster;
 using GameSystems.SlingShot;
 using UnityEngine;
 using UnityEngine.Events;
-using Random = UnityEngine.Random;
 
 namespace _01_Scripts.Gameplay
 {

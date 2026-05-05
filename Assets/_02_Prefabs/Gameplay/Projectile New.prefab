@@ -329,7 +329,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 904115719124982011}
   serializedVersion: 4
-  m_Mass: 20
+  m_Mass: 80
   m_Drag: 0
   m_AngularDrag: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -5902,7 +5902,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2469382382863298383}
   serializedVersion: 4
-  m_Mass: 5
+  m_Mass: 10
   m_Drag: 0
   m_AngularDrag: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -11247,7 +11247,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4196275542212361566}
   serializedVersion: 4
-  m_Mass: 25
+  m_Mass: 5
   m_Drag: 0.5
   m_AngularDrag: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -11379,7 +11379,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4242098886527376621}
   serializedVersion: 4
-  m_Mass: 25
+  m_Mass: 30
   m_Drag: 0
   m_AngularDrag: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -16967,7 +16967,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6906034625056571003}
   serializedVersion: 4
-  m_Mass: 5
+  m_Mass: 10
   m_Drag: 0
   m_AngularDrag: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -17131,7 +17131,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7127660144608237466}
   serializedVersion: 4
-  m_Mass: 25
+  m_Mass: 5
   m_Drag: 0
   m_AngularDrag: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -17256,7 +17256,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7207151983021030093}
   serializedVersion: 4
-  m_Mass: 100
+  m_Mass: 1000
   m_Drag: 1
   m_AngularDrag: 0
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -17302,7 +17302,9 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 257
   flyCamActivateDelayAfterLaunch: 0
-  velocityThresholdToActivateRagdoll: 30
+  velocityThresholdToActivateRagdollPercent: 0.15
+  minAirSpeedBufferPercent: 0.135
+  boosterDeathThresholdOffset: 20
   ragdollStopVelocityThreshold: 1
   upVelocityChangeForBumpAnim: 15
   downVelocityAmountForBumpAnim: -15
@@ -17319,6 +17321,12 @@ MonoBehaviour:
   projectileController: {fileID: 0}
   useModelReturnOnNoControl: 1
   modelReturnRotationSpeed: 5
+  ceilingResistDeltaSensitivity: 75
+  ceilingResistReturnSpeed: 5
+  ceilingResistMaxOffset: 60
+  ceilingResistPositionMaxBump: 5
+  ceilingResistDamperThreshold: 0.3
+  ceilingResistDeltaDeadzone: 0.005
   _usePassiveMode: 0
   _passiveMovementVelocity: {x: 0, y: 0, z: 0}
   groundRaycaster: {fileID: 1430180480995323468}
@@ -17517,7 +17525,14 @@ MonoBehaviour:
   gainedVelocity: 0
   lastSurface: 0
   currentPitchAngle: 0
-  isStalling: 0
+  forcePitch: 0
+  flightDistanceBudget: 0
+  flightDistanceFlown: 0
+  flightStartY: 0
+  currentFlightHeightBudget: 0
+  currentFlightHeightAboveStart: 0
+  currentSpeedFactor: 0
+  currentDistanceFactor: 0
   currentspentamount: 0
 --- !u!114 &5781250623855744302
 MonoBehaviour:
@@ -17534,7 +17549,7 @@ MonoBehaviour:
   groundRaycaster: {fileID: 1430180480995323468}
   projectile: {fileID: 4923224097371705914}
   flyCondition: -1
-  cliffDistanceCriteria: 150
+  cliffDistanceCriteria: 450
 --- !u!114 &9031736673955764018
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17621,7 +17636,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7623152418532019428}
   serializedVersion: 4
-  m_Mass: 25
+  m_Mass: 140
   m_Drag: 0
   m_AngularDrag: 0
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -17818,7 +17833,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7644867212348870585}
   serializedVersion: 4
-  m_Mass: 25
+  m_Mass: 30
   m_Drag: 0.5
   m_AngularDrag: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -18386,7 +18401,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8803912173399203735}
   serializedVersion: 4
-  m_Mass: 50
+  m_Mass: 20
   m_Drag: 0
   m_AngularDrag: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -18568,6 +18583,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5068338372605128184, guid: 60f03d0e46e720b48b377ca09ff9729f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5852750544229559077, guid: 60f03d0e46e720b48b377ca09ff9729f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7781140059021420745, guid: 60f03d0e46e720b48b377ca09ff9729f, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []

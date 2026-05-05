@@ -17,6 +17,7 @@ namespace _01_Scripts.Gameplay
         
         [Header("Camera Follow")]
         [SerializeField] private Transform cameraFollowTarget;
+        [SerializeField] private Transform camUpgradeFollowDefault;
         
         [Header("Speed Mapping")]
         [Tooltip("Speed at which camera reaches max distance")]
@@ -144,6 +145,8 @@ namespace _01_Scripts.Gameplay
 
         public void UseUpgradeShowcaseCam(UpgradeShowcaseSettings upgradeShowcaseSettings, Action onDone = null)
         {
+            upgradeShowcaseCam.Follow = upgradeShowcaseSettings.trackTarget != null ? upgradeShowcaseSettings.trackTarget : camUpgradeFollowDefault;
+            
             var framing = upgradeShowcaseCam.GetCinemachineComponent<CinemachineFramingTransposer>();
             
             if (framing != null)
