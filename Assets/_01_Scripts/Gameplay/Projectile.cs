@@ -768,6 +768,7 @@ namespace _01_Scripts.Gameplay
                 gliderState = GliderState.Closed;
                 _closedGliderDropTimer = 0f;
                 straightFlightDuration = timeUplift;
+                airborneAccumulated = 0f;
                 return;
             }
 
