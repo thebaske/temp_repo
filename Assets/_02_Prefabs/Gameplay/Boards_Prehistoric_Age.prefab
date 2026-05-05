@@ -54,6 +54,7 @@ MonoBehaviour:
   useIfTierIsGreaterToo: 0
   upgradeShowcaseSettings:
     camRot: {x: 6.8, y: 220.088, z: 0}
+    trackTarget: {fileID: 0}
     trackedObjectOffset: {x: 0, y: 0, z: 0}
     camDistance: 11.05
   OnUpgradeToThisModelEvent:
@@ -155,6 +156,68 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8668959458028141611}
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: -90}
+--- !u!1 &258808023639717251
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2834826886117919879}
+  m_Layer: 13
+  m_Name: CameraFollowPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2834826886117919879
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 258808023639717251}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.024999999, y: 0.074, z: 0.142}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1224993176229828723}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &677522366602474370
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2261184418294091134}
+  m_Layer: 13
+  m_Name: CameraFollowPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2261184418294091134
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 677522366602474370}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.024999999, y: 0.074, z: 0.142}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4473662254945650209}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &800147906674790858
 GameObject:
   m_ObjectHideFlags: 0
@@ -292,6 +355,7 @@ MonoBehaviour:
   useIfTierIsGreaterToo: 0
   upgradeShowcaseSettings:
     camRot: {x: 6.8, y: 220.088, z: 0}
+    trackTarget: {fileID: 0}
     trackedObjectOffset: {x: 0, y: 0, z: 0}
     camDistance: 11.05
   OnUpgradeToThisModelEvent:
@@ -561,6 +625,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 3538991764968228104}
   - {fileID: 6913611904932449621}
   - {fileID: 3341090726423954952}
   m_Father: {fileID: 2009060170232820775}
@@ -582,9 +647,10 @@ MonoBehaviour:
   unlockTier: 7
   useIfTierIsGreaterToo: 0
   upgradeShowcaseSettings:
-    camRot: {x: 6.8, y: 220.088, z: 0}
+    camRot: {x: 30, y: 320, z: 0}
+    trackTarget: {fileID: 3538991764968228104}
     trackedObjectOffset: {x: 0, y: 0, z: 0}
-    camDistance: 11.05
+    camDistance: 5
   OnUpgradeToThisModelEvent:
     m_PersistentCalls:
       m_Calls:
@@ -685,6 +751,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 3280531469863920930}
   - {fileID: 6648874471738738761}
   - {fileID: 8409462455243806063}
   m_Father: {fileID: 2009060170232820775}
@@ -706,9 +773,10 @@ MonoBehaviour:
   unlockTier: 1
   useIfTierIsGreaterToo: 0
   upgradeShowcaseSettings:
-    camRot: {x: 6.8, y: 220.088, z: 0}
+    camRot: {x: 10, y: 165, z: 0}
+    trackTarget: {fileID: 3280531469863920930}
     trackedObjectOffset: {x: 0, y: 0, z: 0}
-    camDistance: 11.05
+    camDistance: 5
   OnUpgradeToThisModelEvent:
     m_PersistentCalls:
       m_Calls:
@@ -853,6 +921,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 56614896443539459}
   - {fileID: 208444152844535726}
   - {fileID: 7231047702352847075}
   m_Father: {fileID: 2009060170232820775}
@@ -874,9 +943,10 @@ MonoBehaviour:
   unlockTier: 4
   useIfTierIsGreaterToo: 0
   upgradeShowcaseSettings:
-    camRot: {x: 6.8, y: 220.088, z: 0}
+    camRot: {x: 25, y: 150, z: 0}
+    trackTarget: {fileID: 56614896443539459}
     trackedObjectOffset: {x: 0, y: 0, z: 0}
-    camDistance: 11.05
+    camDistance: 15
   OnUpgradeToThisModelEvent:
     m_PersistentCalls:
       m_Calls:
@@ -1225,6 +1295,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 2834826886117919879}
   - {fileID: 7411137282174435359}
   - {fileID: 4925684289774756962}
   m_Father: {fileID: 2009060170232820775}
@@ -1246,9 +1317,10 @@ MonoBehaviour:
   unlockTier: 6
   useIfTierIsGreaterToo: 0
   upgradeShowcaseSettings:
-    camRot: {x: 6.8, y: 220.088, z: 0}
+    camRot: {x: 40, y: 150, z: 0}
+    trackTarget: {fileID: 2834826886117919879}
     trackedObjectOffset: {x: 0, y: 0, z: 0}
-    camDistance: 11.05
+    camDistance: 15
   OnUpgradeToThisModelEvent:
     m_PersistentCalls:
       m_Calls:
@@ -1835,6 +1907,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1836164500463204799}
   - {fileID: 1387624573315867301}
   - {fileID: 4374529809705709460}
   m_Father: {fileID: 2009060170232820775}
@@ -1856,7 +1929,8 @@ MonoBehaviour:
   unlockTier: 2
   useIfTierIsGreaterToo: 0
   upgradeShowcaseSettings:
-    camRot: {x: 6.8, y: 220.088, z: 0}
+    camRot: {x: 35, y: 225, z: 0}
+    trackTarget: {fileID: 1836164500463204799}
     trackedObjectOffset: {x: 0, y: 0, z: 0}
     camDistance: 11.05
   OnUpgradeToThisModelEvent:
@@ -2250,6 +2324,7 @@ MonoBehaviour:
   useIfTierIsGreaterToo: 0
   upgradeShowcaseSettings:
     camRot: {x: 6.8, y: 220.088, z: 0}
+    trackTarget: {fileID: 0}
     trackedObjectOffset: {x: 0, y: 0, z: 0}
     camDistance: 11.05
   OnUpgradeToThisModelEvent:
@@ -2320,6 +2395,37 @@ MonoBehaviour:
   torqueRandomMax: 15000
   spawnBrakeParticle: 1
   brakeParticlePrefab: {fileID: 5385826091215716339, guid: ed533217826abe4419791a70ac2d5770, type: 3}
+--- !u!1 &5202024440501470692
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3538991764968228104}
+  m_Layer: 13
+  m_Name: CameraFollowPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3538991764968228104
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5202024440501470692}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.024999999, y: 0.183, z: -1.472}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9053428989486295071}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5355233654096244448
 GameObject:
   m_ObjectHideFlags: 0
@@ -2403,6 +2509,37 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &5912138154964299155
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 56614896443539459}
+  m_Layer: 13
+  m_Name: CameraFollowPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &56614896443539459
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5912138154964299155}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.024999999, y: 0.074, z: 0.142}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8668959458028141611}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6269679340539470632
 GameObject:
   m_ObjectHideFlags: 0
@@ -2602,6 +2739,7 @@ MonoBehaviour:
   useIfTierIsGreaterToo: 0
   upgradeShowcaseSettings:
     camRot: {x: 6.8, y: 220.088, z: 0}
+    trackTarget: {fileID: 0}
     trackedObjectOffset: {x: 0, y: 0, z: 0}
     camDistance: 11.05
   OnUpgradeToThisModelEvent:
@@ -3198,6 +3336,37 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 1
+--- !u!1 &8371905950094755257
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3564589166176578432}
+  m_Layer: 13
+  m_Name: CameraFollowPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3564589166176578432
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8371905950094755257}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.024999999, y: 0.074, z: 0.142}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7956001743669011930}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8527389393398377948
 GameObject:
   m_ObjectHideFlags: 0
@@ -3229,6 +3398,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 4473662254945650209}
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: -90}
+--- !u!1 &8602442450487274407
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3280531469863920930}
+  m_Layer: 13
+  m_Name: CameraFollowPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3280531469863920930
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8602442450487274407}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.003, y: 0.118, z: 1.557}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1244052074825029686}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8659052662802072108
 GameObject:
   m_ObjectHideFlags: 0
@@ -3283,6 +3483,7 @@ MonoBehaviour:
   useIfTierIsGreaterToo: 0
   upgradeShowcaseSettings:
     camRot: {x: 6.8, y: 220.088, z: 0}
+    trackTarget: {fileID: 0}
     trackedObjectOffset: {x: 0, y: 0, z: 0}
     camDistance: 11.05
   OnUpgradeToThisModelEvent:
@@ -3385,6 +3586,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 2261184418294091134}
   - {fileID: 4239742843788160972}
   - {fileID: 1526336334387192337}
   m_Father: {fileID: 2009060170232820775}
@@ -3406,7 +3608,8 @@ MonoBehaviour:
   unlockTier: 3
   useIfTierIsGreaterToo: 0
   upgradeShowcaseSettings:
-    camRot: {x: 6.8, y: 220.088, z: 0}
+    camRot: {x: 10, y: 220, z: 0}
+    trackTarget: {fileID: 2261184418294091134}
     trackedObjectOffset: {x: 0, y: 0, z: 0}
     camDistance: 11.05
   OnUpgradeToThisModelEvent:
@@ -3529,6 +3732,7 @@ MonoBehaviour:
   useIfTierIsGreaterToo: 0
   upgradeShowcaseSettings:
     camRot: {x: 6.8, y: 220.088, z: 0}
+    trackTarget: {fileID: 0}
     trackedObjectOffset: {x: 0, y: 0, z: 0}
     camDistance: 11.05
   OnUpgradeToThisModelEvent:
@@ -3602,6 +3806,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 3564589166176578432}
   - {fileID: 6957861804037614355}
   - {fileID: 7589825274256906712}
   m_Father: {fileID: 2009060170232820775}
@@ -3623,7 +3828,8 @@ MonoBehaviour:
   unlockTier: 5
   useIfTierIsGreaterToo: 0
   upgradeShowcaseSettings:
-    camRot: {x: 6.8, y: 220.088, z: 0}
+    camRot: {x: 35, y: 225, z: 0}
+    trackTarget: {fileID: 3564589166176578432}
     trackedObjectOffset: {x: 0, y: 0, z: 0}
     camDistance: 11.05
   OnUpgradeToThisModelEvent:
@@ -3694,6 +3900,37 @@ MonoBehaviour:
   torqueRandomMax: 15000
   spawnBrakeParticle: 1
   brakeParticlePrefab: {fileID: 5385826091215716339, guid: ed533217826abe4419791a70ac2d5770, type: 3}
+--- !u!1 &9165398587960335826
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1836164500463204799}
+  m_Layer: 13
+  m_Name: CameraFollowPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1836164500463204799
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9165398587960335826}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.025, y: 0.074, z: 0.504}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1913849321300073144}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &182772230503155627
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5446,7 +5683,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 971d76f1e960acf40bae40315811e4db, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5644,7 +5881,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 13c1bc2ddacd6184897527eaebc67470, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2380718651202138832, guid: 13c1bc2ddacd6184897527eaebc67470, type: 3}
       propertyPath: m_Materials.Array.data[0]
