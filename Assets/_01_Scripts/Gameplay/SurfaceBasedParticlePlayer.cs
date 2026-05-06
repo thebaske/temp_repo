@@ -16,6 +16,8 @@ namespace _01_Scripts.Gameplay
         private ParticleSystem.EmissionModule _emission2;
         private ParticleSystem.EmissionModule _sandDustEmission;
         private ParticleSystem.EmissionModule _landingSplashEmission;
+
+        private bool _hasCrashed;
         
         private void Start()
         {
@@ -45,6 +47,8 @@ namespace _01_Scripts.Gameplay
 
         private void OnCrashed()
         {
+            _hasCrashed = true;
+            
             PlaySideWaterParticles(false);
             PlaySandDustParticles(false);
         }
@@ -88,6 +92,7 @@ namespace _01_Scripts.Gameplay
 
         private void HandleSandDustEnter()
         {
+            if (_hasCrashed) return;
             PlaySandDustParticles(true);
         }
         
