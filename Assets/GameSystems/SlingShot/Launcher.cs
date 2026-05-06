@@ -30,9 +30,10 @@ namespace GameSystems.SlingShot
         public void Launch(float pullCapacity, Vector3 direction, float launchPower)
         {
             launched = true;
+            direction = direction.WithAddY(2f);
             Debug.DrawRay(transform.position, direction * 50, Color.black, 10f);
             //projectile.GO(pullCapacity, launchPoint.transform.forward);
-            projectile.LaunchProjectile(pullCapacity * launchPower * direction.normalized);
+            projectile.LaunchProjectile(pullCapacity * launchPower * direction.normalized );
             if (GameManager.Instance != null)
             {
                 GameManager.Instance.Attempts++;
