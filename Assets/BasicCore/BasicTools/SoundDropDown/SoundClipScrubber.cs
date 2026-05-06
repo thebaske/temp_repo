@@ -1,3 +1,4 @@
+using _01_Scripts.GameDataSystemScripts;
 using UnityEngine;
 
 namespace BasicCore.BasicTools.SoundDropDown
@@ -14,7 +15,7 @@ namespace BasicCore.BasicTools.SoundDropDown
     {
         [SerializeField] private AudioClip clip;
         [Range(0f, 1f)] [SerializeField] private float clipScrub;
-
+        [SerializeField] BoolValue SoundOn;
         [Header("Segment speed/pitch")]
         [Tooltip("Position units per second when |delta| is tiny.")]
         [SerializeField] private float minSpeed = 0.5f;
@@ -38,6 +39,7 @@ namespace BasicCore.BasicTools.SoundDropDown
         void Start()
         {
             aSource = GetComponent<AudioSource>();
+           
             aSource.clip = clip;
             aSource.playOnAwake = false;
             aSource.loop = true;
@@ -47,6 +49,7 @@ namespace BasicCore.BasicTools.SoundDropDown
 
         public void SetClipScrub(float value)
         {
+            if(!SoundOn.Value) return;
             value = Mathf.Clamp01(value);
             if (Mathf.Approximately(value, targetPos)) return;
 
@@ -60,7 +63,8 @@ namespace BasicCore.BasicTools.SoundDropDown
 
         void Update()
         {
-            if (aSource.clip == null) return;
+
+            if (aSource.clip == null || !SoundOn.Value) return;
 
             bool moving = !Mathf.Approximately(currentPos, targetPos);
 
