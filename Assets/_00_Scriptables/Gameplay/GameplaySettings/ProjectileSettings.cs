@@ -95,6 +95,9 @@ namespace _00_Scriptables.Gameplay.GameplaySettings
         [Tooltip("Overshoot distance (meters above ceiling) at which the downward press reaches its maximum value.")]
         [SerializeField] public float aboveCeilingPressFullOvershoot = 5f;
 
+        [Tooltip("Per-second ramp rate for the downward press when flight distance is exhausted. Force is multiplied by a 0→1 ramp that grows at this rate, so the onset is gradual instead of instant. 1.0 = reaches full force in 1 second, 0.5 = 2 seconds, 2.0 = 0.5 seconds. Lower = smoother, longer transition.")]
+        [SerializeField] public float exhaustionForceRampSpeed = 1f;
+
         [SerializeField] public float minimumAirSpeed = 70;
         [SerializeField] public float airdropAccumulationSpeed = 1.5f;
         [SerializeField] public Vector2 inAirNOTFlyingMinMaxDropForce;

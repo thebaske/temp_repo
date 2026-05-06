@@ -155,6 +155,7 @@ namespace GameSystems.SlingShot
         }
 
      private float downwardAccumulation = 0;
+        private float exhaustionForceRamp = 0f;
         /// <summary>
         /// Unified dynamic flight ceiling. The ceiling is recomputed every frame as
         /// GetMaxHeight() × min(speedFactor, distanceFactor). Speed factor collapses as
@@ -226,17 +227,27 @@ TrackValue.TrackDynamic("FlightDistanceFlown", flightDistanceFlown.ToString());
             {
                 if (IsFlightDistanceExhausted)
                 {
+                    // Force ramp: grows 0→1 over time so the moment exhaustion triggers we
+                    // don't slam full aboveCeilingDownwardPress on the player. Without this
+                    // the force snaps from whatever the else-branch was applying (often 0
+                    // when the player wasn't above ceiling yet) straight up to 30 m/s² on
+                    // a single frame — felt as a sudden downward kick.
+                    exhaustionForceRamp = Mathf.MoveTowards(exhaustionForceRamp, 1f,
+                        pSettings.exhaustionForceRampSpeed * Time.deltaTime);
+
                     downwardAccumulation += Time.deltaTime * pSettings.airdropAccumulationSpeed;
-                    rb.AddForce(Vector3.down * (pSettings.aboveCeilingDownwardPress + downwardAccumulation), ForceMode.Acceleration);
+                    float force = (pSettings.aboveCeilingDownwardPress + downwardAccumulation) * exhaustionForceRamp;
+                    rb.AddForce(Vector3.down * force, ForceMode.Acceleration);
                     TrackValue.TrackDynamic("Accumulation", downwardAccumulation.ToString());
-                    if (rb.velocity.y > 0f)
-                    {
-                        Vector3 v = rb.velocity;
-                        v.y = 0f;
-                        rb.velocity = v;
-                    }
+                    TrackValue.TrackDynamic("ForceRamp", exhaustionForceRamp.ToString());
+                    // if (rb.velocity.y > 0f)
+                    // {
+                    //     Vector3 v = rb.velocity;
+                    //     v.y = 0f;
+                    //     rb.velocity = v;
+                    // }
                     OnScreenFloatingJoystick.UpwardInputDamper = 0f;
-                    
+
                 }
                 else
                 {
@@ -249,6 +260,7 @@ TrackValue.TrackDynamic("FlightDistanceFlown", flightDistanceFlown.ToString());
                     }
 
                     downwardAccumulation = 0f;
+                    exhaustionForceRamp = 0f;
                 }
             }
         }
