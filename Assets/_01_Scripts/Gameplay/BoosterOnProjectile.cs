@@ -12,6 +12,7 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private UpgradeModel upgradeModel;
         
         private BoosterUpgrade _boosterUpgrade;
+        private Coroutine _boosterUseHapticCoroutine;
 
         private void Start()
         {
@@ -46,11 +47,15 @@ namespace _01_Scripts.Gameplay
             if (state)
             {
                 SoundManager.Instance.PlayBoosterSfx();
+                _boosterUseHapticCoroutine = StartCoroutine(HapticFeedbackRoutine());
             }
             else
             {
                 boosterAnimator.enabled = false;
                 BoosterUsed();
+                
+                if (_boosterUseHapticCoroutine != null)
+                    StopCoroutine(_boosterUseHapticCoroutine);
             }
         }
 
@@ -66,6 +71,15 @@ namespace _01_Scripts.Gameplay
                 {
                     bodies[i].velocity = (projectile.transform.right + projectile.ProjectileVelocity + Vector3.up);
                 }
+            }
+        }
+        
+        private IEnumerator HapticFeedbackRoutine()
+        {
+            while (true)
+            {
+                HapticCaller.Instance.PlayLightHaptic();
+                yield return new WaitForSeconds(0.1f);
             }
         }
     }
