@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &596130568532555210
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7807252299557269871}
+  m_Layer: 6
+  m_Name: Camera_Focus_Point
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7807252299557269871
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 596130568532555210}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: -0.0016, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7438854010343711900}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1323607491355468650
 GameObject:
   m_ObjectHideFlags: 0
@@ -147,6 +178,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 7807252299557269871}
   - {fileID: 3943452730920959023}
   - {fileID: 2622409338062822490}
   m_Father: {fileID: 0}
@@ -168,10 +200,10 @@ MonoBehaviour:
   unlockTier: 2
   useIfTierIsGreaterToo: 1
   upgradeShowcaseSettings:
-    camPos: {x: -18.89026, y: 93.02837, z: 9.741052}
-    camRot: {x: 6.8, y: 220.088, z: 0}
+    camRot: {x: 15, y: 220, z: 0}
+    trackTarget: {fileID: 7807252299557269871}
     trackedObjectOffset: {x: 0, y: 0, z: 0}
-    camDistance: 17.43
+    camDistance: 5
   OnUpgradeToThisModelEvent:
     m_PersistentCalls:
       m_Calls:
@@ -188,6 +220,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+  OnCrashedActivated:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &4817068369987101556
 MonoBehaviour:
   m_ObjectHideFlags: 0
