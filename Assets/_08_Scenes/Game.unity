@@ -961,7 +961,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2081853398}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 58be2114965ec444da223ff5a0beda01, type: 3}
   m_Name: 
@@ -1070,6 +1070,27 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &2081853406
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2081853398}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b5404cf6f8a7c64c8f190b74ea0420c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clip: {fileID: 8300000, guid: 02ede482da8215f479ce0dc8b8391b67, type: 3}
+  clipScrub: 0
+  minSpeed: 0.5
+  maxSpeed: 5
+  minPitch: 1
+  maxPitch: 2
+  maxDelta: 0.6
+  maxVolume: 0.75
+  volumeFadeSpeed: 12
 --- !u!114 &2081938432 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2900078398276710205, guid: ee0ae46f91395c84b927c1728092bc0c, type: 3}
@@ -9447,7 +9468,7 @@ PrefabInstance:
     - target: {fileID: 5481627475929674774, guid: 796976d2e41de4841b043c83ca9457bf, type: 3}
       propertyPath: looperBase
       value: 
-      objectReference: {fileID: 2081853404}
+      objectReference: {fileID: 2081853406}
     - target: {fileID: 5481627475929674774, guid: 796976d2e41de4841b043c83ca9457bf, type: 3}
       propertyPath: virtualCamFOV
       value: 
@@ -9518,6 +9539,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3778457496329014983, guid: 796976d2e41de4841b043c83ca9457bf, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2081853404}
+    - targetCorrespondingSourceObject: {fileID: 3778457496329014983, guid: 796976d2e41de4841b043c83ca9457bf, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2081853406}
   m_SourcePrefab: {fileID: 100100000, guid: 796976d2e41de4841b043c83ca9457bf, type: 3}
 --- !u!1001 &5155209828914433385
 PrefabInstance:

@@ -37,7 +37,7 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private CinemachineVirtualCamera virtualCamFOV;
         [SerializeField] private float hapticPlayIntervals;
 
-        [SerializeField] private SoundLooperBase looperBase;
+        [SerializeField] private SoundClipScrubber looperBase;
         // ---- Private ----
         private Projectile _projectile;
         private Transform _projectileTrans;
@@ -129,7 +129,7 @@ namespace _01_Scripts.Gameplay
             if (_isDragging)
             {
                 DragProjectileXZ();
-                looperBase.AddClipScrub(pullCapacity);
+                looperBase.SetClipScrub(pullCapacity);
             }
                 
         }
