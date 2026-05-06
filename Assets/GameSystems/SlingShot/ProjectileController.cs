@@ -89,6 +89,20 @@ namespace GameSystems.SlingShot
             _bonusDistancePercent += percent;
         }
 
+        public float InAirNotFlyingDropForce()
+        {
+            int totalLevels = glider.GetMaxLevel();
+            float currentLevel = glider.CurrentLevel;
+            if (gameSettings.projectileSettings.EnableDebug)
+            {
+                currentLevel = gameSettings.projectileSettings.d_Glider;
+            }
+
+            
+            return BTools.RemapValues(0, totalLevels,
+                gameSettings.projectileSettings.inAirNOTFlyingMinMaxDropForce.x,
+                gameSettings.projectileSettings.inAirNOTFlyingMinMaxDropForce.y, currentLevel);
+        }
         private void InjectStartLine(StartLine obj)
         {
             

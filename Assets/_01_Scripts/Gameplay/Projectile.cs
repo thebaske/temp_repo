@@ -745,16 +745,25 @@ namespace _01_Scripts.Gameplay
 
         private float airborneCounter = 0f;
         private float airborneAccumulated = 0;
+        private bool justStartedAirborn = false;
+        Vector3 startAirBornLocation = Vector3.zero;
         private void AirborneHandler(bool grounded, float timeUplift)
         {
             // AirBorne state: treated like Surfing but with level-0 drop force
             if (_currentPlayerState == PlayerState.AirBorne && !IsBoosting)
             {
+                if (!justStartedAirborn)
+                {
+                    startAirBornLocation = transform.position;
+                    justStartedAirborn = true;
+                }
                 gliderState = GliderState.Closed;
                 _closedGliderDropTimer = 0f;
                 straightFlightDuration = timeUplift;
                 //float airDropForce = projectileController.GetAirDropForceMax();
-                airborneAccumulated += airborneCounter * 5f;
+                float distance = Vector3.Distance(transform.position, startAirBornLocation);
+                float dropForceFromSettings = projectileController.InAirNotFlyingDropForce();
+                airborneAccumulated += /*(airborneCounter * 5f)*/ distance * dropForceFromSettings;
                 float abEnvDropMult = GetEnvelopeDropMultiplier();
                 _rb.AddForce(Vector3.down * (airborneAccumulated * abEnvDropMult), ForceMode.Acceleration);
                 airborneCounter += Time.deltaTime;
@@ -764,8 +773,8 @@ namespace _01_Scripts.Gameplay
             else
             {
                 airborneCounter = 0f;
-                airborneAccumulated = projectileController.GetAirDropForceMax();
-
+                airborneAccumulated = 0f;
+                justStartedAirborn = false;
             }
 
             // 1. GROUNDED RESET
