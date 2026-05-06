@@ -10,6 +10,7 @@ namespace _01_Scripts.Gameplay.Gameplay_Settings
     {
         public float rewardPerMeter;
         public int coinPerAirTime;
+        public float coinAirTimeDistanceMultiplier;
         public float airTimeDisplayFadeDuration;
         public float airTimeDisplayDelay;
         public int levelEndGemReward;

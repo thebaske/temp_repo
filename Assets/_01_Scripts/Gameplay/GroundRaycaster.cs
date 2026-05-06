@@ -35,7 +35,12 @@ namespace _01_Scripts.Gameplay
         
         // Events
         public Action<SurfaceTypes> OnSurfaceChanged;
-        
+
+        private void Awake()
+        {
+            InjectorMaster.CreateDependency(this);
+        }
+
         private void Start()
         {
             InjectorMaster.GetDependency<Projectile>(InjectProjectile);
