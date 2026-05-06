@@ -70,26 +70,6 @@ namespace _01_Scripts.Gameplay
                 {
                     bodies[i].velocity = (projectile.transform.right + projectile.ProjectileVelocity + Vector3.up);
                 }
-                
-               // StartCoroutine(ReduceTheBoosterBodiesSize(bodies));
-            }
-        }
-        
-        private IEnumerator ReduceTheBoosterBodiesSize(Rigidbody[] rigidbodies)
-        {
-            float counter = 0.7f;
-            yield return new WaitForSeconds(0.9f);
-            while (counter >= 0f)
-            {
-                float remapped = BTools.RemapValues(0.7f, 0f, 0f, 1f, counter);
-                for (int r = 0; r < rigidbodies.Length; r++)
-                {
-                    rigidbodies[r].transform.localScale =
-                        Vector3.Lerp(rigidbodies[r].transform.localScale, Vector3.zero, counter);
-                }
-
-                counter -= Time.deltaTime;
-                yield return null;
             }
         }
     }
