@@ -13,6 +13,7 @@ namespace _01_Scripts.Managers
     public class GameManager : MonoBehaviour
     {
         public int TotalReward { get; private set; }
+        public int TotalAirTimeReward { get; private set; }
         public int PremiumReward { get; private set; }
 
         public int Attempts
@@ -83,12 +84,14 @@ namespace _01_Scripts.Managers
         private void OnCrashStopped()
         {
             TotalReward = (int)((DistanceTracker.Instance.CurrentDistance * _rewardSettings.rewardPerMeter) * _multiplierUpgrade.GetValue());
+            TotalAirTimeReward = (int)((AirTimeDisplay.Instance.TotalReward * DistanceTracker.Instance.CurrentDistance) * _rewardSettings.coinAirTimeDistanceMultiplier);
             
             _coinDropHapticCoroutine = StartCoroutine(HapticFeedbackRoutine());
             _rewardSpawner.SpawnCoinReward(Projectile.Instance.GetRagdollRoot().transform.position, _rewardSettings.crashCoinRewardSettings, () =>
             {
                 GameEndCanvas.Instance.OpenPanel();
                 GameEndCanvas.Instance.SetRewardText(TotalReward);
+                GameEndCanvas.Instance.SetAirTimeRewardText(TotalAirTimeReward);
                 
                 if (_coinDropHapticCoroutine != null)
                     StopCoroutine(_coinDropHapticCoroutine);

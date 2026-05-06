@@ -1,15 +1,12 @@
 using System;
 using System.Collections;
 using _01_Scripts.Managers;
-using BasicTools;
 using UnityEngine;
 
 namespace _01_Scripts.Gameplay
 {
     public class BoosterOnProjectile : MonoBehaviour
     {
-        private static readonly int UseBoost = Animator.StringToHash("UseBoost");
-
         [Header("References")]
         [SerializeField] private Animator boosterAnimator;
         [SerializeField] private UpgradeModel upgradeModel;
@@ -48,7 +45,6 @@ namespace _01_Scripts.Gameplay
         {
             if (state)
             {
-                boosterAnimator.SetTrigger(UseBoost);
                 SoundManager.Instance.PlayBoosterSfx();
             }
             else

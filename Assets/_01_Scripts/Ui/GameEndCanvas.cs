@@ -40,8 +40,6 @@ namespace _01_Scripts.Ui
         public void OpenPanel()
         {
             panelHolder.SetActive(true);
-            
-            SetAirTimeRewardText(AirTimeDisplay.Instance.TotalReward);
         }
         
         public void ClosePanel()
@@ -70,7 +68,7 @@ namespace _01_Scripts.Ui
             );
         }
 
-        private void SetAirTimeRewardText(int rewardAmount)
+        public void SetAirTimeRewardText(int rewardAmount)
         {
             int currentValue = 0;
             
@@ -79,7 +77,7 @@ namespace _01_Scripts.Ui
                 x =>
                 {
                     currentValue = x;
-                    airtimeRewardTxt.text = currentValue.ToString();
+                    airtimeRewardTxt.text = BTools.NumberFormat(currentValue, currentValue < 1000 ? 0 : 1);
                 },
                 rewardAmount,
                 coinFillUpDuration
@@ -101,7 +99,7 @@ namespace _01_Scripts.Ui
             
             _rewardSpawner.MoveAllSpawnedCoins(Camera.main.ScreenToWorldPoint(screenPosOfUI), () =>
             {
-                Bank.Instance.AddMoney(GameManager.Instance.TotalReward + AirTimeDisplay.Instance.TotalReward);
+                Bank.Instance.AddMoney(GameManager.Instance.TotalReward + GameManager.Instance.TotalAirTimeReward);
                 noOfFinished++;
                 
                 if (noOfFinished == 2)
