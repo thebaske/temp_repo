@@ -124,6 +124,25 @@ namespace GameSystems.SlingShot
             velocityCapacity = Mathf.Min(myProjectile.GetLaunchForceMagnitude, velocityCapacity + recovery);
         }
 
+        /// <summary>
+        /// Mirrors the ground→air reset for booster activation. When a booster fires
+        /// mid-air (especially on a downward trajectory), the existing flight state
+        /// (exhausted budget, accumulated downward force, fully-ramped exhaustion press,
+        /// stale flightStartY) fights against the booster's upward impulse and the
+        /// player ends up accelerating toward the ground instead of being lifted. This
+        /// gives the booster a fresh lease — same as if the player had touched ground
+        /// and re-launched.
+        /// </summary>
+        public void ResetFlightStateForBoost()
+        {
+            flightStartY = rb != null ? rb.position.y : flightStartY;
+            flightDistanceFlown = 0f;
+            if (projectileController != null)
+                flightDistanceBudget = projectileController.GetGlideDistanceBudget();
+            downwardAccumulation = 0f;
+            exhaustionForceRamp = 0f;
+        }
+
      /// <summary>
      /// Pitch is direction-only and produces a vertical AddForce. No velocity/capacity
      /// coupling, no stall, no soft height cap. Capacity is owned by the active velocity

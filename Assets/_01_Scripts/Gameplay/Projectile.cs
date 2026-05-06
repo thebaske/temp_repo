@@ -895,6 +895,8 @@ namespace _01_Scripts.Gameplay
         public void ApplyOutsideTimedForce(Vector3 force, float duration, ForceMode forceMode = ForceMode.Acceleration,
             bool increaseCapacity = false)
         {
+            airborneAccumulated = 0;
+            velocityHeightPredictor.ResetFlightStateForBoost();
             StartCoroutine(ApplyForceRoutine(force, duration, forceMode, increaseCapacity));
         }
         public bool IsBoosting { get; private set; }
