@@ -10,7 +10,9 @@ namespace _01_Scripts.Gameplay
         [Header("References")]
         [SerializeField] private Animator animator;
         [SerializeField] private UpgradeModel upgradeModel;
-
+        [SerializeField] private TrailRenderer trailLeft;
+        [SerializeField] private TrailRenderer trailRight;
+        
         [Header("Velocity Range")]
         [SerializeField] private float minVelocity;
         [SerializeField] private float maxVelocity;
@@ -21,12 +23,16 @@ namespace _01_Scripts.Gameplay
 
         private Projectile _projectile;
         private bool _useAnimation;
+        private bool _hasTrails;
         
         private void Start()
         {
             _useAnimation = true;
             _projectile = Projectile.Instance;
             _projectile.OnCrashed += OnCrashed;
+            
+            if (trailLeft != null && trailRight != null)
+                _hasTrails = true;
         }
 
         private void OnEnable()
@@ -49,11 +55,7 @@ namespace _01_Scripts.Gameplay
         private void OnModelActivated()
         {
             Projectile.Instance.projectileAnimationSwitcher.SetGliderAnimator(animator);
-        }
-
-        private void Update()
-        {
-            //UpdateGliderSpeedAnimation();
+            Projectile.Instance.projectileAnimationSwitcher.SetGlider(this);
         }
 
         private void UpdateGliderSpeedAnimation()
@@ -71,6 +73,13 @@ namespace _01_Scripts.Gameplay
             {
                 animator.SetFloat(GliderSpeed, animSpeed);
             }
+        }
+
+        public void EmitTrail(bool value)
+        {
+            if (!_hasTrails) return;
+            trailLeft.emitting = value;
+            trailRight.emitting = value;
         }
     }
 }
