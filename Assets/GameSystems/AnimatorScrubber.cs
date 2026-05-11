@@ -28,6 +28,7 @@ public class AnimatorScrubber : MonoBehaviour
     float blend;
     float sideSign;
     float oscPhase;
+    Vector3 previousFlatPos;
     int targetStateHash;
     bool targetStateHashResolved;
     bool isOverriding;
@@ -38,6 +39,7 @@ public class AnimatorScrubber : MonoBehaviour
         joyValue_X_Debug = OnScreenFloatingJoystick.JoystickValue.x;
 
         if (animator == null) return;
+        if (Projectile.Instance == null) return;
 
         if (!targetStateHashResolved && !string.IsNullOrEmpty(targetClipName))
         {
@@ -59,7 +61,7 @@ public class AnimatorScrubber : MonoBehaviour
         var stateInfo = animator.GetCurrentAnimatorStateInfo(targetLayer);
         bool inTransition = animator.IsInTransition(targetLayer);
         bool inTargetState = targetStateHashResolved && stateInfo.shortNameHash == targetStateHash;
-        bool inDeathSlowdown = Projectile.Instance != null && Projectile.Instance.IsDeathSlowdownActive;
+        bool inDeathSlowdown = Projectile.Instance.IsDeathSlowdownActive;
         bool canControl = targetClipActive && inTargetState && !inTransition && playerState.LastState != SurfaceTypes.Air && !inDeathSlowdown;
         bool onSand = playerState.LastState == SurfaceTypes.Sand;
 
@@ -69,12 +71,22 @@ public class AnimatorScrubber : MonoBehaviour
             return;
         }
 
+        Vector3 projPos = Projectile.Instance.transform.position;
+        Vector3 currFlat = new Vector3(projPos.x, 0f, projPos.z);
+
         if (!wasControlling)
         {
             currentNormTime = Mathf.Repeat(stateInfo.normalizedTime, 1f);
+            previousFlatPos = currFlat;
             oscPhase = 0f;
             wasControlling = true;
         }
+
+        float deltaDist = Vector3.Distance(currFlat, previousFlatPos);
+        previousFlatPos = currFlat;
+        if (onSand) deltaDist = 0f;
+        if (normalPlaybackSpeed > 0f)
+            deltaDist = Mathf.Min(deltaDist, normalPlaybackSpeed * Time.deltaTime);
 
         float jx = OnScreenFloatingJoystick.JoystickValue.x;
         float absJx = Mathf.Abs(jx);
@@ -84,35 +96,29 @@ public class AnimatorScrubber : MonoBehaviour
         float desiredSide = jx == 0f ? sideSign : Mathf.Sign(jx);
         sideSign = Mathf.MoveTowards(sideSign, desiredSide, blendLerpSpeed * Time.deltaTime);
 
-        if (blend < BlendEpsilon)
+        float normalTime = normalPlaybackSpeed > 0f
+            ? Mathf.Repeat(currentNormTime + deltaDist / normalPlaybackSpeed, 1f)
+            : currentNormTime;
+
+        if (blend > BlendEpsilon)
         {
-            if (onSand)
-            {
-                animator.speed = 0f;
-                animator.Play(targetStateHash, targetLayer, currentNormTime);
-                isOverriding = true;
-                return;
-                
-            }
-            ReleaseControl();
-            currentNormTime = Mathf.Repeat(stateInfo.normalizedTime, 1f);
-            wasControlling = false;
-            return;
+            if (oscillationSpeed > 0f)
+                oscPhase += (deltaDist / oscillationSpeed) * Mathf.PI * 2f;
+
+            Vector2 slice = Vector2.Lerp(leftRange, rightRange, (sideSign + 1f) * 0.5f);
+            float s01 = (Mathf.Sin(oscPhase) + 1f) * 0.5f;
+            float sliceTime = Mathf.Lerp(slice.x, slice.y, s01);
+
+            float delta = Mathf.Repeat(sliceTime - normalTime + 0.5f, 1f) - 0.5f;
+            float tEased = EasingFunctions.SetEase(blendEase, blend);
+            currentNormTime = Mathf.Repeat(normalTime + delta * tEased, 1f);
+        }
+        else
+        {
+            currentNormTime = normalTime;
         }
 
-        float playbackSpeed = onSand ? 0f : normalPlaybackSpeed;
-        float normalTime = Mathf.Repeat(currentNormTime + playbackSpeed * Time.deltaTime, 1f);
-
-        Vector2 slice = Vector2.Lerp(leftRange, rightRange, (sideSign + 1f) * 0.5f);
-        oscPhase += oscillationSpeed * Mathf.PI * 2f * Time.deltaTime;
-        float s01 = (Mathf.Sin(oscPhase) + 1f) * 0.5f;
-        float sliceTime = Mathf.Lerp(slice.x, slice.y, s01);
-
-        float delta = Mathf.Repeat(sliceTime - normalTime + 0.5f, 1f) - 0.5f;
-        float tEased = EasingFunctions.SetEase(blendEase, blend);
-        currentNormTime = Mathf.Repeat(normalTime + delta * tEased, 1f);
-
-        animator.speed = onSand ? 0f : 1f;
+        animator.speed = 0f;
         animator.Play(targetStateHash, targetLayer, currentNormTime);
         isOverriding = true;
     }

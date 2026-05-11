@@ -121,7 +121,7 @@ namespace GameSystems.SlingShot
             return gameSettings.projectileSettings.minimumAirSpeed;
         }
 
-        public float GetDistanceEnvelopeMultiplier(float distanceProgress, float pullRatio)
+        public float GetBaseTargetPercent(float pullRatio)
         {
             float slingshotLevel = slingShotUpgrade.GetTotalLevels();
             float boardLevel = boardUpgrade.GetTotalLevels();
@@ -140,10 +140,15 @@ namespace GameSystems.SlingShot
             float avgRatio = maxLevel > 0 ? Mathf.Clamp01(avgLevel / maxLevel) : 0f;
             float curveEval = gameSettings.projectileSettings.upgradesDistributionAccrosslevels.Evaluate(avgRatio);
 
-            float baseTarget = Mathf.Lerp(
+            return Mathf.Lerp(
                 gameSettings.projectileSettings.targetPercentMinMax.x,
                 gameSettings.projectileSettings.targetPercentMinMax.y,
                 curveEval) * pullRatio;
+        }
+
+        public float GetDistanceEnvelopeMultiplier(float distanceProgress, float pullRatio)
+        {
+            float baseTarget = GetBaseTargetPercent(pullRatio);
             float targetPercent = Mathf.Max(0f, baseTarget + _bonusDistancePercent);
 
             float proximityToLimit = Mathf.Clamp01(distanceProgress / Mathf.Max(0.001f, targetPercent));
@@ -196,6 +201,7 @@ namespace GameSystems.SlingShot
             return BTools.RemapValues(0, 1, gameSettings.projectileSettings.launchPowerBaseMinMax.y, gameSettings.projectileSettings.launchPowerBaseMinMax.x, speedDistributionCurve);
         }
 
+        public int GetLaunchPowerLevel() => slingShotUpgrade.GetTotalLevels();
         public float GetGlideFactor(float maxSpeed, float currentSpeed)
         {
             float remapped = BTools.RemapValues(maxSpeed, 0f, 0f, 1f, currentSpeed);
@@ -224,6 +230,20 @@ namespace GameSystems.SlingShot
         public float GetAirDropForceMax()
         {
             return gameSettings.projectileSettings.airDropMinMax.y;
+        }
+        public float GetSandPenalty()
+        {
+            int max = boardUpgrade.GetMaxLevel();
+            int currentLevel = boardUpgrade.GetTotalLevels();
+            if (gameSettings.projectileSettings.EnableDebug)
+            {
+                currentLevel = (int)gameSettings.projectileSettings.d_board;
+            }
+            float remapped = BTools.RemapValues(0f, max, 0f, 1f, currentLevel);
+            float sandpnlty = BTools.RemapValues(0, 1,
+                gameSettings.projectileSettings.sandDistancePenaltyPerSecondMinMax.x,
+                gameSettings.projectileSettings.sandDistancePenaltyPerSecondMinMax.y, remapped);
+            return sandpnlty;
         }
         public float GetLaunchUplift()
         {
