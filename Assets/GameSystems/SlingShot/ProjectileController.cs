@@ -150,7 +150,8 @@ namespace GameSystems.SlingShot
         {
             float baseTarget = GetBaseTargetPercent(pullRatio);
             float targetPercent = Mathf.Max(0f, baseTarget + _bonusDistancePercent);
-
+            TrackValue.TrackDynamic("TargetDistance", targetPercent.ToString() + "%" );
+            
             float proximityToLimit = Mathf.Clamp01(distanceProgress / Mathf.Max(0.001f, targetPercent));
             return gameSettings.projectileSettings.distanceDropCurve.Evaluate(proximityToLimit);
         }
