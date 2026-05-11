@@ -682,23 +682,7 @@ namespace _01_Scripts.Gameplay
                     Crash();
                 }
             }
-            // else
-            // {
-            //     deathSlowdownCounter -= Time.deltaTime;
-            //     TrackValue.TrackDynamic("SlowdownCotner", deathSlowdownCounter.ToString());
-            //     float evaluation = projectileController.DeathVelocityDropEvaluate(deathSlowdownCounter);
-            //     float remapped = BTools.RemapValues(1f, 0f, 0f, 1f, evaluation);
-            //     float maxVelocity = Mathf.Lerp(VelocityThresholdToActivateRagdoll, 0f, remapped);
-            //     velocityHeightPredictor.SetVelocityCapacity(maxVelocity);
-            //     // Death slowdown still clamps total (we want everything to die out)
-            //     _rb.velocity = Vector3.ClampMagnitude(_rb.velocity, maxVelocity);
-            //
-            //     if (deathSlowdownCounter <= 0f && !HasCrashed)
-            //     {
-            //         Crash();
-            //     }
-            // }
-
+          
             EnforceMinForwardComponent();
         }
 
