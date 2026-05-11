@@ -16,6 +16,8 @@ public class AnimatorScrubber : MonoBehaviour
     [SerializeField] Vector2 leftRange = new Vector2(0f, 0.3f);
     [SerializeField] Vector2 rightRange = new Vector2(0.7f, 1f);
     [SerializeField] float normalPlaybackSpeed = 1f;
+    [SerializeField] float minPlaybackSpeed = 1f;
+    [SerializeField] float minSpeedThreshold;
     [SerializeField] float oscillationSpeed = 1f;
     [SerializeField] float blendLerpSpeed = 5f;
     [SerializeField] int targetLayer = 0;
@@ -85,8 +87,16 @@ public class AnimatorScrubber : MonoBehaviour
         float deltaDist = Vector3.Distance(currFlat, previousFlatPos);
         previousFlatPos = currFlat;
         if (onSand) deltaDist = 0f;
-        if (normalPlaybackSpeed > 0f)
-            deltaDist = Mathf.Min(deltaDist, normalPlaybackSpeed * Time.deltaTime);
+
+        float launchSpeed = Projectile.Instance.GetLaunchForceMagnitude;
+        if (launchSpeed > 0f)
+            deltaDist = Mathf.Min(deltaDist, launchSpeed * Time.deltaTime);
+
+        float playerSpeed = Time.deltaTime > 0f ? deltaDist / Time.deltaTime : 0f;
+        float speedT = launchSpeed > minSpeedThreshold
+            ? Mathf.Clamp01(Mathf.InverseLerp(minSpeedThreshold, launchSpeed, playerSpeed))
+            : 1f;
+        float metersPerCycle = Mathf.Lerp(minPlaybackSpeed, normalPlaybackSpeed, speedT);
 
         float jx = OnScreenFloatingJoystick.JoystickValue.x;
         float absJx = Mathf.Abs(jx);
@@ -96,8 +106,8 @@ public class AnimatorScrubber : MonoBehaviour
         float desiredSide = jx == 0f ? sideSign : Mathf.Sign(jx);
         sideSign = Mathf.MoveTowards(sideSign, desiredSide, blendLerpSpeed * Time.deltaTime);
 
-        float normalTime = normalPlaybackSpeed > 0f
-            ? Mathf.Repeat(currentNormTime + deltaDist / normalPlaybackSpeed, 1f)
+        float normalTime = metersPerCycle > 0f
+            ? Mathf.Repeat(currentNormTime + deltaDist / metersPerCycle, 1f)
             : currentNormTime;
 
         if (blend > BlendEpsilon)
