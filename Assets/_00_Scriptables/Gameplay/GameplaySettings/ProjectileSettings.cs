@@ -102,6 +102,12 @@ namespace _00_Scriptables.Gameplay.GameplaySettings
         [SerializeField] public float minimumAirSpeed = 70;
         [SerializeField] public float airdropAccumulationSpeed = 1.5f;
         [SerializeField] public Vector2 inAirNOTFlyingMinMaxDropForce;
+
+        [Header("Landing Smoothing")]
+        [Tooltip("Time in seconds to lerp landing horizontal velocity from airborne speed down to envelope-determined ground capacity. 0 disables smoothing.")]
+        [SerializeField] public float landingSmoothDuration = 1f;
+        [Tooltip("Minimum speed gap (current horizontal speed - ground capacity) required to trigger smoothing. Smaller gaps land instantly without lerp.")]
+        [SerializeField] public float landingSmoothMinGap = 50f;
         [TrackProperty][Header("DebugForTesting")] public bool EnableDebug = false;
         [TrackProperty][SerializeField][ShowIf("EnableDebug")] [Range(0, 65)] public float d_SlingShot, d_Glider, d_board;
 

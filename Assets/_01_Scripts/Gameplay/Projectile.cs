@@ -28,13 +28,20 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private LayerMask groundLayer;
 
         [Header("Settings")] [SerializeField] private float flyCamActivateDelayAfterLaunch = 0.2f;
-        [Tooltip("Speed below which death slowdown begins, expressed as a percentage of the run's launch speed. 0 = 0%, 0.5 = 50%. Scales with launch upgrades so the trigger feels consistent across upgrade levels.")]
-        [SerializeField, Range(0f, 0.5f)] private float velocityThresholdToActivateRagdollPercent = 0.05f;
-        private float VelocityThresholdToActivateRagdoll => _launchForceMagnitude * velocityThresholdToActivateRagdollPercent;
+
+        [Tooltip(
+            "Speed below which death slowdown begins, expressed as a percentage of the run's launch speed. 0 = 0%, 0.5 = 50%. Scales with launch upgrades so the trigger feels consistent across upgrade levels.")]
+        
+        private float VelocityThresholdToActivateRagdollPercent => (BTools.RemapValues(0, 65,
+            minMaxVerocityTresholdRagdollPercent.x, minMaxVerocityTresholdRagdollPercent.y,
+            projectileController.GetLaunchPowerLevel()));
+
+        [SerializeField] private Vector2 minMaxVerocityTresholdRagdollPercent;
+        private float VelocityThresholdToActivateRagdoll => _launchForceMagnitude *  (BTools.RemapValues(0, 65, minMaxVerocityTresholdRagdollPercent.x, minMaxVerocityTresholdRagdollPercent.y, projectileController.GetLaunchPowerLevel()));
 
         [Tooltip("Buffer above the death-slowdown threshold, in launch-speed percentage points, that defines the minimum air speed. While airborne, the player's velocity capacity is hard-clamped to never drop below (death% + this) × launchSpeed — guarantees the player can never trigger death-slowdown in the air. On landing, the clamp lifts and the envelope strategy resumes contracting capacity normally so the player eventually stops.")]
         [SerializeField, Range(0f, 0.5f)] private float minAirSpeedBufferPercent = 0.2f;
-        private float MinAirSpeedInAir => _launchForceMagnitude * (velocityThresholdToActivateRagdollPercent + minAirSpeedBufferPercent);
+        private float MinAirSpeedInAir => _launchForceMagnitude * (VelocityThresholdToActivateRagdollPercent + minAirSpeedBufferPercent);
 
         [Tooltip("Booster floor offset above death threshold. After applying the booster's percentage boost, maxVelocity is bumped up to (deathThreshold + this) so jump pads / geysers / speed pads always give meaningful benefit even when capacity has contracted near the death threshold.")]
         [SerializeField] private float boosterDeathThresholdOffset = 20f;
@@ -54,6 +61,11 @@ namespace _01_Scripts.Gameplay
         [Tooltip("Below this horizontal speed, the last-valid horizontal direction is used instead of current XZ.")]
         [SerializeField] private float minHorizontalForAngleClamp = 0.2f;
         private Vector3 _lastValidHorizontalDir = Vector3.forward;
+
+        // Landing smoother state — used only by ApplyLandingSmoothing().
+        private bool _wasGroundedLastFrame = true;
+        private float _landingSmoothStartCap;
+        private float _landingSmoothTimer = float.MaxValue;
 
         [SerializeField] private float turnStrength; // NOTE: The script below uses hardcoded 30f as per your request.
 
@@ -668,7 +680,7 @@ namespace _01_Scripts.Gameplay
                 }
 
                 float velocityCapacity = velocityHeightPredictor.VelocityCapacity();
-                ClampHorizontalSpeed(velocityCapacity);
+                ClampHorizontalSpeed(ApplyLandingSmoothing(velocityCapacity, grounded));
                 if (!HasCrashed && velocityCapacity <= VelocityThresholdToActivateRagdoll)
                 {
                     Crash();
@@ -734,6 +746,40 @@ namespace _01_Scripts.Gameplay
             if (flatSqr <= maxHorizontal * maxHorizontal) return;
             float scale = maxHorizontal / Mathf.Sqrt(flatSqr);
             _rb.velocity = new Vector3(v.x * scale, v.y, v.z * scale);
+        }
+
+        /// <summary>
+        /// Landing velocity smoother. On the frame the player transitions !grounded → grounded
+        /// with a large speed gap (current horizontal > rawCap + minGap), snapshots the airborne
+        /// speed and lerps the effective clamp from that snapshot down to rawCap over
+        /// landingSmoothDuration. Returns Max(smoothed, rawCap) so a rising rawCap (booster) or
+        /// expired timer simply passes through unchanged. Airborne resets the latch.
+        /// </summary>
+        private float ApplyLandingSmoothing(float rawCap, bool grounded)
+        {
+            float duration = projectileController.GetLandingSmoothDuration();
+            float minGap = projectileController.GetLandingSmoothMinGap();
+
+            if (grounded && !_wasGroundedLastFrame && duration > 0f)
+            {
+                Vector3 v = _rb.velocity;
+                float currentHorizontal = Mathf.Sqrt(v.x * v.x + v.z * v.z);
+                if (currentHorizontal - rawCap > minGap)
+                {
+                    _landingSmoothStartCap = currentHorizontal;
+                    _landingSmoothTimer = 0f;
+                }
+            }
+
+            if (!grounded) _landingSmoothTimer = float.MaxValue;
+            _wasGroundedLastFrame = grounded;
+
+            if (_landingSmoothTimer >= duration) return rawCap;
+
+            _landingSmoothTimer += Time.fixedDeltaTime;
+            float t = Mathf.Clamp01(_landingSmoothTimer / duration);
+            float smoothed = Mathf.Lerp(_landingSmoothStartCap, rawCap, t);
+            return Mathf.Max(smoothed, rawCap);
         }
 
         private float GetEnvelopeDropMultiplier()

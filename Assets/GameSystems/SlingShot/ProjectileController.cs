@@ -196,6 +196,7 @@ namespace GameSystems.SlingShot
             return BTools.RemapValues(0, 1, gameSettings.projectileSettings.launchPowerBaseMinMax.y, gameSettings.projectileSettings.launchPowerBaseMinMax.x, speedDistributionCurve);
         }
 
+        public int GetLaunchPowerLevel() => slingShotUpgrade.GetTotalLevels();
         public float GetGlideFactor(float maxSpeed, float currentSpeed)
         {
             float remapped = BTools.RemapValues(maxSpeed, 0f, 0f, 1f, currentSpeed);
@@ -346,6 +347,9 @@ namespace GameSystems.SlingShot
         {
             return gameSettings.projectileSettings.airdropAccumulationSpeed;
         }
+
+        public float GetLandingSmoothDuration() => gameSettings.projectileSettings.landingSmoothDuration;
+        public float GetLandingSmoothMinGap() => gameSettings.projectileSettings.landingSmoothMinGap;
     }
    
 }

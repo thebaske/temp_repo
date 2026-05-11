@@ -61,6 +61,7 @@ namespace GameSystems.SlingShot
         public bool IsFlightDistanceExhausted => flightDistanceBudget > 0f && flightDistanceFlown >= flightDistanceBudget;
         public float CurrentFlightHeightBudget => currentFlightHeightBudget;
         public float CurrentFlightHeightAboveStart => currentFlightHeightAboveStart;
+        
         [SerializeField] private float currentspentamount;
         private void Awake()
         {
