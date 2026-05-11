@@ -1,6 +1,7 @@
 using _01_Scripts.Managers;
 using BasicTools.InjectorMaster;
 using DG.Tweening;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace _01_Scripts.Gameplay
@@ -10,17 +11,25 @@ namespace _01_Scripts.Gameplay
         [Header("References")] 
         [SerializeField] private MeshRenderer meshRenderer;
         [Header("Settings")]
+        [SerializeField, ReadOnly] private string saveId;
         [SerializeField] private int amountToAdd;
         [SerializeField] private float rotationSpeed = 9f;
         [SerializeField] private float collectToPlayerDuration;
         [SerializeField] private Ease collectToPlayerEase;
+        
+        private string _name;
         private bool _collected;
         
         public bool IsBeingCollected { get; private set; }
         
         private void Start()
         {
-            if (CoinSave.Instance.IsCollected(transform.name))
+            if (string.IsNullOrEmpty(saveId))
+                Debug.LogError("Gem doesnt have saveId!");
+
+            _name = $"Gem_{saveId}";
+            
+            if (CoinSave.Instance.IsCollected(_name))
             {
                 gameObject.SetActive(false);
             }
@@ -63,11 +72,20 @@ namespace _01_Scripts.Gameplay
             CoinPickupDisplay.Instance.ShowGem(amountToAdd);
             HapticCaller.Instance.PlayLightHaptic();
             
-            CoinSave.Instance.MarkCollected(transform.name);
+            CoinSave.Instance.MarkCollected(_name);
             
             GameManager.Instance.CurrencyCollectedOnRun(Bank.Currency.Gems, amountToAdd);
             
             gameObject.SetActive(false);
         }
+        
+        [Button]
+        public void SetupSaveId()
+        {
+            if (string.IsNullOrEmpty(saveId))
+                saveId = System.Guid.NewGuid().ToString();
+        }
+        
+        public string GetSaveId() => saveId;
     }
 }

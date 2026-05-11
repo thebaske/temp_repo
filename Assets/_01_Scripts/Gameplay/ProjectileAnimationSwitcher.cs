@@ -14,6 +14,8 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private Animator boardAnimator;
         [SerializeField] private SurfaceBasedAudioPlayer bounceSource;
         [SerializeField] private Projectile projectile;
+
+        private Glider _gliderInUse;
         private Animator _gliderAnimator;
         private Animator _boosterAnimator;
 
@@ -130,6 +132,7 @@ namespace _01_Scripts.Gameplay
             // When gliding: Glider is open (ShouldClose: false), Boost is open - Only if Unlocked - (ShouldClose: false), Board is closed (ShouldClose: true)
             // When sliding: Glider is closed (ShouldClose: true), Boost is closed - Only if Unlocked - (ShouldClose: true), Board is open (ShouldClose: false)
             _gliderAnimator.SetBool(ShouldClose, !isGliding);
+            _gliderInUse.EmitTrail(isGliding);
 
             if (_boosterAnimator != null)
                 _boosterAnimator.SetBool(ShouldClose, !isGliding);
@@ -150,5 +153,7 @@ namespace _01_Scripts.Gameplay
         public void SetGliderAnimator(Animator animator) => _gliderAnimator = animator;
 
         public void SetBoosterAnimator(Animator animator) => _boosterAnimator = animator;
+        
+        public void SetGlider(Glider glider) => _gliderInUse = glider;
     }
 }

@@ -2,18 +2,21 @@ using System;
 using _01_Scripts.Managers;
 using BasicTools.InjectorMaster;
 using DG.Tweening;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace _01_Scripts.Gameplay
 {
     public class Coin : MonoBehaviour
     {
-        [Header("Settings")]
+        [Header("Settings")] 
+        [SerializeField, ReadOnly] private string saveId;
         [SerializeField] private int moneyAmountToAdd;
         [SerializeField] private float rotationSpeed = 9f;
         [SerializeField] private float collectToPlayerDuration;
         [SerializeField] private Ease collectToPlayerEase;
-        
+
+        private string _name;
         private bool _collected;
         
         private GameObject _visual;
@@ -28,9 +31,14 @@ namespace _01_Scripts.Gameplay
         
         private void Start()
         {
+            if (string.IsNullOrEmpty(saveId))
+                Debug.LogError("Coin doesnt have saveId!");
+
+            _name = $"Coin_{saveId}";
+            
             MyPos = transform.position;
             
-            if (CoinSave.Instance.IsCollected(transform.name))
+            if (CoinSave.Instance.IsCollected(_name))
             {
                 gameObject.SetActive(false);
             }
@@ -73,7 +81,7 @@ namespace _01_Scripts.Gameplay
             CoinPickupDisplay.Instance.ShowCoin(moneyAmountToAdd);
             HapticCaller.Instance.PlayLightHaptic();
             
-            CoinSave.Instance.MarkCollected(transform.name);
+            CoinSave.Instance.MarkCollected(_name);
             
             GameManager.Instance.CurrencyCollectedOnRun(Bank.Currency.Money, moneyAmountToAdd);
             
@@ -99,5 +107,14 @@ namespace _01_Scripts.Gameplay
             _visual = null;
             HasVisual = false;
         }
+
+        [Button]
+        public void SetupSaveId()
+        {
+            if (string.IsNullOrEmpty(saveId))
+                saveId = System.Guid.NewGuid().ToString();
+        }
+
+        public string GetSaveId() => saveId;
     }
 }
