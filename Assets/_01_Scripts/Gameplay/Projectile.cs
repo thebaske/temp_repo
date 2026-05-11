@@ -534,6 +534,12 @@ namespace _01_Scripts.Gameplay
             HorizontalInput = deltaX / maxDragDistance;
             HorizontalInput = Mathf.Clamp(HorizontalInput, -1f, 1f);
 
+            float steeringMult = MinAirSpeedInAir > VelocityThresholdToActivateRagdoll
+                ? Mathf.Clamp01(Mathf.InverseLerp(VelocityThresholdToActivateRagdoll, MinAirSpeedInAir, _rb.velocity.magnitude))
+                : 1f;
+            HorizontalInput *= steeringMult;
+            VerticalInput *= steeringMult;
+
             // Vector3 force = new Vector3(HorizontalInput * ProjectileVelocity.z * moveHorizontalStrength, 0f, 0f);
             // _rb.AddForce(force, ForceMode.Acceleration);
 
