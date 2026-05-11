@@ -85,6 +85,8 @@ public class AnimatorScrubber : MonoBehaviour
         float deltaDist = Vector3.Distance(currFlat, previousFlatPos);
         previousFlatPos = currFlat;
         if (onSand) deltaDist = 0f;
+        if (normalPlaybackSpeed > 0f)
+            deltaDist = Mathf.Min(deltaDist, normalPlaybackSpeed * Time.deltaTime);
 
         float jx = OnScreenFloatingJoystick.JoystickValue.x;
         float absJx = Mathf.Abs(jx);
