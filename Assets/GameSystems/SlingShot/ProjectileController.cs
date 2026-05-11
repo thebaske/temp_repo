@@ -231,6 +231,20 @@ namespace GameSystems.SlingShot
         {
             return gameSettings.projectileSettings.airDropMinMax.y;
         }
+        public float GetSandPenalty()
+        {
+            int max = boardUpgrade.GetMaxLevel();
+            int currentLevel = boardUpgrade.GetTotalLevels();
+            if (gameSettings.projectileSettings.EnableDebug)
+            {
+                currentLevel = (int)gameSettings.projectileSettings.d_board;
+            }
+            float remapped = BTools.RemapValues(0f, max, 0f, 1f, currentLevel);
+            float sandpnlty = BTools.RemapValues(0, 1,
+                gameSettings.projectileSettings.sandDistancePenaltyPerSecondMinMax.x,
+                gameSettings.projectileSettings.sandDistancePenaltyPerSecondMinMax.y, remapped);
+            return sandpnlty;
+        }
         public float GetLaunchUplift()
         {
             int max = glider.GetMaxLevel();

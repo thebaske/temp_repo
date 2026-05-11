@@ -74,8 +74,10 @@ namespace GameSystems.SlingShot
             // or Air), then re-arms for the next sand contact.
             if (ctx.CurrentSurface == SurfaceTypes.Sand && _prevSurface != SurfaceTypes.Sand)
             {
+                float sandPenalty = -ctx.Controller.GetSandPenalty();
+                TrackValue.TrackDynamic("Sand penalty ", sandPenalty.ToString());
                 ctx.Controller.AddBoostDistanceGain(
-                    -ctx.GameplaySettings.projectileSettings.sandDistancePenaltyPerSecond);
+                    sandPenalty);
             }
             _prevSurface = ctx.CurrentSurface;
 

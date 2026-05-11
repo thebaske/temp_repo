@@ -1,5 +1,6 @@
 using System;
 using BasicCore.Helpers.TrackValue;
+using BasicTools;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -71,7 +72,7 @@ namespace _00_Scriptables.Gameplay.GameplaySettings
         [SerializeField] public float airEnvelopeLerpSpeed = 10f;
         [ShowIf("@ActiveMechanic == VelocityMechanicType.DistanceEnvelope")]
         [Tooltip("Distance % lost per sand entry. One-shot on first contact, re-arms when player leaves sand. (0.1 = 10% per entry)")]
-        [SerializeField] public float sandDistancePenaltyPerSecond = 0.001f;
+        [SerializeField] public Vector2 sandDistancePenaltyPerSecondMinMax;
 
         [Header("Glider Height Cap")]
         [SerializeField] public Vector2 maxHeightMinMax = new Vector2(15f, 80f);
@@ -154,6 +155,7 @@ namespace _00_Scriptables.Gameplay.GameplaySettings
             return Mathf.Lerp(targetPctMinMax.x, targetPctMinMax.y, curveEval) * 100f;
         }
 
+        
         public static float ComputeEstimatedStop(
             AnimationCurve upgradesDist,
             AnimationCurve distanceDrop,
