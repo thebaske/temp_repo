@@ -20,6 +20,7 @@ namespace GameSystems.SlingShot
         {
             if (ctx.LaunchForceMagnitude <= 0 || ctx.IsBoosting) return;
 
+            Debug.LogError("CLamp how much it can shed the speed per hit in the sand, and shed immediately than let go. ");
             float envelope = 1f;
             if (DistanceTracker.Instance != null)
             {

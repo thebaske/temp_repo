@@ -14,10 +14,11 @@ namespace GameSystems.SlingShot
 
         private Projectile _projectile;
         private GameplaySettings.GeneralGameplaySettings _generalGameplaySettings;
+        
         private Vector2 _minMaxFov;
         private float _boostFovChangeSpeed;
         private float _unBoostFovChangeSpeed;
-        
+        [SerializeField] private float sandFOV;
         private void Start()
         {
             InjectorMaster.GetDependency<Projectile>(projectile => _projectile = projectile);
@@ -29,14 +30,21 @@ namespace GameSystems.SlingShot
 
         private void Update()
         {
+            if (_projectile.groundRaycaster.Surface == SurfaceTypes.Sand)
+            {
+                cmv_FlyCam.m_Lens.FieldOfView = Mathf.Lerp(cmv_FlyCam.m_Lens.FieldOfView, sandFOV, _unBoostFovChangeSpeed * Time.deltaTime);
+                return;
+            }
             if (_projectile.IsBoosting)
             {
                 cmv_FlyCam.m_Lens.FieldOfView = Mathf.Lerp(cmv_FlyCam.m_Lens.FieldOfView, _minMaxFov.y, _boostFovChangeSpeed * Time.deltaTime);
             }
-            else if (cmv_FlyCam.m_Lens.FieldOfView > _minMaxFov.x)
+            else if (!Mathf.Approximately(cmv_FlyCam.m_Lens.FieldOfView, _minMaxFov.x))
             {
                 cmv_FlyCam.m_Lens.FieldOfView = Mathf.Lerp(cmv_FlyCam.m_Lens.FieldOfView, _minMaxFov.x, _unBoostFovChangeSpeed * Time.deltaTime);
             }
+
+            
             
         }
     }

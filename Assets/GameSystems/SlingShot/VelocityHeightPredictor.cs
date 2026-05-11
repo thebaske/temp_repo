@@ -32,7 +32,7 @@ namespace GameSystems.SlingShot
         // Strategy pattern for AB testing velocity mechanics
         private IVelocityStrategy _velocityStrategy;
         private VelocityStrategyContext _strategyContext;
-
+        
         // Pitch flight model state
         [Header("Pitch Flight State (Read Only)")]
         [SerializeField] private float currentPitchAngle;
@@ -51,6 +51,7 @@ namespace GameSystems.SlingShot
         [SerializeField] private float currentFlightHeightAboveStart;
         [SerializeField] private float currentSpeedFactor;
         [SerializeField] private float currentDistanceFactor;
+        [SerializeField] private float penaltyVelocity;
         private SurfaceTypes prevSurface;
         private float launchSpeedSnapshot;
 
@@ -110,7 +111,7 @@ namespace GameSystems.SlingShot
 
         public float VelocityCapacity()
         {
-            return velocityCapacity + gainedVelocity;
+            return (velocityCapacity + gainedVelocity) - penaltyVelocity;
         }
 
         public void SetVelocityCapacity(float newCapacity)
@@ -363,7 +364,15 @@ TrackValue.TrackDynamic("FlightDistanceFlown", flightDistanceFlown.ToString());
             _strategyContext.IsBoosting = myProjectile.IsBoosting;
             _strategyContext.DeltaTime = Time.fixedDeltaTime;
             _strategyContext.CurrentSpeed = myProjectile.GetProjectileVelocity();
-
+            // if (lastSurface == SurfaceTypes.Sand)
+            // {
+            //     penaltyVelocity = (velocityCapacity * 0.4f);
+            // }
+            // else
+            // {
+            //     penaltyVelocity = 0;
+            //     
+            // }
             _velocityStrategy.SpendVelocityCapacity(_strategyContext);
 
             // Read back modified capacity
