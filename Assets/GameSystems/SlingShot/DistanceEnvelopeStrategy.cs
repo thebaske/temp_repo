@@ -15,13 +15,46 @@ namespace GameSystems.SlingShot
         private float _envelopeTarget;
         private SurfaceTypes _prevSurface = SurfaceTypes.Air;
 
+        // Per-launch cache for airborne floor-extension. _proximityFloor is the curve input
+        // at which the envelope equals MinAirSpeedInAir/launchSpeed — used to back-solve the
+        // target distance needed to sustain the floor at the player's current distanceProgress.
+        private bool _launchCacheValid;
+        private float _proximityFloor;
+        private float _baseTargetCache;
+
         public float EnvelopeTarget => _envelopeTarget;
 
         public void SpendVelocityCapacity(VelocityStrategyContext ctx)
         {
             if (ctx.LaunchForceMagnitude <= 0 || ctx.IsBoosting) return;
 
-            //Debug.LogError("CLamp how much it can shed the speed per hit in the sand, and shed immediately than let go. ");
+            if (!_launchCacheValid)
+            {
+                var pSettings = ctx.GameplaySettings.projectileSettings;
+                float minAirSpeed = ctx.Projectile.GetMinAirSpeedInAir();
+                float envelopeFloor = Mathf.Clamp(minAirSpeed / ctx.LaunchForceMagnitude, 0.001f, 0.999f);
+                _proximityFloor = InvertCurve(pSettings.distanceDropCurve, envelopeFloor);
+                float launchPower0 = ctx.Controller.GetLaunchPower();
+                float pullRatio0 = ctx.LaunchForceMagnitude / Mathf.Max(0.001f, launchPower0);
+                _baseTargetCache = ctx.Controller.GetBaseTargetPercent(pullRatio0);
+                _launchCacheValid = true;
+            }
+
+            // Airborne floor-extension: ensure envelope at current distanceProgress yields a
+            // capacity of at least MinAirSpeedInAir by pushing _bonusDistancePercent up just
+            // enough. Aligns envelope-driven cap with the in-air floor, eliminating the
+            // landing cliff.
+            if (!ctx.IsGrounded && DistanceTracker.Instance != null)
+            {
+                float dp = DistanceTracker.Instance.AccumulatedPathProgress;
+                float requiredTarget = dp / Mathf.Max(0.001f, _proximityFloor);
+                float delta = (requiredTarget - _baseTargetCache) - ctx.Controller.BonusDistancePercent;
+                if (delta > 0f)
+                {
+                    ctx.Controller.AddBoostDistanceGain(delta);
+                }
+            }
+
             float envelope = 1f;
             if (DistanceTracker.Instance != null)
             {
@@ -53,6 +86,20 @@ namespace GameSystems.SlingShot
         public float GetPitchRecoveryCap(VelocityStrategyContext ctx)
         {
             return _envelopeTarget;
+        }
+
+        // Binary search for the input p such that curve.Evaluate(p) ≈ targetY. Assumes a
+        // monotonically decreasing curve on [0,1], which distanceDropCurve is by design.
+        private static float InvertCurve(AnimationCurve curve, float targetY, int iterations = 24)
+        {
+            float lo = 0f, hi = 1f;
+            for (int i = 0; i < iterations; i++)
+            {
+                float mid = (lo + hi) * 0.5f;
+                if (curve.Evaluate(mid) > targetY) lo = mid;
+                else hi = mid;
+            }
+            return (lo + hi) * 0.5f;
         }
     }
 }
