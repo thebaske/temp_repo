@@ -69,7 +69,7 @@ namespace _00_Scriptables.Gameplay.GameplaySettings
         [ShowIf("@ActiveMechanic == VelocityMechanicType.DistanceEnvelope")]
         [SerializeField] public float airEnvelopeLerpSpeed = 10f;
         [ShowIf("@ActiveMechanic == VelocityMechanicType.DistanceEnvelope")]
-        [Tooltip("Distance % lost per second while on sand (0.001 = 0.1%/s)")]
+        [Tooltip("Distance % lost per sand entry. One-shot on first contact, re-arms when player leaves sand. (0.1 = 10% per entry)")]
         [SerializeField] public float sandDistancePenaltyPerSecond = 0.001f;
 
         [Header("Glider Height Cap")]
