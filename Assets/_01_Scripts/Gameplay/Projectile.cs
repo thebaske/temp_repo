@@ -649,7 +649,7 @@ namespace _01_Scripts.Gameplay
                 boostCap += boostCap * projectileController.GetVelocityBoostPercentage();
                 ClampHorizontalSpeed(boostCap);
             }
-            else if (!deathSlowdownStarted)
+            else 
             {
                 // In-air speed floor: hard-clamp velocity capacity to MinAirSpeedInAir while
                 // airborne so the player can never enter death-slowdown territory mid-flight.
@@ -677,24 +677,12 @@ namespace _01_Scripts.Gameplay
 
                 float velocityCapacity = velocityHeightPredictor.VelocityCapacity();
                 ClampHorizontalSpeed(velocityCapacity);
-            }
-            else
-            {
-                deathSlowdownCounter -= Time.deltaTime;
-                TrackValue.TrackDynamic("SlowdownCotner", deathSlowdownCounter.ToString());
-                float evaluation = projectileController.DeathVelocityDropEvaluate(deathSlowdownCounter);
-                float remapped = BTools.RemapValues(1f, 0f, 0f, 1f, evaluation);
-                float maxVelocity = Mathf.Lerp(VelocityThresholdToActivateRagdoll, 0f, remapped);
-                velocityHeightPredictor.SetVelocityCapacity(maxVelocity);
-                // Death slowdown still clamps total (we want everything to die out)
-                _rb.velocity = Vector3.ClampMagnitude(_rb.velocity, maxVelocity);
-
-                if (deathSlowdownCounter <= 0f && !HasCrashed)
+                if (!HasCrashed && velocityCapacity <= VelocityThresholdToActivateRagdoll)
                 {
                     Crash();
                 }
             }
-
+          
             EnforceMinForwardComponent();
         }
 
@@ -859,7 +847,6 @@ namespace _01_Scripts.Gameplay
             }
 
             return false;
-            
         }
 
         [Button("TestLaunch")]
