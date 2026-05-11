@@ -24,6 +24,7 @@ namespace _00_Scriptables.Gameplay.GameplaySettings
         [Header("Slingshot - Launch Power, min = lvl. 0 max = lvl max")] [SerializeField]
         public Vector2 launchPowerBaseMinMax;
 
+        public AnimationCurve LaunchSpeedDistributionCurve;
         [Header("Min value is at max level - least influence on initial speed, max value is at start")]
 
 
