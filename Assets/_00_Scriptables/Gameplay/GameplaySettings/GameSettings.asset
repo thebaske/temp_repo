@@ -202,39 +202,6 @@ MonoBehaviour:
       m_RotationOrder: 4
     deathSlowdownDuration: 3
     launchPowerBaseMinMax: {x: 650, y: 235}
-    LaunchSpeedDistributionCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 0.83877987
-        value: 0.58701295
-        inSlope: 1.4999914
-        outSlope: 1.4999914
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0.33333334
-        outWeight: 0.33333334
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
     uplift_Normal_TimeMinMax: {x: 0.5, y: 2}
     uplift_Launch_TimeMinMax: {x: 3, y: 5}
     uplift_Launch_ForceMinMax: {x: 20, y: 100}
@@ -298,9 +265,9 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
     targetPercentMinMax: {x: 0.03, y: 1}
-    groundEnvelopeLerpSpeed: 5300
-    airEnvelopeLerpSpeed: 1000
-    sandDistancePenaltyPerSecond: 0.05
+    groundEnvelopeLerpSpeed: 30
+    airEnvelopeLerpSpeed: 10
+    sandDistancePenaltyPerSecond: 0.001
     maxHeightMinMax: {x: 100, y: 800}
     heightFadeStartPercent: 0.5
     glideDistanceBudgetMinMax: {x: 400, y: 2500}
@@ -313,9 +280,9 @@ MonoBehaviour:
     airdropAccumulationSpeed: 50
     inAirNOTFlyingMinMaxDropForce: {x: 0.5, y: 1.1}
     EnableDebug: 1
-    d_SlingShot: 16
-    d_Glider: 6
-    d_board: 8.8
+    d_SlingShot: 55
+    d_Glider: 55
+    d_board: 55
   velocityUsageSettings:
     maxSlopeAngle: 45
     downhillBoostPercent: 0.1

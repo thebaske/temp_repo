@@ -24,7 +24,6 @@ namespace _00_Scriptables.Gameplay.GameplaySettings
         [Header("Slingshot - Launch Power, min = lvl. 0 max = lvl max")] [SerializeField]
         public Vector2 launchPowerBaseMinMax;
 
-        public AnimationCurve LaunchSpeedDistributionCurve;
         [Header("Min value is at max level - least influence on initial speed, max value is at start")]
 
 
@@ -70,7 +69,7 @@ namespace _00_Scriptables.Gameplay.GameplaySettings
         [ShowIf("@ActiveMechanic == VelocityMechanicType.DistanceEnvelope")]
         [SerializeField] public float airEnvelopeLerpSpeed = 10f;
         [ShowIf("@ActiveMechanic == VelocityMechanicType.DistanceEnvelope")]
-        [Tooltip("Distance % lost per sand entry. One-shot on first contact, re-arms when player leaves sand. (0.1 = 10% per entry)")]
+        [Tooltip("Distance % lost per second while on sand (0.001 = 0.1%/s)")]
         [SerializeField] public float sandDistancePenaltyPerSecond = 0.001f;
 
         [Header("Glider Height Cap")]

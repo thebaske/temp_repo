@@ -13,7 +13,6 @@ namespace GameSystems.SlingShot
     public class DistanceEnvelopeStrategy : IVelocityStrategy
     {
         private float _envelopeTarget;
-        private SurfaceTypes _prevSurface = SurfaceTypes.Air;
 
         public float EnvelopeTarget => _envelopeTarget;
 
@@ -21,7 +20,6 @@ namespace GameSystems.SlingShot
         {
             if (ctx.LaunchForceMagnitude <= 0 || ctx.IsBoosting) return;
 
-            //Debug.LogError("CLamp how much it can shed the speed per hit in the sand, and shed immediately than let go. ");
             float envelope = 1f;
             if (DistanceTracker.Instance != null)
             {
@@ -37,14 +35,12 @@ namespace GameSystems.SlingShot
                 ? ctx.GameplaySettings.projectileSettings.groundEnvelopeLerpSpeed
                 : ctx.GameplaySettings.projectileSettings.airEnvelopeLerpSpeed;
 
-            // Sand penalty: one-shot on entry. Latches until player leaves sand (to Water
-            // or Air), then re-arms for the next sand contact.
-            if (ctx.CurrentSurface == SurfaceTypes.Sand && _prevSurface != SurfaceTypes.Sand)
+            // Sand penalty: reduce target distance while on sand
+            if (ctx.CurrentSurface == SurfaceTypes.Sand)
             {
                 ctx.Controller.AddBoostDistanceGain(
-                    -ctx.GameplaySettings.projectileSettings.sandDistancePenaltyPerSecond);
+                    -ctx.GameplaySettings.projectileSettings.sandDistancePenaltyPerSecond * ctx.DeltaTime);
             }
-            _prevSurface = ctx.CurrentSurface;
 
             // Always move toward envelope target
             ctx.VelocityCapacity = Mathf.MoveTowards(ctx.VelocityCapacity, _envelopeTarget, lerpSpeed * ctx.DeltaTime);
