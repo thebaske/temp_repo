@@ -191,7 +191,9 @@ namespace GameSystems.SlingShot
             }
             float remapped = BTools.RemapValues(0f, max, 0f, 1f, currentLevel);
             float curveEvaluated = gameSettings.projectileSettings.upgradesDistributionAccrosslevels.Evaluate(remapped);
-            return BTools.RemapValues(0, 1, gameSettings.projectileSettings.launchPowerBaseMinMax.y, gameSettings.projectileSettings.launchPowerBaseMinMax.x, curveEvaluated);
+            float speedDistributionCurve =
+                gameSettings.projectileSettings.LaunchSpeedDistributionCurve.Evaluate(curveEvaluated);
+            return BTools.RemapValues(0, 1, gameSettings.projectileSettings.launchPowerBaseMinMax.y, gameSettings.projectileSettings.launchPowerBaseMinMax.x, speedDistributionCurve);
         }
 
         public float GetGlideFactor(float maxSpeed, float currentSpeed)
