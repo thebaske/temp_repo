@@ -22,8 +22,6 @@ namespace _01_Scripts.Gameplay
         
         public Action<bool> UsingBoosterEvent;
 
-        private BoosterUpgradeSettings _boosterUpgradeSettings;
-        
         protected override void OnLevelChangedInternal()
         {
         }
@@ -35,15 +33,14 @@ namespace _01_Scripts.Gameplay
         protected override void GetGameplaySettings(GameplaySettingsProvider gameplaySettingsProvider)
         {
             base.GetGameplaySettings(gameplaySettingsProvider);
-            _boosterUpgradeSettings = gameplaySettingsProvider.gameplaySettings.boosterUpgradeSettings;
-            UpgradeSettings = _boosterUpgradeSettings;
+            UpgradeSettings = gameplaySettingsProvider.gameplaySettings.boosterUpgradeSettings;
             RecalculatePrice();
         }
 
         public override void RecalculatePrice()
         {
             int currentLevel = LevelLoaderManager.Instance.CurrentLevel;
-            CurrentPrice = (ulong)_boosterUpgradeSettings.pricesForLevels[currentLevel - 1].prices[CurrentTier];
+            CurrentPrice = (ulong)UpgradeSettings.pricesForLevels[currentLevel - 1].prices[CurrentTier];
         }
 
         public void Use()

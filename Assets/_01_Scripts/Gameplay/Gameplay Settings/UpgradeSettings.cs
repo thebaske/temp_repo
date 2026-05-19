@@ -22,11 +22,22 @@ namespace _01_Scripts.Gameplay.Gameplay_Settings
         public float showcaseCamDoneDelay = 1f;
         
         [Header("Pricing")]
-        public int basePrice = 100;
-        public float basePriceMultiplier = 1.25f;
+        [ShowIf("@!useManualPricing")] public int basePrice = 100;
+        [ShowIf("@!useManualPricing")] public float basePriceMultiplier = 1.25f;
+
+        [SerializeField] private bool useManualPricing;
+        
+        [ShowIf("useManualPricing")] [Header("Fixed pricing")]
+        [ShowIf("useManualPricing")] public List<PricesForLevel> pricesForLevels;
+        
+        [Serializable]
+        public class PricesForLevel
+        {
+            public List<int> prices;
+        }
         
         [ShowInInspector, ReadOnly]
-        [SerializeField][ListDrawerSettings(DefaultExpandedState = false)] private List<string> debugPricesPerLevel = new();
+        [SerializeField][ListDrawerSettings(DefaultExpandedState = false)][ShowIf("@!useManualPricing")] private List<string> debugPricesPerLevel = new();
         
         [Serializable]
         public class TierData

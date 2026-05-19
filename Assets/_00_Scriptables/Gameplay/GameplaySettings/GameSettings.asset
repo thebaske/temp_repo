@@ -463,6 +463,8 @@ MonoBehaviour:
     showcaseCamDoneDelay: 0.2
     basePrice: 90
     basePriceMultiplier: 1.2
+    useManualPricing: 0
+    pricesForLevels: []
     debugPricesPerLevel:
     - 108
     - 130
@@ -650,6 +652,8 @@ MonoBehaviour:
     showcaseCamDoneDelay: 0.2
     basePrice: 90
     basePriceMultiplier: 1.2
+    useManualPricing: 0
+    pricesForLevels: []
     debugPricesPerLevel:
     - 108
     - 130
@@ -832,6 +836,8 @@ MonoBehaviour:
     showcaseCamDoneDelay: 0.2
     basePrice: 90
     basePriceMultiplier: 1.2
+    useManualPricing: 0
+    pricesForLevels: []
     debugPricesPerLevel:
     - 108
     - 130
@@ -1014,6 +1020,12 @@ MonoBehaviour:
     showcaseCamDoneDelay: 0.2
     basePrice: 1
     basePriceMultiplier: 1
+    useManualPricing: 1
+    pricesForLevels:
+    - prices: 01000000020000000300000004000000050000000600000007000000
+    - prices: 01000000020000000300000004000000050000000600000007000000
+    - prices: 
+    - prices: 
     debugPricesPerLevel:
     - 1
     - 1
@@ -1083,11 +1095,6 @@ MonoBehaviour:
         unlockTierDisplayText: IMPROVED BOOSTER
       - icon: {fileID: 21300000, guid: 0385c29b2960ba646b37b31ad11802e2, type: 3}
         unlockTierDisplayText: OVERCLOCKED BOOSTER
-    pricesForLevels:
-    - prices: 01000000020000000300000004000000050000000600000007000000
-    - prices: 01000000020000000300000004000000050000000600000007000000
-    - prices: 
-    - prices: 
   multiplierUpgradeSettings:
     maxLevelsPerTier: 5
     currencyToUse: 0
@@ -1095,6 +1102,8 @@ MonoBehaviour:
     showcaseCamDoneDelay: 0.2
     basePrice: 150
     basePriceMultiplier: 1.18
+    useManualPricing: 0
+    pricesForLevels: []
     debugPricesPerLevel:
     - 177
     - 209
