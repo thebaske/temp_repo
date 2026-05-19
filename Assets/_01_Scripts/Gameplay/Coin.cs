@@ -119,6 +119,12 @@ namespace _01_Scripts.Gameplay
             if (string.IsNullOrEmpty(saveId))
                 saveId = System.Guid.NewGuid().ToString();
         }
+        
+        [Button]
+        public void ForceNewSaveId()
+        {
+            saveId = System.Guid.NewGuid().ToString();
+        }
 
         public string GetSaveId() => saveId;
     }

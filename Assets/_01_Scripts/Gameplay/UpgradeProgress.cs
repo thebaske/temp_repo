@@ -16,7 +16,7 @@ namespace _01_Scripts.Gameplay
         
         public int CurrentTier { get; private set; }
         public int CurrentLevel { get; private set; } 
-        public ulong CurrentPrice { get; private set; }
+        public ulong CurrentPrice { get; protected set; }
         public string CurrentPriceText => BTools.NumberFormat(CurrentPrice, CurrentPrice < 1000 ? 0 : 1);
 
         public bool IsMaxLevelOfTier => CurrentLevel >= UpgradeSettings.maxLevelsPerTier;
@@ -68,7 +68,7 @@ namespace _01_Scripts.Gameplay
             Debug.LogWarning($"CURRENT {CurrentPrice}");
         }*/
         
-        public void RecalculatePrice()
+        public virtual void RecalculatePrice()
         {
             int globalLevelIndex = CurrentTier * UpgradeSettings.maxLevelsPerTier + CurrentLevel;
 

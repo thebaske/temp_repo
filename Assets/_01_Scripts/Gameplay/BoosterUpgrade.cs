@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using _01_Scripts.Gameplay.Gameplay_Settings;
 using _01_Scripts.Managers;
 using UnityEngine;
 
@@ -20,6 +21,8 @@ namespace _01_Scripts.Gameplay
         public bool UsingBooster { get; private set; }
         
         public Action<bool> UsingBoosterEvent;
+
+        private BoosterUpgradeSettings _boosterUpgradeSettings;
         
         protected override void OnLevelChangedInternal()
         {
@@ -32,8 +35,15 @@ namespace _01_Scripts.Gameplay
         protected override void GetGameplaySettings(GameplaySettingsProvider gameplaySettingsProvider)
         {
             base.GetGameplaySettings(gameplaySettingsProvider);
-            UpgradeSettings = gameplaySettingsProvider.gameplaySettings.boosterUpgradeSettings;
+            _boosterUpgradeSettings = gameplaySettingsProvider.gameplaySettings.boosterUpgradeSettings;
+            UpgradeSettings = _boosterUpgradeSettings;
             RecalculatePrice();
+        }
+
+        public override void RecalculatePrice()
+        {
+            int currentLevel = LevelLoaderManager.Instance.CurrentLevel;
+            CurrentPrice = (ulong)_boosterUpgradeSettings.pricesForLevels[currentLevel - 1].prices[CurrentTier];
         }
 
         public void Use()
