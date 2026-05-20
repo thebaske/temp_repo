@@ -75,51 +75,51 @@ MonoBehaviour:
         time: 0.5507054
         value: 0.48420286
         inSlope: 1.2056627
-        outSlope: 0.94611907
+        outSlope: 1.1891897
         tangentMode: 69
         weightedMode: 0
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
-        time: 0.6831575
-        value: 0.60951835
-        inSlope: 0.94611907
-        outSlope: 0.85533917
+        time: 0.6836458
+        value: 0.6422942
+        inSlope: 1.1891897
+        outSlope: 1.1125766
         tangentMode: 69
         weightedMode: 0
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
-        time: 0.79742956
-        value: 0.7072597
-        inSlope: 0.85533917
-        outSlope: 2.1170816
+        time: 0.7910819
+        value: 0.76182514
+        inSlope: 1.1125766
+        outSlope: 1.4386923
         tangentMode: 69
         weightedMode: 0
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
-        time: 0.901251
-        value: 0.9270582
-        inSlope: 2.1170816
-        outSlope: 2.5527391
+        time: 0.8922178
+        value: 0.9073286
+        inSlope: 1.4386923
+        outSlope: 1.5749241
         tangentMode: 69
         weightedMode: 0
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
-        time: 0.95632905
-        value: 1.0676581
-        inSlope: 2.5527391
-        outSlope: 3.5179296
+        time: 0.9442441
+        value: 0.98926604
+        inSlope: 1.5749241
+        outSlope: 4.0653553
         tangentMode: 69
         weightedMode: 0
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
-        time: 1.0013428
-        value: 1.2260132
-        inSlope: 3.5179296
+        time: 0.9986564
+        value: 1.2104714
+        inSlope: 4.0653553
         outSlope: 1.5933844
         tangentMode: 69
         weightedMode: 0
@@ -201,7 +201,7 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
     deathSlowdownDuration: 3
-    launchPowerBaseMinMax: {x: 1100, y: 150}
+    launchPowerBaseMinMax: {x: 1000, y: 150}
     LaunchSpeedDistributionCurve:
       serializedVersion: 2
       m_Curve:
@@ -242,8 +242,8 @@ MonoBehaviour:
         inWeight: 0.10891745
         outWeight: 0.09664431
       - serializedVersion: 3
-        time: 0.7151627
-        value: 0.6811328
+        time: 0.7099137
+        value: 0.6150851
         inSlope: 0.21928231
         outSlope: 0.21928231
         tangentMode: 0
@@ -252,12 +252,12 @@ MonoBehaviour:
         outWeight: 0.3913658
       - serializedVersion: 3
         time: 1
-        value: 0.7
-        inSlope: 0
-        outSlope: 0
+        value: 0.64496535
+        inSlope: 0.050312355
+        outSlope: 0.050312355
         tangentMode: 0
         weightedMode: 0
-        inWeight: 0
+        inWeight: 0.14779705
         outWeight: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
@@ -275,7 +275,7 @@ MonoBehaviour:
     jumpPadBoostGain: {x: 0.8, y: 0.06}
     geyserBoostGain: {x: 0.5, y: 0.005}
     speedPadBoostGain: {x: 1, y: 0.08}
-    boosterUpgradeGain: {x: 0.02, y: 0.02}
+    boosterUpgradeGain: {x: 0.08, y: 0.02}
     velocitySpendBaseMinMax: {x: 13, y: 8}
     waterSpendBaseMinMax: {x: 13, y: 5}
     sandSpendBaseMinMax: {x: 25, y: 20}
@@ -339,10 +339,10 @@ MonoBehaviour:
     minimumAirSpeed: 300
     airdropAccumulationSpeed: 50
     inAirNOTFlyingMinMaxDropForce: {x: 0.5, y: 1.1}
-    EnableDebug: 1
-    d_SlingShot: 61
-    d_Glider: 60
-    d_board: 60
+    EnableDebug: 0
+    d_SlingShot: 35
+    d_Glider: 35
+    d_board: 35
   velocityUsageSettings:
     maxSlopeAngle: 45
     downhillBoostPercent: 0.1
@@ -464,7 +464,8 @@ MonoBehaviour:
     basePrice: 90
     basePriceMultiplier: 1.2
     useManualPricing: 0
-    pricesForLevels: []
+    pricesForLevels:
+    - prices: 01000000010000000100000001000000010000000200000002000000020000000300000003000000
     debugPricesPerLevel:
     - 108
     - 130
@@ -1022,7 +1023,7 @@ MonoBehaviour:
     basePriceMultiplier: 1
     useManualPricing: 1
     pricesForLevels:
-    - prices: 01000000020000000300000004000000050000000600000007000000
+    - prices: 01000000010000000100000001000000020000000200000002000000020000000300000003000000
     - prices: 01000000020000000300000004000000050000000600000007000000
     - prices: 
     - prices: 
