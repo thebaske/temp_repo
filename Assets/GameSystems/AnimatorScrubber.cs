@@ -19,6 +19,7 @@ public class AnimatorScrubber : MonoBehaviour
     [SerializeField] float minPlaybackSpeed = 1f;
     [SerializeField] float minSpeedThreshold;
     [SerializeField] float oscillationSpeed = 1f;
+    [SerializeField] float oscDeadband = 0.25f;
     [SerializeField] float blendLerpSpeed = 5f;
     [SerializeField] int targetLayer = 0;
     [SerializeField] EasingType blendEase = EasingType.OutQuad;
@@ -63,8 +64,7 @@ public class AnimatorScrubber : MonoBehaviour
         var stateInfo = animator.GetCurrentAnimatorStateInfo(targetLayer);
         bool inTransition = animator.IsInTransition(targetLayer);
         bool inTargetState = targetStateHashResolved && stateInfo.shortNameHash == targetStateHash;
-        bool inDeathSlowdown = Projectile.Instance.IsDeathSlowdownActive;
-        bool canControl = targetClipActive && inTargetState && !inTransition && playerState.LastState != SurfaceTypes.Air && !inDeathSlowdown;
+        bool canControl = targetClipActive && inTargetState && !inTransition && playerState.LastState != SurfaceTypes.Air;
         bool onSand = playerState.LastState == SurfaceTypes.Sand;
 
         if (!canControl)
@@ -93,6 +93,7 @@ public class AnimatorScrubber : MonoBehaviour
             deltaDist = Mathf.Min(deltaDist, launchSpeed * Time.deltaTime);
 
         float playerSpeed = Time.deltaTime > 0f ? deltaDist / Time.deltaTime : 0f;
+        if (playerSpeed < oscDeadband) deltaDist = 0f;
         float speedT = launchSpeed > minSpeedThreshold
             ? Mathf.Clamp01(Mathf.InverseLerp(minSpeedThreshold, launchSpeed, playerSpeed))
             : 1f;
