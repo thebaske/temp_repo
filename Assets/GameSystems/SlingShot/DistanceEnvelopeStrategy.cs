@@ -81,8 +81,17 @@ namespace GameSystems.SlingShot
             }
             _prevSurface = ctx.CurrentSurface;
 
-            // Always move toward envelope target
-            ctx.VelocityCapacity = Mathf.MoveTowards(ctx.VelocityCapacity, _envelopeTarget, lerpSpeed * ctx.DeltaTime);
+            // Death-zone drain: once capacity has fallen below the ragdoll-trigger
+            // threshold, commit to dying — drain at a flat rate instead of lerping
+            // toward envelope target (which a late distance-gain could otherwise
+            // pull back up and fight the death). Skipped during AirBorne free-fall
+            // so cliff drops don't engage death-slowdown. IsBoosting is handled by
+            // the early-return at the top of this method.
+            float deathThreshold = ctx.Projectile.GetVelocityThresholdToActivateRagdoll();
+            if (ctx.VelocityCapacity < deathThreshold && ctx.playerState != PlayerState.AirBorne)
+                ctx.VelocityCapacity -= 16f * ctx.DeltaTime;
+            else
+                ctx.VelocityCapacity = Mathf.MoveTowards(ctx.VelocityCapacity, _envelopeTarget, lerpSpeed * ctx.DeltaTime);
         }
 
         public float GetPitchRecoveryCap(VelocityStrategyContext ctx)

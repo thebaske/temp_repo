@@ -38,6 +38,7 @@ namespace _01_Scripts.Gameplay
 
         [SerializeField] private Vector2 minMaxVerocityTresholdRagdollPercent;
         private float VelocityThresholdToActivateRagdoll => _launchForceMagnitude *  (BTools.RemapValues(0, 65, minMaxVerocityTresholdRagdollPercent.x, minMaxVerocityTresholdRagdollPercent.y, projectileController.GetLaunchPowerLevel()));
+        public float GetVelocityThresholdToActivateRagdoll() => VelocityThresholdToActivateRagdoll;
 
         [Tooltip("Buffer above the death-slowdown threshold, in launch-speed percentage points, that defines the minimum air speed. While airborne, the player's velocity capacity is hard-clamped to never drop below (death% + this) × launchSpeed — guarantees the player can never trigger death-slowdown in the air. On landing, the clamp lifts and the envelope strategy resumes contracting capacity normally so the player eventually stops.")]
         [SerializeField, Range(0f, 0.5f)] private float minAirSpeedBufferPercent = 0.2f;
@@ -590,7 +591,6 @@ namespace _01_Scripts.Gameplay
          private float additionalSpeedBasedDrop;
 
          public float VerticalVector;
-         
         private void ProjectileDriver()
         {
             if (_usePassiveMode)
@@ -662,12 +662,12 @@ namespace _01_Scripts.Gameplay
                 // When at the floor, apply max downward press to drive descent — the player
                 // is forced to land, where the clamp lifts and the envelope strategy stops
                 // them naturally.
-                if (!grounded)
+                if (!grounded )
                 {
                     float currentCap = velocityHeightPredictor.VelocityCapacity();
                     if (currentCap < MinAirSpeedInAir)
                     {
-                        if (_currentPlayerState == PlayerState.Flying)
+                        if (playFlow.GetPlayerState() != PlayerState.AirBorne)
                         {
                             velocityHeightPredictor.SetVelocityCapacity(MinAirSpeedInAir);
                         }
@@ -685,8 +685,8 @@ namespace _01_Scripts.Gameplay
                 }
 
                 float velocityCapacity = velocityHeightPredictor.VelocityCapacity();
-                ClampHorizontalSpeed(velocityCapacity);
-                if (!HasCrashed && velocityCapacity <= VelocityThresholdToActivateRagdoll)
+                ClampHorizontalSpeed(Mathf.Max(0f, velocityCapacity));
+                if (!HasCrashed && velocityCapacity <= -1f && playFlow.GetPlayerState() != PlayerState.AirBorne)
                 {
                     Crash();
                 }
