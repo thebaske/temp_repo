@@ -667,7 +667,10 @@ namespace _01_Scripts.Gameplay
                     float currentCap = velocityHeightPredictor.VelocityCapacity();
                     if (currentCap < MinAirSpeedInAir)
                     {
-                        velocityHeightPredictor.SetVelocityCapacity(MinAirSpeedInAir);
+                        if (_currentPlayerState == PlayerState.Flying)
+                        {
+                            velocityHeightPredictor.SetVelocityCapacity(MinAirSpeedInAir);
+                        }
                         // Player is at the in-air speed floor → drop them. Existing height
                         // ceiling press in the predictor scales with overshoot; here we add
                         // a guaranteed max-press regardless of altitude so the player can't
