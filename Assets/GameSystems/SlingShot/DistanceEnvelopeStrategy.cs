@@ -27,7 +27,7 @@ namespace GameSystems.SlingShot
         public void SpendVelocityCapacity(VelocityStrategyContext ctx)
         {
             if (ctx.LaunchForceMagnitude <= 0 || ctx.IsBoosting) return;
-
+            
             if (!_launchCacheValid)
             {
                 var pSettings = ctx.GameplaySettings.projectileSettings;
@@ -44,7 +44,7 @@ namespace GameSystems.SlingShot
             // capacity of at least MinAirSpeedInAir by pushing _bonusDistancePercent up just
             // enough. Aligns envelope-driven cap with the in-air floor, eliminating the
             // landing cliff.
-            if (!ctx.IsGrounded && DistanceTracker.Instance != null)
+            if (!ctx.IsGrounded && DistanceTracker.Instance != null && ctx.playerState != PlayerState.AirBorne)
             {
                 float dp = DistanceTracker.Instance.AccumulatedPathProgress;
                 float requiredTarget = dp / Mathf.Max(0.001f, _proximityFloor);

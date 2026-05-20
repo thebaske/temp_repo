@@ -5,6 +5,7 @@ using _01_Scripts.Gameplay;
 using BasicCore.Helpers.TrackValue;
 using BasicTools;
 using BasicTools.InjectorMaster;
+using ES3Types;
 using GameSystems.OnScreenJoystick;
 using UnityEngine;
 
@@ -218,8 +219,7 @@ namespace GameSystems.SlingShot
                 ? flightDistanceFlown / flightDistanceBudget
                 : 0f;
             currentDistanceFactor = 1f - Mathf.InverseLerp(pSettings.ceilingDistancePressStartPercent, 1f, distanceProgress);
-TrackValue.TrackDynamic("DistanceProgress", distanceProgress.ToString());
-TrackValue.TrackDynamic("FlightDistanceFlown", flightDistanceFlown.ToString());
+
             float maxHeight = projectileController != null ? projectileController.GetMaxHeight() : 0f;
             currentFlightHeightBudget = maxHeight * Mathf.Min(currentSpeedFactor, currentDistanceFactor);
 
@@ -258,8 +258,7 @@ TrackValue.TrackDynamic("FlightDistanceFlown", flightDistanceFlown.ToString());
                     downwardAccumulation += Time.deltaTime * pSettings.airdropAccumulationSpeed;
                     float force = (pSettings.aboveCeilingDownwardPress + downwardAccumulation) * exhaustionForceRamp;
                     rb.AddForce(Vector3.down * force, ForceMode.Acceleration);
-                    TrackValue.TrackDynamic("Accumulation", downwardAccumulation.ToString());
-                    TrackValue.TrackDynamic("ForceRamp", exhaustionForceRamp.ToString());
+                    
                     // if (rb.velocity.y > 0f)
                     // {
                     //     Vector3 v = rb.velocity;
@@ -295,6 +294,7 @@ TrackValue.TrackDynamic("FlightDistanceFlown", flightDistanceFlown.ToString());
              gainedVelocity = 0f;
              return;
          }
+         
          var settings = gameplaySettings.velocityUsageSettings;
          float joystickY = OnScreenFloatingJoystick.JoystickValue.y;
 
@@ -361,6 +361,7 @@ TrackValue.TrackDynamic("FlightDistanceFlown", flightDistanceFlown.ToString());
             _strategyContext.LaunchForceMagnitude = myProjectile.GetLaunchForceMagnitude;
             _strategyContext.CurrentSurface = lastSurface;
             _strategyContext.IsGrounded = groundRaycaster.IsGrounded;
+            _strategyContext.playerState = playFlowManagement.GetPlayerState();
             _strategyContext.IsBoosting = myProjectile.IsBoosting;
             _strategyContext.DeltaTime = Time.fixedDeltaTime;
             _strategyContext.CurrentSpeed = myProjectile.GetProjectileVelocity();

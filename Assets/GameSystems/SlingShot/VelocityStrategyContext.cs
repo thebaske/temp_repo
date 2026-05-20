@@ -17,6 +17,7 @@ namespace GameSystems.SlingShot
         public GroundRaycaster GroundRaycaster;
         public GameplaySettings GameplaySettings;
 
+        public PlayerState playerState;
         // Per-frame state (updated before strategy call)
         public float VelocityCapacity;
         public float LaunchForceMagnitude;
