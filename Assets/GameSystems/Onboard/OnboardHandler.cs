@@ -105,7 +105,7 @@ namespace GameSystems.Onboard
         private void OnboardSlidePassed()
         {
             int amountOfSlides = PlayerPrefs.GetInt("SlideTimes", 0);
-            if (PlayerPrefs.HasKey("SlideTimes") && amountOfSlides >= 3)
+            if (PlayerPrefs.HasKey("SlideTimes") && amountOfSlides >= 2)
             {
                 PlayerPrefs.SetString(onboardSlide, "passed");
             }
