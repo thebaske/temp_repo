@@ -541,9 +541,23 @@ namespace _01_Scripts.Gameplay
             HorizontalInput = deltaX / maxDragDistance;
             HorizontalInput = Mathf.Clamp(HorizontalInput, -1f, 1f);
 
-            float steeringMult = MinAirSpeedInAir > VelocityThresholdToActivateRagdoll
-                ? Mathf.Clamp01(Mathf.InverseLerp(VelocityThresholdToActivateRagdoll, MinAirSpeedInAir, _rb.velocity.magnitude))
-                : 1f;
+            // On surface (sand/water → PlayerState.Surfing): full input authority across all
+            // speeds — the |v.z| factor in ProjectileDriver's sideForce already tapers actual
+            // lateral force at low speed, so no input gate is needed. Air / AirBorne keep the
+            // existing fade because below threshold there the player is committed to falling
+            // and turning wouldn't help.
+            bool onSurface = _currentPlayerState == PlayerState.Surfing;
+            float steeringMult;
+            if (onSurface)
+            {
+                steeringMult = 1f;
+            }
+            else
+            {
+                steeringMult = MinAirSpeedInAir > VelocityThresholdToActivateRagdoll
+                    ? Mathf.Clamp01(Mathf.InverseLerp(VelocityThresholdToActivateRagdoll, MinAirSpeedInAir, _rb.velocity.magnitude))
+                    : 1f;
+            }
             HorizontalInput *= steeringMult;
             VerticalInput *= steeringMult;
 
