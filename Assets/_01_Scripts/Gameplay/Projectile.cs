@@ -83,6 +83,12 @@ namespace _01_Scripts.Gameplay
         [Header("For Test")] public bool useModelReturnOnNoControl;
         public float modelReturnRotationSpeed;
 
+        [Header("Low-Speed Upright Lock")]
+        [Tooltip("At/below this speed the model fully ignores velocity yaw and stays straight along last valid horizontal direction.")]
+        [SerializeField] private float uprightSpeedMin = 10f;
+        [Tooltip("At/above this speed the model fully tracks velocity direction. Between min and max it blends.")]
+        [SerializeField] private float uprightSpeedMax = 25f;
+
         [Header("Ceiling-Resist Wobble (visual only)")]
         [Tooltip("How strongly the model nose pitches per unit of joystick-pull-rate (Δ VerticalInput per fixed step) while at the ceiling. Higher = bigger wobble per pull speed.")]
         [SerializeField] private float ceilingResistDeltaSensitivity = 30f;
@@ -548,13 +554,7 @@ namespace _01_Scripts.Gameplay
             float turnAmount = HorizontalInput * turnStrength * Time.fixedDeltaTime;
             modelVisual.Rotate(0f, turnAmount, 0f, Space.World);
 
-            // 3) Tilt (lean) visually
-            float targetTiltZ = -HorizontalInput * tiltAmount;
-
-            // keep yaw (Y), apply tilt (Z)
-
-            Quaternion baseTarget = Quaternion.LookRotation(_rb.velocity.normalized, Vector3.up);
-            Quaternion target = baseTarget * Quaternion.Euler(ceilingResistPitch, 0f, 0f);
+            Quaternion target = BuildModelRotationTarget();
             modelVisual.rotation = Quaternion.Slerp(modelVisual.rotation, target,
                 modelReturnRotationSpeed * Time.fixedDeltaTime);
         }
@@ -569,11 +569,30 @@ namespace _01_Scripts.Gameplay
             // Rotate model back to velocity direction when not controlling, if enabled
             if (useModelReturnOnNoControl)
             {
-                Quaternion baseTarget = Quaternion.LookRotation(_rb.velocity.normalized, Vector3.up);
-                Quaternion target = baseTarget * Quaternion.Euler(ceilingResistPitch, 0f, 0f);
+                Quaternion target = BuildModelRotationTarget();
                 modelVisual.rotation = Quaternion.Slerp(modelVisual.rotation, target,
                     modelReturnRotationSpeed * Time.fixedDeltaTime);
             }
+        }
+
+        // Builds the desired model rotation. Below uprightSpeedMin the target ignores
+        // velocity yaw and faces _lastValidHorizontalDir (no side rotation even on full
+        // input). Between min and max it blends toward LookRotation(velocity). ceilingResistPitch
+        // is layered on top regardless of speed.
+        private Quaternion BuildModelRotationTarget()
+        {
+            Quaternion velTarget = _rb.velocity.sqrMagnitude > 0.0001f
+                ? Quaternion.LookRotation(_rb.velocity.normalized, Vector3.up)
+                : Quaternion.LookRotation(_lastValidHorizontalDir, Vector3.up);
+
+            Quaternion neutral = Quaternion.LookRotation(_lastValidHorizontalDir, Vector3.up);
+
+            float t = uprightSpeedMax > uprightSpeedMin
+                ? Mathf.Clamp01(Mathf.InverseLerp(uprightSpeedMin, uprightSpeedMax, _rb.velocity.magnitude))
+                : 1f;
+            Quaternion baseTarget = Quaternion.Slerp(neutral, velTarget, t);
+
+            return baseTarget * Quaternion.Euler(ceilingResistPitch, 0f, 0f);
         }
 
         private enum GliderState

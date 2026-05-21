@@ -84,9 +84,15 @@ namespace _01_Scripts.Gameplay
                 return;
             }
             steerInput = _projectile.IsDeathSlowdownActive ? 0f : _projectile.HorizontalInput;
-    
+
+            // Below the death-slowdown threshold we want the model fully erect — no Z lean
+            // regardless of input. Mirrors the steeringMult gate on the Projectile side, but
+            // also drives the actual rotation snap (see currentZ MoveTowardsAngle below).
+            float velocityMag = projectileRigidBody.velocity.magnitude;
+            bool belowDeathThreshold = velocityMag < _projectile.GetVelocityThresholdToActivateRagdoll();
+
             // 1. Calculate Targets
-            float targetLeanZ = -steerInput * maxLeanAngle;
+            float targetLeanZ = belowDeathThreshold ? 0f : -steerInput * maxLeanAngle;
     
             Vector3 cross = Vector3.Cross(Vector3.forward, projectileRigidBody.velocity.normalized.FlattenedZY());
             float dot = Vector3.Dot(Vector3.right, cross);
@@ -113,7 +119,11 @@ namespace _01_Scripts.Gameplay
             // 3. Smooth components independently
             // We use LerpAngle to handle the 360/0 degree wrap-around safely
             float currentX = Mathf.LerpAngle(modelRoot.localEulerAngles.x, targetPitchX, Time.deltaTime * lerpSpeedX);
-            float currentZ = Mathf.LerpAngle(modelRoot.localEulerAngles.z, targetLeanZ, Time.deltaTime * lerpSpeedZ);
+            // Below death threshold: MoveTowardsAngle hits exactly 0 (LerpAngle would leave a
+            // residual tilt forever). Otherwise: keep the smooth lerp for normal play.
+            float currentZ = belowDeathThreshold
+                ? Mathf.MoveTowardsAngle(modelRoot.localEulerAngles.z, 0f, leanReturnSpeedZaxis * 15f * Time.deltaTime)
+                : Mathf.LerpAngle(modelRoot.localEulerAngles.z, targetLeanZ, Time.deltaTime * lerpSpeedZ);
 
             // 4. Combine and Apply
             // We multiply by _baseRot to maintain the original offset logic
