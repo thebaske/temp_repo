@@ -328,6 +328,8 @@ MonoBehaviour:
     groundEnvelopeLerpSpeed: 5300
     airEnvelopeLerpSpeed: 1000
     sandDistancePenaltyPerSecondMinMax: {x: 0.01, y: 0.01}
+    deathZoneDangerBandMultiplier: 1.5
+    deathZoneDangerDrainCoeff: 3
     maxHeightMinMax: {x: 100, y: 800}
     heightFadeStartPercent: 0.5
     glideDistanceBudgetMinMax: {x: 200, y: 2500}
@@ -340,9 +342,9 @@ MonoBehaviour:
     airdropAccumulationSpeed: 50
     inAirNOTFlyingMinMaxDropForce: {x: 0.5, y: 1.1}
     EnableDebug: 1
-    d_SlingShot: 13.6
-    d_Glider: 15.8
-    d_board: 15
+    d_SlingShot: 27
+    d_Glider: 27
+    d_board: 27
   velocityUsageSettings:
     maxSlopeAngle: 45
     downhillBoostPercent: 0.1
