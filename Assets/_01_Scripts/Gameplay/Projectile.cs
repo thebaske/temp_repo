@@ -906,6 +906,57 @@ namespace _01_Scripts.Gameplay
             velocityHeightPredictor.ResetFlightStateForBoost();
             StartCoroutine(ApplyForceRoutine(force, duration, forceMode, increaseCapacity));
         }
+
+        // Player-triggered boost: sustained acceleration (Y as world lift, Z along current
+        // heading) for the duration. No initial impulse — gives the same gradual ramp-up the
+        // old sustained-force method had, but with two differences: Z follows the player's
+        // heading (not world +Z), and the ceiling damper / exhaustion press are bypassed
+        // during boost in VelocityHeightPredictor.TickFlightBudget so the player can climb
+        // past the normal flight ceiling. Pitch AddForce runs alongside (no IsBoosting gate
+        // anymore) and can override — joystick released = steady climb, joystick down = dive.
+        // Sustained-force callers (jump pads / speed pads) keep using ApplyOutsideTimedForce.
+        public void ApplyBoost(Vector3 referenceForce, float duration)
+        {
+            airborneAccumulated = 0;
+            velocityHeightPredictor.ResetFlightStateForBoost();
+            StartCoroutine(BoostHoldRoutine(referenceForce, duration));
+        }
+
+        private IEnumerator BoostHoldRoutine(Vector3 referenceForce, float duration)
+        {
+            IsBoosting = true;
+            float elapsed = 0f;
+            while (elapsed < duration)
+            {
+                deathSlowdownStarted = false;
+                deathSlowdownCounter = projectileController.GetDeathVelocityDuration();
+                straightFlightDuration = projectileController.GetUpliftTime();
+
+                Vector3 horizontalDir;
+                Vector3 horizVel = new Vector3(_rb.velocity.x, 0f, _rb.velocity.z);
+                if (horizVel.sqrMagnitude > 0.01f)
+                {
+                    horizontalDir = horizVel.normalized;
+                }
+                else
+                {
+                    Vector3 modelHoriz = new Vector3(modelVisual.forward.x, 0f, modelVisual.forward.z);
+                    horizontalDir = modelHoriz.sqrMagnitude > 0.01f ? modelHoriz.normalized : Vector3.forward;
+                }
+
+                // Dive input neutralizes the boost's upward push: joystickY=0 (neutral) keeps
+                // full Y for steady climb, joystickY=+1 (full dive) zeros Y so pitch + gravity
+                // can dive freely. Climb input (joystickY<0) doesn't amplify — capped at the
+                // designer-tuned value.
+                float diveAttenuation = 1f - Mathf.Clamp01(OnScreenFloatingJoystick.JoystickValue.y);
+                Vector3 sustainedForce = horizontalDir * referenceForce.z + Vector3.up * (referenceForce.y * diveAttenuation);
+                _rb.AddForce(sustainedForce, ForceMode.Acceleration);
+
+                elapsed += Time.fixedDeltaTime;
+                yield return new WaitForFixedUpdate();
+            }
+            IsBoosting = false;
+        }
         public bool IsBoosting { get; private set; }
         public bool IsDeathSlowdownActive => deathSlowdownStarted;
         public BoostSourceType LastBoostSource { get; set; }

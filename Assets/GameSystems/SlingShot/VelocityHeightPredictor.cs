@@ -198,6 +198,14 @@ namespace GameSystems.SlingShot
             }
             prevSurface = lastSurface;
 
+            // While boosting: track flightStartY to current position so the player can climb
+            // freely without hitting the ceiling system. When boost ends, the new altitude
+            // becomes the new ceiling baseline — no jarring snap-back-down transition.
+            if (myProjectile.IsBoosting)
+            {
+                flightStartY = rb.position.y;
+            }
+
             // Accumulate per-flight horizontal distance flown
             if (lastSurface == SurfaceTypes.Air)
             {
@@ -243,7 +251,9 @@ namespace GameSystems.SlingShot
             // Past 100% of the per-flight distance budget the press goes unconditional —
             // bypasses the overshoot gate so cliff-launched flights below flightStartY are
             // still forced down until ground contact.
-            if (lastSurface == SurfaceTypes.Air)
+            // Skipped entirely during boost — distance-exhaustion press would fire even with
+            // flightStartY tracked to current position, since it's height-independent.
+            if (lastSurface == SurfaceTypes.Air && !myProjectile.IsBoosting)
             {
                 if (IsFlightDistanceExhausted)
                 {
@@ -285,16 +295,6 @@ namespace GameSystems.SlingShot
         }
      private void ApplyPitchPhysics()
      {
-         if (myProjectile.IsBoosting)
-         {
-             currentPitchAngle = 0f;
-             forcePitch = 0f;
-             IsActivelyPitching = false;
-             myProjectile.VerticalVector = 0f;
-             gainedVelocity = 0f;
-             return;
-         }
-         
          var settings = gameplaySettings.velocityUsageSettings;
          float joystickY = OnScreenFloatingJoystick.JoystickValue.y;
 
