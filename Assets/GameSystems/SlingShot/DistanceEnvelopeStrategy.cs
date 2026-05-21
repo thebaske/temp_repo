@@ -81,17 +81,31 @@ namespace GameSystems.SlingShot
             }
             _prevSurface = ctx.CurrentSurface;
 
-            // Death-zone drain: once capacity has fallen below the ragdoll-trigger
-            // threshold, commit to dying — drain at a flat rate instead of lerping
-            // toward envelope target (which a late distance-gain could otherwise
-            // pull back up and fight the death). Skipped during AirBorne free-fall
-            // so cliff drops don't engage death-slowdown. IsBoosting is handled by
-            // the early-return at the top of this method.
+            // Continuous death-zone drain. Replaces the prior binary gate (above
+            // deathThreshold → lerp, below → flat 16/s). Drain rate scales linearly with
+            // how deep capacity sits inside [deathThreshold .. dangerBandTop], so
+            // _envelopeTarget settling just above deathThreshold no longer leaves the
+            // player in a MoveTowards-idempotent crawl — capacity slides through the
+            // band into death. Airborne-exempt so cliff-drop free-fall doesn't engage.
             float deathThreshold = ctx.Projectile.GetVelocityThresholdToActivateRagdoll();
-            if (ctx.VelocityCapacity < deathThreshold && ctx.playerState != PlayerState.AirBorne)
-                ctx.VelocityCapacity -= 16f * ctx.DeltaTime;
-            else
-                ctx.VelocityCapacity = Mathf.MoveTowards(ctx.VelocityCapacity, _envelopeTarget, lerpSpeed * ctx.DeltaTime);
+            bool isAirBorne = ctx.playerState == PlayerState.AirBorne;
+            var pdSettings = ctx.GameplaySettings.projectileSettings;
+            float dangerBandTop = deathThreshold * pdSettings.deathZoneDangerBandMultiplier;
+
+            // Inside the danger band, envelope lerp is one-way: contract-only. Lerping
+            // up toward a target above current capacity would fight the death drain and
+            // re-create a stall. Boost recovery (which bypasses the strategy and writes
+            // capacity directly) remains the only legitimate way out of the band.
+            float effectiveTarget = (!isAirBorne && ctx.VelocityCapacity < dangerBandTop)
+                ? Mathf.Min(_envelopeTarget, ctx.VelocityCapacity)
+                : _envelopeTarget;
+            ctx.VelocityCapacity = Mathf.MoveTowards(ctx.VelocityCapacity, effectiveTarget, lerpSpeed * ctx.DeltaTime);
+
+            if (!isAirBorne)
+            {
+                float danger = Mathf.Max(0f, dangerBandTop - ctx.VelocityCapacity);
+                ctx.VelocityCapacity -= danger * pdSettings.deathZoneDangerDrainCoeff * ctx.DeltaTime;
+            }
         }
 
         public float GetPitchRecoveryCap(VelocityStrategyContext ctx)

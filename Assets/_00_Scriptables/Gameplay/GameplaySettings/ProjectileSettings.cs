@@ -74,6 +74,13 @@ namespace _00_Scriptables.Gameplay.GameplaySettings
         [Tooltip("Distance % lost per sand entry. One-shot on first contact, re-arms when player leaves sand. (0.1 = 10% per entry)")]
         [SerializeField] public Vector2 sandDistancePenaltyPerSecondMinMax;
 
+        [ShowIf("@ActiveMechanic == VelocityMechanicType.DistanceEnvelope")]
+        [Tooltip("Top of the death-zone danger band, expressed as a multiplier of the death threshold. While capacity sits below dangerBandTop = deathThreshold × this, continuous drain pulls capacity down toward death. Closes the gap where _envelopeTarget lands just above deathThreshold and MoveTowards becomes idempotent. 1.5 = band spans [deathThreshold .. 1.5 × deathThreshold].")]
+        [SerializeField] public float deathZoneDangerBandMultiplier = 1.5f;
+        [ShowIf("@ActiveMechanic == VelocityMechanicType.DistanceEnvelope")]
+        [Tooltip("Linear drain coefficient inside the danger band. Drain per second = (dangerBandTop − capacity) × this. At coeff ≈ 3, drain near deathThreshold matches the legacy 16 u/s flat drain and grows further below. Higher = sharper commit-to-die at low speeds.")]
+        [SerializeField] public float deathZoneDangerDrainCoeff = 3.0f;
+
         [Header("Glider Height Cap")]
         [SerializeField] public Vector2 maxHeightMinMax = new Vector2(15f, 80f);
         [SerializeField] [Range(0f, 1f)] public float heightFadeStartPercent = 0.6f;
