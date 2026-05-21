@@ -298,8 +298,11 @@ namespace GameSystems.SlingShot
          var settings = gameplaySettings.velocityUsageSettings;
          float joystickY = OnScreenFloatingJoystick.JoystickValue.y;
 
-         // Only apply pitch when airborne and not in forced descent state
-         if (lastSurface != SurfaceTypes.Air || playFlowManagement.GetPlayerState() == PlayerState.AirBorne)
+         // Only apply pitch when airborne and not in forced descent state.
+         // Bypassed during boost so the player has immediate pitch authority from the
+         // moment boost starts — otherwise ground-triggered boosts stay gated for most
+         // of the boost duration while surface/state catch up (Surfing → AirBorne → Flying).
+         if (!myProjectile.IsBoosting && (lastSurface != SurfaceTypes.Air || playFlowManagement.GetPlayerState() == PlayerState.AirBorne))
          {
              currentPitchAngle = 0f;
              forcePitch = 0f;

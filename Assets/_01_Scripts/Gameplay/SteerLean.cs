@@ -98,7 +98,7 @@ namespace _01_Scripts.Gameplay
             float lerpSpeedZ = hasSteerInput ? leanSmoothingZaxis : leanReturnSpeedZaxis;
             float lerpSpeedX;
 
-            if (groundRaycaster.IsGrounded || _currentPlayerState == PlayerState.AirBorne)
+            if (!_projectile.IsBoosting && (groundRaycaster.IsGrounded || _currentPlayerState == PlayerState.AirBorne))
             {
                 targetPitchX = 0;
                 lerpSpeedX = leanReturnSpeedXaxis * 15f;
