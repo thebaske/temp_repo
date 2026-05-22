@@ -49,7 +49,7 @@ namespace _01_Scripts.Gameplay
         private InputManager _inputManager;
         private GameManager _gameManager;
         
-        private Coroutine _hapticCoroutine;
+        private HapticCaller.RapidHapticHandle _stretchRapidHapticHandle;
 
         private void Awake()
         {
@@ -113,7 +113,9 @@ namespace _01_Scripts.Gameplay
             if (_isDragging)
             {
                 Release();
-                StopCoroutine(_hapticCoroutine);
+                
+                HapticCaller.Instance.StopRapidHaptic(_stretchRapidHapticHandle);
+                _stretchRapidHapticHandle = null;
             }
         }
 
@@ -164,7 +166,7 @@ namespace _01_Scripts.Gameplay
 
             SoundManager.Instance.ActivateSlingshotStretchSfx(true);
                     
-            _hapticCoroutine = StartCoroutine(HapticFeedbackRoutine());
+            _stretchRapidHapticHandle = HapticCaller.Instance.PlayRapidHaptic(HapticCaller.HapticType.Light, hapticPlayIntervals);
         }
 
         private void DragProjectileXZ()
@@ -226,15 +228,6 @@ namespace _01_Scripts.Gameplay
                 SoundManager.Instance.PlaySlingshotReleaseSfx();
             }
             SoundManager.Instance.ActivateSlingshotStretchSfx(false);
-        }
-
-        private IEnumerator HapticFeedbackRoutine()
-        {
-            while (true)
-            {
-                HapticCaller.Instance.PlayLightHaptic();
-                yield return new WaitForSeconds(hapticPlayIntervals);
-            }
         }
 
         private float highestNumber = 0;

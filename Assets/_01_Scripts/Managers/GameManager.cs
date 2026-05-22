@@ -35,7 +35,7 @@ namespace _01_Scripts.Managers
         private UpgradeProgress _multiplierUpgrade;
         private RewardSettings _rewardSettings;
         private RewardSpawner _rewardSpawner;
-        private Coroutine _coinDropHapticCoroutine;
+        private HapticCaller.RapidHapticHandle _coinDropRapidHapticHandle;
         
         public Action OnLevelWon;
         public Action OnLaunchReady;
@@ -86,15 +86,15 @@ namespace _01_Scripts.Managers
             TotalReward = (int)((DistanceTracker.Instance.CurrentDistance * _rewardSettings.rewardPerMeter) * _multiplierUpgrade.GetValue());
             TotalAirTimeReward = (int)((AirTimeDisplay.Instance.TotalReward * DistanceTracker.Instance.CurrentDistance) * _rewardSettings.coinAirTimeDistanceMultiplier);
             
-            _coinDropHapticCoroutine = StartCoroutine(HapticFeedbackRoutine());
+            _coinDropRapidHapticHandle = HapticCaller.Instance.PlayRapidHaptic(HapticCaller.HapticType.Light, 0.1f);
             _rewardSpawner.SpawnCoinReward(Projectile.Instance.GetRagdollRoot().transform.position, _rewardSettings.crashCoinRewardSettings, () =>
             {
                 GameEndCanvas.Instance.OpenPanel();
                 GameEndCanvas.Instance.SetRewardText(TotalReward);
                 GameEndCanvas.Instance.SetAirTimeRewardText(TotalAirTimeReward);
                 
-                if (_coinDropHapticCoroutine != null)
-                    StopCoroutine(_coinDropHapticCoroutine);
+                HapticCaller.Instance.StopRapidHaptic(_coinDropRapidHapticHandle);
+                _coinDropRapidHapticHandle = null;
             });
             
             CurrencyCanvas.Instance.OpenPanel();
@@ -112,15 +112,6 @@ namespace _01_Scripts.Managers
             if (_playFlowManagement != null)
             {
                 _playFlowManagement.SetState(PlayState.Finish);
-            }
-        }
-        
-        private IEnumerator HapticFeedbackRoutine()
-        {
-            while (true)
-            {
-                HapticCaller.Instance.PlayLightHaptic();
-                yield return new WaitForSeconds(0.1f);
             }
         }
 

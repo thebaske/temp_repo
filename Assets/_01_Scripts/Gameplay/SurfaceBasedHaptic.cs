@@ -13,7 +13,7 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private GroundRaycaster groundRaycaster;
         
         private GameplaySettings.GeneralGameplaySettings _generalGameplaySettings;
-        private Coroutine _sandHapticCoroutine;
+        private HapticCaller.RapidHapticHandle _sandContactRapidHapticHandle;
         
         private void Start()
         {
@@ -69,22 +69,14 @@ namespace _01_Scripts.Gameplay
 
         private void HandleSandEnter()
         {
-            _sandHapticCoroutine = StartCoroutine(HapticFeedbackRoutine());
+            _sandContactRapidHapticHandle = HapticCaller.Instance.PlayRapidHaptic(HapticCaller.HapticType.Light,
+                _generalGameplaySettings.sandHapticPlayInterval);
         }
         
         private void HandleSandExit()
         {
-            if (_sandHapticCoroutine != null)
-                StopCoroutine(_sandHapticCoroutine);
-        }
-        
-        private IEnumerator HapticFeedbackRoutine()
-        {
-            while (true)
-            {
-                HapticCaller.Instance.PlayLightHaptic();
-                yield return new WaitForSeconds(_generalGameplaySettings.sandHapticPlayInterval);
-            }
+            HapticCaller.Instance.StopRapidHaptic(_sandContactRapidHapticHandle);
+            _sandContactRapidHapticHandle = null;
         }
     }
 }

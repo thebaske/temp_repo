@@ -35,16 +35,19 @@ namespace _01_Scripts.UI
         private void SfxValueChanged(bool arg0)
         {
             SetSfxState(sfxOn.Value);
+            HapticCaller.Instance.PlayLightHaptic();
         }
 
         private void HapticValueChanged(bool arg0)
         {
             SetHapticState(hapticOn.Value);
+            HapticCaller.Instance.PlayLightHaptic();
         }
 
         private void MusicValueChanged(bool arg0)
         {
             SetMusicState(musicOn.Value);
+            HapticCaller.Instance.PlayLightHaptic();
         }
 
         // Start is called before the first frame update

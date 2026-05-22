@@ -10,7 +10,7 @@ namespace _01_Scripts.Gameplay
         [Header("Settings")]
         [SerializeField] private float hapticPlayIntervals;
         
-        private Coroutine _hapticCoroutine;
+        private HapticCaller.RapidHapticHandle _geyserHitRapidHapticHandle;
         private bool _activated;
         private float _contactSfxVolume;
         
@@ -22,8 +22,8 @@ namespace _01_Scripts.Gameplay
             
             _activated = true;
             
-            if (_hapticCoroutine == null)
-                _hapticCoroutine = StartCoroutine(HapticFeedbackRoutine());
+            if (_geyserHitRapidHapticHandle == null)
+                _geyserHitRapidHapticHandle = HapticCaller.Instance.PlayRapidHaptic(HapticCaller.HapticType.Light, hapticPlayIntervals);
 
             _contactSfxVolume = 1f;
 
@@ -55,16 +55,8 @@ namespace _01_Scripts.Gameplay
             
             _activated = false;
             
-            if (_hapticCoroutine != null) StopCoroutine(_hapticCoroutine);
-        }
-
-        private IEnumerator HapticFeedbackRoutine()
-        {
-            while (true)
-            {
-                HapticCaller.Instance.PlayLightHaptic();
-                yield return new WaitForSeconds(hapticPlayIntervals);
-            }
+            HapticCaller.Instance.StopRapidHaptic( _geyserHitRapidHapticHandle);
+            _geyserHitRapidHapticHandle = null;
         }
     }
 }

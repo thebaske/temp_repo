@@ -15,6 +15,8 @@ namespace _01_Scripts.Managers
         [SerializeField] private MMF_Player rigidHapticPlayer;
         [SerializeField] private MMF_Player softHapticPlayer;
         
+        public enum HapticType { Light, Medium, Hard, Rigid, Soft, }
+        
         public static HapticCaller Instance { get; private set; }
 
         private void Awake()
@@ -64,17 +66,80 @@ namespace _01_Scripts.Managers
                 softHapticPlayer.PlayFeedbacks();
         }
 
-        public void PlayMultipleHaptic(int noOfCalls, float delayBetweenCalls)
+        private void PlayHapticByType(HapticType hapticType)
         {
-            StartCoroutine(MultipleHapticCoroutine(noOfCalls, delayBetweenCalls));
+            switch (hapticType)
+            {
+                case HapticType.Light:
+                    PlayLightHaptic();
+                    break;
+                case HapticType.Medium:
+                    PlayMediumHaptic();
+                    break;
+                case HapticType.Hard:
+                    PlayHardHaptic();
+                    break;
+                case HapticType.Rigid:
+                    PlayRigidHaptic();
+                    break;
+                case HapticType.Soft:
+                    PlaySoftHaptic();
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(hapticType), hapticType, null);
+            }
+        }
+        
+        #region Rapid Haptics
+
+        public RapidHapticHandle PlayRapidHaptic(HapticType hapticType, float interval)
+        {
+            RapidHapticHandle handle = new RapidHapticHandle();
+
+            Coroutine coroutine = StartCoroutine(RapidHapticRoutine(handle, hapticType, interval));
+
+            handle.Initialize(coroutine);
+
+            return handle;
         }
 
-        private IEnumerator MultipleHapticCoroutine(int noOfCalls, float delayBetweenCalls)
+        private IEnumerator RapidHapticRoutine(RapidHapticHandle handle, HapticType hapticType, float interval)
         {
-            for (int i = 0; i < noOfCalls; i++)
+            WaitForSeconds wait = new WaitForSeconds(interval);
+
+            while (!handle.IsStopped)
             {
-                PlayLightHaptic();
-                yield return new WaitForSeconds(delayBetweenCalls);
+                PlayHapticByType(hapticType);
+                yield return wait;
+            }
+        }
+
+        public void StopRapidHaptic(RapidHapticHandle handle)
+        {
+            if (handle == null || handle.IsStopped)
+                return;
+
+            handle.MarkStopped();
+
+            if (handle.Coroutine != null)
+                StopCoroutine(handle.Coroutine);
+        }
+
+        #endregion
+        
+        public class RapidHapticHandle
+        {
+            internal Coroutine Coroutine;
+            internal bool IsStopped;
+
+            internal void Initialize(Coroutine coroutine)
+            {
+                Coroutine = coroutine;
+            }
+
+            internal void MarkStopped()
+            {
+                IsStopped = true;
             }
         }
     }

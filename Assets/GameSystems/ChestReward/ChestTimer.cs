@@ -51,7 +51,7 @@ namespace GameSystems.ChestReward
         private const string ChestSaveKey = "Chest_LastOpened_Ticks";
         private PlayFlowManagement playFlow;
         private RewardSpawner _rewardSpawner;
-        private Coroutine _hapticCoroutine;
+        private HapticCaller.RapidHapticHandle _chestOpenRapidHapticHandle;
         
         private void OnEnable()
         {
@@ -230,7 +230,7 @@ namespace GameSystems.ChestReward
             // Delay for animation to start
             DOVirtual.DelayedCall(2f, () =>
             {
-                _hapticCoroutine = StartCoroutine(HapticFeedbackRoutine());
+                _chestOpenRapidHapticHandle = HapticCaller.Instance.PlayRapidHaptic(HapticCaller.HapticType.Light, 0.1f);
                 SoundManager.Instance.PlayChestOpenCoinsSfx();
             }, false);
             
@@ -249,9 +249,9 @@ namespace GameSystems.ChestReward
             DDBDbug.LogCritical($"If add is available show tripple it, else show notification window");
             rewardGiven.SetValue(BTools.NumberFormat(initialRewardGiven, initialRewardGiven < 1000 ? 0 : 1));
             trippleIt.SetActive(true);
-
-            if (_hapticCoroutine != null)
-                StopCoroutine(_hapticCoroutine);
+            
+            HapticCaller.Instance.StopRapidHaptic(_chestOpenRapidHapticHandle);
+            _chestOpenRapidHapticHandle = null;
         }
         
         public void TrippleItHandler()
@@ -348,15 +348,6 @@ namespace GameSystems.ChestReward
             
             if(chestButtonUI != null)
                 chestButtonUI.SetActive(true);
-        }
-        
-        private IEnumerator HapticFeedbackRoutine()
-        {
-            while (true)
-            {
-                HapticCaller.Instance.PlayLightHaptic();
-                yield return new WaitForSeconds(0.1f);
-            }
         }
 
         [System.Serializable]
