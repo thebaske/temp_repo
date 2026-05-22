@@ -51,6 +51,7 @@ namespace GameSystems.ChestReward
         private const string ChestSaveKey = "Chest_LastOpened_Ticks";
         private PlayFlowManagement playFlow;
         private RewardSpawner _rewardSpawner;
+        private Coroutine _hapticCoroutine;
         
         private void OnEnable()
         {
@@ -212,6 +213,8 @@ namespace GameSystems.ChestReward
         // Call this via your UI Button OnClick event
         public void OpenChest()
         {
+            HapticCaller.Instance.PlayLightHaptic();
+            
             ResetTimer();
             GiveReward();
             tapToOpen.SetActive(false);
@@ -223,7 +226,14 @@ namespace GameSystems.ChestReward
             chestAnimation.SetBool("Open", true);
             StartChestCycle();
             //RewardSpawner.Instance.SpawnDefaultCoinReward(transform.position);
-            SoundManager.Instance.PlayChestOpenCoinsSfx();
+
+            // Delay for animation to start
+            DOVirtual.DelayedCall(2f, () =>
+            {
+                _hapticCoroutine = StartCoroutine(HapticFeedbackRoutine());
+                SoundManager.Instance.PlayChestOpenCoinsSfx();
+            }, false);
+            
             _01_Scripts.Managers.Analytics.Instance.CallChestOpened();
         }
 
@@ -239,8 +249,11 @@ namespace GameSystems.ChestReward
             DDBDbug.LogCritical($"If add is available show tripple it, else show notification window");
             rewardGiven.SetValue(BTools.NumberFormat(initialRewardGiven, initialRewardGiven < 1000 ? 0 : 1));
             trippleIt.SetActive(true);
-            
+
+            if (_hapticCoroutine != null)
+                StopCoroutine(_hapticCoroutine);
         }
+        
         public void TrippleItHandler()
         {
             DDBDbug.LogHigh($"Trippled reward = {initialRewardGiven * 3}");
@@ -251,6 +264,8 @@ namespace GameSystems.ChestReward
 
         public void ShowNotification()
         {
+            HapticCaller.Instance.PlayLightHaptic();
+            
             ExitChestView();
             trippleIt.SetActive(false);
             Vector3 screenPosOfUI = coinUiTarget.GetCoinUiTarget().position;
@@ -259,9 +274,9 @@ namespace GameSystems.ChestReward
             DOVirtual.DelayedCall(5f, () =>
             {
                 chestAnimation.SetBool("Open", false);
-               coinParticles.CleanCoins(); 
+                coinParticles.CleanCoins();
                 //chestAnimation.SetBool("Close", true);
-            });
+            }, false);
             //enableNotifications.SetActive(true);
         }
 
@@ -302,6 +317,8 @@ namespace GameSystems.ChestReward
         {
             if (chestCamera.gameObject != null)
             {
+                HapticCaller.Instance.PlayLightHaptic();
+                
                 hideUI.SetActive(false);
                 //renderCam.SetActive(true);
                 //canvasChest.SetActive(true);
@@ -331,6 +348,15 @@ namespace GameSystems.ChestReward
             
             if(chestButtonUI != null)
                 chestButtonUI.SetActive(true);
+        }
+        
+        private IEnumerator HapticFeedbackRoutine()
+        {
+            while (true)
+            {
+                HapticCaller.Instance.PlayLightHaptic();
+                yield return new WaitForSeconds(0.1f);
+            }
         }
 
         [System.Serializable]
