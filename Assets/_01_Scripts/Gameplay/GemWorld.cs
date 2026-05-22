@@ -85,10 +85,9 @@ namespace _01_Scripts.Gameplay
         }
 
         [Button]
-        public void ManualSaveId()
+        public void CreateNewSaveId()
         {
-            if (string.IsNullOrEmpty(saveId))
-                saveId = System.Guid.NewGuid().ToString();
+            saveId = System.Guid.NewGuid().ToString();
         }
         
         public string GetSaveId() => saveId;
