@@ -81,30 +81,41 @@ namespace GameSystems.SlingShot
             }
             _prevSurface = ctx.CurrentSurface;
 
-            // Continuous death-zone drain. Replaces the prior binary gate (above
-            // deathThreshold → lerp, below → flat 16/s). Drain rate scales linearly with
-            // how deep capacity sits inside [deathThreshold .. dangerBandTop], so
-            // _envelopeTarget settling just above deathThreshold no longer leaves the
-            // player in a MoveTowards-idempotent crawl — capacity slides through the
-            // band into death. Airborne-exempt so cliff-drop free-fall doesn't engage.
+            // Continuous death-zone drain. Drain rate scales linearly with how deep
+            // capacity sits inside [deathThreshold .. dangerBandTop] so _envelopeTarget
+            // settling just above deathThreshold doesn't leave the player in a
+            // MoveTowards-idempotent crawl. Airborne-exempt so cliff-drop free-fall
+            // doesn't engage.
             float deathThreshold = ctx.Projectile.GetVelocityThresholdToActivateRagdoll();
             bool isAirBorne = ctx.playerState == PlayerState.AirBorne;
             var pdSettings = ctx.GameplaySettings.projectileSettings;
             float dangerBandTop = deathThreshold * pdSettings.deathZoneDangerBandMultiplier;
 
+            // Upgrade-proportional slowdown: the band's absolute mph width scales with
+            // the upgrade-driven threshold percentage, so a fixed drain coefficient
+            // gives a much sharper mph/s loss at high upgrades. Scaling drain and
+            // contract-lerp inversely with that growth pins peak mph/s to the level-0
+            // baseline → total time-to-die scales with upgrade level (gradual,
+            // proportional deceleration across upgrades).
+            float currentPct = ctx.Projectile.GetVelocityThresholdToActivateRagdollPercent();
+            float referencePct = ctx.Projectile.GetReferenceVelocityThresholdPercent();
+            float upgradeScale = referencePct / Mathf.Max(0.001f, currentPct);
+
             // Inside the danger band, envelope lerp is one-way: contract-only. Lerping
             // up toward a target above current capacity would fight the death drain and
             // re-create a stall. Boost recovery (which bypasses the strategy and writes
             // capacity directly) remains the only legitimate way out of the band.
-            float effectiveTarget = (!isAirBorne && ctx.VelocityCapacity < dangerBandTop)
+            bool inBand = !isAirBorne && ctx.VelocityCapacity < dangerBandTop;
+            float effectiveTarget = inBand
                 ? Mathf.Min(_envelopeTarget, ctx.VelocityCapacity)
                 : _envelopeTarget;
-            ctx.VelocityCapacity = Mathf.MoveTowards(ctx.VelocityCapacity, effectiveTarget, lerpSpeed * ctx.DeltaTime);
+            float effectiveLerpSpeed = inBand ? lerpSpeed * upgradeScale : lerpSpeed;
+            ctx.VelocityCapacity = Mathf.MoveTowards(ctx.VelocityCapacity, effectiveTarget, effectiveLerpSpeed * ctx.DeltaTime);
 
             if (!isAirBorne)
             {
                 float danger = Mathf.Max(0f, dangerBandTop - ctx.VelocityCapacity);
-                ctx.VelocityCapacity -= danger * pdSettings.deathZoneDangerDrainCoeff * ctx.DeltaTime;
+                ctx.VelocityCapacity -= danger * pdSettings.deathZoneDangerDrainCoeff * upgradeScale * ctx.DeltaTime;
             }
         }
 

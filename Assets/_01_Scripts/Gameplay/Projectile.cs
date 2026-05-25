@@ -39,6 +39,8 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private Vector2 minMaxVerocityTresholdRagdollPercent;
         private float VelocityThresholdToActivateRagdoll => _launchForceMagnitude *  (BTools.RemapValues(0, 65, minMaxVerocityTresholdRagdollPercent.x, minMaxVerocityTresholdRagdollPercent.y, projectileController.GetLaunchPowerLevel()));
         public float GetVelocityThresholdToActivateRagdoll() => VelocityThresholdToActivateRagdoll;
+        public float GetVelocityThresholdToActivateRagdollPercent() => VelocityThresholdToActivateRagdollPercent;
+        public float GetReferenceVelocityThresholdPercent() => minMaxVerocityTresholdRagdollPercent.x;
 
         [Tooltip("Buffer above the death-slowdown threshold, in launch-speed percentage points, that defines the minimum air speed. While airborne, the player's velocity capacity is hard-clamped to never drop below (death% + this) × launchSpeed — guarantees the player can never trigger death-slowdown in the air. On landing, the clamp lifts and the envelope strategy resumes contracting capacity normally so the player eventually stops.")]
         [SerializeField, Range(0f, 0.5f)] private float minAirSpeedBufferPercent = 0.2f;
