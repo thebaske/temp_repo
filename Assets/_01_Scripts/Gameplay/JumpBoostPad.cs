@@ -86,6 +86,8 @@ namespace _01_Scripts.Gameplay
 
         protected virtual void OnTriggerEnter(Collider other)
         {
+            Debug.LogWarning($"Trigger by {other.transform.name}");
+            
             HapticCaller.Instance.PlayLightHaptic();
             SoundManager.Instance.PlaySpeedPadSfx();
 
