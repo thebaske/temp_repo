@@ -51,11 +51,12 @@ namespace _01_Scripts.Gameplay
             if (!projectile.IsLaunched) return;
             if (playFlow == null || projectileController == null) return;
 
+            UpdateBoosting();
             if (projectile.HasCrashed)
             {
                 _flyLatched = false;
                 playFlow.SetPlayerState(PlayerState.Crashed);
-                UpdateBoosting();
+                
                 return;
             }
 
@@ -67,7 +68,7 @@ namespace _01_Scripts.Gameplay
                 _flyLatched = false;
                 _wasLaunching = true;
                 playFlow.SetPlayerState(PlayerState.Launching);
-                UpdateBoosting();
+                
                 return;
             }
 
@@ -83,7 +84,7 @@ namespace _01_Scripts.Gameplay
             {
                 _flyLatched = false;
                 playFlow.SetPlayerState(PlayerState.Surfing);
-                UpdateBoosting();
+                
                 return;
             }
             

@@ -3,6 +3,7 @@ using BasicCore.Helpers.TrackValue;
 using BasicTools;
 using BasicTools.InjectorMaster;
 using Sirenix.OdinInspector;
+
 using UnityEngine;
 
 namespace _01_Scripts.Gameplay
@@ -14,7 +15,7 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private float groundCriteria;
         [SerializeField] private LayerMask currentLayer;
         [SerializeField] private LayerMask waterLayer, groundLayer, airLayer;
-
+        [SerializeField] private LayerMask groundedLayerCheck;
         [Header("Slope settings")]
         [Tooltip("Slope detection distance")]
         public float slopeDetectionDistance = 3f;
@@ -91,7 +92,7 @@ namespace _01_Scripts.Gameplay
         
         private void GroundChecker()
         {
-            if (Physics.SphereCast(transform.position, RaycastSphereRadius, Vector3.down, out RaycastHit hitINfo, Mathf.Infinity, layerMask: Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+            if (Physics.SphereCast(transform.position, RaycastSphereRadius, Vector3.down, out RaycastHit hitINfo, Mathf.Infinity, groundedLayerCheck, QueryTriggerInteraction.Ignore))
             {
                 _groundDistance = transform.position.y - hitINfo.point.y;
                 if (_groundDistance >= groundCriteria)
