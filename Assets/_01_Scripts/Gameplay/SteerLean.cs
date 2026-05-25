@@ -21,6 +21,8 @@ namespace _01_Scripts.Gameplay
          public float leanSmoothingZaxis = 3f;
          public float leanReturnSpeedXaxis = 2;
          public float leanReturnSpeedZaxis = 2;
+        [Tooltip("Upper bound of the lean amplitude fade as a multiple of the ragdoll death threshold. Amplitude is 1 at [threshold × this] and tapers linearly to 0 at speed 0 — so at the death threshold itself, lean is at 1/this of full. Keep in sync with AnimatorScrubber.oscFadeUpperThresholdMultiplier so swing animation and body lean shrink together.")]
+        [SerializeField] float leanFadeUpperMultiplier = 3f;
         [SerializeField] private Rigidbody projectileRigidBody;
         [SerializeField] private float minMaxPitch = 35;
         [SerializeField] private GroundRaycaster groundRaycaster;
@@ -85,14 +87,17 @@ namespace _01_Scripts.Gameplay
             }
             steerInput = _projectile.IsDeathSlowdownActive ? 0f : _projectile.HorizontalInput;
 
-            // Below the death-slowdown threshold we want the model fully erect — no Z lean
-            // regardless of input. Mirrors the steeringMult gate on the Projectile side, but
-            // also drives the actual rotation snap (see currentZ MoveTowardsAngle below).
+            // leanAmplitude: 1 at fadeUpper, tapers linearly to 0 at speed 0. Scales the
+            // target lean so the body tilts less as speed drops and goes fully erect at zero —
+            // mirrors AnimatorScrubber's oscillation amplitude fade, so swing animation and
+            // body lean collapse together. No hard threshold snap.
             float velocityMag = projectileRigidBody.velocity.magnitude;
-            bool belowDeathThreshold = velocityMag < _projectile.GetVelocityThresholdToActivateRagdoll();
+            float ragdollThreshold = _projectile.GetVelocityThresholdToActivateRagdoll();
+            float fadeUpper = ragdollThreshold * leanFadeUpperMultiplier;
+            float leanAmplitude = fadeUpper > 0f ? Mathf.Clamp01(velocityMag / fadeUpper) : 1f;
 
             // 1. Calculate Targets
-            float targetLeanZ = belowDeathThreshold ? 0f : -steerInput * maxLeanAngle;
+            float targetLeanZ = -steerInput * maxLeanAngle * leanAmplitude;
     
             Vector3 cross = Vector3.Cross(Vector3.forward, projectileRigidBody.velocity.normalized.FlattenedZY());
             float dot = Vector3.Dot(Vector3.right, cross);
@@ -119,11 +124,11 @@ namespace _01_Scripts.Gameplay
             // 3. Smooth components independently
             // We use LerpAngle to handle the 360/0 degree wrap-around safely
             float currentX = Mathf.LerpAngle(modelRoot.localEulerAngles.x, targetPitchX, Time.deltaTime * lerpSpeedX);
-            // Below death threshold: MoveTowardsAngle hits exactly 0 (LerpAngle would leave a
-            // residual tilt forever). Otherwise: keep the smooth lerp for normal play.
-            float currentZ = belowDeathThreshold
-                ? Mathf.MoveTowardsAngle(modelRoot.localEulerAngles.z, 0f, leanReturnSpeedZaxis * 15f * Time.deltaTime)
-                : Mathf.LerpAngle(modelRoot.localEulerAngles.z, targetLeanZ, Time.deltaTime * lerpSpeedZ);
+            float currentZ = Mathf.LerpAngle(modelRoot.localEulerAngles.z, targetLeanZ, Time.deltaTime * lerpSpeedZ);
+            // Convergence pull: as leanAmplitude drops, layer a MoveTowardsAngle on top of
+            // the asymptotic LerpAngle so residual tilt actually reaches targetLeanZ (which is
+            // 0 at zero speed). At full speed the pull is 0 and only LerpAngle acts.
+            currentZ = Mathf.MoveTowardsAngle(currentZ, targetLeanZ, (1f - leanAmplitude) * leanReturnSpeedZaxis * 15f * Time.deltaTime);
 
             // 4. Combine and Apply
             // We multiply by _baseRot to maintain the original offset logic
