@@ -25,10 +25,12 @@ public class AnimatorScrubber : MonoBehaviour
     [SerializeField] EasingType blendEase = EasingType.OutQuad;
 
     [Header("Low-Speed Centering")]
-    [Tooltip("Max strength (normalized-time units / sec) of the centering pull that drags currentNormTime toward centerLine. Scaled each frame by centerWeight, so the pull is gentle at high speed and fully engaged near zero speed.")]
+    [Tooltip("Max strength (normalized-time units / sec) of the centering pull that drags currentNormTime toward centerLine. Scaled each frame by centerWeight * (1 - blend), so the pull is gentle at high speed, fully engaged near zero speed, and steps aside while the joystick is held so it doesn't crush the residual oscillation.")]
     [SerializeField] float lowSpeedCenterReturnSpeed = 2f;
-    [Tooltip("Defines the upper bound of the oscillation fade as a multiple of the death threshold. Oscillation amplitude is 1 at [threshold × this] and tapers linearly to 0 at speed 0 — so at the death threshold, amplitude = 1/this. Raise to make low-speed wobble shrink faster.")]
+    [Tooltip("Defines the upper bound of the oscillation fade as a multiple of the death threshold. Oscillation amplitude is 1 at [threshold × this] and tapers linearly toward minOscAmplitude at speed 0 — so at the death threshold, amplitude ≈ max(minOscAmplitude, 1/this). Raise to make low-speed wobble shrink faster.")]
     [SerializeField] float oscFadeUpperThresholdMultiplier = 3f;
+    [Tooltip("Floor for oscillation amplitude. The slice never collapses fully to centerLine — it retains at least this fraction of full width even at zero speed, producing a residual 'breathing' wobble instead of a hard snap. 0 = original behavior (full collapse); 0.05–0.15 = subtle but visible idle wobble.")]
+    [SerializeField, Range(0f, 1f)] float minOscAmplitude = 0.1f;
 
     [SerializeField] string stateName;
     [SerializeField] float joyValue_X_Debug;
@@ -143,11 +145,11 @@ public class AnimatorScrubber : MonoBehaviour
             Vector2 slice = Vector2.Lerp(leftRange, rightRange, (sideSign + 1f) * 0.5f);
 
             // Speed-based oscillation amplitude: contract the slice toward centerLine as
-            // speed drops. amp=1 at fadeUpper, tapers linearly to 0 at speed 0 — so at the
-            // death threshold the slice is at 1/oscFadeUpperThresholdMultiplier of full
-            // width and continues shrinking. Shares centerWeight with the centering pull so
+            // speed drops. amp=1 at fadeUpper, tapers linearly toward minOscAmplitude at
+            // speed 0 — so the slice never fully collapses; it keeps a small residual width
+            // for a "still breathing" wobble. Shares centerWeight with the centering pull so
             // amplitude collapse and centering arc stay locked to one curve.
-            float oscAmplitude = 1f - centerWeight;
+            float oscAmplitude = Mathf.Max(minOscAmplitude, 1f - centerWeight);
             slice.x = Mathf.Lerp(centerLine, slice.x, oscAmplitude);
             slice.y = Mathf.Lerp(centerLine, slice.y, oscAmplitude);
 
@@ -164,16 +166,16 @@ public class AnimatorScrubber : MonoBehaviour
         }
 
         // Centering pull: drag currentNormTime along the shortest arc toward centerLine,
-        // scaled by centerWeight so the pull strengthens as speed drops. This is what
-        // actually settles the pose at low speed now that the hard lock is gone — combined
-        // with the amplitude collapse above, the animation gently parks at centerLine as
-        // velocity approaches 0 instead of snapping there at a fixed threshold.
-        if (centerWeight > 0f)
+        // scaled by centerWeight (strong at low speed) AND (1 - blend) (stand down while the
+        // joystick is held). The blend factor matters once minOscAmplitude > 0: without it,
+        // the centering pull at low speed would crush the residual oscillation back to dead
+        // center every frame. When the joystick is held the slice logic above already owns
+        // centering via amplitude collapse; when released, this pull takes over to settle
+        // the pose.
+        float centeringPullStep = lowSpeedCenterReturnSpeed * centerWeight * (1f - blend) * Time.deltaTime;
+        if (centeringPullStep > 0f)
         {
-            currentNormTime = MoveTowardsCircular(
-                currentNormTime,
-                centerLine,
-                lowSpeedCenterReturnSpeed * centerWeight * Time.deltaTime);
+            currentNormTime = MoveTowardsCircular(currentNormTime, centerLine, centeringPullStep);
         }
 
         animator.speed = 0f;
