@@ -133,18 +133,30 @@ namespace _01_Scripts.Gameplay
                 {
                     _rigidBodiesToActivate[i].transform.parent = null;
                     
-                    if (_rigidBodiesToActivate[i].transform.localScale != Vector3.zero)
+                    if (IsModelScaleValid(_rigidBodiesToActivate[i].transform))
                         _rigidBodiesToActivate[i].isKinematic = false;
                 }
                 
                 for (int i = 0; i < _collidersToActivate.Count; i++)
                 {
-                    if (_collidersToActivate[i].transform.localScale != Vector3.zero)
+                    if (IsModelScaleValid(_collidersToActivate[i].transform))
                         _collidersToActivate[i].enabled = true;
                 }
                 
                 OnCrashedActivated?.Invoke();
             }
+        }
+
+        private bool IsModelScaleValid(Transform trans)
+        {
+            Vector3 scale = trans.localScale;
+            
+            if (scale == Vector3.zero) return false;
+
+            if (scale.x < 0 || scale.y < 0 || scale.z < 0) return false;
+            
+            return Mathf.Abs(scale.x - scale.y) < 0.01f &&
+                   Mathf.Abs(scale.x - scale.z) < 0.01f;
         }
         
         public void AddUpgradeModelToDisableOnActivation(UpgradeModel upgradeModel)
