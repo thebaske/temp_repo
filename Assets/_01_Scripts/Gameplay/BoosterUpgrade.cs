@@ -2,7 +2,9 @@ using System;
 using System.Collections;
 using _01_Scripts.Gameplay.Gameplay_Settings;
 using _01_Scripts.Managers;
+//using UnityEditor;
 using UnityEngine;
+//using UnityEngine.InputSystem;
 
 namespace _01_Scripts.Gameplay
 {
@@ -42,6 +44,27 @@ namespace _01_Scripts.Gameplay
             int currentLevel = LevelLoaderManager.Instance.CurrentLevel;
             CurrentPrice = (ulong)UpgradeSettings.pricesForLevels[currentLevel - 1].prices[CurrentTier];
         }
+
+//         private void Update()
+//         {
+//             // Safety check: Ensure a keyboard is connected
+//             if (Keyboard.current == null) return;
+//
+//             // 'wasReleasedThisFrame' replaces 'GetKeyUp'
+//             if (Keyboard.current.hKey.wasReleasedThisFrame)
+//             {
+//                 Use();
+//             }
+//
+//             // 'wasPressedThisFrame' replaces 'GetKeyDown'
+//             if (Keyboard.current.pKey.wasPressedThisFrame)
+//             {
+// #if UNITY_EDITOR
+//                 EditorApplication.isPaused = true;
+// #endif
+//             }
+//         }
+        
 
         public void Use()
         {

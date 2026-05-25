@@ -91,7 +91,7 @@ namespace _01_Scripts.Gameplay
         
         private void GroundChecker()
         {
-            if (Physics.SphereCast(transform.position, RaycastSphereRadius, Vector3.down, out RaycastHit hitINfo, Mathf.Infinity))
+            if (Physics.SphereCast(transform.position, RaycastSphereRadius, Vector3.down, out RaycastHit hitINfo, Mathf.Infinity, layerMask: Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
             {
                 _groundDistance = transform.position.y - hitINfo.point.y;
                 if (_groundDistance >= groundCriteria)
@@ -101,8 +101,10 @@ namespace _01_Scripts.Gameplay
                 }
                 else
                 {
+                    
                     _grounded = true;
                     currentLayer = BTools.GetLayerMask(hitINfo.transform.gameObject.layer);
+                    TrackValue.TrackDynamic("HItGround", hitINfo.transform.gameObject.name + "| lyr: " + currentLayer);
                 }
             }
             else

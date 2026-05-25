@@ -128,7 +128,10 @@ namespace _01_Scripts.Gameplay
 
             // Boost-ended conditions: detect IsBoosting transition true → false
             bool boostJustEnded = _wasBoosting && !projectile.IsBoosting;
-
+            if (projectile.IsBoosting)
+            {
+                return true;
+            }
             if (boostJustEnded)
             {
                 if ((flyCondition & FlyCondition.JumpPads) != 0
