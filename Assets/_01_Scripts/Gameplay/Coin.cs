@@ -120,5 +120,14 @@ namespace _01_Scripts.Gameplay
         }
 
         public string GetSaveId() => saveId;
+
+        private void OnDrawGizmos()
+        {
+            if (!Application.isPlaying)
+            {
+                Gizmos.color = Color.yellow;
+                Gizmos.DrawSphere(transform.position, 3f);
+            }
+        }
     }
 }

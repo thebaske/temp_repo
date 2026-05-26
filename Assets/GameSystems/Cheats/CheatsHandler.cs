@@ -1,6 +1,7 @@
 using System;
 using _00_Scriptables.Gameplay.GameplaySettings;
 using _01_Scripts.GameDataSystemScripts;
+using _01_Scripts.Gameplay;
 using _01_Scripts.Managers;
 using BasicTools;
 using IngameDebugConsole;
@@ -15,21 +16,48 @@ namespace GameSystems.Cheats
         [SerializeField]private float lastTimeStamp = 0f;
         [SerializeField] private int counter;
         [SerializeField] private IntValue currentLevelSo;
-
         [SerializeField] private GameObject cheatPanel;
         [SerializeField] private Bank bank;
-        [SerializeField] private int moneyAmountToGive;
         [SerializeField] private GameplaySettings settings;
+        [SerializeField] private GameObject loadLevelSelection;
 
+        private ulong _moneyAmountToGiveDefault = 50000;
+        
+        private UpgradeProgress _slingshotUpgrade;
+        private UpgradeProgress _gliderUpgrade;
+        private UpgradeProgress _boardUpgrade;
+        private UpgradeProgress _multiplierUpgrade;
+        
         private void Start()
         {
             if (!useCheatValue.Value)
                 gameObject.SetActive(false);
+            else
+            {
+                _slingshotUpgrade = UpgradesFetcher.Instance.FetchUpgrade(UpgradeTypes.Slingshot);
+                _gliderUpgrade = UpgradesFetcher.Instance.FetchUpgrade(UpgradeTypes.Glider);
+                _boardUpgrade = UpgradesFetcher.Instance.FetchUpgrade(UpgradeTypes.Board);
+                _multiplierUpgrade = UpgradesFetcher.Instance.FetchUpgrade(UpgradeTypes.Income);
+            }
         }
 
         public void AddMoney()
         {
-            bank.AddMoney(moneyAmountToGive);
+            ulong moneyToGive = _moneyAmountToGiveDefault;
+
+            if (_slingshotUpgrade.CurrentPrice > moneyToGive)
+                moneyToGive = _slingshotUpgrade.CurrentPrice;
+            
+            if (_gliderUpgrade.CurrentPrice > moneyToGive)
+                moneyToGive = _gliderUpgrade.CurrentPrice;
+            
+            if (_boardUpgrade.CurrentPrice > moneyToGive)
+                moneyToGive = _boardUpgrade.CurrentPrice;
+            
+            if (_multiplierUpgrade.CurrentPrice > moneyToGive)
+                moneyToGive = _multiplierUpgrade.CurrentPrice;
+            
+            bank.AddMoney(moneyToGive);
         }
 
         public void HandleSlingShotUpgrade(float value)
@@ -75,6 +103,11 @@ namespace GameSystems.Cheats
         {
             SaveCaller.Instance.ResetAll();
             SceneLoaderManager.Instance.LoadScene(sceneToLoad);
+        }
+
+        public void ToggleLoadLevelSelection()
+        {
+            loadLevelSelection.SetActive(!loadLevelSelection.activeSelf);
         }
 
         public void LoadLevel(int level)
