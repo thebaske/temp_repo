@@ -140,7 +140,7 @@ Transform:
   m_GameObject: {fileID: 6393278217170732806}
   serializedVersion: 2
   m_LocalRotation: {x: 0.93411803, y: -0.05969527, z: -0.18116678, w: 0.30172607}
-  m_LocalPosition: {x: 0, y: 0.00949, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0.005}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -177,6 +177,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1715299486182774772}
   - {fileID: 3140454542353757873}
   - {fileID: 6824586582406224975}
   m_Father: {fileID: 0}
@@ -198,9 +199,10 @@ MonoBehaviour:
   unlockTier: 12
   useIfTierIsGreaterToo: 1
   upgradeShowcaseSettings:
-    camRot: {x: 6.8, y: 220.088, z: 0}
+    camRot: {x: 15, y: 220, z: 0}
+    trackTarget: {fileID: 1715299486182774772}
     trackedObjectOffset: {x: 0, y: 0, z: 0}
-    camDistance: 17.43
+    camDistance: 5
   OnUpgradeToThisModelEvent:
     m_PersistentCalls:
       m_Calls:
@@ -217,6 +219,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+  OnCrashedActivated:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &1162414349383834929
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -233,3 +238,34 @@ MonoBehaviour:
   particleConfig: {fileID: 11400000, guid: 84cf9d9c3131eb646b0a7301d1c5807c, type: 2}
   useCustomShapeScale: 0
   customShapeScale: {x: 0, y: 0, z: 0}
+--- !u!1 &8996590136477060935
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1715299486182774772}
+  m_Layer: 6
+  m_Name: Camera_Focus_Point
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1715299486182774772
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8996590136477060935}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.00241, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7438854010343711900}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
