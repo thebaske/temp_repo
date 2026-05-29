@@ -5702,6 +5702,7 @@ GameObject:
   - component: {fileID: 5236775011468973325}
   - component: {fileID: 3050020513180771443}
   - component: {fileID: 3481856428382686388}
+  - component: {fileID: 2961276147260682910}
   m_Layer: 0
   m_Name: Caveman Model Root
   m_TagString: Untagged
@@ -5834,6 +5835,63 @@ MonoBehaviour:
     parent: {fileID: 6443301615501540233}
     trinketsToDisableOnActivation: []
   - trinket: {fileID: 6736881981706036643, guid: 098e757409938694782c40d90eae5cc1, type: 3}
+    parent: {fileID: 8735026918016793943}
+    trinketsToDisableOnActivation: []
+--- !u!114 &2961276147260682910
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2428932224957616340}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a27e72e9d85c7b4193a91b948f08a26, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  levelToLoadOn: 3
+  trinketsToLoad:
+  - trinket: {fileID: 6736881981706036643, guid: 174109dbd06fc8846b33a20b3fe02b2f, type: 3}
+    parent: {fileID: 6443301615501540233}
+    trinketsToDisableOnActivation: []
+  - trinket: {fileID: 6736881981706036643, guid: 8d1a0aaf92af1714aadac7b6bb1806e4, type: 3}
+    parent: {fileID: 2320442389180722844}
+    trinketsToDisableOnActivation: []
+  - trinket: {fileID: 6736881981706036643, guid: 5d8f4ad5c594e9b45822a0c69f1b63db, type: 3}
+    parent: {fileID: 6616547116124393656}
+    trinketsToDisableOnActivation: []
+  - trinket: {fileID: 6736881981706036643, guid: 47314d619dde8224c95dd9f1df7ea10b, type: 3}
+    parent: {fileID: 5391994268637164466}
+    trinketsToDisableOnActivation: []
+  - trinket: {fileID: 6736881981706036643, guid: 6e6726019575ff24bba13c3c8f37a49b, type: 3}
+    parent: {fileID: 8147309826593474796}
+    trinketsToDisableOnActivation: []
+  - trinket: {fileID: 6736881981706036643, guid: 32c835f9b56c58745bc4e54ab588d54f, type: 3}
+    parent: {fileID: 8735026918016793943}
+    trinketsToDisableOnActivation: []
+  - trinket: {fileID: 6736881981706036643, guid: 1b1c672cb6cc11042a8d65bdb7fbd751, type: 3}
+    parent: {fileID: 3251651599941053001}
+    trinketsToDisableOnActivation: []
+  - trinket: {fileID: 6736881981706036643, guid: efc902cd21e647647803aab7daf4e016, type: 3}
+    parent: {fileID: 4500979517631481622}
+    trinketsToDisableOnActivation: []
+  - trinket: {fileID: 6736881981706036643, guid: 4a2b6645c20f4eb4daa743c7472e42d2, type: 3}
+    parent: {fileID: 6443301615501540233}
+    trinketsToDisableOnActivation:
+    - {fileID: 6736881981706036643, guid: 174109dbd06fc8846b33a20b3fe02b2f, type: 3}
+  - trinket: {fileID: 6736881981706036643, guid: b539e61d76450bd44a7b41d5117b8e19, type: 3}
+    parent: {fileID: 8735026918016793943}
+    trinketsToDisableOnActivation:
+    - {fileID: 6736881981706036643, guid: 32c835f9b56c58745bc4e54ab588d54f, type: 3}
+  - trinket: {fileID: 6736881981706036643, guid: fb6cf77a1b1121f479004655068e6eca, type: 3}
+    parent: {fileID: 6443301615501540233}
+    trinketsToDisableOnActivation: []
+  - trinket: {fileID: 6736881981706036643, guid: a159d8c75120376478687996515a1c43, type: 3}
+    parent: {fileID: 6443301615501540233}
+    trinketsToDisableOnActivation:
+    - {fileID: 6736881981706036643, guid: 47314d619dde8224c95dd9f1df7ea10b, type: 3}
+    - {fileID: 6736881981706036643, guid: 4a2b6645c20f4eb4daa743c7472e42d2, type: 3}
+  - trinket: {fileID: 6736881981706036643, guid: b03444872d030cb43a9e98e5021f3947, type: 3}
     parent: {fileID: 8735026918016793943}
     trinketsToDisableOnActivation: []
 --- !u!1 &2469382382863298383
@@ -17302,7 +17360,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 257
   flyCamActivateDelayAfterLaunch: 0
-  velocityThresholdToActivateRagdollPercent: 0.17
+  minMaxVerocityTresholdRagdollPercent: {x: 0, y: 0}
   minAirSpeedBufferPercent: 0.135
   boosterDeathThresholdOffset: 20
   ragdollStopVelocityThreshold: 1
@@ -17321,6 +17379,8 @@ MonoBehaviour:
   projectileController: {fileID: 0}
   useModelReturnOnNoControl: 1
   modelReturnRotationSpeed: 5
+  uprightSpeedMin: 10
+  uprightSpeedMax: 25
   ceilingResistDeltaSensitivity: 75
   ceilingResistReturnSpeed: 5
   ceilingResistMaxOffset: 60
@@ -17445,6 +17505,9 @@ MonoBehaviour:
   airLayer:
     serializedVersion: 2
     m_Bits: 0
+  groundedLayerCheck:
+    serializedVersion: 2
+    m_Bits: 0
   slopeDetectionDistance: 3
 --- !u!114 &5283034845071619406
 MonoBehaviour:
@@ -17467,6 +17530,7 @@ MonoBehaviour:
   leanSmoothingZaxis: 9
   leanReturnSpeedXaxis: 1.5
   leanReturnSpeedZaxis: 1.5
+  leanFadeUpperMultiplier: 3
   projectileRigidBody: {fileID: 3912277950723579399}
   minMaxPitch: 30
   groundRaycaster: {fileID: 1430180480995323468}
@@ -17582,10 +17646,16 @@ MonoBehaviour:
   leftRange: {x: 0.4, y: 0.4}
   rightRange: {x: 0, y: 0}
   normalPlaybackSpeed: 1
+  minPlaybackSpeed: 1
+  minSpeedThreshold: 0
   oscillationSpeed: 1.5
+  oscDeadband: 0.25
   blendLerpSpeed: 2
   targetLayer: 0
   blendEase: 15
+  lowSpeedCenterReturnSpeed: 2
+  oscFadeUpperThresholdMultiplier: 3
+  minOscAmplitude: 0.1
   stateName: character_sliding
   joyValue_X_Debug: 0
 --- !u!1 &7623152418532019428
