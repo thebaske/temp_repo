@@ -19,6 +19,8 @@ namespace _01_Scripts.Managers
 
         private bool _levelStarted;
         private bool _levelFinished;
+
+        private bool _setupDone;
         
         private void Awake()
         {
@@ -30,17 +32,42 @@ namespace _01_Scripts.Managers
 
             Instance = this;
             DontDestroyOnLoad(gameObject);
-            //TTPCore.Setup();
+
+            try
+            { 
+                //TTPCore.Setup();
+            }
+            catch (Exception e)
+            {
+                var errorParams = new Dictionary<string, object>();
+                errorParams.Add("skd_error", e);
+                //TTPAnalytics.LogEvent("sdk_setup_error", errorParams, false, false);
+                
+                Console.WriteLine(e);
+                throw;
+            }
         }
 
         private void Start()
         {
+            Setup();
+        }
+
+        private void Setup()
+        {
+            if (_setupDone) return;
+            
             SaveCaller.Instance.AddSaver(this);
             LoadData();
+
+            _setupDone = true;
         }
 
         public void CallGameStart()
         {
+            // Call setup again just in case that sdk error stops it from being called in start
+            Setup();
+            
             LevelStarted(_currentLevel);
         }
 
