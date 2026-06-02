@@ -4,6 +4,7 @@ using _01_Scripts.Gameplay;
 using _01_Scripts.Gameplay.Gameplay_Settings;
 using _01_Scripts.Ui;
 using BasicTools.InjectorMaster;
+using DataSystem;
 using DG.Tweening;
 using GameSystems;
 using UnityEngine;
@@ -12,6 +13,8 @@ namespace _01_Scripts.Managers
 {
     public class GameManager : MonoBehaviour
     {
+        [SerializeField] private GameEvent onGameOpenedEvent;
+        
         public int TotalReward { get; private set; }
         public int TotalAirTimeReward { get; private set; }
         public int PremiumReward { get; private set; }
@@ -62,6 +65,11 @@ namespace _01_Scripts.Managers
             
             Projectile.Instance.OnLaunched += OnLaunched;
             Projectile.Instance.OnCrashStopped += OnCrashStopped;
+
+            DOVirtual.DelayedCall(1f, () =>
+            {
+                onGameOpenedEvent.RaiseInt(1);
+            }, false);
         }
 
         private void OnDisable()

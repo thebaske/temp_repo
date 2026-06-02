@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using _01_Scripts.GameDataSystemScripts;
@@ -32,6 +33,7 @@ namespace _01_Scripts.Managers
         {
             SaveCaller.Instance.AddSaver(this);
             Setup();
+            StartCoroutine(UpdateTimerRoutine());
         }
 
         private void Setup()
@@ -117,6 +119,26 @@ namespace _01_Scripts.Managers
             }
         }
 
+        private IEnumerator UpdateTimerRoutine()
+        {
+            while (true)
+            {
+                canvasDailyTasks.UpdateDailyTaskTimeLeft(GetResetTimerText());
+
+                yield return new WaitForSeconds(1f);
+            }
+        }
+
+        private static string GetResetTimerText()
+        {
+            DateTime now = DateTime.Now;
+            DateTime nextReset = now.Date.AddDays(1);
+
+            TimeSpan remaining = nextReset - now;
+
+            return $"{remaining.Hours}h {remaining.Minutes}m";
+        }
+        
         public void SaveData()
         {
             _currentTasksSaveData.Clear();
