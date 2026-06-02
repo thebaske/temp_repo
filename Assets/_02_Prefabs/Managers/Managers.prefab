@@ -315,6 +315,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   onGameOpenedEvent: {fileID: 11400000, guid: 3f5a90238db0f7e47bdb7cd22129ecaa, type: 2}
+  onLevelCompletedEvent: {fileID: 11400000, guid: 90674000189ae7f4d8d02099e9f06865, type: 2}
+  onUseSlingshotEvent: {fileID: 11400000, guid: 83fc9133e2db4bd4daad6dfe6e593ba5, type: 2}
 --- !u!1 &4159270022562826810
 GameObject:
   m_ObjectHideFlags: 0
@@ -421,6 +423,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   canvasDailyTasks: {fileID: 0}
+  taskClaimableNotificationIcon: {fileID: 0}
   allDailyTasks:
   - {fileID: 11400000, guid: 47fb3d6301aed9b4794a45b15404f006, type: 2}
   - {fileID: 11400000, guid: 8ab6a18d895cc72409360840f56545ff, type: 2}
@@ -431,6 +434,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0da2a6aa261167342ba57497b010148f, type: 2}
   - {fileID: 11400000, guid: 25a397f1c00cdd94d9d92e8ee628fedc, type: 2}
   currentTasks: []
+  completedTasks: []
+  claimedTasks: []
 --- !u!1 &5873226342171211884
 GameObject:
   m_ObjectHideFlags: 0

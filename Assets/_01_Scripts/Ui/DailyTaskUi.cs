@@ -68,6 +68,7 @@ namespace _01_Scripts.Ui
             if (_isTaskClaimed)
             {
                 UpdateDailyTaskUiToClaimed();
+                DailyTasksManager.Instance.InformThatTaskIsClaimed(_myTask);
             }
             else
             {
@@ -76,6 +77,7 @@ namespace _01_Scripts.Ui
                 {
                     _isTaskCompleted = true;
                     UpdateDailyTaskUiToCompleted();
+                    DailyTasksManager.Instance.InformThatTaskIsCompleted(_myTask);
                 }
                 else
                 {
@@ -94,6 +96,7 @@ namespace _01_Scripts.Ui
                 _isTaskCompleted = true;
                 UpdateDailyTaskUiToCompleted();
                 _myTask.eventToListenTo.OnRaiseInt -= OnTaskEventUpdate;
+                DailyTasksManager.Instance.InformThatTaskIsCompleted(_myTask);
             }
         }
 
@@ -161,6 +164,7 @@ namespace _01_Scripts.Ui
             }
             
             UpdateDailyTaskUiToClaimed();
+            DailyTasksManager.Instance.InformThatTaskIsClaimed(_myTask);
         }
 
         public DailyTaskSO GetMyTask() => _myTask;

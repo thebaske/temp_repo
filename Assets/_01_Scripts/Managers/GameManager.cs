@@ -14,6 +14,8 @@ namespace _01_Scripts.Managers
     public class GameManager : MonoBehaviour
     {
         [SerializeField] private GameEvent onGameOpenedEvent;
+        [SerializeField] private GameEvent onLevelCompletedEvent;
+        [SerializeField] private GameEvent onUseSlingshotEvent;
         
         public int TotalReward { get; private set; }
         public int TotalAirTimeReward { get; private set; }
@@ -83,10 +85,13 @@ namespace _01_Scripts.Managers
             Analytics.Instance.CallGameStart();
             
             DistanceTracker.Instance.EnableDistanceTrackerUi(true);
+            
             if (_playFlowManagement != null)
             {
                 _playFlowManagement.SetState(PlayState.Play);
             }
+            
+            onUseSlingshotEvent.RaiseInt(1);
         }
 
         private void OnCrashStopped()
@@ -162,6 +167,7 @@ namespace _01_Scripts.Managers
             Analytics.Instance.CallGameCompleted();
             
             OnLevelWon?.Invoke();
+            onLevelCompletedEvent.RaiseInt(1);
             
             DOVirtual.DelayedCall(_rewardSettings.levelEndSpawnRewardDelay, () =>
             {
