@@ -20,6 +20,11 @@ namespace _01_Scripts.Ui
         {
             panelHolder.SetActive(false);
         }
+
+        public void UpdateDailyTaskTimeLeft(string timeLeft)
+        {
+            dailyTaskTimeLeftTxt.text = timeLeft;
+        }
         
         public int GetDailyTaskUiCount() => dailyTaskUis.Count;
         

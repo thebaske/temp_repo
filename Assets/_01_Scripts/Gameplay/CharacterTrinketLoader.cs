@@ -32,9 +32,8 @@ namespace _01_Scripts.Gameplay
                             if (spawnedTrinketModel.unlockTier == modelToDisable.unlockTier)
                             {
                                 spawnedTrinket.AddUpgradeModelToDisableOnActivation(spawnedTrinketModel);
-                            }
-                            else if (spawnedTrinketModel.unlockTier > modelToDisable.unlockTier)
                                 break;
+                            }
                         }
                     }
                     

@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using _01_Scripts.GameDataSystemScripts;
@@ -6,6 +7,7 @@ using _01_Scripts.Interfaces;
 using _01_Scripts.Ui;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace _01_Scripts.Managers
 {
@@ -13,10 +15,14 @@ namespace _01_Scripts.Managers
     {
         [Header("References")] 
         [SerializeField] private CanvasDailyTasks canvasDailyTasks;
+        [SerializeField] private Image taskClaimableNotificationIcon;
         [SerializeField] private List<DailyTaskSO> allDailyTasks;
         
         // ----- Private -----
         [SerializeField, ReadOnly] private List<DailyTaskSO> currentTasks;
+        [SerializeField, ReadOnly] private List<DailyTaskSO> completedTasks;
+        [SerializeField, ReadOnly] private List<DailyTaskSO> claimedTasks;
+        
         private List<CurrentTasksSaveData> _currentTasksSaveData;
         private DateTime _lastGeneratedTasksDate;
         
@@ -32,6 +38,7 @@ namespace _01_Scripts.Managers
         {
             SaveCaller.Instance.AddSaver(this);
             Setup();
+            StartCoroutine(UpdateTimerRoutine());
         }
 
         private void Setup()
@@ -45,7 +52,6 @@ namespace _01_Scripts.Managers
             {
                 // Purge old tasks
                 DeleteTasksSavedData();
-                
                 GenerateNewDailyTasks();
             }
             // Same day
@@ -59,7 +65,8 @@ namespace _01_Scripts.Managers
         private void GenerateNewDailyTasks()
         {
             DateTime date = DateTime.Now.Date;
-
+            _lastGeneratedTasksDate = date;
+            
             currentTasks = GenerateTasksForDate(canvasDailyTasks.GetDailyTaskUiCount(), date);
             
             // Spawn those task cards
@@ -117,6 +124,41 @@ namespace _01_Scripts.Managers
             }
         }
 
+        private IEnumerator UpdateTimerRoutine()
+        {
+            while (true)
+            {
+                canvasDailyTasks.UpdateDailyTaskTimeLeft(GetResetTimerText());
+
+                yield return new WaitForSeconds(1f);
+            }
+        }
+
+        private static string GetResetTimerText()
+        {
+            DateTime now = DateTime.Now;
+            DateTime nextReset = now.Date.AddDays(1);
+
+            TimeSpan remaining = nextReset - now;
+
+            return $"{remaining.Hours}h {remaining.Minutes}m";
+        }
+
+        public void InformThatTaskIsCompleted(DailyTaskSO task)
+        {
+            completedTasks.Add(task);
+            taskClaimableNotificationIcon.enabled = true;
+        }
+
+        public void InformThatTaskIsClaimed(DailyTaskSO task)
+        {
+            completedTasks.Remove(task);
+            claimedTasks.Add(task);
+            
+            if (completedTasks.Count == 0)
+                taskClaimableNotificationIcon.enabled = false;
+        }
+        
         public void SaveData()
         {
             _currentTasksSaveData.Clear();
@@ -141,6 +183,7 @@ namespace _01_Scripts.Managers
             }
             
             ES3.Save("CurrentTasksSaveData", _currentTasksSaveData);
+            ES3.Save("LastGeneratedTasksDate", _lastGeneratedTasksDate);
         }
 
         public void LoadData()

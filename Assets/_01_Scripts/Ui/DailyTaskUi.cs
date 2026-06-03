@@ -1,4 +1,6 @@
+using System;
 using _01_Scripts.GameDataSystemScripts;
+using _01_Scripts.Managers;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -12,7 +14,8 @@ namespace _01_Scripts.Ui
         [SerializeField] private Image activeBackgroundImg;
         [SerializeField] private ProceduralImage iconHolder;
         [SerializeField] private TMP_Text taskDescriptionTxt;
-        [SerializeField] private GameObject taskRewardHolder;
+        [SerializeField] private Image taskRewardIconHolder;
+        [SerializeField] private TMP_Text taskRewardTxt;
         [SerializeField] private GameObject taskProgressBarHolder;
         [SerializeField] private TMP_Text taskProgressTxt;
         [SerializeField] private Image taskProgressBarImg;
@@ -23,7 +26,12 @@ namespace _01_Scripts.Ui
         [SerializeField] private Button taskClaimBtn;
         [Space]
         [SerializeField] private Image claimedTransparentCover;
-
+        
+        [Header("Settings")]
+        [SerializeField] private Sprite rewardGemsSprite;
+        [SerializeField] private Sprite rewardPremiumGemsSprite;
+        [SerializeField] private Sprite rewardWoodenChestSprite;
+        
         private DailyTaskSO _myTask;
         private int _taskProgress;
         private bool _isTaskCompleted;
@@ -39,22 +47,56 @@ namespace _01_Scripts.Ui
             iconHolder.sprite = task.taskIcon;
             taskDescriptionTxt.text = task.taskDescription;
             activeBackgroundImg.enabled = true;
+            taskRewardTxt.text = task.rewardAmount.ToString();
+
+            switch (task.rewardType)
+            {
+                case DailyTaskSO.RewardType.Gems:
+                    taskRewardIconHolder.sprite = rewardGemsSprite;
+                    break;
+                case DailyTaskSO.RewardType.PremiumGems:
+                    taskRewardIconHolder.sprite = rewardPremiumGemsSprite;
+                    break;
+                case DailyTaskSO.RewardType.WoodenChest:
+                    taskRewardIconHolder.sprite = rewardWoodenChestSprite;
+                    taskRewardTxt.enabled = false;
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException();
+            }
             
             if (_isTaskClaimed)
             {
                 UpdateDailyTaskUiToClaimed();
+                DailyTasksManager.Instance.InformThatTaskIsClaimed(_myTask);
             }
             else
             {
                 // Task completed, not claimed
                 if (_taskProgress >= task.taskAmountToComplete)
                 {
+                    _isTaskCompleted = true;
                     UpdateDailyTaskUiToCompleted();
+                    DailyTasksManager.Instance.InformThatTaskIsCompleted(_myTask);
                 }
                 else
                 {
                     UpdateDailyTaskUiToInProgress();
+                    _myTask.eventToListenTo.OnRaiseInt += OnTaskEventUpdate;
                 }
+            }
+        }
+
+        private void OnTaskEventUpdate(int progressAmount)
+        {
+            _taskProgress += progressAmount;
+
+            if (_taskProgress >= _myTask.taskAmountToComplete)
+            {
+                _isTaskCompleted = true;
+                UpdateDailyTaskUiToCompleted();
+                _myTask.eventToListenTo.OnRaiseInt -= OnTaskEventUpdate;
+                DailyTasksManager.Instance.InformThatTaskIsCompleted(_myTask);
             }
         }
 
@@ -64,8 +106,9 @@ namespace _01_Scripts.Ui
             claimedTransparentCover.enabled = true;
             taskClaimedCheck.enabled = true;
             taskClaimBtn.enabled = false;
-                
-            taskRewardHolder.SetActive(false);
+
+            taskRewardIconHolder.enabled = false;
+            taskRewardTxt.enabled = false;
             taskProgressBarHolder.SetActive(false);
             taskStatusTxt.text = "COMPLETED!";
         }
@@ -77,7 +120,8 @@ namespace _01_Scripts.Ui
             taskClaimedCheck.enabled = false;
             taskClaimBtn.enabled = true;
             
-            taskRewardHolder.SetActive(true);
+            taskRewardIconHolder.enabled = true;
+            taskRewardTxt.enabled = true;
             taskProgressBarHolder.SetActive(false);
             taskStatusTxt.text = "CLAIM REWARD!";
         }
@@ -89,12 +133,38 @@ namespace _01_Scripts.Ui
             taskClaimedCheck.enabled = false;
             taskClaimBtn.enabled = false;
             
-            taskRewardHolder.SetActive(true);
+            taskRewardIconHolder.enabled = true;
+            taskRewardTxt.enabled = true;
             taskProgressBarHolder.SetActive(true);
             taskStatusTxt.text = "";
             
             taskProgressBarImg.fillAmount = _taskProgress / (float) _myTask.taskAmountToComplete;
             taskProgressTxt.text = $"{_taskProgress}/{_myTask.taskAmountToComplete}";
+        }
+
+        public void ClaimTask()
+        {
+            if (_isTaskClaimed) return;
+            
+            _isTaskClaimed = true;
+
+            switch (_myTask.rewardType)
+            {
+                case DailyTaskSO.RewardType.Gems:
+                    Bank.Instance.AddCurrency(Bank.Currency.Gems, _myTask.rewardAmount);
+                    break;
+                case DailyTaskSO.RewardType.PremiumGems:
+                    Bank.Instance.AddCurrency(Bank.Currency.PremiumGems, _myTask.rewardAmount);
+                    break;
+                case DailyTaskSO.RewardType.WoodenChest:
+                    Debug.LogWarning("Open chest and give money!");
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException();
+            }
+            
+            UpdateDailyTaskUiToClaimed();
+            DailyTasksManager.Instance.InformThatTaskIsClaimed(_myTask);
         }
 
         public DailyTaskSO GetMyTask() => _myTask;

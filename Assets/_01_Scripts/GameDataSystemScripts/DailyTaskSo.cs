@@ -1,6 +1,5 @@
 using System;
 using DataSystem;
-using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -14,24 +13,12 @@ namespace _01_Scripts.GameDataSystemScripts
         public string taskDescription;
         public int taskAmountToComplete;
         public DailyTaskType taskType;
-
-        public UnityAction OnTaskCompleted;
-        
-        [Space]
-        public bool rewardMoney;
-        [ShowIf("rewardMoney")]
-        public int moneyReward;
-
-        public bool rewardGems;
-        [ShowIf("rewardGems")]
-        public int gemsReward;
-        
-        public bool rewardPremiumGems;
-        [ShowIf("rewardPremiumGems")]
-        public int premiumGemsReward;
-        
+        public RewardType rewardType;
+        public int rewardAmount;
         public GameEvent eventToListenTo;
         
+        public UnityAction OnTaskCompleted;
+
         public enum DailyTaskType
         {
             OpenApp,
@@ -44,6 +31,13 @@ namespace _01_Scripts.GameDataSystemScripts
             CompleteLevel,
             UseJumpPad,
             UseSlingshot
+        }
+        
+        public enum RewardType
+        {
+            Gems,
+            PremiumGems,
+            WoodenChest
         }
     }
 }
