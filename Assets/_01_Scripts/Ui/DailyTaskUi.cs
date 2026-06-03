@@ -90,6 +90,7 @@ namespace _01_Scripts.Ui
         private void OnTaskEventUpdate(int progressAmount)
         {
             _taskProgress += progressAmount;
+            UpdateTaskProgress();
 
             if (_taskProgress >= _myTask.taskAmountToComplete)
             {
@@ -98,6 +99,12 @@ namespace _01_Scripts.Ui
                 _myTask.eventToListenTo.OnRaiseInt -= OnTaskEventUpdate;
                 DailyTasksManager.Instance.InformThatTaskIsCompleted(_myTask);
             }
+        }
+
+        private void OnDestroy()
+        {
+            if (_myTask == null) return;
+            _myTask.eventToListenTo.OnRaiseInt -= OnTaskEventUpdate;
         }
 
         private void UpdateDailyTaskUiToClaimed()
@@ -138,6 +145,11 @@ namespace _01_Scripts.Ui
             taskProgressBarHolder.SetActive(true);
             taskStatusTxt.text = "";
             
+            UpdateTaskProgress();
+        }
+
+        private void UpdateTaskProgress()
+        {
             taskProgressBarImg.fillAmount = _taskProgress / (float) _myTask.taskAmountToComplete;
             taskProgressTxt.text = $"{_taskProgress}/{_myTask.taskAmountToComplete}";
         }

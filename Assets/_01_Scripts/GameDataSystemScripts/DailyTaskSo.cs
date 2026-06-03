@@ -30,7 +30,8 @@ namespace _01_Scripts.GameDataSystemScripts
             UpgradeBooster,
             CompleteLevel,
             UseJumpPad,
-            UseSlingshot
+            UseSlingshot,
+            OpenChest
         }
         
         public enum RewardType

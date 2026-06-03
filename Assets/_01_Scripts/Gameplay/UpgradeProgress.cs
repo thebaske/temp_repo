@@ -6,12 +6,15 @@ using _01_Scripts.Managers;
 using _01_Scripts.Ui;
 using BasicTools;
 using BasicTools.InjectorMaster;
+using DataSystem;
 using UnityEngine;
 
 namespace _01_Scripts.Gameplay
 {
     public abstract class UpgradeProgress : MonoBehaviour, ISaveData
     {
+        [SerializeField] private GameEvent upgradeEvent;
+        
         protected UpgradeSettings UpgradeSettings;
         
         public int CurrentTier { get; private set; }
@@ -108,6 +111,7 @@ namespace _01_Scripts.Gameplay
                 CurrentLevel++;
                 RecalculatePrice();
                 OnLevelChanged?.Invoke(this, CurrentLevel);
+                upgradeEvent.RaiseInt(1);
                 OnLevelChangedInternal();
                 SaveData();
             }
@@ -123,6 +127,7 @@ namespace _01_Scripts.Gameplay
                 CurrentLevel = 1;
                 RecalculatePrice();
                 OnTierChanged?.Invoke(this, CurrentTier);
+                upgradeEvent.RaiseInt(1);
                 OnTierChangedInternal();
                 SaveData();
             }

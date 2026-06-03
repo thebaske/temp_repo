@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using _01_Scripts.GameDataSystemScripts;
 using TMPro;
@@ -7,18 +8,25 @@ namespace _01_Scripts.Ui
 {
     public class CanvasDailyTasks : MonoBehaviour
     {
-        [SerializeField] private GameObject panelHolder;
+        [SerializeField] private Canvas canvas;
         [SerializeField] private TMP_Text dailyTaskTimeLeftTxt;
         [SerializeField] private List<DailyTaskUi> dailyTaskUis;
 
+        private void Awake()
+        {
+            // Setup canvas
+            canvas.enabled = true;
+            canvas.enabled = false;
+        }
+
         public void OpenPanel()
         {
-            panelHolder.SetActive(true);
+            canvas.enabled = true;
         }
         
         public void ClosePanel()
         {
-            panelHolder.SetActive(false);
+            canvas.enabled = false;
         }
 
         public void UpdateDailyTaskTimeLeft(string timeLeft)

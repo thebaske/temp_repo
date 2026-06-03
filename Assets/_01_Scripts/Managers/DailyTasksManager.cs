@@ -16,9 +16,11 @@ namespace _01_Scripts.Managers
         [Header("References")] 
         [SerializeField] private CanvasDailyTasks canvasDailyTasks;
         [SerializeField] private Image taskClaimableNotificationIcon;
+        [SerializeField] private List<DailyTaskSO.DailyTaskType> requiredTaskTypes;
         [SerializeField] private List<DailyTaskSO> allDailyTasks;
         
         // ----- Private -----
+        [Space]
         [SerializeField, ReadOnly] private List<DailyTaskSO> currentTasks;
         [SerializeField, ReadOnly] private List<DailyTaskSO> completedTasks;
         [SerializeField, ReadOnly] private List<DailyTaskSO> claimedTasks;
@@ -69,7 +71,7 @@ namespace _01_Scripts.Managers
             
             currentTasks = GenerateTasksForDate(canvasDailyTasks.GetDailyTaskUiCount(), date);
             
-            // Spawn those task cards
+            // Fill those task cards
             for (var i = 0; i < currentTasks.Count; i++)
             {
                 DailyTaskUi dailyTaskUi = canvasDailyTasks.GetDailyTaskUiByIndex(i);
@@ -89,19 +91,62 @@ namespace _01_Scripts.Managers
                        date.Day;
 
             System.Random rng = new System.Random(seed);
+            
+            List<DailyTaskSO> result = new();
+            HashSet<DailyTaskSO.DailyTaskType> usedTypes = new();
 
-            List<DailyTaskSO> shuffled = new List<DailyTaskSO>(allDailyTasks);
+            // ------------------------------------------------------------------
+            // Add required task types first
+            // ------------------------------------------------------------------
+            foreach (DailyTaskSO.DailyTaskType requiredType in requiredTaskTypes)
+            {
+                List<DailyTaskSO> candidates = allDailyTasks
+                    .Where(task => task.taskType == requiredType)
+                    .ToList();
+
+                if (candidates.Count == 0)
+                {
+                    Debug.LogWarning(
+                        $"No DailyTaskSO found for required type {requiredType}");
+                    continue;
+                }
+
+                DailyTaskSO selectedTask =
+                    candidates[rng.Next(candidates.Count)];
+
+                result.Add(selectedTask);
+                usedTypes.Add(requiredType);
+            }
+            
+            // ------------------------------------------------------------------
+            // Fill remaining slots with unique types
+            // ------------------------------------------------------------------
+            List<DailyTaskSO> remainingTasks = allDailyTasks
+                .Where(task => !usedTypes.Contains(task.taskType))
+                .ToList();
 
             // Fisher-Yates shuffle
-            for (int i = shuffled.Count - 1; i > 0; i--)
+            for (int i = remainingTasks.Count - 1; i > 0; i--)
             {
                 int swapIndex = rng.Next(i + 1);
 
-                (shuffled[i], shuffled[swapIndex]) =
-                    (shuffled[swapIndex], shuffled[i]);
+                (remainingTasks[i], remainingTasks[swapIndex]) =
+                    (remainingTasks[swapIndex], remainingTasks[i]);
             }
 
-            return shuffled.Take(Math.Min(taskCount, shuffled.Count)).ToList();
+            foreach (DailyTaskSO task in remainingTasks)
+            {
+                if (result.Count >= taskCount)
+                    break;
+
+                if (usedTypes.Contains(task.taskType))
+                    continue;
+
+                result.Add(task);
+                usedTypes.Add(task.taskType);
+            }
+
+            return result;
         }
 
         private void LoadSavedDailyTasks()
@@ -109,7 +154,7 @@ namespace _01_Scripts.Managers
             // If we have something saved
             if (_currentTasksSaveData != null && _currentTasksSaveData.Count > 0)
             {
-                // Spawn those task cards
+                // Fill those task cards
                 for (var i = 0; i < _currentTasksSaveData.Count; i++)
                 {
                     var currentTaskSaveData = _currentTasksSaveData[i];
