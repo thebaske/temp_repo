@@ -2,6 +2,7 @@
 using _01_Scripts.GameDataSystemScripts;
 using _01_Scripts.Interfaces;
 using _01_Scripts.Managers;
+using DataSystem;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -18,6 +19,7 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private Slider hudProgressSlider;
         [SerializeField] private Flag currentFlag;
         [SerializeField] private Flag bestFlag;
+        [SerializeField] private GameEvent distanceSurfedEvent;
 
         [Header("Settings")]
         [SerializeField] private float distanceMultiplier = 0.2f;
@@ -108,6 +110,7 @@ namespace _01_Scripts.Gameplay
             }
             
             SoundManager.Instance.PlayFlagAppearSfx();
+            distanceSurfedEvent.RaiseInt((int)CurrentDistance);
         }
 
         private void Update()

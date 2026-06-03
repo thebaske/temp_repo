@@ -89,7 +89,19 @@ namespace _01_Scripts.Ui
 
         private void OnTaskEventUpdate(int progressAmount)
         {
-            _taskProgress += progressAmount;
+            switch (_myTask.taskProgressType)
+            {
+                case DailyTaskSO.TaskProgressType.Additive:
+                    _taskProgress += progressAmount;
+                    break;
+                case DailyTaskSO.TaskProgressType.LargestValue:
+                    if (progressAmount > _taskProgress)
+                        _taskProgress = progressAmount;
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException();
+            }
+            
             UpdateTaskProgress();
 
             if (_taskProgress >= _myTask.taskAmountToComplete)
@@ -152,6 +164,16 @@ namespace _01_Scripts.Ui
         {
             taskProgressBarImg.fillAmount = _taskProgress / (float) _myTask.taskAmountToComplete;
             taskProgressTxt.text = $"{_taskProgress}/{_myTask.taskAmountToComplete}";
+        }
+
+        public void SetOrderBasedOnState()
+        {
+            if (_isTaskClaimed)
+                transform.SetAsLastSibling();
+            else if (_isTaskCompleted)
+            {
+                transform.SetAsFirstSibling();
+            }
         }
 
         public void ClaimTask()

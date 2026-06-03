@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using _01_Scripts.Managers;
 using BasicTools.InjectorMaster;
+using DataSystem;
 using GameSystems.SlingShot;
 using UnityEngine;
 
@@ -9,6 +10,9 @@ namespace _01_Scripts.Gameplay
 {
     public class JumpBoostPad : MonoBehaviour
     {
+        [Header("References")]
+        [SerializeField] private GameEvent jumpPadUsedEvent;
+        
         [Header("Force Settings")] 
         public Vector3 localForceDirection = Vector3.forward;
         public bool applyForwardForce;
@@ -86,8 +90,6 @@ namespace _01_Scripts.Gameplay
 
         protected virtual void OnTriggerEnter(Collider other)
         {
-            Debug.LogWarning($"Trigger by {other.transform.name}");
-            
             HapticCaller.Instance.PlayLightHaptic();
             SoundManager.Instance.PlaySpeedPadSfx();
 
@@ -117,6 +119,8 @@ namespace _01_Scripts.Gameplay
             Projectile.Instance.ApplyOutsideTimedForce(totalForce, duration, ForceMode.Acceleration, true);
             Vector2 gain = pControler.GetJumpPadBoostGain();
             Projectile.Instance.ApplyBoostGain(gain.x, gain.y);
+            
+            jumpPadUsedEvent.RaiseInt(1);
         }
 
         private void OnDrawGizmos()

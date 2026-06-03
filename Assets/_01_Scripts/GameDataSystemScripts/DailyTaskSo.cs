@@ -12,6 +12,7 @@ namespace _01_Scripts.GameDataSystemScripts
         public Sprite taskIcon;
         public string taskDescription;
         public int taskAmountToComplete;
+        public TaskProgressType taskProgressType;
         public DailyTaskType taskType;
         public RewardType rewardType;
         public int rewardAmount;
@@ -19,6 +20,12 @@ namespace _01_Scripts.GameDataSystemScripts
         
         public UnityAction OnTaskCompleted;
 
+        public enum TaskProgressType
+        {
+            Additive,
+            LargestValue
+        }
+        
         public enum DailyTaskType
         {
             OpenApp,
@@ -31,7 +38,8 @@ namespace _01_Scripts.GameDataSystemScripts
             CompleteLevel,
             UseJumpPad,
             UseSlingshot,
-            OpenChest
+            OpenChest,
+            SurfTotal
         }
         
         public enum RewardType
