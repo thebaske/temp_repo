@@ -38,6 +38,7 @@ namespace GameSystems.ChestReward
         [SerializeField] private GraphicRaycaster graphicRaycaster;
         [SerializeField] private MeshRenderer[] defaultTopAndBottom;
         [SerializeField] private ChestTopBottomPair[] topBottomPairs;
+        [SerializeField] private ChestTopBottomPair[] DailyRewardPairs;
         [SerializeField] private string defaultText = "OPEN";
         [SerializeField] private TMP_ValueSetter rewardGiven; 
         [SerializeField] private TMP_Text buttonText;
@@ -78,21 +79,30 @@ namespace GameSystems.ChestReward
         }
         private void ActivateAppropriateChest(int level)
         {
-            
+            ActivateChestFromPairs(level, topBottomPairs);
+        }
+
+        private void ActivateChestFromPairs(int level, ChestTopBottomPair[] pairs)
+        {
             ActivateDefault(true);
-            for (int i = 0; i < topBottomPairs.Length; i++)
-            {
-                topBottomPairs[i].ActivateChestPieces(false);
-            }
+            DeactivateAllPieces(pairs);
             if (level > 1)
-            {   
-                int counter = (int)Mathf.Repeat(level - 1, topBottomPairs.Length);
-                topBottomPairs[counter].ActivateChestPieces(true);
+            {
+                int counter = (int)Mathf.Repeat(level - 1, pairs.Length);
+                pairs[counter].ActivateChestPieces(true);
                 ActivateDefault(false);
             }
             else
             {
                 ActivateDefault(true);
+            }
+        }
+
+        private void DeactivateAllPieces(ChestTopBottomPair[] pairs)
+        {
+            for (int i = 0; i < pairs.Length; i++)
+            {
+                pairs[i].ActivateChestPieces(false);
             }
         }
 
@@ -210,6 +220,36 @@ namespace GameSystems.ChestReward
             }
         }
 
+        public void OpenChestDailyRW(int chestLevel, int amountOfMoney)
+        {
+            // Clear whatever chest is currently displayed (the level chests), then
+            // show the requested daily-reward chest using the same activation logic
+            // as ActivateAppropriateChest, but driven by the DailyRewardPairs array.
+            DeactivateAllPieces(topBottomPairs);
+            ActivateChestFromPairs(chestLevel, DailyRewardPairs);
+
+            HapticCaller.Instance.PlayLightHaptic();
+
+            // Same open process as the default chest, minus the timer (ResetTimer)
+            // and the cooldown wait loop (StartChestCycle). Reward is the fixed amount.
+            GiveReward((ulong)amountOfMoney);
+            tapToOpen.SetActive(false);
+            DDBDbug.LogHigh($"Wait fixed time to show tripple it or wait animation to end...");
+
+            // Hide the button again
+            if(chestButtonUI != null) chestButtonUI.SetActive(false);
+
+            chestAnimation.SetBool("Open", true);
+
+            // Delay for animation to start
+            DOVirtual.DelayedCall(2f, () =>
+            {
+                _chestOpenRapidHapticHandle = HapticCaller.Instance.PlayRapidHaptic(HapticCaller.HapticType.Light, 0.1f);
+                SoundManager.Instance.PlayChestOpenCoinsSfx();
+            }, false);
+
+            _01_Scripts.Managers.Analytics.Instance.CallChestOpened();
+        }
         // Call this via your UI Button OnClick event
         public void OpenChest()
         {
@@ -286,11 +326,16 @@ namespace GameSystems.ChestReward
         }
         private void GiveReward()
         {
-            initialRewardGiven = CalculateReward();
+            GiveReward(CalculateReward());
+        }
+
+        private void GiveReward(ulong amount)
+        {
+            initialRewardGiven = amount;
             //dataCenter.SetIntResource(DataValueTypes.RewardGiven, initialRewardGiven);
             Bank.Instance.AddMoney(initialRewardGiven);
             Debug.Log($"You got {initialRewardGiven} coins!");
-            
+
             // Add logic here to add coins to player inventory
         }
 
