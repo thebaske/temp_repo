@@ -30368,23 +30368,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da9f9d42b3415ee4e8bf3d5611e0bf9e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  OnChestOppened:
-    m_PersistentCalls:
-      m_Calls: []
-  chestCoinReward: {fileID: 11400000, guid: 0ae5b8b41395b2b43a664a8dc4d575b6, type: 2}
-  chestIntervalDuration: 900
   chestCamera: {fileID: 7219008112858659077}
-  chestButtonUI: {fileID: 1294678529563693912}
   mainCam: {fileID: 0}
+  renderCam: {fileID: 4624105023718569339}
   canvasChest: {fileID: 4007059860226045900}
   tapToOpen: {fileID: 7497463701685756977}
   hideUI: {fileID: 0}
   trippleIt: {fileID: 164911704564311777}
+  lockedCover: {fileID: 8596217547738575363}
+  graphicRaycaster: {fileID: 8920985175501138362}
+  chestButtonUI: {fileID: 1294678529563693912}
+  chestButtonItself: {fileID: 1495102008779203484}
   enableNotifications: {fileID: 1181441617372524022}
+  coinUiTarget: {fileID: 0}
+  rewardGiven: {fileID: 8323866318325820799}
+  buttonText: {fileID: 4358980703988243629}
+  coinParticles: {fileID: 1869886658679477771}
+  chestIntervalDuration: 900
   dataCenter: {fileID: 0}
   useAds: 0
   initialRewardGiven: 0
-  graphicRaycaster: {fileID: 8920985175501138362}
+  defaultText: OPEN
+  chestRewardMultiplier: 2
   ChestsPerLevel:
   - {fileID: 6834778153487586940}
   - {fileID: 3946659715685500719}
@@ -30392,15 +30397,10 @@ MonoBehaviour:
   - {fileID: 2068519452556293825}
   - {fileID: 2085033099813729462}
   - {fileID: 984364987220613177}
-  defaultText: OPEN
-  rewardGiven: {fileID: 8323866318325820799}
-  buttonText: {fileID: 4358980703988243629}
-  lockedCover: {fileID: 8596217547738575363}
-  chestRewardMultiplier: 2
-  coinUiTarget: {fileID: 0}
-  renderCam: {fileID: 4624105023718569339}
-  chestButtonItself: {fileID: 1495102008779203484}
-  coinParticles: {fileID: 1869886658679477771}
+  OnTimedChestOpened: {fileID: 11400000, guid: a5368cdbc4b93564d9e383036d24f5a2, type: 2}
+  OnChestOppened:
+    m_PersistentCalls:
+      m_Calls: []
   testChestLevel: 0
 --- !u!65 &6349044440519173277
 BoxCollider:

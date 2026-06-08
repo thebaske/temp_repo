@@ -8,6 +8,7 @@ using BasicCore.BasicTools.ValueSetters;
 using BasicTools;
 using BasicTools.InjectorMaster; // Needed for Coroutines
 using Cinemachine;
+using DataSystem;
 using DG.Tweening;
 using Sirenix.OdinInspector;
 using TMPro;
@@ -21,39 +22,46 @@ namespace GameSystems.ChestReward
 {
     public class ChestTimer : MonoBehaviour
     {
-        public UnityEvent OnChestOppened;
-        [Header("Settings")] 
-        [SerializeField] private RewardSpawnSettingsSo chestCoinReward;
-        [SerializeField] private float chestIntervalDuration = 900f; // 15 minutes in seconds
+        [Header("References")]
         [SerializeField] private CinemachineVirtualCamera chestCamera;
-        [SerializeField] private GameObject chestButtonUI; // Drag your button here
         [SerializeField] private Camera mainCam;
+        [SerializeField] private GameObject renderCam;
         [SerializeField] private GameObject canvasChest;
         [SerializeField] private GameObject tapToOpen;
         [SerializeField] private GameObject hideUI;
         [SerializeField] private GameObject trippleIt;
-        private Animator chestAnimation; // assigned at runtime to the currently active chest's animator
+        [SerializeField] private GameObject lockedCover;
+        [SerializeField] private GraphicRaycaster graphicRaycaster;
+        [SerializeField] private GameObject chestButtonUI;
+        [SerializeField] private Button chestButtonItself;
         [SerializeField] private GameObject enableNotifications;
+        [SerializeField] private CoinUiTarget coinUiTarget;
+        [SerializeField] private TMP_ValueSetter rewardGiven;
+        [SerializeField] private TMP_Text buttonText;
+        [SerializeField] private CoinTosser coinParticles;
+        
+        [Header("Settings")] 
+        [SerializeField] private float chestIntervalDuration = 900f; // 15 minutes in seconds
         [SerializeField] private DataCenter dataCenter;
         [SerializeField] private bool useAds;
         [SerializeField] private ulong initialRewardGiven;
-        [SerializeField] private GraphicRaycaster graphicRaycaster;
+        [SerializeField] private string defaultText = "OPEN";
+        [SerializeField] private float chestRewardMultiplier;
         [SerializeField] private Animator[] ChestsPerLevel;
         [SerializeField] private Animator[] ChestsPerTasks;
-        [SerializeField] private string defaultText = "OPEN";
-        [SerializeField] private TMP_ValueSetter rewardGiven; 
-        [SerializeField] private TMP_Text buttonText;
-        [SerializeField] private GameObject lockedCover;
-        [SerializeField] private float chestRewardMultiplier;
-        [SerializeField] private CoinUiTarget coinUiTarget;
-        [SerializeField] private GameObject renderCam;
-        [SerializeField] private Button chestButtonItself;
-        [SerializeField] private CoinTosser coinParticles;
+        
+        [Header("Events")]
+        [SerializeField] private GameEvent OnTimedChestOpened;
+        public UnityEvent OnChestOppened;
+
+        // ----- Private -----
         // Key for saving data to PlayerPrefs
         private const string ChestSaveKey = "Chest_LastOpened_Ticks";
+        private Animator chestAnimation; // assigned at runtime to the currently active chest's animator
         private PlayFlowManagement playFlow;
-        private RewardSpawner _rewardSpawner;
         private HapticCaller.RapidHapticHandle _chestOpenRapidHapticHandle;
+        private RewardAndLevel rewardAndLeve;
+        private bool dailyOpen;
         
         private void OnEnable()
         {
@@ -61,11 +69,10 @@ namespace GameSystems.ChestReward
             InjectorMaster.CreateDependency(this);
             InjectorMaster.GetDependency<DataManager>(InjectDataManager);
             InjectorMaster.GetDependency<PlayFlowManagement>(InjectPlayFlow);
-            InjectorMaster.GetDependency<RewardSpawner>(spawner => _rewardSpawner = spawner);
             StartCoroutine(AwaitReference());
         }
 
-        IEnumerator AwaitReference()
+        private IEnumerator AwaitReference()
         {
             while (LevelLoaderManager.Instance == null)
             {
@@ -73,12 +80,14 @@ namespace GameSystems.ChestReward
             }
             ActivateAppropriateChest(LevelLoaderManager.Instance.CurrentLevel);
         }
+        
         [SerializeField] private int testChestLevel;
         [Button("TestLevel")]
         private void TestChestLoop()
         {
             ActivateAppropriateChest(testChestLevel);
         }
+        
         private void ActivateAppropriateChest(int level)
         {
             ActivateChest(level, ChestsPerLevel);
@@ -113,6 +122,7 @@ namespace GameSystems.ChestReward
                     chests[i].transform.parent.gameObject.SetActive(value);
             }
         }
+        
         private void InjectPlayFlow(PlayFlowManagement obj)
         {
             playFlow = obj;
@@ -178,6 +188,7 @@ namespace GameSystems.ChestReward
             lockedCover.SetActive(false);
             ShowChestButton();
         }
+        
         private void ShowChestButton()
         {
             if(chestButtonUI != null)
@@ -223,34 +234,15 @@ namespace GameSystems.ChestReward
         [Button("OpenRW")]
         private void OpenChesDailyRWDebug()
         {
-            
             OpenChestDailyRW(Random.Range(0, ChestsPerTasks.Length), Random.Range(99, 19999));
         }
 
-        private struct RewardAndLevel
-        {
-            public int ChestLevel;
-            public int AmountOfMoney;
-
-            public RewardAndLevel(int l, int m)
-            {
-                ChestLevel = l;
-                AmountOfMoney = m;
-            }    
-        }
-
-        private RewardAndLevel rewardAndLeve;
-        private bool dailyOpen;
-        public void OpenChestDailyRW(int chestLevel, int amountOfMoney)
+        public void OpenChestDailyRW(int chestLevel, float rewardMultiplier)
         {
             dailyOpen = true;
             
-            rewardAndLeve = new RewardAndLevel(chestLevel,amountOfMoney);
+            rewardAndLeve = new RewardAndLevel(chestLevel,(int)(CalculateReward() * rewardMultiplier));
             GoToChest(true);
-            // Deactivate every chest, then show only the task chest that corresponds to
-            // the given level (same activation logic as ActivateAppropriateChest, but
-            // driven by the ChestsPerTasks array).
-            
         }
 
         private void DailyOpen()
@@ -276,6 +268,7 @@ namespace GameSystems.ChestReward
             }, false);
             dailyOpen = false;
         }
+        
         // Call this via your UI Button OnClick event
         public void OpenChest()
         {
@@ -297,7 +290,6 @@ namespace GameSystems.ChestReward
 
             chestAnimation.SetBool("Open", true);
             StartChestCycle();
-            //RewardSpawner.Instance.SpawnDefaultCoinReward(transform.position);
 
             // Delay for animation to start
             DOVirtual.DelayedCall(2f, () =>
@@ -307,11 +299,11 @@ namespace GameSystems.ChestReward
             }, false);
             
             _01_Scripts.Managers.Analytics.Instance.CallChestOpened();
+            OnTimedChestOpened.RaiseInt(1);
         }
 
         public void SpawnReward()
         {
-            //_rewardSpawner.SpawnCoinReward(transform.position, chestCoinReward);
             coinParticles.StartTossing();
             Invoke(nameof(ShowTrippleIt), 2f);
         }
@@ -342,7 +334,6 @@ namespace GameSystems.ChestReward
             trippleIt.SetActive(false);
             Vector3 screenPosOfUI = coinUiTarget.GetCoinUiTarget().position;
             screenPosOfUI.z = 10f;
-            //_rewardSpawner.MoveAllSpawnedCoins(Camera.main.ScreenToWorldPoint(screenPosOfUI));
             DOVirtual.DelayedCall(2f, () =>
             {
                 chestAnimation.SetBool("Open", false);
@@ -414,18 +405,17 @@ namespace GameSystems.ChestReward
                 
         }
 
-        IEnumerator TrackMainCamTransition()
+        private IEnumerator TrackMainCamTransition()
         {
-            
             while (Vector3.Distance(mainCam.transform.position,chestCamera.transform.position) > 0.5f)
             {
                 yield return null;
             }
             tapToOpen.SetActive(true);
         }
+        
         public void ExitChestView()
         {
-           
             chestCamera.Priority = 0;
             //renderCam.SetActive(false);
             hideUI.SetActive(true);
@@ -433,6 +423,18 @@ namespace GameSystems.ChestReward
             
             if(chestButtonUI != null)
                 chestButtonUI.SetActive(true);
+        }
+        
+        private struct RewardAndLevel
+        {
+            public int ChestLevel;
+            public int AmountOfMoney;
+
+            public RewardAndLevel(int l, int m)
+            {
+                ChestLevel = l;
+                AmountOfMoney = m;
+            }    
         }
     }
 }

@@ -212,7 +212,7 @@ namespace _01_Scripts.Ui
 
         private void GetChestTimer(ChestTimer chestTimer)
         {
-            chestTimer.OpenChestDailyRW(1, 50000);
+            chestTimer.OpenChestDailyRW(1, _myTask.rewardAmountMultiplier);
         }
 
         public DailyTaskSO GetMyTask() => _myTask;
