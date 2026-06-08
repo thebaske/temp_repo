@@ -226,19 +226,39 @@ namespace GameSystems.ChestReward
             
             OpenChestDailyRW(Random.Range(0, ChestsPerTasks.Length), Random.Range(99, 19999));
         }
+
+        private struct RewardAndLevel
+        {
+            public int ChestLevel;
+            public int AmountOfMoney;
+
+            public RewardAndLevel(int l, int m)
+            {
+                ChestLevel = l;
+                AmountOfMoney = m;
+            }    
+        }
+
+        private RewardAndLevel rewardAndLeve;
+        private bool dailyOpen;
         public void OpenChestDailyRW(int chestLevel, int amountOfMoney)
         {
+            dailyOpen = true;
             GoToChest();
+            rewardAndLeve = new RewardAndLevel(chestLevel,amountOfMoney);
             // Deactivate every chest, then show only the task chest that corresponds to
             // the given level (same activation logic as ActivateAppropriateChest, but
             // driven by the ChestsPerTasks array).
             ActivateChest(chestLevel, ChestsPerTasks);
+        }
 
+        private void DailyOpen()
+        {
             HapticCaller.Instance.PlayLightHaptic();
 
             // Same open process as the default chest, minus the timer (ResetTimer)
             // and the cooldown wait loop (StartChestCycle). Reward is the fixed amount.
-            GiveReward((ulong)amountOfMoney);
+            GiveReward((ulong)rewardAndLeve.AmountOfMoney);
             tapToOpen.SetActive(false);
             DDBDbug.LogHigh($"Wait fixed time to show tripple it or wait animation to end...");
 
@@ -253,11 +273,16 @@ namespace GameSystems.ChestReward
                 _chestOpenRapidHapticHandle = HapticCaller.Instance.PlayRapidHaptic(HapticCaller.HapticType.Light, 0.1f);
                 SoundManager.Instance.PlayChestOpenCoinsSfx();
             }, false);
+            dailyOpen = false;
         }
-        
         // Call this via your UI Button OnClick event
         public void OpenChest()
         {
+            if (dailyOpen)
+            {
+                DailyOpen();
+                return;
+            }
             HapticCaller.Instance.PlayLightHaptic();
             
             ResetTimer();
