@@ -14,8 +14,12 @@ namespace _01_Scripts.GameDataSystemScripts
         public int taskAmountToComplete;
         public TaskProgressType taskProgressType;
         public DailyTaskType taskType;
+        public DailyTaskDifficulty taskDifficulty;
+        [Space]
         public RewardType rewardType;
         public int rewardAmount;
+        public float rewardAmountMultiplier;
+        [Space]
         public GameEvent eventToListenTo;
         
         public UnityAction OnTaskCompleted;
@@ -39,7 +43,11 @@ namespace _01_Scripts.GameDataSystemScripts
             UseJumpPad,
             UseSlingshot,
             OpenChest,
-            SurfTotal
+            SurfTotal,
+            GlideTotal,
+            CollectCoins,
+            CollectGems,
+            UseBooster
         }
         
         public enum RewardType
@@ -47,6 +55,11 @@ namespace _01_Scripts.GameDataSystemScripts
             Gems,
             PremiumGems,
             WoodenChest
+        }
+        
+        public enum DailyTaskDifficulty
+        {
+            Easy, Medium, Hard
         }
     }
 }

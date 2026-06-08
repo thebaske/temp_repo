@@ -2,6 +2,7 @@
 using _01_Scripts.GameDataSystemScripts;
 using _01_Scripts.Interfaces;
 using _01_Scripts.Managers;
+using BasicTools.InjectorMaster;
 using DataSystem;
 using TMPro;
 using UnityEngine;
@@ -20,6 +21,7 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private Flag currentFlag;
         [SerializeField] private Flag bestFlag;
         [SerializeField] private GameEvent distanceSurfedEvent;
+        [SerializeField] private GameEvent distanceGlidedEvent;
 
         [Header("Settings")]
         [SerializeField] private float distanceMultiplier = 0.2f;
@@ -29,6 +31,7 @@ namespace _01_Scripts.Gameplay
 
         private Transform _levelEndTrans;
         private Transform _projectileTrans;
+        private GroundRaycaster _groundRaycaster;
         private Vector3 _startPos;
         private Vector3 _endPos;
         private float _levelTotal;
@@ -38,6 +41,8 @@ namespace _01_Scripts.Gameplay
         private float _accumulatedPath;
 
         public float CurrentDistance { get; private set; }
+        public float CurrentSurfedDistance { get; private set; }
+        public float CurrentGlidedDistance { get; private set; }
         public float BestDistance { get; private set; }
         public float BestSliderProgress { get; private set; }
         public int CurrentPercent { get; private set; }
@@ -74,6 +79,7 @@ namespace _01_Scripts.Gameplay
         {
             SaveCaller.Instance.AddSaver(this);
             _projectileTrans = Projectile.Instance.GetRagdollRoot().transform;
+            InjectorMaster.GetDependency<GroundRaycaster>(raycaster => _groundRaycaster = raycaster);
 
             _levelEndTrans = LevelLoaderManager.Instance.CurrentLevelPrefab.GetFinishLine().transform;
             
@@ -110,7 +116,9 @@ namespace _01_Scripts.Gameplay
             }
             
             SoundManager.Instance.PlayFlagAppearSfx();
-            distanceSurfedEvent.RaiseInt((int)CurrentDistance);
+            
+            distanceSurfedEvent.RaiseInt((int)CurrentSurfedDistance);
+            distanceGlidedEvent.RaiseInt((int)CurrentGlidedDistance);
         }
 
         private void Update()
@@ -123,6 +131,14 @@ namespace _01_Scripts.Gameplay
             // ---- 1) Distance text (HUD + world) ----
             float distanceFromStart = Vector3.Distance(_startPos, current);
             float traveled = distanceFromStart * distanceMultiplier;
+            
+            float traveledDifference = traveled - CurrentDistance;
+
+            if (_groundRaycaster.IsGrounded)
+                CurrentSurfedDistance += traveledDifference;
+            else
+                CurrentGlidedDistance += traveledDifference;
+            
             CurrentDistance = traveled;
 
             uiDistanceText.text = string.Format(displayFormat, CurrentDistance);
