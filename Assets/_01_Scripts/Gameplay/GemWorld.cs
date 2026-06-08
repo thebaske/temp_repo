@@ -1,5 +1,6 @@
 using _01_Scripts.Managers;
 using BasicTools.InjectorMaster;
+using DataSystem;
 using DG.Tweening;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -16,6 +17,9 @@ namespace _01_Scripts.Gameplay
         [SerializeField] private float rotationSpeed = 9f;
         [SerializeField] private float collectToPlayerDuration;
         [SerializeField] private Ease collectToPlayerEase;
+        
+        [Header("Events")]
+        [SerializeField] private GameEvent OnGemCollected;
         
         private string _name;
         private bool _collected;
@@ -75,6 +79,8 @@ namespace _01_Scripts.Gameplay
             CoinSave.Instance.MarkCollected(_name);
             
             GameManager.Instance.CurrencyCollectedOnRun(Bank.Currency.Gems, amountToAdd);
+            
+            OnGemCollected.RaiseInt(1);
             
             gameObject.SetActive(false);
         }

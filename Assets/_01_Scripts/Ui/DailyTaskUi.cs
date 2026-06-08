@@ -3,6 +3,7 @@ using _01_Scripts.GameDataSystemScripts;
 using _01_Scripts.Managers;
 using BasicTools.InjectorMaster;
 using GameSystems.ChestReward;
+using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -194,7 +195,6 @@ namespace _01_Scripts.Ui
                     break;
                 case DailyTaskSO.RewardType.WoodenChest:
                     InjectorMaster.GetDependency<ChestTimer>(GetChestTimer);
-                    Debug.LogWarning("Open chest and give money!");
                     break;
                 default:
                     throw new ArgumentOutOfRangeException();
@@ -202,6 +202,12 @@ namespace _01_Scripts.Ui
             
             UpdateDailyTaskUiToClaimed();
             DailyTasksManager.Instance.InformThatTaskIsClaimed(_myTask);
+        }
+
+        [Button]
+        public void DebugForceFinishTask()
+        {
+            OnTaskEventUpdate(_myTask.taskAmountToComplete);
         }
 
         private void GetChestTimer(ChestTimer chestTimer)

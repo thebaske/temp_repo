@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using _01_Scripts.Gameplay.Gameplay_Settings;
 using _01_Scripts.Managers;
+using DataSystem;
 //using UnityEditor;
 using UnityEngine;
 //using UnityEngine.InputSystem;
@@ -10,6 +11,8 @@ namespace _01_Scripts.Gameplay
 {
     public class BoosterUpgrade : UpgradeProgress
     {
+        [SerializeField] private GameEvent OnUseBoosterEvent;
+        
         [Header("Airborne Up Boost Timed")]
         [SerializeField] private float baseUpBoost;
         [SerializeField] private float upBoostPerLevel;
@@ -77,6 +80,7 @@ namespace _01_Scripts.Gameplay
                 Projectile.Instance.GetBoosterUpgradeGain().y);
             UsingBooster = false;
             UsingBoosterEvent?.Invoke(true);
+            OnUseBoosterEvent.RaiseInt(1);
             StartCoroutine(UsingBoosterWorker(duration));
         }
 
