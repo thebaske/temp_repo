@@ -13,7 +13,9 @@ using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
-using UnityEngine.UI; // Assuming you are using standard UI
+using UnityEngine.UI;
+using Random = UnityEngine.Random;
+
 
 namespace GameSystems.ChestReward
 {
@@ -218,8 +220,15 @@ namespace GameSystems.ChestReward
             }
         }
 
+        [Button("OpenRW")]
+        private void OpenChesDailyRWDebug()
+        {
+            
+            OpenChestDailyRW(Random.Range(0, ChestsPerTasks.Length), Random.Range(99, 19999));
+        }
         public void OpenChestDailyRW(int chestLevel, int amountOfMoney)
         {
+            GoToChest();
             // Deactivate every chest, then show only the task chest that corresponds to
             // the given level (same activation logic as ActivateAppropriateChest, but
             // driven by the ChestsPerTasks array).
@@ -307,7 +316,7 @@ namespace GameSystems.ChestReward
             Vector3 screenPosOfUI = coinUiTarget.GetCoinUiTarget().position;
             screenPosOfUI.z = 10f;
             //_rewardSpawner.MoveAllSpawnedCoins(Camera.main.ScreenToWorldPoint(screenPosOfUI));
-            DOVirtual.DelayedCall(5f, () =>
+            DOVirtual.DelayedCall(2f, () =>
             {
                 chestAnimation.SetBool("Open", false);
                 coinParticles.CleanCoins();
