@@ -83,7 +83,7 @@ namespace GameSystems.ChestReward
         {
             ActivateChest(level, ChestsPerLevel);
         }
-
+        
         // Deactivates the parent GameObject of every chest animator (level + task), then
         // activates the parent of the animator at the level index and tracks it as the
         // active chest so the open flow drives the right animator. Level <= 1 uses index 0.
@@ -244,12 +244,13 @@ namespace GameSystems.ChestReward
         public void OpenChestDailyRW(int chestLevel, int amountOfMoney)
         {
             dailyOpen = true;
-            GoToChest();
+            
             rewardAndLeve = new RewardAndLevel(chestLevel,amountOfMoney);
+            GoToChest(true);
             // Deactivate every chest, then show only the task chest that corresponds to
             // the given level (same activation logic as ActivateAppropriateChest, but
             // driven by the ChestsPerTasks array).
-            ActivateChest(chestLevel, ChestsPerTasks);
+            
         }
 
         private void DailyOpen()
@@ -283,6 +284,7 @@ namespace GameSystems.ChestReward
                 DailyOpen();
                 return;
             }
+            
             HapticCaller.Instance.PlayLightHaptic();
             
             ResetTimer();
@@ -388,8 +390,16 @@ namespace GameSystems.ChestReward
             PlayerPrefs.Save();
         }
 
-        public void GoToChest()
+        public void GoToChest(bool daily = false)
         {
+            if (!daily)
+            {
+                ActivateAppropriateChest(LevelLoaderManager.Instance.CurrentLevel);
+            }
+            else
+            {
+                ActivateChest(rewardAndLeve.ChestLevel, ChestsPerTasks);
+            }
             if (chestCamera.gameObject != null)
             {
                 HapticCaller.Instance.PlayLightHaptic();
