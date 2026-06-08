@@ -57,6 +57,7 @@ namespace GameSystems.ChestReward
         private void OnEnable()
         {
             if(chestButtonUI != null) chestButtonUI.SetActive(false);
+            InjectorMaster.CreateDependency(this);
             InjectorMaster.GetDependency<DataManager>(InjectDataManager);
             InjectorMaster.GetDependency<PlayFlowManagement>(InjectPlayFlow);
             InjectorMaster.GetDependency<RewardSpawner>(spawner => _rewardSpawner = spawner);
@@ -247,9 +248,8 @@ namespace GameSystems.ChestReward
                 _chestOpenRapidHapticHandle = HapticCaller.Instance.PlayRapidHaptic(HapticCaller.HapticType.Light, 0.1f);
                 SoundManager.Instance.PlayChestOpenCoinsSfx();
             }, false);
-
-            _01_Scripts.Managers.Analytics.Instance.CallChestOpened();
         }
+        
         // Call this via your UI Button OnClick event
         public void OpenChest()
         {

@@ -1,6 +1,8 @@
 using System;
 using _01_Scripts.GameDataSystemScripts;
 using _01_Scripts.Managers;
+using BasicTools.InjectorMaster;
+using GameSystems.ChestReward;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -191,6 +193,7 @@ namespace _01_Scripts.Ui
                     Bank.Instance.AddCurrency(Bank.Currency.PremiumGems, _myTask.rewardAmount);
                     break;
                 case DailyTaskSO.RewardType.WoodenChest:
+                    InjectorMaster.GetDependency<ChestTimer>(GetChestTimer);
                     Debug.LogWarning("Open chest and give money!");
                     break;
                 default:
@@ -199,6 +202,11 @@ namespace _01_Scripts.Ui
             
             UpdateDailyTaskUiToClaimed();
             DailyTasksManager.Instance.InformThatTaskIsClaimed(_myTask);
+        }
+
+        private void GetChestTimer(ChestTimer chestTimer)
+        {
+            chestTimer.OpenChestDailyRW(1, 50000);
         }
 
         public DailyTaskSO GetMyTask() => _myTask;
