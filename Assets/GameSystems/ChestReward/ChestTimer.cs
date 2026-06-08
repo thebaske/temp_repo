@@ -30,15 +30,14 @@ namespace GameSystems.ChestReward
         [SerializeField] private GameObject tapToOpen;
         [SerializeField] private GameObject hideUI;
         [SerializeField] private GameObject trippleIt;
-        [SerializeField] private Animator chestAnimation;
+        private Animator chestAnimation; // assigned at runtime to the currently active chest's animator
         [SerializeField] private GameObject enableNotifications;
         [SerializeField] private DataCenter dataCenter;
         [SerializeField] private bool useAds;
         [SerializeField] private ulong initialRewardGiven;
         [SerializeField] private GraphicRaycaster graphicRaycaster;
-        [SerializeField] private MeshRenderer[] defaultTopAndBottom;
-        [SerializeField] private ChestTopBottomPair[] topBottomPairs;
-        [SerializeField] private ChestTopBottomPair[] DailyRewardPairs;
+        [SerializeField] private Animator[] ChestsPerLevel;
+        [SerializeField] private Animator[] ChestsPerTasks;
         [SerializeField] private string defaultText = "OPEN";
         [SerializeField] private TMP_ValueSetter rewardGiven; 
         [SerializeField] private TMP_Text buttonText;
@@ -80,38 +79,36 @@ namespace GameSystems.ChestReward
         }
         private void ActivateAppropriateChest(int level)
         {
-            ActivateChestFromPairs(level, topBottomPairs);
+            ActivateChest(level, ChestsPerLevel);
         }
 
-        private void ActivateChestFromPairs(int level, ChestTopBottomPair[] pairs)
+        // Deactivates the parent GameObject of every chest animator (level + task), then
+        // activates the parent of the animator at the level index and tracks it as the
+        // active chest so the open flow drives the right animator. Level <= 1 uses index 0.
+        private void ActivateChest(int level, Animator[] chests)
         {
-            ActivateDefault(true);
-            DeactivateAllPieces(pairs);
-            if (level > 1)
-            {
-                int counter = (int)Mathf.Repeat(level - 1, pairs.Length);
-                pairs[counter].ActivateChestPieces(true);
-                ActivateDefault(false);
-            }
-            else
-            {
-                ActivateDefault(true);
-            }
+            if (chests == null || chests.Length == 0) return;
+
+            DeactivateAllChests();
+
+            int index = level > 1 ? (int)Mathf.Repeat(level - 1, chests.Length) : 0;
+            chestAnimation = chests[index];
+            chestAnimation.transform.parent.gameObject.SetActive(true);
         }
 
-        private void DeactivateAllPieces(ChestTopBottomPair[] pairs)
+        private void DeactivateAllChests()
         {
-            for (int i = 0; i < pairs.Length; i++)
-            {
-                pairs[i].ActivateChestPieces(false);
-            }
+            SetChestParentsActive(ChestsPerLevel, false);
+            SetChestParentsActive(ChestsPerTasks, false);
         }
 
-        private void ActivateDefault(bool value)
+        private void SetChestParentsActive(Animator[] chests, bool value)
         {
-            for (int d = 0; d < defaultTopAndBottom.Length; d++)
+            if (chests == null) return;
+            for (int i = 0; i < chests.Length; i++)
             {
-                defaultTopAndBottom[d].enabled = value;
+                if (chests[i] != null)
+                    chests[i].transform.parent.gameObject.SetActive(value);
             }
         }
         private void InjectPlayFlow(PlayFlowManagement obj)
@@ -223,11 +220,10 @@ namespace GameSystems.ChestReward
 
         public void OpenChestDailyRW(int chestLevel, int amountOfMoney)
         {
-            // Clear whatever chest is currently displayed (the level chests), then
-            // show the requested daily-reward chest using the same activation logic
-            // as ActivateAppropriateChest, but driven by the DailyRewardPairs array.
-            DeactivateAllPieces(topBottomPairs);
-            ActivateChestFromPairs(chestLevel, DailyRewardPairs);
+            // Deactivate every chest, then show only the task chest that corresponds to
+            // the given level (same activation logic as ActivateAppropriateChest, but
+            // driven by the ChestsPerTasks array).
+            ActivateChest(chestLevel, ChestsPerTasks);
 
             HapticCaller.Instance.PlayLightHaptic();
 
@@ -393,20 +389,6 @@ namespace GameSystems.ChestReward
             
             if(chestButtonUI != null)
                 chestButtonUI.SetActive(true);
-        }
-
-        [System.Serializable]
-        private struct ChestTopBottomPair
-        {
-            public MeshRenderer[] chestPieces;
-            
-            public void ActivateChestPieces(bool value)
-            {
-                for (int i = 0; i < chestPieces.Length; i++)
-                {
-                    chestPieces[i].enabled = value;
-                }
-            }
         }
     }
 }
