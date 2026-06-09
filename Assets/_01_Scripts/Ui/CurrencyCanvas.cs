@@ -10,7 +10,8 @@ namespace _01_Scripts.Ui
         public TMPValueSetter moneyValueSetter;
         public TMPValueSetter gemsValueSetter;
         public TMPValueSetter premiumGemsValueSetter;
-
+        [SerializeField] private Transform gemsIconTransform;
+        
         public static CurrencyCanvas Instance { get; private set; }
         
         private void Awake()
@@ -26,6 +27,11 @@ namespace _01_Scripts.Ui
         public void ClosePanel()
         {
             panelHolder.SetActive(false);
+        }
+
+        public Transform GetGemsIconTransform()
+        {
+            return gemsIconTransform;
         }
     }
 }
