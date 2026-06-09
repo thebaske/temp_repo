@@ -1,6 +1,7 @@
 using System;
 using _01_Scripts.GameDataSystemScripts;
 using _01_Scripts.Managers;
+using _01_Scripts.UI;
 using BasicTools.InjectorMaster;
 using GameSystems.ChestReward;
 using Sirenix.OdinInspector;
@@ -188,6 +189,7 @@ namespace _01_Scripts.Ui
             switch (_myTask.rewardType)
             {
                 case DailyTaskSO.RewardType.Gems:
+                    GemsParticlePlayer.Instance.PlayParticleInUiPos(taskRewardIconHolder.transform.position, CurrencyCanvas.Instance.GetGemsIconTransform(), _myTask.rewardAmount);
                     Bank.Instance.AddCurrency(Bank.Currency.Gems, _myTask.rewardAmount);
                     break;
                 case DailyTaskSO.RewardType.PremiumGems:
@@ -203,7 +205,7 @@ namespace _01_Scripts.Ui
             UpdateDailyTaskUiToClaimed();
             DailyTasksManager.Instance.InformThatTaskIsClaimed(_myTask);
         }
-
+        
         [Button]
         public void DebugForceFinishTask()
         {
