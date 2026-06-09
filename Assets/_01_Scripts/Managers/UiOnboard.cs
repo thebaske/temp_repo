@@ -8,10 +8,12 @@ namespace _01_Scripts.Managers
     // After first launch - 4 ui upgrades active only
     // After second launch - 4 ui upgrades and chest button active
     // After third launch - 4 ui upgrades, chest button and booster ui upgrade active
+    // After fourth launch - 4 ui upgrades, chest button, booster ui upgrade and daily task button active
     public class UiOnboard : MonoBehaviour, ISaveData
     {
         [SerializeField] private GameObject chestButton;
         [SerializeField] private GameObject boosterUpgradeUi;
+        [SerializeField] private GameObject dailyTasksButton;
 
         private int _noOfLaunches;
 
@@ -24,15 +26,14 @@ namespace _01_Scripts.Managers
         {
             SaveCaller.Instance.AddSaver(this);
 
-            if (_noOfLaunches == 1)
-            {
+            if (_noOfLaunches < 2)
                 chestButton.SetActive(false);
+            
+            if (_noOfLaunches < 3)
                 boosterUpgradeUi.SetActive(false);
-            }
-            else if (_noOfLaunches == 2)
-            {
-                boosterUpgradeUi.SetActive(false);
-            }
+            
+            if (_noOfLaunches < 4)
+                dailyTasksButton.SetActive(false);
             
             Projectile.Instance.OnLaunched += OnLaunched;
         }
