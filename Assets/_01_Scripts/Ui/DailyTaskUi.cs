@@ -210,6 +210,12 @@ namespace _01_Scripts.Ui
             OnTaskEventUpdate(_myTask.taskAmountToComplete);
         }
 
+        [Button]
+        public void AddProgress()
+        {
+            OnTaskEventUpdate(_myTask.taskAmountToComplete / 10);
+        }
+
         private void GetChestTimer(ChestTimer chestTimer)
         {
             chestTimer.OpenChestDailyRW(1, _myTask.rewardAmountMultiplier);

@@ -19,6 +19,9 @@ namespace _01_Scripts.Managers
         [SerializeField] private List<DailyTaskSO.DailyTaskType> requiredTaskTypes;
         [SerializeField] private List<DailyTaskSO> allDailyTasks;
         
+        [Header("Settings")]
+        [SerializeField] private List<DailyTaskSpawnSettings> dailyTaskSpawnSettings;
+        
         // ----- Private -----
         [Space]
         [SerializeField, ReadOnly] private List<DailyTaskSO> currentTasks;
@@ -91,62 +94,94 @@ namespace _01_Scripts.Managers
                        date.Day;
 
             System.Random rng = new System.Random(seed);
-            
+
             List<DailyTaskSO> result = new();
             HashSet<DailyTaskSO.DailyTaskType> usedTypes = new();
 
-            // ------------------------------------------------------------------
-            // Add required task types first
-            // ------------------------------------------------------------------
-            foreach (DailyTaskSO.DailyTaskType requiredType in requiredTaskTypes)
-            {
-                List<DailyTaskSO> candidates = allDailyTasks
-                    .Where(task => task.taskType == requiredType)
-                    .ToList();
-
-                if (candidates.Count == 0)
-                {
-                    Debug.LogWarning(
-                        $"No DailyTaskSO found for required type {requiredType}");
-                    continue;
-                }
-
-                DailyTaskSO selectedTask =
-                    candidates[rng.Next(candidates.Count)];
-
-                result.Add(selectedTask);
-                usedTypes.Add(requiredType);
-            }
-            
-            // ------------------------------------------------------------------
-            // Fill remaining slots with unique types
-            // ------------------------------------------------------------------
-            List<DailyTaskSO> remainingTasks = allDailyTasks
-                .Where(task => !usedTypes.Contains(task.taskType))
+            List<DailyTaskSpawnSettings> prioritySettings = dailyTaskSpawnSettings
+                .Where(x => x.mandatoryTaskToUse != null || !x.useAnyTaskType)
                 .ToList();
 
-            // Fisher-Yates shuffle
-            for (int i = remainingTasks.Count - 1; i > 0; i--)
+            List<DailyTaskSpawnSettings> anyTypeSettings = dailyTaskSpawnSettings
+                .Where(x => x.mandatoryTaskToUse == null && x.useAnyTaskType)
+                .ToList();
+
+            ProcessTaskSpawnSettings(prioritySettings, rng, result, usedTypes);
+            ProcessTaskSpawnSettings(anyTypeSettings, rng, result, usedTypes);
+
+            // Shuffle result
+            for (int i = result.Count - 1; i > 0; i--)
             {
                 int swapIndex = rng.Next(i + 1);
 
-                (remainingTasks[i], remainingTasks[swapIndex]) =
-                    (remainingTasks[swapIndex], remainingTasks[i]);
+                (result[i], result[swapIndex]) =
+                    (result[swapIndex], result[i]);
             }
-
-            foreach (DailyTaskSO task in remainingTasks)
-            {
-                if (result.Count >= taskCount)
-                    break;
-
-                if (usedTypes.Contains(task.taskType))
-                    continue;
-
-                result.Add(task);
-                usedTypes.Add(task.taskType);
-            }
-
+            
             return result;
+        }
+
+        private void ProcessTaskSpawnSettings(
+            List<DailyTaskSpawnSettings> settings,
+            System.Random rng,
+            List<DailyTaskSO> result,
+            HashSet<DailyTaskSO.DailyTaskType> usedTypes)
+        {
+            foreach (DailyTaskSpawnSettings setting in settings)
+            {
+                DailyTaskSO selectedTask = null;
+
+                // --------------------------------------------------
+                // Mandatory task
+                // --------------------------------------------------
+                if (setting.mandatoryTaskToUse != null)
+                {
+                    if (usedTypes.Contains(setting.mandatoryTaskToUse.taskType))
+                    {
+                        Debug.LogError(
+                            $"Mandatory task '{setting.mandatoryTaskToUse.name}' " +
+                            $"cannot be used because task type '{setting.mandatoryTaskToUse.taskType}' is already taken.");
+
+                        continue;
+                    }
+
+                    selectedTask = setting.mandatoryTaskToUse;
+                }
+                else
+                {
+                    List<DailyTaskSO> candidates = allDailyTasks
+                        .Where(task =>
+                        {
+                            if (usedTypes.Contains(task.taskType))
+                                return false;
+
+                            if (task.taskDifficulty != setting.taskDifficultyToUse)
+                                return false;
+
+                            if (!setting.useAnyTaskType &&
+                                task.taskType != setting.taskTypeToUse)
+                                return false;
+
+                            if (!setting.useAnyTaskReward &&
+                                task.rewardType != setting.taskRewardToUse)
+                                return false;
+
+                            return true;
+                        })
+                        .ToList();
+
+                    if (candidates.Count == 0)
+                    {
+                        Debug.LogError($"No task found for spawn setting {setting.GetSettingsString()}.");
+                        continue;
+                    }
+
+                    selectedTask = candidates[rng.Next(candidates.Count)];
+                }
+
+                result.Add(selectedTask);
+                usedTypes.Add(selectedTask.taskType);
+            }
         }
 
         private void LoadSavedDailyTasks()
@@ -266,6 +301,95 @@ namespace _01_Scripts.Managers
                 this.taskIndexInAllTasks = taskIndexInAllTasks;
                 this.taskProgress = taskProgress;
                 this.taskClaimed = taskClaimed;
+            }
+        }
+        
+        [Serializable]
+        private class DailyTaskSpawnSettings
+        {
+            public DailyTaskSO mandatoryTaskToUse;
+            [ShowIf("@mandatoryTaskToUse == null")]
+            public DailyTaskSO.DailyTaskDifficulty taskDifficultyToUse;
+            [ShowIf("@mandatoryTaskToUse == null")]
+            public bool useAnyTaskType;
+            [ShowIf("@mandatoryTaskToUse == null && !useAnyTaskType")]
+            public DailyTaskSO.DailyTaskType taskTypeToUse;
+            [ShowIf("@mandatoryTaskToUse == null")]
+            public bool useAnyTaskReward;
+            [ShowIf("@mandatoryTaskToUse == null && !useAnyTaskReward")]
+            public DailyTaskSO.RewardType taskRewardToUse;
+
+            public string GetSettingsString()
+            {
+                return
+                    $"mandatoryTaskToUse: {mandatoryTaskToUse} " +
+                    $"| useAnyTaskType: {useAnyTaskType} " +
+                    $"| useAnyTaskReward: {useAnyTaskReward} " +
+                    $"| taskTypeToUse: {taskTypeToUse} " +
+                    $"| taskDifficultyToUse: {taskDifficultyToUse} " +
+                    $"| taskRewardToUse: {taskRewardToUse}";
+            }
+        }
+        
+#if UNITY_EDITOR
+        private void OnValidate()
+        {
+            ValidateDailyTaskSpawnSettings();
+        }
+#endif
+
+        private void ValidateDailyTaskSpawnSettings()
+        {
+            if (dailyTaskSpawnSettings == null || dailyTaskSpawnSettings.Count == 0)
+                return;
+
+            Dictionary<DailyTaskSO.DailyTaskType, int> requestedTypes = new();
+
+            foreach (DailyTaskSpawnSettings setting in dailyTaskSpawnSettings)
+            {
+                DailyTaskSO.DailyTaskType? type = null;
+
+                if (setting.mandatoryTaskToUse != null)
+                {
+                    type = setting.mandatoryTaskToUse.taskType;
+                }
+                else if (!setting.useAnyTaskType)
+                {
+                    type = setting.taskTypeToUse;
+                }
+
+                if (!type.HasValue)
+                    continue;
+
+                if (!requestedTypes.TryAdd(type.Value, 1))
+                {
+                    requestedTypes[type.Value]++;
+                }
+            }
+
+            foreach (var pair in requestedTypes)
+            {
+                if (pair.Value > 1)
+                {
+                    Debug.LogError(
+                        $"Daily Task configuration contains task type '{pair.Key}' {pair.Value} times. " +
+                        $"Since task types must be unique, some slots will fail to generate.",
+                        this);
+                }
+            }
+
+            int uniqueTypesAvailable = allDailyTasks?
+                .Select(x => x.taskType)
+                .Distinct()
+                .Count() ?? 0;
+
+            if (dailyTaskSpawnSettings.Count > uniqueTypesAvailable)
+            {
+                Debug.LogError(
+                    $"There are {dailyTaskSpawnSettings.Count} spawn settings but only " +
+                    $"{uniqueTypesAvailable} unique task types available. " +
+                    $"Generation cannot satisfy all slots.",
+                    this);
             }
         }
     }
