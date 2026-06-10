@@ -73,6 +73,15 @@ namespace _01_Scripts.Managers
 
         public void CallGameEnd()
         {
+            // Don' call game end if level started is not called, this is an error
+            if (!_levelStarted)
+            {
+                var errorParams = new Dictionary<string, object>();
+                errorParams.Add("progress_error", "Calling game end before level started!");
+                //TTPAnalytics.LogEvent("level_end_error", errorParams, false, false);
+                return;
+            }
+            
             int requiredPercent = GetRequiredPercent();
 
             int reachedPercent = Mathf.FloorToInt(DistanceTracker.Instance.CurrentPercent);
@@ -93,6 +102,15 @@ namespace _01_Scripts.Managers
         // When level has passed - 100% reached - trigger all not trigger events before 100%
         public void CallGameCompleted()
         {
+            // Don' call game completed if level started is not called, this is an error
+            if (!_levelStarted)
+            {
+                var errorParams = new Dictionary<string, object>();
+                errorParams.Add("progress_error", "Calling game completed before level started!");
+                //TTPAnalytics.LogEvent("level_completed_error", errorParams, false, false);
+                return;
+            }
+            
             int startLevel = _currentLevel;
 
             // Determine cycle boundary (10, 20, 30, etc.)

@@ -41,6 +41,8 @@ namespace _01_Scripts.Managers
         private RewardSettings _rewardSettings;
         private RewardSpawner _rewardSpawner;
         private HapticCaller.RapidHapticHandle _coinDropRapidHapticHandle;
+
+        private bool _onCrashStopped;
         
         public Action OnLevelWon;
         public Action OnLaunchReady;
@@ -96,6 +98,10 @@ namespace _01_Scripts.Managers
 
         private void OnCrashStopped()
         {
+            if (_onCrashStopped) return;
+
+            _onCrashStopped = true;
+            
             TotalReward = (int)((DistanceTracker.Instance.CurrentDistance * _rewardSettings.rewardPerMeter) * _multiplierUpgrade.GetValue());
             TotalAirTimeReward = (int)((AirTimeDisplay.Instance.TotalReward * DistanceTracker.Instance.CurrentDistance) * _rewardSettings.coinAirTimeDistanceMultiplier);
             
